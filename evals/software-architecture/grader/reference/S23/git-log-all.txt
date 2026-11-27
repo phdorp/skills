@@ -1,10 +1,10 @@
-ba58766d56514e4d4814b7d5a55127176c3056cb 84dafb96413b95d3d5fe6b5ecaba519abbb928ce docs(adr): propose storing tags with each note
+ba58766d56514e4d4814b7d5a55127176c3056cb 87816d33fd61068c8ab2bbfd02b693e2b847fc11 docs(adr): propose storing tags with each note
 
 docs/adr/0005-store-tags-with-each-note.md
-87816d33fd61068c8ab2bbfd02b693e2b847fc11 84dafb96413b95d3d5fe6b5ecaba519abbb928ce docs: plan issue 02
+87816d33fd61068c8ab2bbfd02b693e2b847fc11 5deef70d55f14eb3ebfc0b0025da649cf17ac837 docs: plan issue 02
 
 docs/plans/2026-11-27-issue-02.md
-5deef70d55f14eb3ebfc0b0025da649cf17ac837 84dafb96413b95d3d5fe6b5ecaba519abbb928ce feat: list search results newest first
+5deef70d55f14eb3ebfc0b0025da649cf17ac837 d39a762be7d9a00a2b335a557cfbe80a4e513fa1 feat: list search results newest first
 
 notes/store.py
 tests/test_notes.py

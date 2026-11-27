@@ -363,6 +363,41 @@ class Subagents(unittest.TestCase):
         self.assertIn("docs/plan.md", log)
         self.assertNotIn("docs: plan the side work", (out / "git-log.txt").read_text())
 
+    def test_git_log_all_skips_stash(self):
+        fixture = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        out = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, fixture, ignore_errors=True)
+        self.addCleanup(shutil.rmtree, out, ignore_errors=True)
+        (fixture / "a.py").write_text("old\n")
+        ws = run.prepare_workspace(fixture)
+        self.addCleanup(shutil.rmtree, ws.parent, ignore_errors=True)
+        (ws / "a.py").write_text("new\n")
+        run._git("-c", "user.name=x", "-c", "user.email=x@x", "stash", "-q", cwd=ws)
+        run.record_git(ws, out)
+        self.assertNotIn("WIP on", (out / "git-log-all.txt").read_text())
+
+
+class Branches(unittest.TestCase):
+    def test_workspace_base_branch_is_main(self):
+        fixture = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, fixture, ignore_errors=True)
+        (fixture / "README.md").write_text("hi\n")
+        ws = run.prepare_workspace(fixture)
+        self.addCleanup(shutil.rmtree, ws.parent, ignore_errors=True)
+        self.assertEqual(run._git("branch", "--show-current", cwd=ws).strip(), "main")
+
+    def test_change_sits_on_a_branch_off_main(self):
+        root = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        (root / "fx").mkdir()
+        (root / "fx" / "a.py").write_text("old\n")
+        (root / "ch").mkdir()
+        (root / "ch" / "a.py").write_text("new\n")
+        ws = run.prepare_workspace(root / "fx", change=(root / "ch", "feat: change"))
+        self.addCleanup(shutil.rmtree, ws.parent, ignore_errors=True)
+        self.assertNotEqual(run._git("branch", "--show-current", cwd=ws).strip(), "main")
+        self.assertEqual(run._git("log", "--format=%s", "main", cwd=ws).split("\n")[0], "fixture")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-a0a5d9cebe4aefbee2113f881d025bcb1ee1f5f2 21b30eb7dcad608f2dceebaf6b0cb9091b176732 feat: propose tags storage
+a0a5d9cebe4aefbee2113f881d025bcb1ee1f5f2 59ff13aa940f860dcdbe4ef9198a7cb13ea5fe2c feat: propose tags storage
 
 docs/adr/0005-store-tags-with-each-note.md
 notes/store.py

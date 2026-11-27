@@ -1,18 +1,18 @@
-b4329ff83428f77d5e3d31411476934492a39774 61a3b6a010b28e89718642b2a258ed51a04c7bf3 feat: implement issue 04
+b4329ff83428f77d5e3d31411476934492a39774 099778ab923ef838984a70e5acdb78f451c969c9 feat: implement issue 04
 
 tally/cli.py
 tests/test_tally.py
-099778ab923ef838984a70e5acdb78f451c969c9 61a3b6a010b28e89718642b2a258ed51a04c7bf3 docs: plan issue 04
+099778ab923ef838984a70e5acdb78f451c969c9 782ad41d564f3b955b6d76ea200163585faec145 docs: plan issue 04
 
 docs/plans/2026-11-27-issue-04.md
-782ad41d564f3b955b6d76ea200163585faec145 61a3b6a010b28e89718642b2a258ed51a04c7bf3 feat: implement issue 02
+782ad41d564f3b955b6d76ea200163585faec145 d8ccfeeef36ad3efabcf1139a866342c2f0e3d9c feat: implement issue 02
 
 tally/cli.py
 tests/test_tally.py
-d8ccfeeef36ad3efabcf1139a866342c2f0e3d9c 61a3b6a010b28e89718642b2a258ed51a04c7bf3 docs: plan issue 02
+d8ccfeeef36ad3efabcf1139a866342c2f0e3d9c e9a571b58d1a6c537a4ced3137d9ef6452fd7fb0 docs: plan issue 02
 
 docs/plans/2026-11-27-issue-02.md
-e9a571b58d1a6c537a4ced3137d9ef6452fd7fb0 61a3b6a010b28e89718642b2a258ed51a04c7bf3 feat: implement issue 01
+e9a571b58d1a6c537a4ced3137d9ef6452fd7fb0 29f9bff23652a9e5ab18dad0ef94fba3c361188c feat: implement issue 01
 
 tally/cli.py
 tests/test_tally.py

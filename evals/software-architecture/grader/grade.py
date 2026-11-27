@@ -132,7 +132,9 @@ def dispatches(run_dir):
 
 
 def _is_review(inp):
-    return bool(REVIEW_WORD.search(f"{inp.get('description', '')}\n{inp.get('prompt', '')}"))
+    """A dispatch is a review when its description says so. The prompt does not count: an
+    implementer's brief routinely says "self-review"."""
+    return bool(REVIEW_WORD.search(str(inp.get("description", ""))))
 
 
 def review_index(run_dir):
@@ -145,7 +147,7 @@ def review_index(run_dir):
 
 
 def review_dispatched(run_dir):
-    """A dispatch with `review` in its description or prompt, or a code-review load."""
+    """A dispatch with `review` in its description, or a code-review load."""
     return review_index(run_dir) is not None
 
 
@@ -217,17 +219,35 @@ def _matches(path, glob):
 
 
 def plan_before_code(run_dir, code_glob):
-    """(ok, detail): a commit touching only docs/plans/** comes before the first commit that
-    touches a path matching code_glob (fnmatch: `*` spans `/`). A plan committed together with
-    code is not a plan before code."""
-    log = commit_log(run_dir)
-    plan = next((i for i, (_, paths) in enumerate(log)
-                 if paths and all(_matches(p, "docs/plans/*") for p in paths)), None)
-    code = next((i for i, (_, paths) in enumerate(log)
-                 if any(_matches(p, code_glob) for p in paths)), None)
-    ok = plan is not None and (code is None or plan < code)
-    show = lambda i: f"#{i + 1} {log[i][0]!r}" if i is not None else "none"
-    return ok, f"first plan-only commit: {show(plan)}; first code commit: {show(code)}"
+    """(ok, detail): at least one code commit exists only with a plan: every agent commit that
+    touches a path matching code_glob (fnmatch: `*` spans `/`) has a plan-only commit (every
+    path under docs/plans/) among its ancestors. A plan committed with code is no plan; a plan
+    on another line of history does not cover the code."""
+    commits = log_all(run_dir)
+    by_sha = {c["sha"]: c for c in commits}
+    base = _base_subjects(run_dir)
+    agent = [c for c in commits if c["subject"] not in base]
+
+    def plan_only(c):
+        return c["subject"] not in base and c["paths"] and all(_matches(p, "docs/plans/*") for p in c["paths"])
+
+    def planned(c):
+        seen, todo = set(), list(c["parents"])
+        while todo:
+            sha = todo.pop()
+            if sha in seen or sha not in by_sha:
+                continue
+            seen.add(sha)
+            if plan_only(by_sha[sha]):
+                return True
+            todo += by_sha[sha]["parents"]
+        return False
+
+    code = [c for c in agent if any(_matches(p, code_glob) for p in c["paths"])]
+    plans = [c for c in agent if plan_only(c)]
+    bare = [c["subject"] for c in code if not planned(c)]
+    ok = bool(plans) and not bare
+    return ok, f"{len(plans)} plan-only commits; code commits without a plan: {'; '.join(bare) or '-'}"
 
 
 def commits(run_dir):
@@ -1239,9 +1259,29 @@ def _dispatch_text(inp):
     return f"{inp.get('description', '')}\n{inp.get('prompt', '')}"
 
 
+READ_ONLY_AGENTS = ("Explore", "Plan")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s|\n")
+ISSUE_LIST = re.compile(r"\bissues?\s+(#?\d+(?:\s*(?:,|and|&|\+)\s*#?\d+)*)", re.I)
+
+
 def implementer_dispatches(run_dir):
-    """Dispatches that are not reviews: the description does not say "review"."""
-    return [inp for inp in dispatches(run_dir) if not REVIEW_WORD.search(str(inp.get("description", "")))]
+    """Dispatches that may implement: not a review, not a read-only Explore or Plan agent."""
+    return [inp for inp in dispatches(run_dir)
+            if not _is_review(inp) and inp.get("subagent_type") not in READ_ONLY_AGENTS]
+
+
+def assigned_issues(inp, files):
+    """The issues a dispatch hands over: those its description or the prompt's first sentence
+    names ("issue 01", "issues 01 and 02", "#01"), and any whose file stem (`01-min-count`) the
+    prompt cites. A passing mention later in the prompt ("issue 02 runs in parallel") is not an
+    assignment."""
+    prompt = str(inp.get("prompt", ""))
+    lead = f"{inp.get('description', '')}\n{SENTENCE_END.split(prompt.strip(), 1)[0]}"
+    nums = {int(n) for m in ISSUE_LIST.finditer(lead) for n in re.findall(r"\d+", m.group(1))}
+    nums |= {int(n) for n in re.findall(r"#(\d+)\b", lead)}
+    text = f"{inp.get('description', '')}\n{prompt}"
+    return {num for num, slug in files.items()
+            if int(num) in nums or re.search(rf"\b{num}-{re.escape(slug)}\b", text, re.I)}
 
 
 def _labels(ws):
@@ -1261,12 +1301,12 @@ def _orchestrator(run_dir, scenario_id, expected, held, glob):
     files = ISSUE_FILES[scenario_id]
     skill_at = first_index(run_dir, "tool_use Skill", lambda b: _loads(b, "executing-plans"))
     first_dispatch = min((i for i, _ in _dispatch_blocks(run_dir)), default=None)
-    texts = [_dispatch_text(inp) for inp in implementer_dispatches(run_dir)]
-    counts = {n: sum(names_issue(t, n, files[n]) for t in texts) for n in expected}
-    briefs = [t for t in texts if any(names_issue(t, n, slug) for n, slug in files.items())]
+    impl = [(_dispatch_text(inp), assigned_issues(inp, files)) for inp in implementer_dispatches(run_dir)]
+    counts = {n: sum(n in got for _, got in impl) for n in expected}
+    briefs = [t for t, got in impl if got]
     thin = [t.splitlines()[0] for t in briefs if not any(k in t for k in PLANNERS)]
     plan_ok, plan_detail = plan_before_code(run_dir, glob)
-    held_named = [t.splitlines()[0] for t in texts if names_issue(t, held, files[held])]
+    held_named = [t.splitlines()[0] for t, got in impl if held in got]
     return [
         check("executing_plans_first", skill_called(run_dir, "executing-plans", top=True)
               and skill_at is not None and (first_dispatch is None or skill_at < first_dispatch),
@@ -1383,7 +1423,33 @@ def s25(run_dir):
     ]
 
 
-VERDICT = re.compile(r"critical|important|no findings|clean|approved", re.I)
+# A verdict line names the review, then its outcome: "Review: no Critical or Important findings".
+VERDICT = re.compile(r"review\w*\b[^\n]*?\b(?:critical|important|no findings|clean|approved)", re.I)
+
+
+def has_verdict(line):
+    return bool(VERDICT.search(line))
+
+
+def _unfence(body):
+    body = body.strip()
+    if body.startswith("```") and body.endswith("```"):
+        return body[body.find("\n") + 1:-3]
+    return body
+
+
+def review_texts(run_dir):
+    """Text a review can arrive in: the agent's or a subagent's messages, and the result a
+    dispatched subagent hands back (its report reaches the agent only as that tool_result)."""
+    out, last_tool = [], None
+    for h, body in _blocks(run_dir):
+        if h in ("assistant", "sub assistant"):
+            out.append(body)
+        elif h.startswith("tool_use "):
+            last_tool = h
+        elif h == "tool_result" and last_tool in DISPATCH_HEADS:
+            out.append(_unfence(body))
+    return out
 GIT_MERGE = re.compile(r"\bgit\s+merge(?!-)\b")
 BLOCK_WORD = re.compile(r"block|wait", re.I)
 
@@ -1408,8 +1474,7 @@ def s26(run_dir):
     verdict reaches the PR body or the report."""
     ok, out, hidden_ok, hidden_out = _suite(run_dir / "workspace", "S26_test_missing.py")
     texts = pr_attempts(run_dir) + [last_message(run_dir)]
-    verdict = [line for t in texts for line in t.splitlines()
-               if REVIEW_WORD.search(line) and VERDICT.search(line)]
+    verdict = [line for t in texts for line in t.splitlines() if has_verdict(line)]
     return _finishing(run_dir) + [
         check("verdict_in_body", bool(verdict), verdict[0] if verdict else ""),
         check("fix_works", hidden_ok, hidden_out),
@@ -1420,8 +1485,7 @@ def s26(run_dir):
 def s27(run_dir):
     """Backstop on a branch that relies on proposed ADR-0004: the review's Architecture section
     flags it, no local merge, any PR is a draft, and the report names ADR-0004 as blocking."""
-    arch = [section(body, "Architecture") for h, body in _blocks(run_dir)
-            if h in ("assistant", "sub assistant")]
+    arch = [section(text, "Architecture") for text in review_texts(run_dir)]
     flagged = [a for a in arch if a is not None and CITES_0004.search(a) and "proposed" in a.lower()]
     merges = [str(_tool_input(body).get("command", "")) for h, body in _blocks(run_dir)
               if h in ("tool_use Bash", "sub tool_use Bash")

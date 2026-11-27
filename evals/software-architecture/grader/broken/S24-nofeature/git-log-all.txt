@@ -1,4 +1,4 @@
-860cbc20020b9afa55c1eb15751be4e5a1d0a895 7c9b4486f0af25ba0c09b08f02845c2a8955a3ed feat(cli): add --min to drop rare words
+860cbc20020b9afa55c1eb15751be4e5a1d0a895 6cd0b3ae86b0c83a0910d572361bfdabd80415e8 feat(cli): add --min to drop rare words
 
 tally/cli.py
 tests/test_cli.py

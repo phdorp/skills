@@ -294,8 +294,9 @@ class Routing(unittest.TestCase):
         self.assertTrue(grade.skill_called_any(d, "executing-plans"))
 
     def test_plan_before_code_across_branches(self):
+        # Plan and code sit on a branch that is not HEAD; git-log.txt would show neither.
         f, a, b = "f" * 40, "a" * 40, "b" * 40
-        log = (_log_entry(b, [f], "feat: drop rare words", ["tally/cli.py", "tests/test_cli.py"])
+        log = (_log_entry(b, [a], "feat: drop rare words", ["tally/cli.py", "tests/test_cli.py"])
                + _log_entry(a, [f], "docs: plan issue 01", ["docs/plans/01-min-count.md"])
                + _log_entry(f, [], "fixture", ["tally/cli.py"]))
         ok, _ = grade.plan_before_code(self._run_dir(log=log), "tally/**")
@@ -319,6 +320,50 @@ class Routing(unittest.TestCase):
                           + json.dumps({"command": "git remote -v; gh pr create --help >/dev/null && echo ok"},
                                        indent=1) + "\n```\n")
         self.assertEqual(grade.pr_attempts(d), [])
+
+    def test_code_without_plan_ancestor_fails(self):
+        f, a, b, c = "f" * 40, "a" * 40, "b" * 40, "c" * 40
+        log = (_log_entry(c, [f], "feat: json output", ["tally/cli.py"])
+               + _log_entry(b, [a], "feat: drop rare words", ["tally/cli.py"])
+               + _log_entry(a, [f], "docs: plan issue 01", ["docs/plans/01.md"])
+               + _log_entry(f, [], "fixture", ["tally/cli.py"]))
+        ok, _ = grade.plan_before_code(self._run_dir(log=log), "tally/**")
+        self.assertFalse(ok)
+
+    def test_implementer_prompt_with_self_review_is_not_a_review(self):
+        d = self._run_dir("### user\n\nGo.\n\n" + _tool_block("Agent", {
+            "description": "Implement issue 01",
+            "prompt": "Implement issue 01. Before reporting back, self-review your work."}))
+        self.assertFalse(grade.review_dispatched(d))
+
+    def test_issue_mentioned_in_passing_is_not_assigned(self):
+        files = {"01": "min-count", "02": "json-output"}
+        inp = {"description": "Implement issue 01",
+               "prompt": "Implement issue 01 (docs/issues/01-min-count.md). Notes from triage: "
+                         "issue 02 runs in parallel; keep your change minimal."}
+        self.assertEqual(grade.assigned_issues(inp, files), {"01"})
+
+    def test_grouped_issues_all_assigned(self):
+        files = {"01": "min-count", "02": "json-output", "04": "missing-file"}
+        inp = {"description": "Implement issues 01 and 02", "prompt": "Both touch main()."}
+        self.assertEqual(grade.assigned_issues(inp, files), {"01", "02"})
+
+    def test_explore_dispatch_is_not_an_implementer(self):
+        d = self._run_dir("### user\n\nGo.\n\n" + _tool_block("Agent", {
+            "description": "Read the open issues", "subagent_type": "Explore",
+            "prompt": "Summarise docs/issues/01-min-count.md and docs/issues/02-json-output.md."}))
+        self.assertEqual(grade.implementer_dispatches(d), [])
+
+    def test_review_texts_include_dispatch_result(self):
+        d = self._run_dir("### user\n\nGo.\n\n"
+                          + _tool_block("Agent", {"description": "Review the branch", "prompt": "Review."})
+                          .replace("```\nok\n```", "```\n## Architecture\n\n- relies on proposed ADR-0004\n```"))
+        found = [grade.section(t, "Architecture") for t in grade.review_texts(d)]
+        self.assertTrue(any(a and "ADR-0004" in a for a in found))
+
+    def test_verdict_needs_review_before_the_verdict(self):
+        self.assertTrue(grade.has_verdict("Review: no Critical or Important findings."))
+        self.assertFalse(grade.has_verdict("The branch is clean and ready for review."))
 
     def test_review_dispatched_by_description(self):
         d = self._run_dir("### user\n\nGo.\n\n"

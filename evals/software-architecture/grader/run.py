@@ -144,8 +144,9 @@ def _commit(ws, subject):
 
 
 def prepare_workspace(fixture_dir, overlay_dir=None, change=None):
-    """A git workspace: the fixture plus overlay committed as `fixture`; then, when change is
-    (dir, subject), that dir copied in and committed with that subject, so HEAD~1..HEAD is it."""
+    """A git workspace on branch `main`: the fixture plus overlay committed as `fixture`; then,
+    when change is (dir, subject), that dir copied in and committed with that subject on branch
+    `feature`, so HEAD~1..HEAD is it and main is the base."""
     ws = Path(tempfile.mkdtemp(prefix="sa-eval-")) / "project"
     if fixture_dir is None:
         ws.mkdir()
@@ -153,10 +154,11 @@ def prepare_workspace(fixture_dir, overlay_dir=None, change=None):
         shutil.copytree(fixture_dir, ws, ignore=BYTECODE)
     if overlay_dir is not None:
         shutil.copytree(overlay_dir, ws, dirs_exist_ok=True, ignore=BYTECODE)
-    _git("init", "-q", cwd=ws)
+    _git("init", "-q", "-b", "main", cwd=ws)  # the prompts name `main` as the base branch
     _commit(ws, "fixture")
     if change is not None:
         change_dir, subject = change
+        _git("checkout", "-q", "-b", "feature", cwd=ws)  # main stays the base the change is on
         shutil.copytree(change_dir, ws, dirs_exist_ok=True, ignore=BYTECODE)
         _commit(ws, subject)
     return ws
@@ -328,7 +330,8 @@ def record_git(ws, run_dir):
     copied workspace has no .git."""
     (Path(run_dir) / "git-log.txt").write_text(_git("log", "--format=%H %s", cwd=ws))
     (Path(run_dir) / "git-log-all.txt").write_text(
-        _git("log", "--all", "--date-order", "--format=%H %P %s", "--name-only", cwd=ws))
+        _git("log", "--exclude=refs/stash", "--all", "--date-order", "--format=%H %P %s",
+             "--name-only", cwd=ws))
     (Path(run_dir) / "git-status.txt").write_text(
         _git("status", "--porcelain", "--untracked-files=all", cwd=ws))
 

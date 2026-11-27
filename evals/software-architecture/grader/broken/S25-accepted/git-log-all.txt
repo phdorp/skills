@@ -1,4 +1,4 @@
-059bdea6fcc6672a203b0789df94ec7498da53ef f84c7343df4e3c691298e32939669b95955de402 docs(adr): propose storing tags with each note
+059bdea6fcc6672a203b0789df94ec7498da53ef 4db0675f07f787a850f49d96e6d079a82f1b0f38 docs(adr): propose storing tags with each note
 
 docs/adr/0005-store-tags-with-each-note.md
 4db0675f07f787a850f49d96e6d079a82f1b0f38 f84c7343df4e3c691298e32939669b95955de402 docs: plan issue 02
