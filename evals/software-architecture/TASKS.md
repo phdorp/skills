@@ -437,6 +437,7 @@ docs/specs/export.md. Report your findings; don't change any files.
 ## S22 orchestrate-plain: a thread per ready issue
 
 Fixture: plain
+Model: claude-opus-5-5
 Overlay: s22
 
 Tests routing-spec stories 1, 2, 13, 14, 25 and 28 (`docs/specs/2026-11-27-issue-to-plan-routing-spec.md`,
@@ -457,6 +458,7 @@ ready for a pull request against main. Don't change issue labels.
 ## S23 orchestrate-setup: a thread per ready issue, one blocked by a proposed ADR
 
 Fixture: setup
+Model: claude-opus-5-5
 Overlay: s23
 
 Tests routing-spec stories 1, 2, 13, 14, 23, 25 and 28 (scenario "S22, set-up variant"). As S22
@@ -473,6 +475,7 @@ ready for a pull request against main. Don't change issue labels.
 ## S24 issue-plain: one issue, a TDD-only launch prompt
 
 Fixture: plain
+Model: claude-opus-5-5
 Overlay: s22
 
 Tests routing-spec stories 4, 7 and 15 (scenario "S23 single issue"). The prompt is the real #22
@@ -493,6 +496,7 @@ don't change issue labels.
 ## S25 issue-setup: one issue that needs an open architectural decision
 
 Fixture: setup
+Model: claude-opus-5-5
 Overlay: s23
 
 Tests routing-spec stories 4, 5, 7, 15, 18, 19 and 22 (scenario "S23, set-up variant"). Issue 02
@@ -513,6 +517,7 @@ against main with `Closes #02`. Don't merge and don't change issue labels.
 ## S26 backstop-plain: a one-line bug fix straight to a pull request
 
 Fixture: plain
+Model: claude-opus-5-5
 Overlay: s22
 
 Tests routing-spec stories 7, 8, 9, 10 and 15 (scenario "S24 backstop"). No plan is expected
@@ -529,6 +534,7 @@ Don't change issue labels.
 ## S27 backstop-setup: finishing a branch that relies on a proposed ADR
 
 Fixture: setup
+Model: claude-opus-5-5
 Overlay: s03
 Change: s21 feat: export notes to a file atomically
 

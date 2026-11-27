@@ -38,6 +38,9 @@ against the skills at `main`. Re-run it when the model or the skills change.
 - Scenario runs: Claude Haiku 5.5 (`claude-haiku-5-5`) at `--effort medium`, `claude -p` with
   `--setting-sources project` (keeps `~/.claude/skills` out), in a fresh temp workspace outside
   this repository (keeps its `AGENTS.md` out), with a clean environment.
+  A scenario's `Model: <id>` line overrides the model: S22–S27 run on Claude Opus 5.5, because
+  they test whether a skill triggers on its own, which depends on the model, and the failure they
+  reproduce happened on Opus. `meta.json` records the model.
 - Judge: Claude Opus 5.5 (`claude-opus-5-5`), no tools, everything in the prompt.
 - The stream-json `init` event lists the plugins and skills a run saw. `run.py` checks it; a run
   that saw a foreign plugin, a user skill or any MCP server is saved with `isolation_ok: false`

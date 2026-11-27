@@ -45,6 +45,7 @@ FIXTURE = re.compile(r"^Fixture:\s*(\S+)\s*$", re.M)
 OVERLAY = re.compile(r"^Overlay:\s*(\S+)\s*$", re.M)
 CHANGE = re.compile(r"^Change:\s*(\S+)\s+(.+?)\s*$", re.M)
 INVOKE = re.compile(r"^Invoke:\s*(\S+)\s*$", re.M)
+MODEL_LINE = re.compile(r"^Model:\s*(\S+)\s*$", re.M)
 PROMPT_FROM = re.compile(r"^Prompt-from:\s*(\S+)\s*$", re.M)
 TEMPLATE_PROMPT = re.compile(r"^```\n.*?^(\s*)prompt: \|\n(.*?)^```", re.M | re.S)
 PROMPT = re.compile(r"^```text\n(.*?)^```\s*$", re.M | re.S)
@@ -63,6 +64,7 @@ class Scenario:
     prompt_from: str | None = None
     replies: list[str] = field(default_factory=list)
     change: tuple[str, str] | None = None  # (overlay committed after the fixture, its subject)
+    model: str | None = None  # overrides MODEL for this scenario
 
 
 def load_scenarios(tasks_md):
@@ -80,12 +82,14 @@ def load_scenarios(tasks_md):
         overlay, invoke = OVERLAY.search(body), INVOKE.search(body)
         prompt_from = PROMPT_FROM.search(body)
         change = CHANGE.search(body)
+        model = MODEL_LINE.search(body)
         scenarios[m.group(1)] = Scenario(m.group(1), fixture.group(1), prompts[0],
                                          overlay.group(1) if overlay else None,
                                          invoke.group(1) if invoke else None,
                                          prompt_from.group(1) if prompt_from else None,
                                          REPLY.findall(body),
-                                         change.groups() if change else None)
+                                         change.groups() if change else None,
+                                         model.group(1) if model else None)
     return scenarios
 
 
@@ -290,15 +294,15 @@ def _child_env():
     return env
 
 
-def claude_cmd(prompt, plugin_dir, resume=None):
-    cmd = ["claude", "-p", prompt, "--model", MODEL, "--effort", EFFORT,
+def claude_cmd(prompt, plugin_dir, resume=None, model=MODEL):
+    cmd = ["claude", "-p", prompt, "--model", model, "--effort", EFFORT,
            "--setting-sources", "project", "--plugin-dir", str(plugin_dir), "--strict-mcp-config",
            "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions"]
     return cmd + ["--resume", resume] if resume else cmd
 
 
-def _claude(prompt, cwd, plugin_dir, out_jsonl, resume=None):
-    cmd = claude_cmd(prompt, plugin_dir, resume)
+def _claude(prompt, cwd, plugin_dir, out_jsonl, resume=None, model=MODEL):
+    cmd = claude_cmd(prompt, plugin_dir, resume, model)
     start = time.time()
     with open(out_jsonl, "w") as out:
         try:
@@ -352,7 +356,8 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE):
             session = inits[0].get("session_id") if inits and inits[0] else None
             if turn > 1 and not session:
                 break
-            code, seconds = _claude(text, ws, plugin_dir, jsonl, resume=session)
+            code, seconds = _claude(text, ws, plugin_dir, jsonl, resume=session,
+                                    model=scenario.model or MODEL)
             init, cost = _init_and_cost(jsonl)
             turns.append((jsonl, text))
             inits.append(init)
@@ -366,7 +371,7 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE):
         shutil.copytree(ws, run_dir / "workspace",
                         ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
         meta = {"scenario": scenario.id, "arm": arm, "ref": ref,
-                "sha": _git("rev-parse", ref).strip(), "model": MODEL, "effort": EFFORT,
+                "sha": _git("rev-parse", ref).strip(), "model": scenario.model or MODEL, "effort": EFFORT,
                 "cost_usd": summary["cost_usd"], "duration_s": round(duration, 1),
                 "exit_code": summary["exit_code"], "exit_codes": summary["exit_codes"],
                 "turns": len(turns), "session_ids": [i.get("session_id") for i in inits],

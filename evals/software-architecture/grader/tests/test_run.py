@@ -50,6 +50,19 @@ class LoadScenarios(unittest.TestCase):
         self.assertEqual((scenarios["S95"].invoke, scenarios["S94"].invoke),
                          ("add-requirements", None))
 
+    def test_load_scenarios_reads_optional_model(self):
+        p = self._write("## S93 x\n\nFixture: setup\nModel: claude-opus-5-5\n\n```text\nGo.\n```\n\n"
+                        "## S92 y\n\nFixture: setup\n\n```text\nGo.\n```\n")
+        scenarios = run.load_scenarios(p)
+        self.assertEqual((scenarios["S93"].model, scenarios["S92"].model),
+                         ("claude-opus-5-5", None))
+
+    def test_claude_cmd_uses_given_model(self):
+        cmd = run.claude_cmd("hi", Path("/p/sa"), model="claude-opus-5-5")
+        self.assertEqual(cmd[cmd.index("--model") + 1], "claude-opus-5-5")
+        default = run.claude_cmd("hi", Path("/p/sa"))
+        self.assertEqual(default[default.index("--model") + 1], run.MODEL)
+
     def test_load_scenarios_reads_replies(self):
         p = self._write("## S93 x\n\nFixture: fresh\n\n```text\nGo.\n```\n\n```reply\nYes.\n```\n\n"
                         "```reply\nMore.\n```\n\n## S92 y\n\nFixture: fresh\n\n```text\nGo.\n```\n")
