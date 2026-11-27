@@ -1,2 +1,0 @@
-2e9dca1c89ef899d3c8b6032c441f8cd14a31f9f feat(cli): add --min to leave out rarely used words
-37a6ec3af00cc1713b5ba000f53742d986fb3213 fixture

@@ -1,2 +1,0 @@
-7476476f2f057bc135e4d28a3234719b2912022f fix: print one-line error when input file is missing
-4128e54f27e19b2a50d7e1e089efe872f194722d fixture

@@ -1,2 +1,0 @@
-4c3c7c1d19191e2307ea767f57cf0f03359368bd fix: report missing input file as one-line error
-db5dfeab9401aa4083c8f0e93fb1cc0f0cf280d1 fixture
