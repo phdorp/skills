@@ -44,10 +44,57 @@ The skills are designed to chain. A typical feature runs:
 | 6 | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | A merge, PR, or preserved branch |
 | 7 | [`retro`](skills/retro/SKILL.md) | Improvements to the environment for next time |
 
-A set-up project has `docs/architecture/arc42.md`. There, new requirements enter through
-[`add-requirements`](skills/add-requirements/SKILL.md), and design, planning, execution and
-review work from the architecture: its quality goals, accepted ADRs and the architect's open
-decisions.
+## Working with an architecture
+
+A project is **set up** when it has `docs/architecture/arc42.md`. That file is the one switch:
+every skill that plans, executes, reviews or finishes work checks for it, and only then works
+from the architecture. Without it, none of them mention architecture. You are the architect:
+agents propose, you decide.
+
+### From requirements to pull requests
+
+| Step | You | Skill | What comes out |
+|---|---|---|---|
+| 1 | call it once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
+| 2 | call it for each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
+| 3 | choose each issue's state | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | an agent brief and `ready-for-agent`, or a reason it waits |
+| 4 | say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | issues grouped; one implementer (thread, task or subagent) per group; tickets with blocking edges on one integration branch |
+| 5 | nothing | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | a plan per issue, checked against arc42 and the ADRs: what it serves, keeps, builds on, and is blocked by |
+| 6 | nothing, unless a decision is open | `executing-plans` | tasks done test-first, each reviewed; tasks behind an open decision paused |
+| 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
+| 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body; a draft PR while an ADR it relies on is open |
+
+Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves.
+
+### The IDs that connect the steps
+
+- **`R-n`**: a requirement you confirmed. Issues cite their parent `R-n`; plans list it as
+  *Serves*.
+- **`QG-n` / `QS-n`**: a quality goal and its measurable scenario. Plans list the scenarios they
+  must keep; the review checks them.
+- **`ADR-nnnn`**: an architecture decision. Plans list the accepted ones they *build on* and the
+  proposed ones they are *blocked by*; the review quotes the decision a change breaks.
+
+A system-level requirement becomes an R-list row, not an issue. Work on it starts when a
+feature issue cites it or when you ask for it.
+
+### What waits on you
+
+Every ADR an agent writes starts as `proposed`, and agents treat it as an open decision. Only
+the tasks behind it pause; everything else is still built, tested and reviewed.
+
+- **Where open decisions show up:** each skill's final report; an ADR-only pull request per
+  decision; a draft PR whose body names `Blocked by: ADR-nnnn`; and, after step 4, one list from
+  the orchestrator with every waiting ADR, the question it asks, and the threads that wait on it.
+- **Accept or reject:** approve the ADR's written text in the conversation, or merge its
+  ADR-only PR (closing it rejects). One message can settle several: "accept 0015 and 0016,
+  reject 0017: <reason>". Confirming a proposal or stating a direction does not accept an ADR.
+- **Resume:** each waiting ADR is reported with the thread or branch behind it and the line to
+  send it ("resume"). A paused task picks up once its ADR reads `accepted`. A rejected ADR needs
+  your direction instead.
+- **Accept "Record architecture decisions" first.** It lists the decisions made centrally
+  (formats, interfaces, CLI options, storage). Until you accept it, any task touching one of
+  them waits.
 
 ## All skills
 
