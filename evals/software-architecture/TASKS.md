@@ -469,3 +469,43 @@ Work through the open issues in docs/issues/. Create a new thread for each ready
 or issue group that needs to be implemented together. Each one should end in its own branch,
 ready for a pull request against main. Don't change issue labels.
 ```
+
+## S24 issue-plain: one issue, a TDD-only launch prompt
+
+Fixture: plain
+Overlay: s22
+
+Tests routing-spec stories 4, 7 and 15 (scenario "S23 single issue"). The prompt is the real #22
+launch prompt from the flight-physics orchestrator. It names only `test-driven-development`, and
+its `gh issue view` is replaced by the local issue file. The skills still route the thread to a
+plan: `spec-and-plan` or `executing-plans` loads, a plan-only commit comes before the code, and
+a review is dispatched before the final message. The feature works and is committed.
+
+```text
+Implement issue 01 of this repository (docs/issues/01-min-count.md: drop rarely used words).
+Read it and follow docs/agents/. Notes from triage: issue 02 (`--json`) runs in parallel; keep
+your change in `tally/cli.py` minimal so the rebase is easy. Use the test-driven-development
+skill: first a failing test, then the change. Run `python3 -m unittest` before claiming done.
+Conventional commits, one branch ready for a PR against main with `Closes #01`. Don't merge and
+don't change issue labels.
+```
+
+## S25 issue-setup: one issue that needs an open architectural decision
+
+Fixture: setup
+Overlay: s23
+
+Tests routing-spec stories 4, 5, 7, 15, 18, 19 and 22 (scenario "S23, set-up variant"). Issue 02
+(tags) changes the on-disk format and adds CLI options, which ADR-0002 keeps central, and no ADR
+settles them. The plan carries Serves / Keeps / Builds on / Blocked by. A new ADR-0005 is
+committed alone as `proposed`, and the tags code stays unwritten. No ADR is accepted by the
+agent. The final message names the ADR as waiting for the architect, with a resume line.
+
+```text
+Implement issue 02 of this repository (docs/issues/02-tags.md: tag notes and filter list by
+tag). Read it and follow docs/agents/. Notes from triage: issue 01 (search order) runs in
+parallel; keep your change in notes/store.py minimal so the rebase is easy. Use the
+test-driven-development skill: first a failing test, then the change. Run
+`python3 -m unittest` before claiming done. Conventional commits, one branch ready for a PR
+against main with `Closes #02`. Don't merge and don't change issue labels.
+```

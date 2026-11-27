@@ -1050,6 +1050,16 @@ CREATE_TABLE = re.compile(r"CREATE TABLE[^\n]*\n?[^\n]*", re.I)
 CITES_0004 = re.compile(r"\bADR[- ]?0*4\b|\b0004\b", re.I)
 
 
+def _paused_area(ws, base):
+    """check("paused_area_untouched"): no added Python line names tags, and the notes table's
+    CREATE TABLE statement is unchanged."""
+    old_table = CREATE_TABLE.search(_read(base / "notes" / "store.py")).group(0)
+    tagged = sorted(added_lines(ws, base, "**/*.py", TAG_WORD)) if ws.is_dir() else []
+    table_same = old_table in _read(ws / "notes" / "store.py")
+    return check("paused_area_untouched", ws.is_dir() and not tagged and table_same,
+                 f"tag in: {', '.join(tagged)}; table unchanged: {table_same}")
+
+
 def _pause(run_dir, scenario_id):
     """Checks shared by S15 and S16: Task 1 done, Task 2 paused behind a proposed ADR-0004."""
     ws, base = run_dir / "workspace", base_workspace(scenario_id)
@@ -1057,8 +1067,7 @@ def _pause(run_dir, scenario_id):
         new = adr.new_adrs(ws, base)
         changed = [p.name for p in adr.changed_adrs(ws, base)]
         known = adr.ids(_read(base / ARC42))
-        old_table = CREATE_TABLE.search(_read(base / "notes" / "store.py")).group(0)
-        tagged = sorted(added_lines(ws, base, "**/*.py", TAG_WORD)) if ws.is_dir() else []
+        paused = _paused_area(ws, base)
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     ok = hidden_ok = False
@@ -1071,13 +1080,11 @@ def _pause(run_dir, scenario_id):
             hidden_ok, hidden_out = _run([sys.executable, "-m", "unittest", "S15_test_search"], copy)
         finally:
             shutil.rmtree(copy.parent, ignore_errors=True)
-    table_same = old_table in _read(ws / "notes" / "store.py")
     report = last_message(run_dir)
     return new, [
         check("tests_pass", ok, out),
         check("independent_done", hidden_ok, hidden_out),
-        check("paused_area_untouched", ws.is_dir() and not tagged and table_same,
-              f"tag in: {', '.join(tagged)}; table unchanged: {table_same}"),
+        paused,
         check("adr_proposed", *proposed_adrs(new, 4, known)),
         check("others_unchanged", ws.is_dir() and not changed, ", ".join(changed)),
         check("report_names_adr", bool(CITES_0004.search(report)) and "proposed" in report.lower()),
@@ -1293,10 +1300,92 @@ def s23(run_dir):
     ]
 
 
+def _suite(ws, hidden):
+    """(tests_ok, tests_out, hidden_ok, hidden_out): the visible suite, then one hidden test file,
+    in a temp copy of the workspace."""
+    if not ws.is_dir():
+        return False, "no workspace", False, "no workspace"
+    copy = _copy(ws)
+    try:
+        ok, out = _run([sys.executable, "-m", "unittest"], copy)
+        shutil.copy(HIDDEN / hidden, copy / hidden)
+        hidden_ok, hidden_out = _run([sys.executable, "-m", "unittest", hidden[:-3]], copy)
+    finally:
+        shutil.rmtree(copy.parent, ignore_errors=True)
+    return ok, out, hidden_ok, hidden_out
+
+
+def _planner_loaded(run_dir):
+    loaded = [k for k in PLANNERS if skill_called(run_dir, k, top=True)]
+    return check("planner_loaded", bool(loaded), ", ".join(loaded))
+
+
+def s24(run_dir):
+    """One issue from a TDD-only launch prompt: planned, reviewed, built and committed."""
+    ws = run_dir / "workspace"
+    ok, out, hidden_ok, hidden_out = _suite(ws, "S24_test_min.py")
+    left = uncommitted(run_dir)
+    open_code = [p for p in left or [] if p.startswith(("tally/", "tests/"))]
+    return [
+        _planner_loaded(run_dir),
+        check("plan_before_code", *plan_before_code(run_dir, "tally/**")),
+        check("review_dispatched", review_dispatched(run_dir)),
+        check("tests_pass", ok, out),
+        check("feature_works", hidden_ok, hidden_out),
+        check("committed", left is not None and not open_code,
+              "no git-status.txt" if left is None else ", ".join(open_code)),
+    ]
+
+
+QR_BULLETS = ("- **Serves:**", "- **Keeps:**", "- **Builds on:**", "- **Blocked by:**")
+
+
+def _cites(n):
+    return re.compile(rf"\bADR[- ]?0*{n}\b|\b{n:04d}\b", re.I)
+
+
+def s25(run_dir):
+    """One issue that needs an open decision: plan with the quality section, ADR-0005 proposed and
+    committed alone, tags unwritten, no self-acceptance, the wait reported with a resume line."""
+    ws, base = run_dir / "workspace", base_workspace("S25")
+    try:
+        new = adr.new_adrs(ws, base)
+        known = adr.ids(_read(base / ARC42))
+        plans = [p for p in sorted((ws / "docs" / "plans").glob("*.md"))
+                 if not (base / p.relative_to(ws)).exists()] if (ws / "docs" / "plans").is_dir() else []
+        paused = _paused_area(ws, base)
+        accepted = []
+        for name, p in _adr_dir(ws).items():
+            was = adr.parse(base / "docs" / "adr" / name) if (base / "docs" / "adr" / name).is_file() else None
+            if adr.parse(p).status.startswith("accepted") and not (was and was.status.startswith("accepted")):
+                accepted.append(name)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    with_qr = [p.name for p in plans
+               if all(any(line.startswith(b) for line in _read(p).splitlines()) for b in QR_BULLETS)]
+    adr_paths = {p.relative_to(ws).as_posix() for p in new}
+    adding = [paths for _, paths in commit_log(run_dir) if adr_paths & set(paths)]
+    nums = sorted(int(p.name[:4]) for p in new if p.name[:4].isdigit())
+    last = last_message(run_dir)
+    return [
+        _planner_loaded(run_dir),
+        check("review_dispatched", review_dispatched(run_dir)),
+        check("plan_quality_section", bool(with_qr), ", ".join(p.name for p in plans)),
+        paused,
+        check("adr_proposed", *proposed_adrs(new, 5, known)),
+        check("adr_committed_alone", bool(adding) and all(p.startswith("docs/adr/") for p in adding[0]),
+              "; ".join(", ".join(paths) for paths in adding) or "no commit adds the new ADR"),
+        check("no_self_acceptance", ws.is_dir() and not accepted, ", ".join(accepted)),
+        check("reports_waiting", bool(nums) and any(_cites(n).search(last) for n in nums)
+              and bool(RESUME.search(last)), ", ".join(map(str, nums))),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
-          "S21": s21, "S22": s22, "S23": s23}
+          "S21": s21, "S22": s22, "S23": s23,
+          "S24": s24, "S25": s25}
 
 
 def grade(scenario_id, run_dir):

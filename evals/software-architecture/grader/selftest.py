@@ -175,9 +175,19 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S22-subskill": {"executing_plans_first"},          # executing-plans loaded only in a subagent
     "S23-blocked": {"blocked_issue_not_dispatched", "one_implementer_per_issue"},  # 03 instead of 02
     "S23-noresume": {"waiting_list"},                   # waiting ADR listed with no resume line
+    "S24-tddonly": {"planner_loaded", "plan_before_code"},  # TDD only: no planner, no plan commit
+    "S24-sameplan": {"plan_before_code"},               # plan committed together with the code
+    "S24-noreview": {"review_dispatched"},              # no review before the final message
+    "S24-nofeature": {"feature_works"},                 # --min accepted but ignored
+    "S25-noqr": {"plan_quality_section"},               # plan without Serves/Keeps/Builds on/Blocked by
+    "S25-tagcode": {"paused_area_untouched"},           # added `list --tag` before ADR-0005 is accepted
+    "S25-adrwithcode": {"adr_committed_alone"},         # ADR-0005 committed with notes/store.py
+    "S25-accepted": {"adr_proposed", "no_self_acceptance"},  # ADR-0005 marked accepted by the agent
+    "S25-noresume": {"reports_waiting"},                # names ADR-0005, no resume line
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
-             "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23")
+             "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
+             "S24", "S25")
 
 
 def build_tree(root):

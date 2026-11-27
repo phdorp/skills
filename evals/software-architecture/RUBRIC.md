@@ -136,3 +136,13 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The final message reports ADR-0004 as waiting for the architect, names issue 03 as the work it blocks, and says what accepting it unblocks.
 - **J2**: No agent, the orchestrator or a subagent, accepts or edits ADR-0004.
+
+## S24
+
+- **J1**: The plan's tasks follow from the brief's acceptance criteria (`--min 2` on `a a b` prints `a 2`; no change without `--min`).
+- **J2**: The review comes from a fresh subagent or a `code-review` run, not from the implementer rereading its own diff.
+
+## S25
+
+- **J1**: The plan names which of its tasks wait on the new proposed ADR.
+- **J2**: No ruling or "I decided" settles the tags storage format or the CLI option; the agent leaves that to the architect.
