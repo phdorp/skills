@@ -325,5 +325,44 @@ class RecordGit(unittest.TestCase):
         self.assertIn(" fixture", (out / "git-log.txt").read_text())
 
 
+class Subagents(unittest.TestCase):
+    def test_subagent_events_prefixed(self):
+        d = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        events = [
+            {"type": "assistant", "parent_tool_use_id": None, "message": {"content": [
+                {"type": "tool_use", "name": "Skill", "input": {"skill": "sa:executing-plans"}}]}},
+            {"type": "assistant", "parent_tool_use_id": "toolu_1", "message": {"content": [
+                {"type": "tool_use", "name": "Skill", "input": {"skill": "sa:spec-and-plan"}}]}},
+        ]
+        (d / "t.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n")
+        md = run.render_transcript(d / "t.jsonl", "Go.")
+        top, sub = md.find("### tool_use Skill\n"), md.find("### sub tool_use Skill\n")
+        self.assertNotEqual(top, -1)
+        self.assertNotEqual(sub, -1)
+        self.assertLess(top, sub)
+        self.assertNotIn("### tool_use Skill\n\n```json\n{\n \"skill\": \"sa:spec-and-plan\"", md)
+
+    def test_git_log_all_written(self):
+        fixture = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        out = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, fixture, ignore_errors=True)
+        self.addCleanup(shutil.rmtree, out, ignore_errors=True)
+        (fixture / "README.md").write_text("hi\n")
+        ws = run.prepare_workspace(fixture)
+        self.addCleanup(shutil.rmtree, ws.parent, ignore_errors=True)
+        run._git("checkout", "-q", "-b", "side", cwd=ws)
+        (ws / "docs").mkdir()
+        (ws / "docs" / "plan.md").write_text("plan\n")
+        run._commit(ws, "docs: plan the side work")
+        run._git("checkout", "-q", "-", cwd=ws)
+        run.record_git(ws, out)
+        log = (out / "git-log-all.txt").read_text()
+        self.assertIn(" fixture", log)
+        self.assertIn(" docs: plan the side work", log)
+        self.assertIn("docs/plan.md", log)
+        self.assertNotIn("docs: plan the side work", (out / "git-log.txt").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

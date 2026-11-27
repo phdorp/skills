@@ -25,7 +25,8 @@ against the skills at `main`. Re-run it when the model or the skills change.
   `reference/` (every check passes) and `broken/` variants (each fails exactly its checks).
 - `grader/judge.py`: scores one run against `RUBRIC.md` and checks every quote.
 - `runs/<arm>/<scenario>-r<k>/`: `workspace/` (files the agent left, without `.git`),
-  `git-log.txt`, `transcript.md`, `meta.json`, `judge.json`. The raw `transcript.jsonl` is not
+  `git-log.txt` (HEAD), `git-log-all.txt` (every branch, with parents and touched paths),
+  `transcript.md` (a subagent's events under `### sub …` headings), `meta.json`, `judge.json`. The raw `transcript.jsonl` is not
   committed.
 - `results/`: summaries of the runs below.
 

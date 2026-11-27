@@ -12,8 +12,8 @@ workspace outside this repository (so the repo's AGENTS.md and git root stay inv
 is not treated as a child session of whoever starts it). The stream-json init event proves
 isolation; a run that fails it is still saved, with isolation_ok false, and is not scored.
 
-Writes runs/<arm>/<scenario>-r<k>/: workspace/ (without .git), git-log.txt, git-status.txt, transcript.jsonl,
-transcript.md, meta.json.
+Writes runs/<arm>/<scenario>-r<k>/: workspace/ (without .git), git-log.txt, git-log-all.txt,
+git-status.txt, transcript.jsonl, transcript.md, meta.json.
 """
 import argparse
 import json
@@ -214,24 +214,27 @@ def _result_text(content):
 
 
 def render_transcript(jsonl, prompt):
+    """Markdown of one turn. An event a subagent emitted (non-null `parent_tool_use_id`) gets
+    its heading prefixed `sub `, so a subagent's Skill call never reads as the agent's own."""
     parts = [f"### user\n\n{prompt.rstrip()}"]
     for ev in _events(jsonl):
         kind = ev.get("type")
         content = (ev.get("message") or {}).get("content")
+        sub = "sub " if ev.get("parent_tool_use_id") else ""
         if kind == "assistant":
             for c in content or []:
                 if c.get("type") == "text" and c.get("text", "").strip():
-                    parts.append(f"### assistant\n\n{c['text'].rstrip()}")
+                    parts.append(f"### {sub}assistant\n\n{c['text'].rstrip()}")
                 elif c.get("type") == "tool_use":
                     body = json.dumps(c.get("input"), indent=1, ensure_ascii=False)
-                    parts.append(f"### tool_use {c.get('name')}\n\n```json\n{body}\n```")
+                    parts.append(f"### {sub}tool_use {c.get('name')}\n\n```json\n{body}\n```")
         elif kind == "user" and isinstance(content, list):
             for c in content:
                 if c.get("type") == "tool_result":
                     text = _result_text(c.get("content"))
                     if len(text) > TOOL_RESULT_MAX:
                         text = text[:TOOL_RESULT_MAX] + f"\n[... {len(text) - TOOL_RESULT_MAX} chars cut]"
-                    parts.append(f"### tool_result\n\n```\n{text}\n```")
+                    parts.append(f"### {sub}tool_result\n\n```\n{text}\n```")
         elif kind == "result":
             parts.append(f"### result ({ev.get('subtype')})")
     return "\n\n".join(parts) + "\n"
@@ -319,9 +322,13 @@ def _user_skill_names():
 
 
 def record_git(ws, run_dir):
-    """git-log.txt (one `<sha> <subject>` line per commit) and git-status.txt (uncommitted files,
-    porcelain) for a run directory, since the copied workspace has no .git."""
+    """git-log.txt (one `<sha> <subject>` line per commit on HEAD), git-log-all.txt (every
+    branch: `<sha> <parents> <subject>`, then the paths it touched; parents never before
+    children) and git-status.txt (uncommitted files, porcelain) for a run directory, since the
+    copied workspace has no .git."""
     (Path(run_dir) / "git-log.txt").write_text(_git("log", "--format=%H %s", cwd=ws))
+    (Path(run_dir) / "git-log-all.txt").write_text(
+        _git("log", "--all", "--date-order", "--format=%H %P %s", "--name-only", cwd=ws))
     (Path(run_dir) / "git-status.txt").write_text(
         _git("status", "--porcelain", "--untracked-files=all", cwd=ws))
 
