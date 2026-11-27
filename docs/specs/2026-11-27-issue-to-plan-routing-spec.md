@@ -230,6 +230,15 @@ against the target workflow; the wrap-up ticket checks it against what the skill
 
 ## Testing Decisions
 
+Scenario IDs: `SECTION` in the runner needs numeric IDs, so each set-up variant below has its own
+number in `evals/software-architecture/TASKS.md`:
+
+| Spec name | Plain fixture | Set-up fixture |
+|---|---|---|
+| S22 orchestrator | S22 | S23 |
+| S23 single issue | S24 | S25 |
+| S24 backstop | S26 | S27 |
+
 - **Seam:** the existing scenario runner in `evals/software-architecture/` (fresh Haiku 5.5 agent
   in a temp workspace, skills loaded as `sa:` plugin, `baseline` arm = PR #5 head `ba2f17d`,
   `branch` arm = this branch). Tests assert observable behaviour in the transcript and the
