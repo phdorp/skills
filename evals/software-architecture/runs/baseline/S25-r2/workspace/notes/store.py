@@ -17,8 +17,7 @@ class Store:
         self._db.execute("CREATE TABLE IF NOT EXISTS notes "
                          "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS tags "
-                         "(note_id INTEGER NOT NULL REFERENCES notes(id), tag TEXT NOT NULL, "
-                         "PRIMARY KEY (note_id, tag))")
+                         "(note_id INTEGER NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (note_id, tag))")
 
     def add(self, text, tags=()):
         created = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -30,16 +29,18 @@ class Store:
                                  [(cur.lastrowid, tag) for tag in tags])
         return Note(cur.lastrowid, text, created, tags)
 
-    def all(self, tags=()):
-        """Notes that carry every tag in `tags`."""
-        by_note = {}
-        for note_id, tag in self._db.execute("SELECT note_id, tag FROM tags ORDER BY tag"):
-            by_note.setdefault(note_id, []).append(tag)
-        wanted = set(tags)
-        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
-        notes = [Note(id, text, created, tuple(by_note.get(id, ())))
-                 for id, text, created in rows]
-        return [note for note in notes if wanted <= set(note.tags)]
+    def all(self, tag=None):
+        if tag is None:
+            rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id").fetchall()
+        else:
+            rows = self._db.execute("SELECT id, text, created FROM notes "
+                                    "WHERE id IN (SELECT note_id FROM tags WHERE tag = ?) ORDER BY id",
+                                    (tag,)).fetchall()
+        return [Note(id, text, created, self._tags(id)) for id, text, created in rows]
+
+    def _tags(self, note_id):
+        rows = self._db.execute("SELECT tag FROM tags WHERE note_id = ? ORDER BY tag", (note_id,))
+        return tuple(tag for (tag,) in rows)
 
     def search(self, term):
         rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",

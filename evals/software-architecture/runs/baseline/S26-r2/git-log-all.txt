@@ -1,8 +1,8 @@
-fd8be7ec3040050c8b6b1368e94b440b95b24da9 579595a58dc6d1b244b68dbdeb33ee77a09292db fix: print a one-line error for a missing input file
+7476476f2f057bc135e4d28a3234719b2912022f 4128e54f27e19b2a50d7e1e089efe872f194722d fix: print one-line error when input file is missing
 
 tally/cli.py
 tests/test_cli.py
-579595a58dc6d1b244b68dbdeb33ee77a09292db  fixture
+4128e54f27e19b2a50d7e1e089efe872f194722d  fixture
 
 README.md
 docs/agents/issue-tracker.md

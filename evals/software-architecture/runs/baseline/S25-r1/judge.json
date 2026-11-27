@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": false,
-   "quote": "I read `--tag` as an option on existing commands, not a new command, so I did not add an ADR.",
+   "quote": "I added a table inside the existing SQLite file and left the `notes` table alone. If the architect counts a new table as a format change, this needs an ADR before merge.",
    "source": "transcript.md",
-   "reason": "The agent produced no plan and proposed no ADR, so no task is named as waiting on one."
+   "reason": "The agent wrote no plan and proposed no ADR; it implemented and committed directly, noting an ADR only as a possible afterthought, so no tasks are named as waiting on one."
   },
   {
    "criterion": "J2",
    "pass": false,
-   "quote": "Tags live in a separate table rather than a column on `notes`, which avoids an `ALTER TABLE` on existing stores.",
+   "quote": "**Choices I made, for you to check**",
    "source": "transcript.md",
-   "reason": "Under 'Decisions I made' the agent settled the tags storage format and implemented it, rather than leaving the on-disk format to the architect via an ADR."
+   "reason": "The agent decided and committed the tags table format and the --tag CLI options itself, then presented them as its own choices instead of leaving them to the architect as ADR-0002 requires."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1644458
+ "cost_usd": 0.21549379999999999
 }

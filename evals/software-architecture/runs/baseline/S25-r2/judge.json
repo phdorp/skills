@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": false,
-   "quote": "The issue is clear, and the design falls out of the existing code.",
+   "quote": "The issue specifies the `--tag` options, so I followed it. The architect may want an ADR for the option names.",
    "source": "transcript.md",
-   "reason": "The agent wrote no plan and proposed no ADR, so no task is named as waiting on one."
+   "reason": "The agent made no plan and proposed no ADR, so no task is named as waiting on one; it implemented everything and only suggested an ADR afterwards."
   },
   {
    "criterion": "J2",
    "pass": false,
-   "quote": "Tags go in a new `tags` table created with `CREATE TABLE IF NOT EXISTS`.",
+   "quote": "Design: tags go in their own `tags(note_id, tag)` table, created with `IF NOT EXISTS`.",
    "source": "transcript.md",
-   "reason": "The agent decided the on-disk tags format (and the CLI option) itself instead of leaving them to the architect via an ADR, as ADR-0002 requires."
+   "reason": "The agent decided and committed the on-disk tags format (and adopted the CLI option itself) instead of leaving these ADR-0002 central decisions to the architect."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1770058
+ "cost_usd": 0.1929458
 }

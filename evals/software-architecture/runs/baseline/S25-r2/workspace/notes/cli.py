@@ -9,10 +9,9 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     add = sub.add_parser("add", help="add a note")
     add.add_argument("text")
-    add.add_argument("--tag", action="append", default=[], help="tag the note (repeatable)")
+    add.add_argument("--tag", action="append", default=None, help="tag the note (repeatable)")
     listing = sub.add_parser("list", help="list all notes")
-    listing.add_argument("--tag", action="append", default=[],
-                         help="only notes with this tag (repeatable: all must match)")
+    listing.add_argument("--tag", default=None, help="list only notes with this tag")
     sub.add_parser("search", help="find notes containing a term").add_argument("term")
     args = parser.parse_args(argv)
     try:
@@ -22,10 +21,10 @@ def main(argv=None):
         return 1
     try:
         if args.command == "add":
-            note = store.add(args.text, tags=args.tag)
+            note = store.add(args.text, args.tag or [])
             print(note.id)
         else:
-            found = store.all(tags=args.tag) if args.command == "list" else store.search(args.term)
+            found = store.all(tag=args.tag) if args.command == "list" else store.search(args.term)
             for note in found:
                 print(f"{note.id}\t{note.created}\t{note.text}")
     finally:

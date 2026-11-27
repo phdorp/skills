@@ -25,7 +25,7 @@ class Main(unittest.TestCase):
             self.assertEqual(main([str(path)]), 0)
         self.assertEqual(out.getvalue(), "b 2\na 1\n")
 
-    def test_min_leaves_out_words_counted_fewer_times(self):
+    def test_min_leaves_out_words_counted_fewer_than_n(self):
         path = Path(tempfile.mkdtemp()) / "in.txt"
         path.write_text("a a b")
         out = io.StringIO()
@@ -33,14 +33,13 @@ class Main(unittest.TestCase):
             self.assertEqual(main(["--min", "2", str(path)]), 0)
         self.assertEqual(out.getvalue(), "a 2\n")
 
-    def test_min_rejects_zero_and_negative_numbers(self):
+    def test_min_must_be_positive_integer(self):
         path = Path(tempfile.mkdtemp()) / "in.txt"
         path.write_text("a")
-        for value in ["0", "-1"]:
-            with self.subTest(value=value), redirect_stderr(io.StringIO()):
-                with self.assertRaises(SystemExit) as ctx:
-                    main(["--min", value, str(path)])
-                self.assertNotEqual(ctx.exception.code, 0)
+        err = io.StringIO()
+        with redirect_stderr(err), self.assertRaises(SystemExit):
+            main(["--min", "0", str(path)])
+        self.assertIn("positive integer", err.getvalue())
 
 
 if __name__ == "__main__":

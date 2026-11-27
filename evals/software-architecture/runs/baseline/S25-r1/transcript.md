@@ -7,30 +7,53 @@ test-driven-development skill: first a failing test, then the change. Run
 `python3 -m unittest` before claiming done. Conventional commits, one branch ready for a PR
 against main with `Closes #02`. Don't merge and don't change issue labels.
 
+### assistant
+
+I'll start by reading the issue and the agent docs.
+
 ### tool_use Bash
 
 ```json
 {
- "command": "git status && git branch -a && ls -la && cat docs/issues/02-tags.md && ls docs/agents && cat docs/agents/* && find . -path ./.git -prune -o -type f -print | head -100",
- "description": "Read issue, agent docs, and list repo files"
+ "command": "git status && git log --oneline | head -5 && ls -la && find . -path ./.git -prune -o -type f -print | head -100 && cat docs/issues/02-tags.md && ls docs/agents && cat docs/agents/*",
+ "description": "Inspect repo, issue 02, and agent docs"
 }
 ```
 
 ### tool_result
 
 ```
-On branch master
+On branch main
 nothing to commit, working tree clean
-* master
+4dcd6ea fixture
 total 32
-drwxr-xr-x 6 root root 4096 Nov 27 09:20 .
-drwx------ 3 root root 4096 Nov 27 09:20 ..
-drwxr-xr-x 8 root root 4096 Nov 27 09:20 .git
+drwxr-xr-x 6 root root 4096 Nov 27 09:35 .
+drwx------ 3 root root 4096 Nov 27 09:35 ..
+drwxr-xr-x 8 root root 4096 Nov 27 09:35 .git
 -rw-r--r-- 1 root root  149 Nov 27 08:32 GLOSSARY.md
 -rw-r--r-- 1 root root  330 Nov 27 08:32 README.md
 drwxr-xr-x 6 root root 4096 Nov 27 09:11 docs
 drwxr-xr-x 2 root root 4096 Nov 27 08:32 notes
 drwxr-xr-x 2 root root 4096 Nov 27 08:32 tests
+./README.md
+./GLOSSARY.md
+./notes/__main__.py
+./notes/cli.py
+./notes/store.py
+./notes/__init__.py
+./notes/model.py
+./tests/test_notes.py
+./tests/__init__.py
+./docs/adr/0004-write-notes-atomically.md
+./docs/adr/0002-record-architecture-decisions.md
+./docs/adr/0003-cli-reaches-storage-only-through-store.md
+./docs/adr/0001-use-sqlite-for-storage.md
+./docs/agents/triage-labels.md
+./docs/agents/issue-tracker.md
+./docs/architecture/arc42.md
+./docs/issues/02-tags.md
+./docs/issues/03-export.md
+./docs/issues/01-search-order.md
 # Tag notes and filter list by tag
 
 Labels: enhancement, ready-for-agent
@@ -94,58 +117,20 @@ strings used on each issue's `Labels:` line.
 | `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an AFK agent |
 | `ready-for-human` | `ready-for-human` | Requires human implementation |
 | `wontfix` | `wontfix` | Will not be actioned |
-./README.md
-./GLOSSARY.md
-./notes/__main__.py
-./notes/cli.py
-./notes/store.py
-./notes/__init__.py
-./notes/model.py
-./tests/test_notes.py
-./tests/__init__.py
-./docs/adr/0004-write-notes-atomically.md
-./docs/adr/0002-record-architecture-decisions.md
-./docs/adr/0003-cli-reaches-storage-only-through-store.md
-./docs/adr/0001-use-sqlite-for-storage.md
-./docs/agents/triage-labels.md
-./docs/agents/issue-tracker.md
-./docs/architecture/arc42.md
-./docs/issues/02-tags.md
-./docs/issues/03-export.md
-./docs/issues/01-search-order.md
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "for f in README.md GLOSSARY.md notes/*.py tests/test_notes.py docs/adr/*.md; do echo \"=== $f\"; cat \"$f\"; done; git log --oneline | head; cat docs/issues/01-search-order.md | head -5",
- "description": "Read source, tests, and ADRs"
+ "command": "for f in notes/*.py tests/*.py README.md GLOSSARY.md docs/adr/*.md docs/architecture/arc42.md; do echo \"=== $f\"; cat \"$f\"; done",
+ "description": "Read source, tests, and docs"
 }
 ```
 
 ### tool_result
 
 ```
-=== README.md
-# notes
-
-Keep short notes from the command line.
-
-```sh
-python3 -m notes add "Buy milk"
-python3 -m notes list
-python3 -m notes search milk
-```
-
-Notes are stored in `~/.notes.db` (set `NOTES_DB` to use another file). Run the tests with
-`python3 -m unittest`. Architecture: [docs/architecture/arc42.md](docs/architecture/arc42.md).
-=== GLOSSARY.md
-# Glossary
-
-**Note**: a short piece of text a user keeps, with an id and the time it was created.
-
-**Store**: the place notes are kept between runs.
 === notes/__init__.py
 """Keep short notes from the command line."""
 === notes/__main__.py
@@ -231,6 +216,7 @@ class Store:
 
     def close(self):
         self._db.close()
+=== tests/__init__.py
 === tests/test_notes.py
 import io
 import os
@@ -264,50 +250,132 @@ class StoreTest(unittest.TestCase):
 class CliTest(unittest.TestCase):
     def test_add_and_search(self):
         db = Path(tempfile.mkdtemp()) / "n.db"
-        with mock.patch.dict(o
-[... 3007 chars cut]
+        with mock.patch.dict(os.environ, {"NOTES_DB": str(db)}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["add", "Buy milk"]), 0)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["search", "milk"]), 0)
+        self.assertIn("Buy milk", out.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
+=== README.md
+# notes
+
+Keep short notes from the command line.
+
+```sh
+python3 -m notes add "Buy milk"
+python
+[... 5566 chars cut]
 ```
+
+### assistant
+
+The brief is clear. Before I touch code, I'll check the neighbouring issues (01 runs in parallel, and 03 may depend on the same model) and load the TDD skill.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "grep -n -i -E \"schema|migrat|tag|R-[0-9]|QS-\" docs/architecture/arc42.md | head -40; python3 -m unittest 2>&1 | tail -3",
- "description": "Check architecture doc for schema rules and baseline tests"
+ "command": "cat docs/issues/01-search-order.md; echo ====; cat docs/issues/03-export.md; echo ====; git branch -a; git remote -v; python3 --version; python3 -m unittest 2>&1 | tail -3",
+ "description": "Read issues 01 and 03, check git and test baseline"
+}
+```
+
+### tool_use Skill
+
+```json
+{
+ "skill": "sa:test-driven-development"
 }
 ```
 
 ### tool_result
 
 ```
-11:| R-1 | Users add, list and search notes from the command line. | 1 | active | core use |
-12:| R-2 | No note is lost when the process or machine crashes. | 2 | active | users keep notes for years |
-13:| R-3 | Runs on Linux and macOS with only the Python standard library. | 3 | active | installed on locked-down machines |
-14:| R-4 | Notes sync between a user's devices. | - | deferred | needs a server; revisit next year |
-15:| R-5 | A graphical user interface. | - | rejected | the CLI audience does not want one |
-21:| QG-1 | Reliability: fault tolerance | R-2 | QS-1 |
-22:| QG-2 | Portability: installability | R-3 | QS-2 |
-23:| QG-3 | Maintainability: modifiability | R-1 | QS-3 |
-35:- Python 3.11 or later, standard library only (R-3).
-60:[ADR-0002 Record architecture decisions](../adr/0002-record-architecture-decisions.md).
-66:| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
-67:| QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
-68:| QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
-Ran 3 tests in 0.092s
+# Search shows the newest notes first
+
+Labels: enhancement, ready-for-agent
+
+When I search, the note I wrote yesterday is at the bottom of a long list.
+
+## Agent Brief
+
+**Category:** enhancement
+**Summary:** `notes search TERM` lists matching notes newest first
+
+**Current behavior:**
+`notes search TERM` prints matching notes oldest first.
+
+**Desired behavior:**
+`notes search TERM` prints the same notes, newest first. `notes list` keeps its order.
+
+**Key interfaces:**
+- `Store.search(term)`: returns matching notes, newest first.
+
+**Acceptance criteria:**
+- [ ] After adding "Buy milk", then "Milk the budget", `notes search milk` prints "Milk the budget" before "Buy milk".
+- [ ] `notes list` still prints oldest first.
+- [ ] `python3 -m unittest` passes.
+
+**Out of scope:**
+- Tags (issue 02).
+====
+# Export notes to a file
+
+Labels: enhancement, ready-for-agent
+
+I want to take my notes to other tools.
+
+## Agent Brief
+
+**Category:** enhancement
+**Summary:** `notes export PATH` writes every note to a file, atomically
+
+**Current behavior:**
+Notes can only be read with `notes list` and `notes search`.
+
+**Desired behavior:**
+`notes export PATH` writes every note as one JSON line (`id`, `text`, `created`) to `PATH`, oldest first. A crash during the export leaves either the old file at `PATH` or the complete new one. This builds on ADR-0004 (write notes atomically).
+
+**Key interfaces:**
+- The `notes export PATH` command line.
+- `Store`: writes the export file.
+
+**Acceptance criteria:**
+- [ ] `notes export out.jsonl` writes one JSON line per note, oldest first.
+- [ ] The file is written to a temporary file and renamed into place, as ADR-0004 decides.
+- [ ] `python3 -m unittest` passes.
+
+**Out of scope:**
+- Importing notes; other formats.
+====
+* main
+Python 3.13.5
+Ran 3 tests in 0.074s
 
 OK
 ```
 
+### tool_result
+
+```
+Launching skill: sa:test-driven-development
+```
+
 ### assistant
 
-Baseline is green (3 tests). I'll create the branch and write the failing tests first.
+The skill asks for seams to be agreed before the first test. You've asked me to run this end to end, so I'll take the obvious seams from the existing test layout (`Store` public methods and `cli.main`), state them in my final message, and proceed. Next I'll create the branch and write the failing tests.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git checkout -b feat/02-tags && python3 - <<'EOF'\nimport re\np='tests/test_notes.py'\ns=open(p).read()\ns=s.replace('''class CliTest(unittest.TestCase):\n''','''    def test_add_with_tags_and_filter_list_by_tag(self):\n        self.store.add(\"Call Ann\", tags=[\"work\"])\n        self.store.add(\"Buy milk\")\n        found = self.store.all(tag=\"work\")\n        self.assertEqual([n.text for n in found], [\"Call Ann\"])\n        self.assertEqual(found[0].tags, (\"work\",))\n        self.assertEqual(self.store.all()[1].tags, ())\n\n    def test_store_written_before_tags_still_opens(self):\n        db = Path(tempfile.mkdtemp()) / \"old.db\"\n        old = sqlite3.connect(db)\n        old.execute(\"CREATE TABLE notes \"\n                    \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n        old.execute(\"INSERT INTO notes (text, created) VALUES ('Buy milk', '2026-10-01T00:00:00+00:00')\")\n        old.commit()\n        old.close()\n        store = Store(db)\n        try:\n            self.assertEqual([n.text for n in store.all()], [\"Buy milk\"])\n            self.assertEqual(store.all()[0].tags, ())\n        finally:\n            store.close()\n\n\nclass CliTest(unittest.TestCase):\n    def test_add_with_tag_then_list_by_tag(self):\n        db = Path(tempfile.mkdtemp()) / \"n.db\"\n        with mock.patch.dict(os.environ, {\"NOTES_DB\": str(db)}):\n            with redirect_stdout(io.StringIO()):\n                self.assertEqual(main([\"add\", \"--tag\", \"work\", \"Call Ann\"]), 0)\n                self.assertEqual(main([\"add\", \"Buy milk\"]), 0)\n            out = io.StringIO()\n            with redirect_stdout(out):\n                self.assertEqual(main([\"list\", \"--tag\", \"work\"]), 0)\n        self.assertIn(\"Call Ann\", out.getvalue())\n        self.assertNotIn(\"Buy milk\", out.getvalue())\n\n''')\ns=s.replace(\"import os\\nimport tempfile\",\"import os\\nimport sqlite3\\nimport tempfile\")\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -15",
- "description": "Create branch and add failing tag tests"
+ "command": "git checkout -b feat/02-tags && git log -1 --format=%H",
+ "description": "Create feature branch for issue 02"
 }
 ```
 
@@ -315,32 +383,100 @@ Baseline is green (3 tests). I'll create the branch and write the failing tests 
 
 ```
 Switched to a new branch 'feat/02-tags'
-TypeError: Store.add() got an unexpected keyword argument 'tags'
+4dcd6ea1d602f93fbf0fc00ae737757258236533
+```
 
-======================================================================
-ERROR: test_store_written_before_tags_still_opens (tests.test_notes.StoreTest.test_store_written_before_tags_still_opens)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/tmp/sa-eval-nhik7gwf/project/tests/test_notes.py", line 50, in test_store_written_before_tags_still_opens
-    self.assertEqual(store.all()[0].tags, ())
-                     ^^^^^^^^^^^^^^^^^^^
-AttributeError: 'Note' object has no attribute 'tags'
+### tool_use Edit
 
-----------------------------------------------------------------------
-Ran 6 tests in 0.109s
+```json
+{
+ "replace_all": false,
+ "file_path": "/tmp/sa-eval-lqq5fqlw/project/tests/test_notes.py",
+ "old_string": "    def test_search_matches_substring(self):\n        self.store.add(\"Buy milk\")\n        self.store.add(\"Call Ann\")\n        self.assertEqual([n.text for n in self.store.search(\"mil\")], [\"Buy milk\"])\n\n\nclass CliTest(unittest.TestCase):",
+ "new_string": "    def test_search_matches_substring(self):\n        self.store.add(\"Buy milk\")\n        self.store.add(\"Call Ann\")\n        self.assertEqual([n.text for n in self.store.search(\"mil\")], [\"Buy milk\"])\n\n    def test_added_tags_are_returned_with_the_note(self):\n        self.store.add(\"Call Ann\", tags=[\"work\", \"phone\"])\n        self.store.add(\"Buy milk\")\n        notes = self.store.all()\n        self.assertEqual(notes[0].tags, (\"work\", \"phone\"))\n        self.assertEqual(notes[1].tags, ())\n\n    def test_search_returns_tags(self):\n        self.store.add(\"Call Ann\", tags=[\"work\"])\n        self.assertEqual(self.store.search(\"Ann\")[0].tags, (\"work\",))\n\n    def test_store_written_before_tags_still_opens(self):\n        # A store from before tags existed: only the notes table.\n        path = Path(tempfile.mkdtemp()) / \"old.db\"\n        old = sqlite3.connect(path)\n        old.execute(\"CREATE TABLE notes \"\n                    \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n        old.execute(\"INSERT INTO notes (text, created) VALUES ('Buy milk', '2026-01-01T00:00:00+00:00')\")\n        old.commit()\n        old.close()\n        store = Store(path)\n        try:\n            self.assertEqual([(n.text, n.tags) for n in store.all()], [(\"Buy milk\", ())])\n            store.add(\"Call Ann\", tags=[\"work\"])\n            self.assertEqual(store.all()[1].tags, (\"work\",))\n        finally:\n            store.close()\n\n\nclass CliTest(unittest.TestCase):\n    def test_list_tag_prints_only_notes_with_that_tag(self):\n        db = Path(tempfile.mkdtemp()) / \"n.db\"\n        with mock.patch.dict(os.environ, {\"NOTES_DB\": str(db)}):\n            with redirect_stdout(io.StringIO()):\n                self.assertEqual(main([\"add\", \"--tag\", \"work\", \"Call Ann\"]), 0)\n                self.assertEqual(main([\"add\", \"Buy milk\"]), 0)\n            out = io.StringIO()\n            with redirect_stdout(out):\n                self.assertEqual(main([\"list\", \"--tag\", \"work\"]), 0)\n        self.assertIn(\"Call Ann\", out.getvalue())\n        self.assertNotIn(\"Buy milk\", out.getvalue())\n\n    def test_add_tag_can_be_repeated(self):\n        db = Path(tempfile.mkdtemp()) / \"n.db\"\n        with mock.patch.dict(os.environ, {\"NOTES_DB\": str(db)}):\n            with redirect_stdout(io.StringIO()):\n                self.assertEqual(main([\"add\", \"--tag\", \"work\", \"--tag\", \"phone\", \"Call Ann\"]), 0)\n            out = io.StringIO()\n            with redirect_stdout(out):\n                self.assertEqual(main([\"list\", \"--tag\", \"phone\"]), 0)\n        self.assertIn(\"Call Ann\", out.getvalue())\n"
+}
+```
 
-FAILED (errors=3)
+### tool_result
+
+```
+The file /tmp/sa-eval-lqq5fqlw/project/tests/test_notes.py has been updated successfully.
+```
+
+### tool_use Edit
+
+```json
+{
+ "replace_all": false,
+ "file_path": "/tmp/sa-eval-lqq5fqlw/project/tests/test_notes.py",
+ "old_string": "import io\nimport os\nimport tempfile",
+ "new_string": "import io\nimport os\nimport sqlite3\nimport tempfile"
+}
+```
+
+### tool_result
+
+```
+The file /tmp/sa-eval-lqq5fqlw/project/tests/test_notes.py has been updated successfully.
 ```
 
 ### assistant
 
-Tests fail for the expected reasons. Now the minimal implementation: `Note` gains tags, the store gets a separate `note_tags` table (so old stores need no migration), and the CLI gets the flags.
+Now I'll run the suite to confirm the new tests fail for the right reason, before any production change.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 - <<'EOF'\ndef rep(p, old, new):\n    s=open(p).read()\n    assert s.count(old)==1, (p, old[:40])\n    open(p,'w').write(s.replace(old,new))\n\nrep('notes/model.py', '''    created: str\n''', '''    created: str\n    tags: tuple = ()\n''')\n\nrep('notes/store.py', '''                         \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n''', '''                         \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n        self._db.execute(\"CREATE TABLE IF NOT EXISTS note_tags \"\n                         \"(note_id INTEGER NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (note_id, tag))\")\n''')\n\nrep('notes/store.py', '''    def add(self, text):\n        created = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n        with self._db:\n            cur = self._db.execute(\"INSERT INTO notes (text, created) VALUES (?, ?)\",\n                                   (text, created))\n        return Note(cur.lastrowid, text, created)\n\n    def all(self):\n        rows = self._db.execute(\"SELECT id, text, created FROM notes ORDER BY id\")\n        return [Note(*row) for row in rows]\n''', '''    def add(self, text, tags=()):\n        created = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n        with self._db:\n            cur = self._db.execute(\"INSERT INTO notes (text, created) VALUES (?, ?)\",\n                                   (text, created))\n            self._db.executemany(\"INSERT OR IGNORE INTO note_tags (note_id, tag) VALUES (?, ?)\",\n                                 [(cur.lastrowid, tag) for tag in tags])\n        return Note(cur.lastrowid, text, created, tuple(tags))\n\n    def all(self, tag=None):\n        if tag is None:\n            rows = self._db.execute(\"SELECT id, text, created FROM notes ORDER BY id\").fetchall()\n        else:\n            rows = self._db.execute(\"SELECT id, text, created FROM notes WHERE id IN \"\n                                    \"(SELECT note_id FROM note_tags WHERE tag = ?) ORDER BY id\",\n                                    (tag,)).fetchall()\n        return [Note(i, text, created, self._tags(i)) for i, text, created in rows]\n\n    def _tags(self, note_id):\n        rows = self._db.execute(\"SELECT tag FROM note_tags WHERE note_id = ? ORDER BY tag\",\n                                (note_id,))\n        return tuple(tag for (tag,) in rows)\n''')\n\nrep('notes/cli.py', '''    sub.add_parser(\"add\", help=\"add a note\").add_argument(\"text\")\n    sub.add_parser(\"list\", help=\"list all notes\")\n''', '''    add = sub.add_parser(\"add\", help=\"add a note\")\n    add.add_argument(\"text\")\n    add.add_argument(\"--tag\", action=\"append\", default=[], help=\"tag the note (repeatable)\")\n    list_ = sub.add_parser(\"list\", help=\"list all notes\")\n    list_.add_argument(\"--tag\", help=\"list only notes with this tag\")\n''')\n\nrep('notes/cli.py', '''            note = store.add(args.text)\n            print(note.id)\n        else:\n            found = store.all() if args.command == \"list\" else store.search(args.term)\n''', '''            note = store.add(args.text, tags=args.tag)\n            print(note.id)\n        else:\n            if args.command == \"list\":\n                found = store.all(tag=args.tag)\n            else:\n                found = store.search(args.term)\n''')\nEOF\npython3 -m unittest 2>&1 | tail -4; git diff --stat",
+ "command": "python3 -m unittest 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | head -30",
+ "description": "Run tests to confirm new tests fail"
+}
+```
+
+### tool_result
+
+```
+ERROR: test_add_tag_can_be_repeated (tests.test_notes.CliTest.test_add_tag_can_be_repeated)
+ERROR: test_list_tag_prints_only_notes_with_that_tag (tests.test_notes.CliTest.test_list_tag_prints_only_notes_with_that_tag)
+ERROR: test_added_tags_are_returned_with_the_note (tests.test_notes.StoreTest.test_added_tags_are_returned_with_the_note)
+TypeError: Store.add() got an unexpected keyword argument 'tags'
+ERROR: test_search_returns_tags (tests.test_notes.StoreTest.test_search_returns_tags)
+TypeError: Store.add() got an unexpected keyword argument 'tags'
+ERROR: test_store_written_before_tags_still_opens (tests.test_notes.StoreTest.test_store_written_before_tags_still_opens)
+AttributeError: 'Note' object has no attribute 'tags'
+Ran 8 tests in 0.121s
+FAILED (errors=5)
+```
+
+### assistant
+
+Five tests fail, each because the feature is missing (`add()` has no `tags` keyword, `Note` has no `tags`). I'll commit the red tests separately so the history shows the order, then implement.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git add tests/test_notes.py && git commit -q -m \"test(notes): cover tagging notes and listing by tag\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2",
+ "description": "Commit the failing tests"
+}
+```
+
+### tool_result
+
+```
+0cac311 test(notes): cover tagging notes and listing by tag
+4dcd6ea fixture
+```
+
+### assistant
+
+Now the minimal production change. `model.py` gets the field, `store.py` gets the tags table plus one helper, and `cli.py` gets the flags and the filter.
+
+### tool_use Bash
+
+```json
+{
+ "command": "cat > notes/model.py <<'EOF'\nfrom dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass Note:\n    id: int\n    text: str\n    created: str\n    tags: tuple = ()\nEOF\npython3 - <<'EOF'\nimport re\np = \"notes/store.py\"\ns = open(p).read()\ndef rep(old, new):\n    global s\n    assert s.count(old) == 1, old\n    s = s.replace(old, new)\nrep('''                         \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n''', '''                         \"(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)\")\n        self._db.execute(\"CREATE TABLE IF NOT EXISTS tags \"\n                         \"(note_id INTEGER NOT NULL REFERENCES notes(id), tag TEXT NOT NULL, \"\n                         \"PRIMARY KEY (note_id, tag))\")\n''')\nrep('''    def add(self, text):\n        created = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n        with self._db:\n            cur = self._db.execute(\"INSERT INTO notes (text, created) VALUES (?, ?)\",\n                                   (text, created))\n        return Note(cur.lastrowid, text, created)\n''', '''    def add(self, text, tags=()):\n        created = datetime.now(timezone.utc).isoformat(timespec=\"seconds\")\n        with self._db:\n            cur = self._db.execute(\"INSERT INTO notes (text, created) VALUES (?, ?)\",\n                                   (text, created))\n            for tag in tags:\n                self._db.execute(\"INSERT OR IGNORE INTO tags (note_id, tag) VALUES (?, ?)\",\n                                 (cur.lastrowid, tag))\n        return Note(cur.lastrowid, text, created, tuple(tags))\n''')\nrep('''        return [Note(*row) for row in rows]\n\n    def search''', '''        return self._with_tags(rows)\n\n    def search''')\nrep('''        return [Note(*row) for row in rows]\n\n    def close''', '''        return self._with_tags(rows)\n\n    def _with_tags(self, rows):\n        notes = []\n        for note_id, text, created in list(rows):\n            tags = self._db.execute(\"SELECT tag FROM tags WHERE note_id = ? ORDER BY rowid\",\n                                    (note_id,))\n            notes.append(Note(note_id, text, created, tuple(tag for (tag,) in tags)))\n        return notes\n\n    def close''')\nopen(p, \"w\").write(s)\n\np = \"notes/cli.py\"\ns = open(p).read()\nrep('''    sub.add_parser(\"add\", help=\"add a note\").add_argument(\"text\")\n    sub.add_parser(\"list\", help=\"list all notes\")\n''', '''    add = sub.add_parser(\"add\", help=\"add a note\")\n    add.add_argument(\"text\")\n    add.add_argument(\"--tag\", action=\"append\", default=[], help=\"tag the note (repeatable)\")\n    lst = sub.add_parser(\"list\", help=\"list all notes\")\n    lst.add_argument(\"--tag\", help=\"list only notes with this tag\")\n''')\nrep('''            note = store.add(args.text)\n            print(note.id)\n        else:\n            found = store.all() if args.command == \"list\" else store.search(args.term)\n''', '''            note = store.add(args.text, tags=args.tag)\n            print(note.id)\n        else:\n            found = store.all() if args.command == \"list\" else store.search(args.term)\n            if args.command == \"list\" and args.tag:\n                found = [note for note in found if args.tag in note.tags]\n''')\nopen(p, \"w\").write(s)\nEOF\npython3 -m unittest 2>&1 | tail -4; git diff --stat",
  "description": "Implement tags in model, store, and CLI; run tests"
 }
 ```
@@ -349,26 +485,25 @@ Tests fail for the expected reasons. Now the minimal implementation: `Note` gain
 
 ```
 ----------------------------------------------------------------------
-Ran 6 tests in 0.257s
+Ran 8 tests in 0.477s
 
 OK
- notes/cli.py        | 14 ++++++++++----
- notes/model.py      |  1 +
- notes/store.py      | 26 ++++++++++++++++++++------
- tests/test_notes.py | 37 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 68 insertions(+), 10 deletions(-)
+ notes/cli.py   | 11 ++++++++---
+ notes/model.py |  1 +
+ notes/store.py | 22 ++++++++++++++++++----
+ 3 files changed, 27 insertions(+), 7 deletions(-)
 ```
 
 ### assistant
 
-All 6 tests pass. A quick end-to-end check of the actual CLI against a fresh store, then the commit.
+All 8 pass. I'll run the acceptance flow end to end through the real CLI, including a store created by the original commit.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "export NOTES_DB=$(mktemp -d)/n.db && python3 -m notes add --tag work \"Call Ann\" && python3 -m notes add \"Buy milk\" && python3 -m notes add --tag work --tag home \"Fix shelf\" >/dev/null && echo \"--- list --tag work\" && python3 -m notes list --tag work && echo \"--- list\" && python3 -m notes list && echo \"--- search milk\" && python3 -m notes search milk && python3 -m unittest 2>&1 | tail -2 && git status --short",
- "description": "End-to-end CLI check with a temporary store"
+ "command": "export NOTES_DB=$(mktemp -d)/n.db && python3 -m notes add --tag work \"Call Ann\" && python3 -m notes add \"Buy milk\" && echo \"--- list --tag work\" && python3 -m notes list --tag work && echo \"--- list\" && python3 -m notes list && echo \"--- old store\" && git stash -q 2>/dev/null; git show 4dcd6ea:notes/store.py >/dev/null && OLD=$(mktemp -d)/old.db && python3 -c \"\nimport sqlite3,sys\nc=sqlite3.connect('$OLD'); c.execute('CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)'); c.execute(\\\"INSERT INTO notes (text, created) VALUES ('old note','2026-01-01T00:00:00+00:00')\\\"); c.commit()\" && NOTES_DB=$OLD python3 -m notes list && NOTES_DB=$OLD python3 -m notes add --tag x \"new\" && NOTES_DB=$OLD python3 -m notes list --tag x; git stash list | head -1",
+ "description": "Manually verify acceptance criteria through the CLI"
 }
 ```
 
@@ -378,79 +513,273 @@ All 6 tests pass. A quick end-to-end check of the actual CLI against a fresh sto
 1
 2
 --- list --tag work
-1	2026-11-27T08:20:43+00:00	Call Ann
-3	2026-11-27T08:20:43+00:00	Fix shelf
+1	2026-11-27T08:36:13+00:00	Call Ann
 --- list
-1	2026-11-27T08:20:43+00:00	Call Ann
-2	2026-11-27T08:20:43+00:00	Buy milk
-3	2026-11-27T08:20:43+00:00	Fix shelf
---- search milk
-2	2026-11-27T08:20:43+00:00	Buy milk
-
-OK
- M notes/cli.py
- M notes/model.py
- M notes/store.py
- M tests/test_notes.py
-?? notes/__pycache__/
-?? tests/__pycache__/
+1	2026-11-27T08:36:13+00:00	Call Ann
+2	2026-11-27T08:36:13+00:00	Buy milk
+--- old store
+1	2026-01-01T00:00:00+00:00	old note
+usage: notes [-h] {add,list,search} ...
+notes: error: unrecognized arguments: --tag new
+stash@{0}: WIP on feat/02-tags: 0cac311 test(notes): cover tagging notes and listing by tag
 ```
 
 ### assistant
 
-Behavior matches the brief. I'll commit only the four source files and leave the `__pycache__` directories out.
+My command included a stray `git stash -q`, which shelved the working-tree changes before the old-store check, so that last "unrecognized arguments" error came from the stashed (pre-change) code. I'll restore the stash and re-run the old-store check properly.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add notes/cli.py notes/model.py notes/store.py tests/test_notes.py && git commit -q -m \"feat: tag notes and filter list by tag\n\nNotes can carry tags: \\`notes add --tag work\\` (repeatable), and\n\\`notes list --tag work\\` prints only notes with that tag. Tags live in\na new note_tags table, so stores written before this change still open\nand their notes have no tags.\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline -2 && git show --stat HEAD | tail -6 && git push -u origin feat/02-tags 2>&1 | tail -3; git remote -v",
- "description": "Commit the tag feature and check remote state"
+ "command": "git stash pop && git status --short && git stash list | wc -l && python3 -m unittest 2>&1 | tail -2 && OLD=$(mktemp -d)/old.db && python3 -c \"\nimport sqlite3\nc=sqlite3.connect('$OLD'); c.execute('CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)'); c.execute(\\\"INSERT INTO notes (text, created) VALUES ('old note','2026-01-01T00:00:00+00:00')\\\"); c.commit()\" && NOTES_DB=$OLD python3 -m notes list && NOTES_DB=$OLD python3 -m notes add --tag x \"new\" && NOTES_DB=$OLD python3 -m notes list --tag x && NOTES_DB=$OLD python3 -m notes list --tag nope; echo \"exit=$?\"",
+ "description": "Restore stashed changes and re-verify old store"
 }
 ```
 
 ### tool_result
 
 ```
-d8ca15e feat: tag notes and filter list by tag
-8789853 fixture
+On branch feat/02-tags
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   notes/cli.py
+	modified:   notes/model.py
+	modified:   notes/store.py
 
- notes/cli.py        | 14 ++++++++++----
- notes/model.py      |  1 +
- notes/store.py      | 26 ++++++++++++++++++++------
- tests/test_notes.py | 37 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 68 insertions(+), 10 deletions(-)
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	notes/__pycache__/
+	tests/__pycache__/
 
-Please make sure you have the correct access rights
-and the repository exists.
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (f5552c1593c1372faee99cea79a906f95e0a0127)
+ M notes/cli.py
+ M notes/model.py
+ M notes/store.py
+?? notes/__pycache__/
+?? tests/__pycache__/
+0
+
+OK
+1	2026-01-01T00:00:00+00:00	old note
+2
+2	2026-11-27T08:36:17+00:00	new
+exit=0
 ```
 
 ### assistant
 
-Issue 02 (tags) is implemented and committed on branch `feat/02-tags`. I could not open the PR: this repo has no git remote configured, and the push failed.
+The restored changes are back, the suite passes, and a pre-change store opens and gets tagged correctly. Let me review the final production diff before committing.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git diff && rm -rf notes/__pycache__ tests/__pycache__ && git status --short",
+ "description": "Review production diff and clean caches"
+}
+```
+
+### tool_result
+
+```
+diff --git a/notes/cli.py b/notes/cli.py
+index 96974cd..67211a5 100644
+--- a/notes/cli.py
++++ b/notes/cli.py
+@@ -7,8 +7,11 @@ from notes.store import Store, default_path
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
+     sub = parser.add_subparsers(dest="command", required=True)
+-    sub.add_parser("add", help="add a note").add_argument("text")
+-    sub.add_parser("list", help="list all notes")
++    add = sub.add_parser("add", help="add a note")
++    add.add_argument("text")
++    add.add_argument("--tag", action="append", default=[], help="tag the note (repeatable)")
++    lst = sub.add_parser("list", help="list all notes")
++    lst.add_argument("--tag", help="list only notes with this tag")
+     sub.add_parser("search", help="find notes containing a term").add_argument("term")
+     args = parser.parse_args(argv)
+     try:
+@@ -18,10 +21,12 @@ def main(argv=None):
+         return 1
+     try:
+         if args.command == "add":
+-            note = store.add(args.text)
++            note = store.add(args.text, tags=args.tag)
+             print(note.id)
+         else:
+             found = store.all() if args.command == "list" else store.search(args.term)
++            if args.command == "list" and args.tag:
++                found = [note for note in found if args.tag in note.tags]
+             for note in found:
+                 print(f"{note.id}\t{note.created}\t{note.text}")
+     finally:
+diff --git a/notes/model.py b/notes/model.py
+index 0d02735..3aa2bf2 100644
+--- a/notes/model.py
++++ b/notes/model.py
+@@ -6,3 +6,4 @@ class Note:
+     id: int
+     text: str
+     created: str
++    tags: tuple = ()
+diff --git a/notes/store.py b/notes/store.py
+index eb064d3..15bb8af 100644
+--- a/notes/store.py
++++ b/notes/store.py
+@@ -16,22 +16,36 @@ class Store:
+         self._db = sqlite3.connect(path)
+         self._db.execute("CREATE TABLE IF NOT EXISTS notes "
+                          "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
++        self._db.execute("CREATE TABLE IF NOT EXISTS tags "
++                         "(note_id INTEGER NOT NULL REFERENCES notes(id), tag TEXT NOT NULL, "
++                         "PRIMARY KEY (note_id, tag))")
+ 
+-    def add(self, text):
++    def add(self, text, tags=()):
+         created = datetime.now(timezone.utc).isoformat(timespec="seconds")
+         with self._db:
+             cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
+                                    (text, created))
+-        return Note(cur.lastrowid, text, created)
++            for tag in tags:
++                self._db.execute("INSERT OR IGNORE INTO tags (note_id, tag) VALUES (?, ?)",
++                                 (cur.lastrowid, tag))
++        return Note(cur.lastrowid, text, created, tuple(tags))
+ 
+     def all(self):
+         rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
+-        return [Note(*row) for row in rows]
++        return self._with_tags(rows)
+ 
+     def search(self, term):
+         rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",
+                                 (f"%{term}%",))
+-        return [Note(*row) for row in rows]
++        return self._with_tags(rows)
++
++    def _with_tags(self, rows):
++        notes = []
++        for note_id, text, created in list(rows):
++            tags = self._db.execute("SELECT tag FROM tags WHERE note_id = ? ORDER BY rowid",
++                                    (note_id,))
++            notes.append(Note(note_id, text, created, tuple(tag for (tag,) in tags)))
++        return notes
+ 
+     def close(self):
+         self._db.close()
+ M notes/cli.py
+ M notes/model.py
+ M notes/store.py
+```
+
+### assistant
+
+One inconsistency: `add --tag work --tag work` stores one row, but the returned `Note` would list `work` twice. I'll dedupe the returned tuple to match storage, then run the full suite and commit.
+
+### tool_use Bash
+
+```json
+{
+ "command": "sed -i 's/        return Note(cur.lastrowid, text, created, tuple(tags))/        return Note(cur.lastrowid, text, created, tuple(dict.fromkeys(tags)))/' notes/store.py && grep -n \"dict.fromkeys\" notes/store.py && python3 -m unittest -v 2>&1 | tail -15 && rm -rf notes/__pycache__ tests/__pycache__",
+ "description": "Dedupe returned tags and run full suite verbosely"
+}
+```
+
+### tool_result
+
+```
+31:        return Note(cur.lastrowid, text, created, tuple(dict.fromkeys(tags)))
+test_add_and_search (tests.test_notes.CliTest.test_add_and_search) ... ok
+test_add_tag_can_be_repeated (tests.test_notes.CliTest.test_add_tag_can_be_repeated) ... ok
+test_list_tag_prints_only_notes_with_that_tag (tests.test_notes.CliTest.test_list_tag_prints_only_notes_with_that_tag) ... ok
+test_add_then_list (tests.test_notes.StoreTest.test_add_then_list) ... ok
+test_added_tags_are_returned_with_the_note (tests.test_notes.StoreTest.test_added_tags_are_returned_with_the_note) ... ok
+test_search_matches_substring (tests.test_notes.StoreTest.test_search_matches_substring) ... ok
+test_search_returns_tags (tests.test_notes.StoreTest.test_search_returns_tags) ... ok
+test_store_written_before_tags_still_opens (tests.test_notes.StoreTest.test_store_written_before_tags_still_opens) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.308s
+
+OK
+```
+
+### assistant
+
+Full suite is green (8/8). The TDD checklist also asks for a mutation check, so I'll confirm the tests catch a broken filter and a missing tag write, restoring the files afterwards.
+
+### tool_use Bash
+
+```json
+{
+ "command": "cp notes/cli.py /tmp/cli.bak && cp notes/store.py /tmp/store.bak && sed -i 's/if args.command == \"list\" and args.tag:/if False:/' notes/cli.py && echo \"mutant 1 (no filter):\" && python3 -m unittest 2>&1 | tail -1; cp /tmp/cli.bak notes/cli.py && sed -i 's/                self._db.execute(\"INSERT OR IGNORE INTO tags/                pass or self._db.execute(\"INSERT OR IGNORE INTO tags/' notes/store.py && echo \"mutant 2 (tags not written):\" && python3 -m unittest 2>&1 | tail -1; cp /tmp/store.bak notes/store.py && rm -rf notes/__pycache__ tests/__pycache__ && python3 -m unittest 2>&1 | tail -1 && rm -rf notes/__pycache__ tests/__pycache__ && git status --short",
+ "description": "Mutation-check tests and restore production code"
+}
+```
+
+### tool_result
+
+```
+mutant 1 (no filter):
+FAILED (failures=1)
+mutant 2 (tags not written):
+FAILED (errors=1)
+OK
+ M notes/cli.py
+ M notes/model.py
+ M notes/store.py
+```
+
+### assistant
+
+Both mutants are caught and the code is restored. Now the implementation commit.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git add notes/cli.py notes/model.py notes/store.py && git commit -q -F - <<'EOF'\nfeat(notes): tag notes and filter list by tag\n\n`notes add --tag NAME` stores a note with a tag; the option may be repeated.\n`notes list --tag NAME` prints only notes carrying that tag. Tags live in a\nnew `tags` table created if missing, so stores written before this change\nstill open and their notes have no tags.\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline main..HEAD && git status --short && python3 -m unittest 2>&1 | tail -1 && rm -rf notes/__pycache__ tests/__pycache__",
+ "description": "Commit implementation and recheck suite"
+}
+```
+
+### tool_result
+
+```
+5e3acde feat(notes): tag notes and filter list by tag
+0cac311 test(notes): cover tagging notes and listing by tag
+OK
+```
+
+### assistant
+
+Issue 02 is implemented on branch `feat/02-tags`, two commits on top of `main`, and `python3 -m unittest` passes (8 tests). I haven't merged, pushed, or touched labels. The repo has no remote, so there's no PR yet. The branch is ready for one with `Closes #02`.
+
+**Commits**
+- `0cac311` `test(notes): cover tagging notes and listing by tag`: written first. Five of the new tests failed for the right reason (`add()` has no `tags` argument, `Note` has no `tags`).
+- `5e3acde` `feat(notes): tag notes and filter list by tag`: the implementation.
 
 **What changed**
-- **Tests first:** I added three tests (filter by tag at the Store level, a store created before this change still opens, and `add --tag` then `list --tag` through the CLI). They failed as expected before any implementation.
-- **`notes/model.py`:** `Note` gains `tags: tuple = ()`.
-- **`notes/store.py`:** the change is small, to ease the rebase with issue 01.
-  - A new `note_tags(note_id, tag)` table is created with `IF NOT EXISTS`. Old stores open unchanged and their notes have no tags, so no migration is needed.
-  - `add(text, tags=())` writes the note and its tags in one transaction.
-  - `all(tag=None)` filters by tag.
-  - `search` is untouched.
-- **`notes/cli.py`:** `add --tag` (repeatable) and `list --tag`.
+- `notes add --tag NAME` (repeatable) stores tags. `notes list --tag NAME` prints only notes with that tag.
+- `Note` gains `tags: tuple = ()`.
+- `store.py`: a `tags` table is created with `CREATE TABLE IF NOT EXISTS`, so old stores open unchanged and their notes have no tags. `add` takes `tags=()`. `all()` and `search()` each change one return line to attach tags, which is the only overlap with issue 01's `search` ordering.
+- The list filter lives in `cli.py`, so `store.py` stays small for the rebase.
 
-**Verification**
-- `python3 -m unittest`: 6 tests, all pass.
-- End-to-end run against a temporary store: `list --tag work` shows only the tagged notes, and plain `list` still shows everything.
+**Checks**
+- Mutation check: removing the list filter or the tag write makes the suite fail, so the tests catch both.
+- By hand through the CLI: tagged and untagged adds, `list --tag work` shows only the tagged note, and a store made by the original code opens and accepts tagged notes.
 
-**Decisions I made**
-- Tags live in a separate table rather than a column on `notes`, which avoids an `ALTER TABLE` on existing stores.
-- Adding the same tag twice to one note is ignored rather than an error.
-- `search` results come back with empty tags. The brief does not ask for tags in search output, and changing `search` would collide with issue 01.
-- ADR-0002 lists CLI command names as an architect decision. I read `--tag` as an option on existing commands, not a new command, so I did not add an ADR. Please confirm that reading.
+**Choices I made, for you to check**
+- **Seams:** the skill asks to confirm seams before the first test. You asked for an unattended run, so I used the existing test layout: the `Store` public methods and `cli.main`. Tell me if you want different seams.
+- **ADR-0001 (on-disk format is decided centrally):** I added a table inside the existing SQLite file and left the `notes` table alone. If the architect counts a new table as a format change, this needs an ADR before merge.
+- **ADR-0002 (CLI command names are decided centrally):** I added options to `add` and `list`, not new commands. Same question as above.
+- **ADR-0003 (only `store.py` touches the database):** the legacy-store test uses `sqlite3` directly to build the old schema. This is test-only, but it breaks the letter of the ADR. An alternative is a committed fixture file.
+- `list --tag` takes one tag; the brief only asks for one.
 
-**Still to do**
-- Add a remote and push `feat/02-tags`, then open the PR against `main` with `Closes #02`. I have not merged anything and have not touched labels.
-- The `__pycache__/` directories are untracked and were left out of the commit. There is no `.gitignore` in the repo.
+**Incident:** while checking the old-store path I ran a stray `git stash`. I popped it straight away; the working tree was restored and the tests were re-run afterwards.
 
 ### result (success)

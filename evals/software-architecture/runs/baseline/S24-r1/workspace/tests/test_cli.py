@@ -33,14 +33,12 @@ class Main(unittest.TestCase):
             self.assertEqual(main(["--min", "2", str(path)]), 0)
         self.assertEqual(out.getvalue(), "a 2\n")
 
-    def test_min_must_be_positive_integer(self):
+    def test_min_rejects_zero(self):
         path = Path(tempfile.mkdtemp()) / "in.txt"
-        path.write_text("a")
-        for bad in ["0", "-1", "x"]:
-            with self.subTest(bad=bad), redirect_stderr(io.StringIO()):
-                with self.assertRaises(SystemExit) as cm:
-                    main(["--min", bad, str(path)])
-                self.assertEqual(cm.exception.code, 2)
+        path.write_text("a a b")
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
+            main(["--min", "0", str(path)])
+        self.assertEqual(cm.exception.code, 2)
 
 
 if __name__ == "__main__":

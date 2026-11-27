@@ -7,10 +7,4 @@ python3 -m tally notes.txt
 ```
 
 Prints one `word count` line per word, most frequent first, ties in alphabetical order.
-
-Use `--min N` to leave out words counted fewer than N times:
-
-```sh
-python3 -m tally --min 3 notes.txt
-```
 Run the tests with `python3 -m unittest`.

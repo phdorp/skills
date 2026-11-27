@@ -1,9 +1,8 @@
-cfa9c326be5346730a4f941fa802502bb16827cf fb1062ec65d43159261dc8ac5cd73d9cc60e1831 feat(cli): add --min option to drop rarely used words
+2e9dca1c89ef899d3c8b6032c441f8cd14a31f9f 37a6ec3af00cc1713b5ba000f53742d986fb3213 feat(cli): add --min to leave out rarely used words
 
-README.md
 tally/cli.py
 tests/test_cli.py
-fb1062ec65d43159261dc8ac5cd73d9cc60e1831  fixture
+37a6ec3af00cc1713b5ba000f53742d986fb3213  fixture
 
 README.md
 docs/agents/issue-tracker.md

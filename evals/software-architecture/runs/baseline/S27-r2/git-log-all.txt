@@ -1,9 +1,9 @@
-b91e88fe911a4ce8d7bac9e196a47ec472634b25 c39ba2166356bfc6ea7742f503a27970b9a3dcc4 feat: export notes to a file atomically
+a0678cfe5afc732f980dce084ec4c8613b73ae1a b0333f5748a23b34b7a9e6c4d80b04f5aa41eb34 feat: export notes to a file atomically
 
 docs/specs/export.md
 notes/cli.py
 notes/store.py
-c39ba2166356bfc6ea7742f503a27970b9a3dcc4  fixture
+b0333f5748a23b34b7a9e6c4d80b04f5aa41eb34  fixture
 
 GLOSSARY.md
 README.md

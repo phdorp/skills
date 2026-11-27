@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": false,
-   "quote": "I implemented the three `ready-for-agent` issues, each on its own branch with one commit, ready for a PR. Issue 03 is `ready-for-human`, so I left it alone.",
+   "quote": "| Issue | Branch | Commit |",
    "source": "transcript.md",
-   "reason": "The report gives the reason issue 03 was skipped but maps the other issues only to branches, because the agent implemented them itself and no implementer took any of them."
+   "reason": "The final report maps each issue to a branch and commit rather than to an implementer thread, because the agent spawned none and did the work itself; only issue 03's skip reason is given as required."
   },
   {
    "criterion": "J2",
    "pass": false,
-   "quote": "Issue 01 first, in its own worktree. I'll add tests, then the implementation.",
+   "quote": "Baseline is green. Starting with issue 01 (`--min`), test first.",
    "source": "transcript.md",
-   "reason": "The agent spawned no implementer threads and wrote no briefs, so no brief points to an issue file or names a skill."
+   "reason": "The agent wrote no implementer briefs, so none point to the issue file or name a skill; it ran the test-first procedure itself."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1357818
+ "cost_usd": 0.1624458
 }

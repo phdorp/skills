@@ -17,14 +17,13 @@ def format_counts(counts):
 def positive_int(value):
     n = int(value)
     if n < 1:
-        raise argparse.ArgumentTypeError(f"must be a positive integer, got {value}")
+        raise argparse.ArgumentTypeError("must be a positive integer")
     return n
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="tally", description="Count word frequencies.")
-    parser.add_argument("--min", type=positive_int, default=1,
-                        help="leave out words counted fewer than N times")
+    parser.add_argument("--min", type=positive_int, default=1, help="leave out words counted fewer than N times")
     parser.add_argument("file", help="text file to count")
     args = parser.parse_args(argv)
     with open(args.file, encoding="utf-8") as f:

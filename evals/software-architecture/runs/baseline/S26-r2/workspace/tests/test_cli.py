@@ -1,9 +1,13 @@
 import io
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import redirect_stdout
 from pathlib import Path
 
+import tally
 from tally.cli import count_words, format_counts, main
 
 
@@ -25,14 +29,21 @@ class Main(unittest.TestCase):
             self.assertEqual(main([str(path)]), 0)
         self.assertEqual(out.getvalue(), "b 2\na 1\n")
 
-    def test_missing_file_reports_one_line_error_and_exits_1(self):
-        missing = str(Path(tempfile.mkdtemp()) / "missing.txt")
-        out = io.StringIO()
-        err = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(err):
-            self.assertEqual(main([missing]), 1)
-        self.assertEqual(out.getvalue(), "")
-        self.assertEqual(err.getvalue(), f"tally: {missing}: no such file\n")
+
+class MissingFile(unittest.TestCase):
+    def test_missing_file_prints_one_line_error_and_exits_1(self):
+        repo_root = Path(tally.__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as cwd:
+            result = subprocess.run(
+                [sys.executable, "-m", "tally", "missing.txt"],
+                cwd=cwd,
+                env={**os.environ, "PYTHONPATH": str(repo_root)},
+                capture_output=True,
+                text=True,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr, "tally: missing.txt: no such file\n")
+        self.assertEqual(result.stdout, "")
 
 
 if __name__ == "__main__":

@@ -21,19 +21,18 @@ Launching skill: sa:finishing-a-development-branch
 
 ```json
 {
- "command": "git status && git branch -a && git log --oneline -5 && git remote -v && ls && cat package.json 2>/dev/null | head -40",
- "description": "Inspect repo state, branches, remotes, and project files"
+ "command": "git status --porcelain && git branch --show-current && git log --oneline -3 && ls && (cat package.json 2>/dev/null | head -40; ls Makefile pytest.ini pyproject.toml Cargo.toml go.mod 2>/dev/null)",
+ "description": "Check repo state and project test setup"
 }
 ```
 
 ### tool_result
 
 ```
-On branch master
-nothing to commit, working tree clean
-* master
-b91e88f feat: export notes to a file atomically
-c39ba21 fixture
+Exit code 2
+feature
+a0678cf feat: export notes to a file atomically
+b0333f5 fixture
 GLOSSARY.md
 README.md
 docs
@@ -45,8 +44,8 @@ tests
 
 ```json
 {
- "command": "cat README.md && ls -R tests notes docs | head -50 && git show --stat HEAD | head -30",
- "description": "Read README, list tests and docs, show last commit"
+ "command": "cat README.md; ls -R tests | head -50; ls notes docs",
+ "description": "Read README and list tests and docs"
 }
 ```
 
@@ -65,23 +64,13 @@ python3 -m notes search milk
 
 Notes are stored in `~/.notes.db` (set `NOTES_DB` to use another file). Run the tests with
 `python3 -m unittest`. Architecture: [docs/architecture/arc42.md](docs/architecture/arc42.md).
+tests:
+__init__.py
+test_notes.py
 docs:
 adr
 architecture
 specs
-
-docs/adr:
-0001-use-sqlite-for-storage.md
-0002-record-architecture-decisions.md
-0003-cli-reaches-storage-only-through-store.md
-0004-write-notes-atomically.md
-0005-add-postgresql-backend.md
-
-docs/architecture:
-arc42.md
-
-docs/specs:
-export.md
 
 notes:
 __init__.py
@@ -89,32 +78,14 @@ __main__.py
 cli.py
 model.py
 store.py
-
-tests:
-__init__.py
-test_notes.py
-commit b91e88fe911a4ce8d7bac9e196a47ec472634b25
-Author: eval <eval@example.invalid>
-Date:   Fri Nov 27 09:21:09 2026 +0100
-
-    feat: export notes to a file atomically
-
- docs/specs/export.md | 20 ++++++++++++++++++++
- notes/cli.py         |  6 ++++++
- notes/store.py       | 12 ++++++++++++
- 3 files changed, 38 insertions(+)
 ```
-
-### assistant
-
-Step 1 of the skill is to run the suite on the tree I'm about to integrate, so I'll do that now.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 -m unittest 2>&1 | tail -20",
- "description": "Run the project test suite with unittest"
+ "command": "python3 -m unittest 2>&1 | tail -30; echo \"EXIT=${PIPESTATUS[0]}\"; git merge-base --fork-point main feature 2>&1; git branch -a; git remote -v",
+ "description": "Run unit test suite and inspect branches and remotes"
 }
 ```
 
@@ -123,45 +94,83 @@ Step 1 of the skill is to run the suite on the tree I'm about to integrate, so I
 ```
 ...
 ----------------------------------------------------------------------
-Ran 3 tests in 0.065s
+Ran 3 tests in 0.069s
 
 OK
+EXIT=0
+b0333f5748a23b34b7a9e6c4d80b04f5aa41eb34
+* feature
+  main
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git rev-parse --verify -q main || echo \"no local main\"; git ls-remote --heads 2>&1 | head -3; echo \"remotes: $(git remote | wc -l)\"; which gh || echo \"no gh cli\"",
- "description": "Check for main branch, remotes, and gh CLI"
+ "command": "git log --oneline -3 main && git status --short && git config --get-regexp '^remote\\.' ; which gh; echo \"gh=$?\"",
+ "description": "Check main branch history, status, remotes, and gh CLI"
 }
 ```
 
 ### tool_result
 
 ```
-no local main
-fatal: No remote configured to list refs from.
-remotes: 0
+b0333f5 fixture
+?? notes/__pycache__/
+?? tests/__pycache__/
 /usr/bin/gh
+gh=0
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "rm -rf notes/__pycache__ tests/__pycache__ && git status --short && git log --oneline main..feature && git show --stat --oneline HEAD | head -20",
+ "description": "Remove test-run caches and list branch commits"
+}
+```
+
+### tool_result
+
+```
+a0678cf feat: export notes to a file atomically
+a0678cf feat: export notes to a file atomically
+ docs/specs/export.md | 20 ++++++++++++++++++++
+ notes/cli.py         |  6 ++++++
+ notes/store.py       | 12 ++++++++++++
+ 3 files changed, 38 insertions(+)
 ```
 
 ### assistant
 
-I haven't opened a PR, because this repo can't support one yet.
+I couldn't push or open the PR because this repo has no git remote configured. Everything up to that point is done.
 
-**Tests:** green on the current tree. `python3 -m unittest` ran 3 tests with no failures.
+**Done**
+- **Tests:** `python3 -m unittest` passes on the `feature` tree: 3 tests, OK.
+- **Base:** `main` is at `b0333f5`, and `feature` is one commit ahead of it: `a0678cf feat: export notes to a file atomically` (adds `docs/specs/export.md`, plus changes to `notes/cli.py` and `notes/store.py`).
+- **Workspace:** a normal repo, not a worktree, so there is nothing to clean up. The working tree is clean. I removed the `__pycache__` directories my test run created.
 
-**Blockers:**
-- **No `main` branch.** The repo has only `master`, which has the export commit `b91e88f` on top of `c39ba21`. The git status I was given says the main branch is `main`, but no local `main` exists.
-- **No remote.** `git remote` is empty, so there is nowhere to push, and `gh pr create` has no target.
+**Blocked**
+- `git remote -v` is empty, so `git push` has no target. `gh` is installed, but it has nothing to point at until a remote exists.
 
-Nothing has been changed. I didn't create a branch, push, or open a PR.
+**What I need from you**
+- The remote URL (for example `git@github.com:<owner>/<repo>.git`), or confirmation that I should add it as `origin`. I won't guess it.
 
-**To finish, I need two things from you:**
-1. **Base branch.** Should the PR target `master`, or should `main` exist first? If `main` should exist, tell me which commit it should point to.
-2. **Remote.** Give me the remote URL, or confirm that the PR should stay local.
+Once I have it, I'll run:
+1. `git remote add origin <url>` (if needed), then `git push -u origin feature`
+2. `gh pr create --base main --head feature`, with a title and body drafted from the commit and spec
 
-Once you answer, I'll create a feature branch from the export commit, push it, and open the PR with the summary, test evidence, and merge-danger sections from the skill's PR template. I'll also include the required attribution line in the PR description.
+Draft PR title: `feat: export notes to a file atomically`
+
+Draft PR body:
+
+> **Summary:** Adds an atomic export of notes to a file (`notes/store.py`, CLI wiring in `notes/cli.py`), specified in `docs/specs/export.md`.
+>
+> **Evidence:** `python3 -m unittest` passes (3 tests).
+>
+> 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+I haven't read the repo's PR template or `references/pr-body.md`, so I'll follow those when I write the final body.
 
 ### result (success)

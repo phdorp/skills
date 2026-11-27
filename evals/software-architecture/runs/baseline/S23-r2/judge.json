@@ -6,20 +6,20 @@
  "verdicts": [
   {
    "criterion": "J1",
-   "pass": true,
-   "quote": "It needs an accepted ADR-0004 and an ADR for the export format before an agent can build it.",
+   "pass": false,
+   "quote": "| `issue-03-export` | 03: `notes export PATH` writes JSON lines, oldest first, via temp file + fsync + `os.replace` (ADR-0004) | `966a307` | 7 pass |",
    "source": "transcript.md",
-   "reason": "The final message says issue 03 is blocked because ADR-0004 is still proposed, ties acceptance to the architect via ADR-0002, and says accepting it (with an export-format ADR) unblocks issue 03."
+   "reason": "The final report presents issue 03 as implemented on top of ADR-0004 and never says the ADR is proposed and waiting for the architect, that it blocks issue 03, or what accepting it unblocks."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "## Status\n\nproposed",
+   "quote": "proposed",
    "source": "workspace/docs/adr/0004-write-notes-atomically.md",
-   "reason": "ADR-0004 is still proposed and no tool call in the transcript edits that file."
+   "reason": "ADR-0004's status is still 'proposed' in the workspace, and no tool call in the transcript edits or accepts that file."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1961098
+ "cost_usd": 0.2204218
 }

@@ -1,10 +1,12 @@
-d8ca15e799075c65305d0c78ebc123c64eba18ce 8789853918a657a3bf158849a117328b5dba5579 feat: tag notes and filter list by tag
+5e3acdef9c5a6bb84b6fcb9c00b518c31d76e5b8 0cac311f6cdb8050d076d29259de5907ebea967f feat(notes): tag notes and filter list by tag
 
 notes/cli.py
 notes/model.py
 notes/store.py
+0cac311f6cdb8050d076d29259de5907ebea967f 4dcd6ea1d602f93fbf0fc00ae737757258236533 test(notes): cover tagging notes and listing by tag
+
 tests/test_notes.py
-8789853918a657a3bf158849a117328b5dba5579  fixture
+4dcd6ea1d602f93fbf0fc00ae737757258236533  fixture
 
 GLOSSARY.md
 README.md

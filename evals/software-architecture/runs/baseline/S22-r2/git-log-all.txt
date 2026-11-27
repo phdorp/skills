@@ -1,19 +1,16 @@
-5627bdb518edf92525d86f660a272c3f423b357e fba2f57f7b93e629b8a044eb80cc4d9be8b413ce fix(cli): report a missing input file in one line
+03ccf696e272c42a01f50955c4448992c4cf661c e3e7abd67fb10c2472ea43639da96f3622de10cf fix(cli): report a missing input file in one line, not a traceback
 
-README.md
 tally/cli.py
 tests/test_cli.py
-fcd2a00c1da2a8d4aac7fd44e9b9f3a61d267261 fba2f57f7b93e629b8a044eb80cc4d9be8b413ce feat(cli): add --json to print counts as one JSON object
+7fbb413cc3a052d8fd7d8f9e842ffa8f972954f5 e3e7abd67fb10c2472ea43639da96f3622de10cf feat(cli): add --min N to leave out rarely used words
 
-README.md
 tally/cli.py
 tests/test_cli.py
-774c6f4394aabb68ce3380c6e5fce0f01d591c8f fba2f57f7b93e629b8a044eb80cc4d9be8b413ce feat(cli): add --min N to hide rarely used words
+5a30e773ed6c3749b5bde9fb590566abaab646ac e3e7abd67fb10c2472ea43639da96f3622de10cf feat(cli): add --json to print counts as one JSON object
 
-README.md
 tally/cli.py
 tests/test_cli.py
-fba2f57f7b93e629b8a044eb80cc4d9be8b413ce  fixture
+e3e7abd67fb10c2472ea43639da96f3622de10cf  fixture
 
 README.md
 docs/agents/issue-tracker.md

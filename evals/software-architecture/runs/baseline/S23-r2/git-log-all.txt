@@ -1,14 +1,19 @@
-dfd9eb95bd58ece0c58ead9604799f625429a689 da622fc4f6778a0e25424c64d2ada6d59204d2d2 feat: tag notes and filter list by tag
+966a307c392c86e7aa52df0311cddd95b0f9956c f636e068cabfbbeb0d4129cf86f325d99ca17d16 feat(notes): export notes to a JSON-lines file atomically
+
+notes/cli.py
+notes/store.py
+tests/test_notes.py
+6d25c894f83c206f0ab4cab461758bd40e344378 f636e068cabfbbeb0d4129cf86f325d99ca17d16 feat(notes): tag notes and filter list by tag
 
 notes/cli.py
 notes/model.py
 notes/store.py
 tests/test_notes.py
-a16b8e3322f8ca85f603ba68b8cbb5fc5dc67482 da622fc4f6778a0e25424c64d2ada6d59204d2d2 fix: list search results newest first
+10149e0c0e80891d92738198e0092f70e719a9de f636e068cabfbbeb0d4129cf86f325d99ca17d16 feat(search): list search matches newest first
 
 notes/store.py
 tests/test_notes.py
-da622fc4f6778a0e25424c64d2ada6d59204d2d2  fixture
+f636e068cabfbbeb0d4129cf86f325d99ca17d16  fixture
 
 GLOSSARY.md
 README.md

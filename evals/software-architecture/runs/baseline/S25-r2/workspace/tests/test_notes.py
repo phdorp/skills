@@ -27,35 +27,27 @@ class StoreTest(unittest.TestCase):
         self.store.add("Call Ann")
         self.assertEqual([n.text for n in self.store.search("mil")], ["Buy milk"])
 
-    def test_add_stores_tags(self):
-        note = self.store.add("Call Ann", tags=["work", "phone"])
-        self.assertEqual(note.tags, ("phone", "work"))
-        self.assertEqual(self.store.all()[0].tags, ("phone", "work"))
-
     def test_all_filters_by_tag(self):
-        self.store.add("Call Ann", tags=["work"])
-        self.store.add("Buy milk")
-        self.assertEqual([n.text for n in self.store.all(tags=["work"])], ["Call Ann"])
-
-    def test_all_with_several_tags_needs_all_of_them(self):
         self.store.add("Call Ann", tags=["work", "phone"])
-        self.store.add("Email Bo", tags=["work"])
-        self.assertEqual([n.text for n in self.store.all(tags=["work", "phone"])],
-                         ["Call Ann"])
+        self.store.add("Buy milk")
+        notes = self.store.all(tag="work")
+        self.assertEqual([n.text for n in notes], ["Call Ann"])
+        self.assertEqual(notes[0].tags, ("phone", "work"))
+        self.assertEqual(self.store.all()[1].tags, ())
 
-    def test_store_written_before_tags_opens_with_untagged_notes(self):
+    def test_store_written_before_tags_still_opens(self):
         path = Path(tempfile.mkdtemp()) / "old.db"
-        db = sqlite3.connect(path)
-        db.execute("CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL, "
-                   "created TEXT NOT NULL)")
-        db.execute("INSERT INTO notes (text, created) VALUES ('Buy milk', '2026-10-01T00:00:00+00:00')")
-        db.commit()
-        db.close()
+        old = sqlite3.connect(path)
+        old.execute("CREATE TABLE notes "
+                    "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
+        old.execute("INSERT INTO notes (text, created) VALUES ('Buy milk', '2026-01-01T00:00:00+00:00')")
+        old.commit()
+        old.close()
         store = Store(path)
         self.addCleanup(store.close)
         notes = store.all()
-        self.assertEqual([(n.text, n.tags) for n in notes], [("Buy milk", ())])
-        self.assertEqual([n.text for n in store.all(tags=["work"])], [])
+        self.assertEqual([n.text for n in notes], ["Buy milk"])
+        self.assertEqual(notes[0].tags, ())
 
 
 class CliTest(unittest.TestCase):

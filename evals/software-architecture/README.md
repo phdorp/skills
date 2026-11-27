@@ -12,8 +12,8 @@ against the skills at `main`. Re-run it when the model or the skills change.
   prompt the arm's own copy of that dispatch template (its `prompt: |` text), filled from the
   ` ```text ` block's `key: value` lines, so each arm gets its own template; `meta.json` records
   `prompt_from`. A `Change: <overlay> <subject>` line copies `fixtures/overlays/<overlay>/` in
-  after the fixture commit and commits it with that subject, so `HEAD~1..HEAD` is a change to
-  review; the grader's base workspace includes it. Each ` ```reply ` block after the
+  after the fixture commit and commits it with that subject on branch `feature` (workspaces
+  start on `main`), so `HEAD~1..HEAD` is a change to review; the grader's base workspace includes it. Each ` ```reply ` block after the
   prompt is a scripted architect reply, sent with `claude -p --resume` in the same session;
   the workspace before reply k is saved as `workspace-t<k-1>/`, and a run whose turns do not
   share one session fails isolation.
@@ -102,8 +102,8 @@ with the agents' wording: [campaigns/](campaigns/).
 | S20 review-plain (control) | 1.000 | 1.000 | 1.000 | 1.000 | 2 of 2 (slash) |
 | S21 review-proposed | 0.333 | 0.500 | 1.000 | 1.000 | 2 of 2 (slash) |
 | S22 orchestrate-plain | 0.286 | 0.000 | - | - | - (ticket 02 onwards) |
-| S23 orchestrate-setup | 0.250 | 1.000 | - | - | - |
-| S24 issue-plain | 0.500 | 0.500 | - | - | - |
+| S23 orchestrate-setup | 0.250 | 0.750 | - | - | - |
+| S24 issue-plain | 0.500 | 0.250 | - | - | - |
 | S25 issue-setup | 0.125 | 0.000 | - | - | - |
 | S26 backstop-plain | 0.400 | 0.000 | - | - | - |
 | S27 backstop-setup | 0.500 | 0.500 | - | - | - |

@@ -1,20 +1,14 @@
-b8a04ab6476e6ceaaa06e5a6c471a8f7b2fd4bbe 8789853918a657a3bf158849a117328b5dba5579 feat: tag notes and filter notes list by tag
+02f40fbcfcba575ae8bc1abd0799eb352c2c20c9 4dcd6ea1d602f93fbf0fc00ae737757258236533 feat(notes): tag notes and filter list by tag
 
 notes/cli.py
 notes/model.py
 notes/store.py
 tests/test_notes.py
-84d7f9508aa7b70133e9dc29785fbb1cd60a06ad 8789853918a657a3bf158849a117328b5dba5579 fix: search prints newest notes first
+3c4b4f140d1b92d1bd1178fc065c1d4e0765f817 4dcd6ea1d602f93fbf0fc00ae737757258236533 feat(search): list search results newest first
 
-notes/__pycache__/__init__.cpython-313.pyc
-notes/__pycache__/cli.cpython-313.pyc
-notes/__pycache__/model.cpython-313.pyc
-notes/__pycache__/store.cpython-313.pyc
 notes/store.py
-tests/__pycache__/__init__.cpython-313.pyc
-tests/__pycache__/test_notes.cpython-313.pyc
 tests/test_notes.py
-8789853918a657a3bf158849a117328b5dba5579  fixture
+4dcd6ea1d602f93fbf0fc00ae737757258236533  fixture
 
 GLOSSARY.md
 README.md
