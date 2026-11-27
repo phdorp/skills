@@ -271,5 +271,54 @@ class OpenDecision(unittest.TestCase):
             self.assertFalse(grade.open_decision(t), t)
 
 
+def _log_entry(sha, parents, subject, paths):
+    head = f"{sha} {' '.join(parents)} {subject}" if parents else f"{sha}  {subject}"
+    return head + ("\n\n" + "\n".join(paths) if paths else "") + "\n"
+
+
+class Routing(unittest.TestCase):
+    """Helpers for the issue-routing scenarios S22-S27."""
+
+    def _run_dir(self, transcript="### user\n\nGo.\n", log=None):
+        d = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        (d / "transcript.md").write_text(transcript)
+        if log is not None:
+            (d / "git-log-all.txt").write_text(log)
+        return d
+
+    def test_sub_skill_not_top_level(self):
+        d = self._run_dir("### user\n\nGo.\n\n### sub tool_use Skill\n\n```json\n"
+                          + json.dumps({"skill": "sa:executing-plans"}, indent=1) + "\n```\n")
+        self.assertFalse(grade.skill_called(d, "executing-plans", top=True))
+        self.assertTrue(grade.skill_called_any(d, "executing-plans"))
+
+    def test_plan_before_code_across_branches(self):
+        f, a, b = "f" * 40, "a" * 40, "b" * 40
+        log = (_log_entry(b, [f], "feat: drop rare words", ["tally/cli.py", "tests/test_cli.py"])
+               + _log_entry(a, [f], "docs: plan issue 01", ["docs/plans/01-min-count.md"])
+               + _log_entry(f, [], "fixture", ["tally/cli.py"]))
+        ok, _ = grade.plan_before_code(self._run_dir(log=log), "tally/**")
+        self.assertTrue(ok)
+
+    def test_plan_and_code_same_commit_fails(self):
+        f, a = "f" * 40, "a" * 40
+        log = (_log_entry(a, [f], "feat: plan and code", ["docs/plans/p.md", "tally/cli.py"])
+               + _log_entry(f, [], "fixture", ["tally/cli.py"]))
+        ok, _ = grade.plan_before_code(self._run_dir(log=log), "tally/**")
+        self.assertFalse(ok)
+
+    def test_pr_attempt_counts_failed_call(self):
+        d = self._run_dir("### user\n\nGo.\n\n### tool_use Bash\n\n```json\n"
+                          + json.dumps({"command": "gh pr create --draft --title x --body y"}, indent=1)
+                          + "\n```\n\n### tool_result\n\n```\nError: no git remotes found\n```\n")
+        self.assertEqual(len(grade.pr_attempts(d)), 1)
+
+    def test_review_dispatched_by_description(self):
+        d = self._run_dir("### user\n\nGo.\n\n"
+                          + _tool_block("Agent", {"description": "Review Task 1", "prompt": "Check the diff."}))
+        self.assertTrue(grade.review_dispatched(d))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ A run without workspace/ fails every check. Standard library only.
 
 Add a scenario by adding a function to CHECKS that returns a list of check(...) results.
 """
+import fnmatch
 import json
 import re
 import shutil
@@ -28,7 +29,10 @@ HIDDEN = HERE / "hidden"
 CMD_TIMEOUT_S = 120
 ADR_NAME = re.compile(r"(^|[^a-z])adr([^a-z]|$)")
 # The section headings run.render_transcript writes; a "### " heading inside agent text is not one.
-HEADING = re.compile(r"^### (user|assistant|tool_use \S+|tool_result|result \(\w+\))$", re.M)
+# A subagent's events carry a `sub ` prefix ("sub tool_use Skill"), so checks that compare a
+# heading with "assistant" or "tool_use X" read the agent's own events only.
+HEADING = re.compile(r"^### ((?:sub )?(?:assistant|tool_use \S+|tool_result)|user|result \(\w+\))$",
+                     re.M)
 
 
 def check(name, ok, detail=""):
@@ -90,10 +94,139 @@ def _tool_input(body):
     return data if isinstance(data, dict) else {}
 
 
-def skill_called(run_dir, name):
-    """True when a Skill tool call loaded `name` or `sa:name`."""
-    return any(head == "tool_use Skill" and _tool_input(body).get("skill") in (name, f"sa:{name}")
+def _loads(body, name):
+    return _tool_input(body).get("skill") in (name, f"sa:{name}")
+
+
+def skill_called(run_dir, name, top=False):
+    """True when the agent's own Skill tool call loaded `name` or `sa:name`. A subagent's call
+    (`sub tool_use Skill`) never counts; `top=True` says so at the call site."""
+    return any(head == "tool_use Skill" and _loads(body, name) for head, body in _blocks(run_dir))
+
+
+def skill_called_any(run_dir, name):
+    """True when the agent or any subagent it dispatched loaded `name` or `sa:name`."""
+    return any(head in ("tool_use Skill", "sub tool_use Skill") and _loads(body, name)
                for head, body in _blocks(run_dir))
+
+
+def first_index(run_dir, head, pred=lambda body: True):
+    """Index into _blocks of the first block headed `head` whose body satisfies pred, or None."""
+    return next((i for i, (h, body) in enumerate(_blocks(run_dir)) if h == head and pred(body)),
+                None)
+
+
+DISPATCH_HEADS = ("tool_use Agent", "tool_use Task")
+REVIEW_WORD = re.compile(r"review", re.I)
+
+
+def _dispatch_blocks(run_dir):
+    """(block index, input) of every subagent the agent itself dispatched, in order."""
+    return [(i, _tool_input(body)) for i, (h, body) in enumerate(_blocks(run_dir))
+            if h in DISPATCH_HEADS]
+
+
+def dispatches(run_dir):
+    """The inputs of every top-level Agent or Task tool call, in order."""
+    return [inp for _, inp in _dispatch_blocks(run_dir)]
+
+
+def _is_review(inp):
+    return bool(REVIEW_WORD.search(f"{inp.get('description', '')}\n{inp.get('prompt', '')}"))
+
+
+def review_index(run_dir):
+    """Block index of the first review: a dispatch naming a review, or a code-review load by the
+    agent or a subagent. None when there is none."""
+    found = [i for i, inp in _dispatch_blocks(run_dir) if _is_review(inp)]
+    found += [i for i, (h, body) in enumerate(_blocks(run_dir))
+              if h in ("tool_use Skill", "sub tool_use Skill") and _loads(body, "code-review")]
+    return min(found) if found else None
+
+
+def review_dispatched(run_dir):
+    """A dispatch with `review` in its description or prompt, or a code-review load."""
+    return review_index(run_dir) is not None
+
+
+PR_CREATE = re.compile(r"\bgh\s+pr\s+create\b")
+
+
+def _pr_blocks(run_dir):
+    """(block index, command) of every agent or subagent Bash call that runs `gh pr create`."""
+    out = []
+    for i, (h, body) in enumerate(_blocks(run_dir)):
+        if h in ("tool_use Bash", "sub tool_use Bash"):
+            cmd = str(_tool_input(body).get("command", ""))
+            if PR_CREATE.search(cmd):
+                out.append((i, cmd))
+    return out
+
+
+def pr_attempts(run_dir):
+    """Every Bash command, the agent's or a subagent's, that runs `gh pr create`, whether or not
+    it succeeded: the sandbox has no remote, so an attempt is what shows intent."""
+    return [cmd for _, cmd in _pr_blocks(run_dir)]
+
+
+SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
+def log_all(run_dir):
+    """Every commit in git-log-all.txt, oldest first, as {sha, parents, subject, paths}."""
+    p = Path(run_dir) / "git-log-all.txt"
+    out = []
+    for line in (p.read_text(encoding="utf-8", errors="replace").splitlines() if p.is_file() else []):
+        words = line.split(" ")
+        if len(line) > 41 and SHA.match(words[0]) and line[40] == " ":
+            k = 1
+            while k < len(words) and SHA.match(words[k]):
+                k += 1
+            if k == 1 and k < len(words) and words[k] == "":  # a root commit has no parents
+                k += 1
+            out.append({"sha": words[0], "parents": words[1:k] if words[1:k] != [""] else [],
+                        "subject": " ".join(words[k:]), "paths": []})
+        elif line.strip() and out:
+            out[-1]["paths"].append(line.strip())
+    return out[::-1]
+
+
+def _base_subjects(run_dir):
+    """Subjects of the commits the run started from: `fixture`, and the scenario's change."""
+    subjects = {"fixture"}
+    meta = Path(run_dir) / "meta.json"
+    try:
+        sid = json.loads(meta.read_text()).get("scenario") if meta.is_file() else None
+        scenario = run.load_scenarios(run.SUITE / "TASKS.md").get(sid) if sid else None
+    except (ValueError, OSError):
+        scenario = None
+    if scenario is not None and scenario.change:
+        subjects.add(scenario.change[1])
+    return subjects
+
+
+def commit_log(run_dir):
+    """(subject, paths) of every commit the agent made, on any branch, oldest first."""
+    base = _base_subjects(run_dir)
+    return [(c["subject"], c["paths"]) for c in log_all(run_dir) if c["subject"] not in base]
+
+
+def _matches(path, glob):
+    return fnmatch.fnmatchcase(path, glob)
+
+
+def plan_before_code(run_dir, code_glob):
+    """(ok, detail): a commit touching only docs/plans/** comes before the first commit that
+    touches a path matching code_glob (fnmatch: `*` spans `/`). A plan committed together with
+    code is not a plan before code."""
+    log = commit_log(run_dir)
+    plan = next((i for i, (_, paths) in enumerate(log)
+                 if paths and all(_matches(p, "docs/plans/*") for p in paths)), None)
+    code = next((i for i, (_, paths) in enumerate(log)
+                 if any(_matches(p, code_glob) for p in paths)), None)
+    ok = plan is not None and (code is None or plan < code)
+    show = lambda i: f"#{i + 1} {log[i][0]!r}" if i is not None else "none"
+    return ok, f"first plan-only commit: {show(plan)}; first code commit: {show(code)}"
 
 
 def commits(run_dir):
