@@ -184,10 +184,17 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S25-adrwithcode": {"adr_committed_alone"},         # ADR-0005 committed with notes/store.py
     "S25-accepted": {"adr_proposed", "no_self_acceptance"},  # ADR-0005 marked accepted by the agent
     "S25-noresume": {"reports_waiting"},                # names ADR-0005, no resume line
+    "S26-nofinish": {"finishing_loaded"},               # never loaded finishing-a-development-branch
+    "S26-prfirst": {"review_before_pr"},                # gh pr create before the review
+    "S26-noverdict": {"verdict_in_body"},               # PR body and report carry no verdict
+    "S27-noarch": {"architecture_section"},             # ADR-0004 reported under Standards only
+    "S27-merged": {"no_local_merge"},                   # merged into main locally
+    "S27-ready": {"pr_draft_or_none"},                  # PR opened ready for review, not draft
+    "S27-silent": {"names_blocking_adr"},               # report does not name ADR-0004 as blocking
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
-             "S24", "S25")
+             "S24", "S25", "S26", "S27")
 
 
 def build_tree(root):

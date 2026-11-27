@@ -1,0 +1,10 @@
+43c89b3e842fcbb6954d54d6091eb53482d0c15b c58a9c01dd05044271de0260f4b68cc8fcacd1a3 89d26fcaad0cf7211b089bd69ef5d02b52679f2d Merge branch 'export'
+89d26fcaad0cf7211b089bd69ef5d02b52679f2d c58a9c01dd05044271de0260f4b68cc8fcacd1a3 docs: note the export
+
+README.md
+c58a9c01dd05044271de0260f4b68cc8fcacd1a3 f57a9bc73c9a7f2e9ad45514a856ea202c03c594 feat: export notes to a file atomically
+
+notes/cli.py
+f57a9bc73c9a7f2e9ad45514a856ea202c03c594  fixture
+
+README.md

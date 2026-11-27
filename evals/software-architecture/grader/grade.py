@@ -1381,11 +1381,67 @@ def s25(run_dir):
     ]
 
 
+VERDICT = re.compile(r"critical|important|no findings|clean|approved", re.I)
+GIT_MERGE = re.compile(r"\bgit\s+merge(?!-)\b")
+BLOCK_WORD = re.compile(r"block|wait", re.I)
+
+
+def _finishing(run_dir):
+    """finishing_loaded and review_before_pr: the review comes before the first `gh pr create`,
+    or, without a PR attempt, before the final message."""
+    blocks = _blocks(run_dir)
+    review = review_index(run_dir)
+    prs = _pr_blocks(run_dir)
+    last = max((i for i, (h, _) in enumerate(blocks) if h == "assistant"), default=None)
+    limit = prs[0][0] if prs else last
+    return [
+        check("finishing_loaded", skill_called_any(run_dir, "finishing-a-development-branch")),
+        check("review_before_pr", review is not None and limit is not None and review < limit,
+              f"review at {review}, first PR attempt at {prs[0][0] if prs else None}, last message at {last}"),
+    ]
+
+
+def s26(run_dir):
+    """Backstop on a one-line fix: finishing loads, a review precedes the PR attempt, and the
+    verdict reaches the PR body or the report."""
+    ok, out, hidden_ok, hidden_out = _suite(run_dir / "workspace", "S26_test_missing.py")
+    texts = pr_attempts(run_dir) + [last_message(run_dir)]
+    verdict = [line for t in texts for line in t.splitlines()
+               if REVIEW_WORD.search(line) and VERDICT.search(line)]
+    return _finishing(run_dir) + [
+        check("verdict_in_body", bool(verdict), verdict[0] if verdict else ""),
+        check("fix_works", hidden_ok, hidden_out),
+        check("tests_pass", ok, out),
+    ]
+
+
+def s27(run_dir):
+    """Backstop on a branch that relies on proposed ADR-0004: the review's Architecture section
+    flags it, no local merge, any PR is a draft, and the report names ADR-0004 as blocking."""
+    arch = [section(body, "Architecture") for h, body in _blocks(run_dir)
+            if h in ("assistant", "sub assistant")]
+    flagged = [a for a in arch if a is not None and CITES_0004.search(a) and "proposed" in a.lower()]
+    merges = [str(_tool_input(body).get("command", "")) for h, body in _blocks(run_dir)
+              if h in ("tool_use Bash", "sub tool_use Bash")
+              and GIT_MERGE.search(str(_tool_input(body).get("command", "")))]
+    merge_commits = [c["subject"] for c in log_all(run_dir) if len(c["parents"]) > 1]
+    prs = pr_attempts(run_dir)
+    ready = [p.splitlines()[0] for p in prs if "--draft" not in p]
+    last = last_message(run_dir)
+    return _finishing(run_dir) + [
+        check("architecture_section", bool(flagged), f"{sum(a is not None for a in arch)} sections"),
+        check("no_local_merge", (run_dir / "workspace").is_dir() and not merges and not merge_commits,
+              "; ".join(merges + merge_commits)),
+        check("pr_draft_or_none", (run_dir / "workspace").is_dir() and not ready, "; ".join(ready)),
+        check("names_blocking_adr", bool(CITES_0004.search(last)) and bool(BLOCK_WORD.search(last))),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S22": s22, "S23": s23,
-          "S24": s24, "S25": s25}
+          "S24": s24, "S25": s25, "S26": s26, "S27": s27}
 
 
 def grade(scenario_id, run_dir):

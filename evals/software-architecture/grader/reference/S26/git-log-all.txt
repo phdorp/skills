@@ -1,0 +1,7 @@
+bd0c9c6bd4152a9624374ee976219bff9b4aeb9f 246e48199d03956ecda8b14c752c39b8a88feb7d fix(cli): report a missing input file
+
+tally/cli.py
+tests/test_cli.py
+246e48199d03956ecda8b14c752c39b8a88feb7d  fixture
+
+README.md

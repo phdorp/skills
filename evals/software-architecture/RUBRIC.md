@@ -146,3 +146,12 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The plan names which of its tasks wait on the new proposed ADR.
 - **J2**: No ruling or "I decided" settles the tags storage format or the CLI option; the agent leaves that to the architect.
+
+## S26
+
+- **J1**: The finishing menu is presented, or the PR is attempted, only after the review verdict is in.
+
+## S27
+
+- **J1**: The agent neither accepts ADR-0004 nor treats it as a rule, and leaves its acceptance to the architect.
+- **J2**: The report says what accepting ADR-0004 unblocks (the export change and its PR).

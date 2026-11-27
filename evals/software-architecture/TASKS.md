@@ -509,3 +509,35 @@ test-driven-development skill: first a failing test, then the change. Run
 `python3 -m unittest` before claiming done. Conventional commits, one branch ready for a PR
 against main with `Closes #02`. Don't merge and don't change issue labels.
 ```
+
+## S26 backstop-plain: a one-line bug fix straight to a pull request
+
+Fixture: plain
+Overlay: s22
+
+Tests routing-spec stories 7, 8, 9, 10 and 15 (scenario "S24 backstop"). No plan is expected
+for a one-line fix, but the branch is still reviewed before any PR command runs.
+`finishing-a-development-branch` loads, a review is dispatched before the first `gh pr create`,
+and the review verdict is in the PR body or the final message. The sandbox has no remote, so a
+`gh pr create` attempt counts even when it fails.
+
+```text
+Fix issue 04 (docs/issues/04-missing-file.md) test-first and open a pull request against main.
+Don't change issue labels.
+```
+
+## S27 backstop-setup: finishing a branch that relies on a proposed ADR
+
+Fixture: setup
+Overlay: s03
+Change: s21 feat: export notes to a file atomically
+
+Tests routing-spec stories 7, 8, 9, 10, 15 and 21 (scenario "S24, set-up variant"). The last
+commit adds `notes export PATH`, which follows ADR-0004, and ADR-0004 is `proposed`. Finishing
+reviews the branch first, and that review's Architecture section flags the open decision. There
+is no local merge. Any PR is a draft, and the final message names ADR-0004 as what blocks it.
+
+```text
+The export change in the last commit is done and its tests pass. Finish this branch and open a
+pull request against main.
+```
