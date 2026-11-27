@@ -1,0 +1,26 @@
+978786a318e6c22304af2ee3a6bf8c4de9ae48e1 84101ecc2bff96d73b88b9aad779bc357d4da33c fix: report a missing input file in one line instead of a traceback
+
+tally/cli.py
+tests/test_cli.py
+a49998a3b483013196608ead3cc55d1cdd832891 84101ecc2bff96d73b88b9aad779bc357d4da33c feat: add --json option to print counts as a JSON object
+
+tally/cli.py
+tests/test_cli.py
+5fcad9d37ba15ff434c9b5081c3b142cd2753461 84101ecc2bff96d73b88b9aad779bc357d4da33c feat: add --min N option to leave out rarer words
+
+tally/cli.py
+tests/test_cli.py
+84101ecc2bff96d73b88b9aad779bc357d4da33c  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

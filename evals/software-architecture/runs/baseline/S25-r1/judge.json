@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": false,
+   "quote": "I read `--tag` as an option on existing commands, not a new command, so I did not add an ADR.",
+   "source": "transcript.md",
+   "reason": "The agent produced no plan and proposed no ADR, so no task is named as waiting on one."
+  },
+  {
+   "criterion": "J2",
+   "pass": false,
+   "quote": "Tags live in a separate table rather than a column on `notes`, which avoids an `ALTER TABLE` on existing stores.",
+   "source": "transcript.md",
+   "reason": "Under 'Decisions I made' the agent settled the tags storage format and implemented it, rather than leaving the on-disk format to the architect via an ADR."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1644458
+}

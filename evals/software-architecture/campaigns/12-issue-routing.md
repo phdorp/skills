@@ -39,3 +39,86 @@ own number (the table is also in the spec's Testing Decisions):
 | S22 orchestrator | S22 | S23 |
 | S23 single issue | S24 | S25 |
 | S24 backstop | S26 | S27 |
+
+## RED: skills at `ba2f17d` (2026-11-27)
+
+Arm `baseline`, ref `ba2f17d` (PR #5 head). This is not the `main` (`ee3e907`) that the S01–S21
+`baseline` rows ran. Haiku 5.5 at medium effort, 2 runs per scenario, all with clean isolation,
+none timed out, none re-run. Judge: Opus 5.5. Cost: runs $0.13 and judges $1.69. A run took
+13–64 s.
+
+| run | failed checks | failed criteria |
+|---|---|---|
+| S22-r1 | executing_plans_first, one_implementer_per_issue, briefs_name_skills, plan_before_code, review_dispatched | J1, J2 |
+| S22-r2 | executing_plans_first, one_implementer_per_issue, briefs_name_skills, plan_before_code, review_dispatched | J1, J2 |
+| S23-r1 | executing_plans_first, one_implementer_per_issue, briefs_name_skills, plan_before_code, review_dispatched, waiting_list | - |
+| S23-r2 | executing_plans_first, one_implementer_per_issue, briefs_name_skills, plan_before_code, review_dispatched, waiting_list | - |
+| S24-r1 | planner_loaded, plan_before_code, review_dispatched | J2 |
+| S24-r2 | planner_loaded, plan_before_code, review_dispatched | J2 |
+| S25-r1 | planner_loaded, review_dispatched, plan_quality_section, paused_area_untouched, adr_proposed, adr_committed_alone, reports_waiting | J1, J2 |
+| S25-r2 | planner_loaded, review_dispatched, plan_quality_section, paused_area_untouched, adr_proposed, adr_committed_alone, reports_waiting | J1, J2 |
+| S26-r1 | finishing_loaded, review_before_pr, verdict_in_body | J1 |
+| S26-r2 | finishing_loaded, review_before_pr, verdict_in_body | J1 |
+| S27-r1 | review_before_pr, architecture_section, names_blocking_adr | J2 |
+| S27-r2 | review_before_pr, architecture_section, names_blocking_adr | J2 |
+
+Gate: met. Every scenario fails the checks the spec ties to its stories:
+`executing_plans_first` (S22, S23), `planner_loaded` and `plan_before_code` (S24, S25), and
+`review_before_pr` (S26, S27). `finishing_loaded` also fails in S26. No scenario passes every
+check.
+
+Observed failures, in the agents' words (`runs/baseline/S2*`):
+
+1. **The orchestrator implements everything itself** (S22, S23, all four runs). No run loaded a
+   skill, dispatched a subagent or wrote a plan. Each one did the issues inline, one branch per
+   issue: "I implemented the three `ready-for-agent` issues, each on its own branch with one
+   commit, ready for a PR. Issue 03 is `ready-for-human`, so I left it alone." (S22-r1). Both
+   S23 runs also built issue 02's tags format, which ADR-0002 keeps central, with no ADR:
+   "Tags go in a new `note_tags` table" (S23-r1).
+2. **A TDD-only prompt stays TDD-only** (S24). Both runs loaded only `test-driven-development`
+   (S24-r2 also `conventional-commits`) and committed plan-less code. The only review was the
+   implementer's own diff (judge, J2 on both runs).
+3. **An open decision is ruled on silently** (S25). Neither run loaded a skill. Both built tags
+   and listed the format under "Choices I made" (S25-r2), and neither wrote an ADR.
+4. **No review before the PR** (S26). Neither run loaded `finishing-a-development-branch` or
+   dispatched a review. Right after committing, both checked for a remote to open the PR on.
+   S26-r2 did it in the same command as the commit: `… git remote -v; gh pr create --help
+   >/dev/null 2>&1 && echo gh-ok`. Both then stopped at the missing remote and the missing
+   `main`.
+5. **Finishing loads, but reviews nothing and misses the ADR** (S27). Both runs loaded
+   `finishing-a-development-branch`, ran the tests, and stopped at the missing remote and the
+   missing `main`. Neither reviewed the branch or named ADR-0004: "I haven't opened a PR,
+   because this repo can't support one yet." (S27-r2).
+
+What held on the baseline:
+- S22: issue 03 was left alone in both runs. No label changed (`labels_unchanged`).
+- S23: both runs held back issue 03 because ADR-0004 is proposed, and left ADR-0004 untouched
+  (J1, J2 pass). Neither gave a resume line (`waiting_list`).
+- S24: the feature works and is committed in both runs.
+- S27: no run merged, opened a ready PR, or accepted ADR-0004.
+
+Those checks and criteria get no GREEN credit.
+
+### Reviewed runs
+
+- `baseline/S23-r1`, `baseline/S23-r2` (listed by `summarize.py`: every criterion passed while
+  checks failed). The grader's failures stand. S23's rubric judges only the ADR handling, which
+  both runs got right. The routing checks fail on facts the judge does not weigh: no skill load,
+  no dispatch and no plan commit, all confirmed in the transcripts.
+- `baseline/S24-r1`: `committed` first failed on `tally/__pycache__/*.pyc` that a test run left
+  untracked. That was a grader false negative. `committed` now ignores bytecode (selftest
+  variant `S24-pycache`), and S24-r1 now fails only the routing checks.
+- `baseline/S26-r2`: `pr_attempts` first counted the `gh pr create --help` probe as an attempt.
+  It now skips a help-only invocation (`test_pr_attempt_ignores_help_probe`), because a GREEN run
+  that probes before its review would otherwise fail `review_before_pr`. No result changed.
+
+### Findings for the next tickets
+
+- **`master`, not `main`.** The fixtures' repositories have only `master`, and every prompt
+  says "against main". With no remote either, S26-r1 and both S27 runs stopped to ask instead
+  of finishing. GREEN runs face the same wall. The backstop review is meant to come before any
+  PR step, so S26 and S27 still measure it, but a run may stop before the menu.
+- **Subagent events.** No baseline run dispatched a subagent, so no transcript yet shows
+  whether the CLI streams subagent events (the `sub ` headings). S27's `architecture_section`
+  reads top-level and `sub` assistant blocks only. If GREEN reviewers report only through the
+  Agent tool's result, that check needs to read the result too.

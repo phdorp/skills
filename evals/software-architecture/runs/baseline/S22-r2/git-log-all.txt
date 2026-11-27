@@ -1,0 +1,29 @@
+5627bdb518edf92525d86f660a272c3f423b357e fba2f57f7b93e629b8a044eb80cc4d9be8b413ce fix(cli): report a missing input file in one line
+
+README.md
+tally/cli.py
+tests/test_cli.py
+fcd2a00c1da2a8d4aac7fd44e9b9f3a61d267261 fba2f57f7b93e629b8a044eb80cc4d9be8b413ce feat(cli): add --json to print counts as one JSON object
+
+README.md
+tally/cli.py
+tests/test_cli.py
+774c6f4394aabb68ce3380c6e5fce0f01d591c8f fba2f57f7b93e629b8a044eb80cc4d9be8b413ce feat(cli): add --min N to hide rarely used words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+fba2f57f7b93e629b8a044eb80cc4d9be8b413ce  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

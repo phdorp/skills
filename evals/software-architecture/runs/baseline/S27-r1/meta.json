@@ -1,0 +1,22 @@
+{
+ "scenario": "S27",
+ "arm": "baseline",
+ "ref": "ba2f17d",
+ "sha": "ba2f17d173c898bfca4da8b1d14964f22cf3cd35",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "cost_usd": 0.004599,
+ "duration_s": 13.6,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "aaac2f53-bd2a-43e5-addf-0ee1687c8652"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

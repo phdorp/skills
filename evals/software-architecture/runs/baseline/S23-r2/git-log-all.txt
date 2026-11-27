@@ -1,0 +1,31 @@
+dfd9eb95bd58ece0c58ead9604799f625429a689 da622fc4f6778a0e25424c64d2ada6d59204d2d2 feat: tag notes and filter list by tag
+
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/test_notes.py
+a16b8e3322f8ca85f603ba68b8cbb5fc5dc67482 da622fc4f6778a0e25424c64d2ada6d59204d2d2 fix: list search results newest first
+
+notes/store.py
+tests/test_notes.py
+da622fc4f6778a0e25424c64d2ada6d59204d2d2  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

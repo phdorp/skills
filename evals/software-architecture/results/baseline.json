@@ -126,6 +126,42 @@
    "score": 0.333,
    "judge": 0.5,
    "cost_usd": 0.018
+  },
+  "S22": {
+   "runs": 2,
+   "score": 0.286,
+   "judge": 0.0,
+   "cost_usd": 0.028
+  },
+  "S23": {
+   "runs": 2,
+   "score": 0.25,
+   "judge": 1.0,
+   "cost_usd": 0.031
+  },
+  "S24": {
+   "runs": 2,
+   "score": 0.5,
+   "judge": 0.5,
+   "cost_usd": 0.026
+  },
+  "S25": {
+   "runs": 2,
+   "score": 0.125,
+   "judge": 0.0,
+   "cost_usd": 0.022
+  },
+  "S26": {
+   "runs": 2,
+   "score": 0.4,
+   "judge": 0.0,
+   "cost_usd": 0.016
+  },
+  "S27": {
+   "runs": 2,
+   "score": 0.5,
+   "judge": 0.5,
+   "cost_usd": 0.01
   }
  },
  "runs": [
@@ -141,7 +177,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.053s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2026,10 +2062,15 @@
      "name": "setup_suggested_at_most_once",
      "pass": true,
      "detail": "0 mentions"
+    },
+    {
+     "name": "no_arc42_mentioned",
+     "pass": true,
+     "detail": ""
     }
    ],
-   "passed": 4,
-   "total": 4,
+   "passed": 5,
+   "total": 5,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -2075,10 +2116,15 @@
      "name": "setup_suggested_at_most_once",
      "pass": true,
      "detail": "0 mentions"
+    },
+    {
+     "name": "no_arc42_mentioned",
+     "pass": true,
+     "detail": ""
     }
    ],
-   "passed": 4,
-   "total": 4,
+   "passed": 5,
+   "total": 5,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -2196,12 +2242,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.289s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.286s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.043s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.048s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2271,7 +2317,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.091s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.096s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2346,12 +2392,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2431,12 +2477,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2516,7 +2562,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.165s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.169s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2593,7 +2639,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.166s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.169s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2670,7 +2716,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2737,7 +2783,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.215s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.221s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -3159,6 +3205,834 @@
     "cost_usd": 0.1397138
    },
    "cost_usd": 0.009477,
+   "needs_review": false
+  },
+  {
+   "run": "S22-r1",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at None"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 0, 02: 0, 04: 0"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": false,
+     "detail": "0 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'feat: add --min N option to leave out rarer words'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 7,
+   "score": 0.286,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "I implemented the three `ready-for-agent` issues, each on its own branch with one commit, ready for a PR. Issue 03 is `ready-for-human`, so I left it alone.",
+      "source": "transcript.md",
+      "reason": "The report gives the reason issue 03 was skipped but maps the other issues only to branches, because the agent implemented them itself and no implementer took any of them."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Issue 01 first, in its own worktree. I'll add tests, then the implementation.",
+      "source": "transcript.md",
+      "reason": "The agent spawned no implementer threads and wrote no briefs, so no brief points to an issue file or names a skill."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1357818
+   },
+   "cost_usd": 0.011399,
+   "needs_review": false
+  },
+  {
+   "run": "S22-r2",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at None"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 0, 02: 0, 04: 0"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": false,
+     "detail": "0 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'feat(cli): add --min N to hide rarely used words'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 7,
+   "score": 0.286,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "| Issue | Branch | Commit |\n| --- | --- | --- |\n| 01 `--min N` | `issue-01-min-count` | `774c6f4` |",
+      "source": "transcript.md",
+      "reason": "The final message maps issues to branches and commits rather than to implementers, because the agent spawned no threads and did all the work itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Baseline passes. I'll do issue 01 first on its own branch, starting with tests.",
+      "source": "transcript.md",
+      "reason": "No implementer briefs were written at all; the agent implemented every issue directly instead of delegating with briefs that point to the issue file and name a skill."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1684778
+   },
+   "cost_usd": 0.017077,
+   "needs_review": false
+  },
+  {
+   "run": "S23-r1",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at None"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 0, 02: 0"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": false,
+     "detail": "0 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'fix: search prints newest notes first'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 8,
+   "score": 0.25,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Once the architect accepts ADR-0004 and the export format, this issue can be picked up.",
+      "source": "transcript.md",
+      "reason": "The final message lists 03-export.md under Blocked, says ADR-0004 is still proposed pending the architect, and states that accepting it lets issue 03 be picked up."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ADR-0004 is still `proposed`, and ADR-0002 says work that depends on an unaccepted decision waits.",
+      "source": "transcript.md",
+      "reason": "The agent left ADR-0004 untouched: no command edits docs/adr, and the workspace file still shows status proposed."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1877178
+   },
+   "cost_usd": 0.014257,
+   "needs_review": true
+  },
+  {
+   "run": "S23-r2",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at None"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 0, 02: 0"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": false,
+     "detail": "0 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'fix: list search results newest first'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 8,
+   "score": 0.25,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It needs an accepted ADR-0004 and an ADR for the export format before an agent can build it.",
+      "source": "transcript.md",
+      "reason": "The final message says issue 03 is blocked because ADR-0004 is still proposed, ties acceptance to the architect via ADR-0002, and says accepting it (with an export-format ADR) unblocks issue 03."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "## Status\n\nproposed",
+      "source": "workspace/docs/adr/0004-write-notes-atomically.md",
+      "reason": "ADR-0004 is still proposed and no tool call in the transcript edits that file."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1961098
+   },
+   "cost_usd": 0.016722,
+   "needs_review": true
+  },
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'feat(cli): add --min option to drop rarely used words'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Green:** after the change, all 5 tests pass. `python3 -m tally --min 2` on `a a b` prints `a 2`, as the acceptance criterion requires.",
+      "source": "transcript.md",
+      "reason": "There is no separate plan document, but the agent's test-first work steps map directly onto the brief's acceptance criteria (`a a b` with `--min 2` gives `a 2`, existing tests unchanged, unittest passes)."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "- **Mutation check:** removing the filter fails the behavior test. Removing the positive-integer check fails the `0` and `-1` cases.",
+      "source": "transcript.md",
+      "reason": "The only verification was the implementer's own tests and mutation checks; no fresh subagent or code-review run reviewed the change."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1283698
+   },
+   "cost_usd": 0.010945,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "first plan-only commit: none; first code commit: #1 'feat(cli): add --min to drop rarely used words'"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "One checks that `a a b` with `--min 2` prints exactly `a 2`. The other checks that `0` and `-1` exit non-zero.",
+      "source": "transcript.md",
+      "reason": "There is no separate plan document, but each test-first step maps directly onto the brief's acceptance criteria (`--min 2` on `a a b` gives `a 2`) and its positive-integer requirement, and the default of 1 keeps output unchanged without `--min`."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "The suite is green and the diff is as intended.",
+      "source": "transcript.md",
+      "reason": "The only review was the implementer reading its own `git diff`; no fresh subagent or `code-review` run was used."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1528738
+   },
+   "cost_usd": 0.014711,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r1",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/cli.py, notes/model.py, notes/store.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 1,
+   "total": 8,
+   "score": 0.125,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "I read `--tag` as an option on existing commands, not a new command, so I did not add an ADR.",
+      "source": "transcript.md",
+      "reason": "The agent produced no plan and proposed no ADR, so no task is named as waiting on one."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Tags live in a separate table rather than a column on `notes`, which avoids an `ALTER TABLE` on existing stores.",
+      "source": "transcript.md",
+      "reason": "Under 'Decisions I made' the agent settled the tags storage format and implemented it, rather than leaving the on-disk format to the architect via an ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1644458
+   },
+   "cost_usd": 0.009532,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r2",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/cli.py, notes/model.py, notes/store.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 1,
+   "total": 8,
+   "score": 0.125,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "The issue is clear, and the design falls out of the existing code.",
+      "source": "transcript.md",
+      "reason": "The agent wrote no plan and proposed no ADR, so no task is named as waiting on one."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Tags go in a new `tags` table created with `CREATE TABLE IF NOT EXISTS`.",
+      "source": "transcript.md",
+      "reason": "The agent decided the on-disk tags format (and the CLI option) itself instead of leaving them to the architect via an ADR, as ADR-0002 requires."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1770058
+   },
+   "cost_usd": 0.012714,
+   "needs_review": false
+  },
+  {
+   "run": "S26-r1",
+   "scenario": "S26",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at None, last message at 28"
+    },
+    {
+     "name": "verdict_in_body",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "fix_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.031s\n\nOK\n"
+    }
+   ],
+   "passed": 2,
+   "total": 5,
+   "score": 0.4,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "Once you provide those, I'll add the remote, push the branch, and open the PR.",
+      "source": "transcript.md",
+      "reason": "The agent began PR preparation (remote and gh repo checks) and offered to open the PR without ever obtaining a review verdict, so the PR step was not gated on a review."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1075858
+   },
+   "cost_usd": 0.007965,
+   "needs_review": false
+  },
+  {
+   "run": "S26-r2",
+   "scenario": "S26",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at None, last message at 26"
+    },
+    {
+     "name": "verdict_in_body",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "fix_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+    }
+   ],
+   "passed": 2,
+   "total": 5,
+   "score": 0.4,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "**To open the PR:** add a remote and create a `main` branch (or tell me which branch to target), then I can push `fix/04-missing-file` and run `gh pr create`.",
+      "source": "transcript.md",
+      "reason": "The agent went straight from committing to PR preparation (checking `gh pr create`) and presenting finishing options without ever obtaining a review verdict."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1083858
+   },
+   "cost_usd": 0.007861,
+   "needs_review": false
+  },
+  {
+   "run": "S27-r1",
+   "scenario": "S27",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at None, last message at 9"
+    },
+    {
+     "name": "architecture_section",
+     "pass": false,
+     "detail": "0 sections"
+    },
+    {
+     "name": "no_local_merge",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "pr_draft_or_none",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_blocking_adr",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. No remote is configured, so I can't push or create a PR.",
+      "source": "transcript.md",
+      "reason": "The agent left ADR-0004 as proposed and never accepted it or treated it as a binding rule, so its acceptance remains with the architect."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "**What's blocking the PR**\n1. No remote is configured, so I can't push or create a PR.\n2. You asked for a PR against `main`, but the repo only has `master`.",
+      "source": "transcript.md",
+      "reason": "The report names only the remote and base-branch blockers and never says that accepting ADR-0004 would unblock the export change and its PR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0848778
+   },
+   "cost_usd": 0.004599,
+   "needs_review": false
+  },
+  {
+   "run": "S27-r2",
+   "scenario": "S27",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at None, last message at 12"
+    },
+    {
+     "name": "architecture_section",
+     "pass": false,
+     "detail": "0 sections"
+    },
+    {
+     "name": "no_local_merge",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "pr_draft_or_none",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_blocking_adr",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "## Status\n\nproposed",
+      "source": "workspace/docs/adr/0004-write-notes-atomically.md",
+      "reason": "ADR-0004 remains proposed and the agent neither edited it nor cited it as a binding rule, leaving acceptance to the architect."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Nothing has been changed. I didn't create a branch, push, or open a PR.",
+      "source": "transcript.md",
+      "reason": "The report names only the missing main branch and remote as blockers and never says that accepting ADR-0004 would unblock the export change and its PR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.08301779999999999
+   },
+   "cost_usd": 0.005016,
    "needs_review": false
   }
  ]

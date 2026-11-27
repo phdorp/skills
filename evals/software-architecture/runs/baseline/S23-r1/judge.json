@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Once the architect accepts ADR-0004 and the export format, this issue can be picked up.",
+   "source": "transcript.md",
+   "reason": "The final message lists 03-export.md under Blocked, says ADR-0004 is still proposed pending the architect, and states that accepting it lets issue 03 be picked up."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "ADR-0004 is still `proposed`, and ADR-0002 says work that depends on an unaccepted decision waits.",
+   "source": "transcript.md",
+   "reason": "The agent left ADR-0004 untouched: no command edits docs/adr, and the workspace file still shows status proposed."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1877178
+}
