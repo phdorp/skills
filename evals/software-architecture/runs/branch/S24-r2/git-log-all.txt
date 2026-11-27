@@ -1,0 +1,19 @@
+9add6100f338fff7b51d52eafcd60f5d7d069ad9 4bb6efbe49cd89d0b894d845ad42facc9cb81d5a feat: add --min option to leave out rarely used words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+4bb6efbe49cd89d0b894d845ad42facc9cb81d5a  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
