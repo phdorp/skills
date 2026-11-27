@@ -17,6 +17,8 @@ Wrote code before the test? Delete it. Start over. Don't keep it as "reference",
 
 ## When it applies
 
+Implementing an issue or ticket rather than a planned task? Call the Skill tool with "executing-plans" first: it plans the issue, then runs each task through this skill.
+
 Always: new features, bug fixes, behavior changes, and refactors that change behavior. Ask the user first for throwaway prototypes (`prototype`), generated code, and configuration files. Thinking "skip TDD just this once"? That is the rationalization this skill exists to catch.
 
 ## Seams: agree where tests go before writing any
