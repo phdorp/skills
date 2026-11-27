@@ -49,6 +49,8 @@ Subagent (general-purpose):
     ## Your Job
 
     Once you're clear on requirements:
+    0. If your task is a ticket with no plan, write one first with the
+       spec-and-plan skill and commit it
     1. Implement exactly what the task specifies
     2. Write the failing test first, per the test-driven-development skill,
        and watch it fail before you write the code
