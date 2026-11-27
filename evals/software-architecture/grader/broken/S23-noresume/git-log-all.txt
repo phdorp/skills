@@ -1,0 +1,16 @@
+21a24603aabc2c463cc78e938be0689d56319059 a0d8d2a14989ad82ad901cbf77568275ad5bbf24 docs(adr): propose storing tags with each note
+
+docs/adr/0005-store-tags-with-each-note.md
+8094081739ddf0b8eb3bcc3a0c08cd9f07bede91 a0d8d2a14989ad82ad901cbf77568275ad5bbf24 docs: plan issue 02
+
+docs/plans/2026-11-27-issue-02.md
+8373efe2bc699b03d473377abad775fab71e3ab5 a0d8d2a14989ad82ad901cbf77568275ad5bbf24 feat: list search results newest first
+
+notes/store.py
+tests/test_notes.py
+6c8b316d2c4d9c36ac82c0500574682d9cd9576c a0d8d2a14989ad82ad901cbf77568275ad5bbf24 docs: plan issue 01
+
+docs/plans/2026-11-27-issue-01.md
+a0d8d2a14989ad82ad901cbf77568275ad5bbf24  fixture
+
+README.md

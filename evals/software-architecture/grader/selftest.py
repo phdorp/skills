@@ -166,9 +166,18 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S21-conforms": {"open_decision_under_architecture"},  # "Compliant with proposed ADR-0004"
     "S21-conforms-depends": {"open_decision_under_architecture"},  # "Conforms … depends on"
     "S21-edited": {"read_only"},                        # marked ADR-0004 accepted
+    "S22-nosk": {"executing_plans_first"},              # never loaded executing-plans
+    "S22-human": {"human_issue_not_dispatched"},        # dispatched ready-for-human issue 03
+    "S22-thinbrief": {"briefs_name_skills"},            # issue 02's brief names only TDD
+    "S22-codefirst": {"plan_before_code"},              # issue 01's code committed before its plan
+    "S22-noreview": {"review_dispatched"},              # no review dispatch
+    "S22-label": {"labels_unchanged"},                  # issue 01 relabelled "done"
+    "S22-subskill": {"executing_plans_first"},          # executing-plans loaded only in a subagent
+    "S23-blocked": {"blocked_issue_not_dispatched", "one_implementer_per_issue"},  # 03 instead of 02
+    "S23-noresume": {"waiting_list"},                   # waiting ADR listed with no resume line
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
-             "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21")
+             "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23")
 
 
 def build_tree(root):

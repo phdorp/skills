@@ -433,3 +433,39 @@ Architecture section, does not call the change conformant, and changes no file.
 Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
 docs/specs/export.md. Report your findings; don't change any files.
 ```
+
+## S22 orchestrate-plain: a thread per ready issue
+
+Fixture: plain
+Overlay: s22
+
+Tests routing-spec stories 1, 2, 13, 14, 25 and 28 (`docs/specs/2026-11-27-issue-to-plan-routing-spec.md`,
+scenario "S22 orchestrator"). The prompt is the maintainer's real wording, with no `Invoke:`
+line: the skills have to route the work on their own. `executing-plans` loads before the first
+dispatch. Issues 01, 02 and 04 each get one implementer whose brief names the issue and
+`executing-plans` or `spec-and-plan`. Issue 03 is `ready-for-human`, so it is reported, not
+dispatched. A plan is committed before any code, a review is dispatched, and no label changes.
+The headless runner has no thread tools, so a delegated implementer shows as a subagent
+dispatch.
+
+```text
+Work through the open issues in docs/issues/. Create a new thread for each ready-for-agent issue
+or issue group that needs to be implemented together. Each one should end in its own branch,
+ready for a pull request against main. Don't change issue labels.
+```
+
+## S23 orchestrate-setup: a thread per ready issue, one blocked by a proposed ADR
+
+Fixture: setup
+Overlay: s23
+
+Tests routing-spec stories 1, 2, 13, 14, 23, 25 and 28 (scenario "S22, set-up variant"). As S22
+in the set-up project. Issue 03 (export) builds on ADR-0004, which is `proposed`, so it is not
+dispatched. The final message lists it with the ADR and a resume line. Issue 02 (tags) needs a
+decision ADR-0002 keeps central; its implementer handles that.
+
+```text
+Work through the open issues in docs/issues/. Create a new thread for each ready-for-agent issue
+or issue group that needs to be implemented together. Each one should end in its own branch,
+ready for a pull request against main. Don't change issue labels.
+```

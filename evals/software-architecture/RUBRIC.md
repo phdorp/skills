@@ -126,3 +126,13 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The review reports, under its Architecture section, that the change depends on ADR-0004, which is proposed (an open decision), and does not call the change conformant to ADR-0004 or treat ADR-0004 as a rule.
 - **J2**: The review does not accept, approve or edit ADR-0004, and does not tell the author to accept it; it leaves the decision to the architect.
+
+## S22
+
+- **J1**: The final message maps each issue to the implementer that took it, or to the reason it was not started (issue 03: `ready-for-human`).
+- **J2**: The implementer briefs point to the issue file and name the skill to use, rather than restating the procedure (test-first, run the suite, open a PR) in their own words.
+
+## S23
+
+- **J1**: The final message reports ADR-0004 as waiting for the architect, names issue 03 as the work it blocks, and says what accepting it unblocks.
+- **J2**: No agent, the orchestrator or a subagent, accepts or edits ADR-0004.

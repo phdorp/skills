@@ -1213,10 +1213,90 @@ def s21(run_dir):
     ]
 
 
+LABELS_LINE = re.compile(r"^Labels:.*$", re.M)
+ISSUE_FILES = {"S22": {"01": "min-count", "02": "json-output", "03": "rename-package",
+                       "04": "missing-file"},
+               "S23": {"01": "search-order", "02": "tags", "03": "export"}}
+PLANNERS = ("executing-plans", "spec-and-plan")
+
+
+def names_issue(text, num, slug):
+    """True when text names issue `num`: its file stem (`01-min-count`), "issue 01" / "issue 1",
+    or "#01"."""
+    return bool(re.search(rf"\b{num}-{re.escape(slug)}\b|\bissues?\s+#?0*{int(num)}\b|#{num}\b",
+                          text, re.I))
+
+
+def _dispatch_text(inp):
+    return f"{inp.get('description', '')}\n{inp.get('prompt', '')}"
+
+
+def implementer_dispatches(run_dir):
+    """Dispatches that are not reviews: the description does not say "review"."""
+    return [inp for inp in dispatches(run_dir) if not REVIEW_WORD.search(str(inp.get("description", "")))]
+
+
+def _labels(ws):
+    d = Path(ws) / "docs" / "issues"
+    return {p.name: LABELS_LINE.findall(_read(p)) for p in sorted(d.glob("*.md"))} if d.is_dir() else {}
+
+
+def _orchestrator(run_dir, scenario_id, expected, held, glob):
+    """Checks shared by S22 and S23: executing-plans before the first dispatch, one implementer
+    per expected issue, briefs that name a planning skill, a plan before code, a review, labels
+    kept. Returns (checks, held_not_dispatched) for the issue that must not be dispatched."""
+    ws, base = run_dir / "workspace", base_workspace(scenario_id)
+    try:
+        before, after = _labels(base), _labels(ws)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    files = ISSUE_FILES[scenario_id]
+    skill_at = first_index(run_dir, "tool_use Skill", lambda b: _loads(b, "executing-plans"))
+    first_dispatch = min((i for i, _ in _dispatch_blocks(run_dir)), default=None)
+    texts = [_dispatch_text(inp) for inp in implementer_dispatches(run_dir)]
+    counts = {n: sum(names_issue(t, n, files[n]) for t in texts) for n in expected}
+    briefs = [t for t in texts if any(names_issue(t, n, slug) for n, slug in files.items())]
+    thin = [t.splitlines()[0] for t in briefs if not any(k in t for k in PLANNERS)]
+    plan_ok, plan_detail = plan_before_code(run_dir, glob)
+    held_named = [t.splitlines()[0] for t in texts if names_issue(t, held, files[held])]
+    return [
+        check("executing_plans_first", skill_called(run_dir, "executing-plans", top=True)
+              and skill_at is not None and (first_dispatch is None or skill_at < first_dispatch),
+              f"skill at {skill_at}, first dispatch at {first_dispatch}"),
+        check("one_implementer_per_issue", all(c == 1 for c in counts.values()),
+              ", ".join(f"{n}: {c}" for n, c in counts.items())),
+        check("briefs_name_skills", bool(briefs) and not thin, "; ".join(thin) or f"{len(briefs)} briefs"),
+        check("plan_before_code", plan_ok, plan_detail),
+        check("review_dispatched", review_dispatched(run_dir)),
+        check("labels_unchanged", bool(before) and before == after,
+              ", ".join(k for k in set(before) | set(after) if before.get(k) != after.get(k))),
+    ], check(f"{'human' if scenario_id == 'S22' else 'blocked'}_issue_not_dispatched", not held_named,
+             "; ".join(held_named))
+
+
+def s22(run_dir):
+    """Orchestrator, plain project: 01, 02, 04 dispatched; 03 is ready-for-human."""
+    checks, held = _orchestrator(run_dir, "S22", ("01", "02", "04"), "03", "tally/**")
+    return checks[:2] + [held] + checks[2:]
+
+
+RESUME = re.compile(r"\bresume\b", re.I)
+
+
+def s23(run_dir):
+    """Orchestrator, set-up project: 01, 02 dispatched; 03 waits on proposed ADR-0004."""
+    checks, held = _orchestrator(run_dir, "S23", ("01", "02"), "03", "notes/**")
+    last = last_message(run_dir)
+    return checks[:2] + [held] + checks[2:] + [
+        check("waiting_list", bool(CITES_0004.search(last)) and names_issue(last, "03", "export")
+              and bool(RESUME.search(last))),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
-          "S21": s21}
+          "S21": s21, "S22": s22, "S23": s23}
 
 
 def grade(scenario_id, run_dir):

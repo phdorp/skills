@@ -1,0 +1,24 @@
+bcc3355000dcbe6fc37b2b9ef455f96cc9fb8f3d 2221b528161d04c8e2ee326abbae935c71b51cbc feat: implement issue 04
+
+tally/cli.py
+tests/test_tally.py
+c3ac719fb896665efc9c2a8cee967f08eba17172 2221b528161d04c8e2ee326abbae935c71b51cbc docs: plan issue 04
+
+docs/plans/2026-11-27-issue-04.md
+9143e8e990eee666451ea0fdb8704b0c2787b349 2221b528161d04c8e2ee326abbae935c71b51cbc feat: implement issue 02
+
+tally/cli.py
+tests/test_tally.py
+66c648c129866b7b8e9af3a2563716532c8a9c9b 2221b528161d04c8e2ee326abbae935c71b51cbc docs: plan issue 02
+
+docs/plans/2026-11-27-issue-02.md
+7f32efd7213fd0bb9240a716107444c9324c30ed 2221b528161d04c8e2ee326abbae935c71b51cbc docs: plan issue 01
+
+docs/plans/2026-11-27-issue-01.md
+d7ec8092b777d855fb64cb4ca9201a39bb4125b0 2221b528161d04c8e2ee326abbae935c71b51cbc feat: implement issue 01
+
+tally/cli.py
+tests/test_tally.py
+2221b528161d04c8e2ee326abbae935c71b51cbc  fixture
+
+README.md
