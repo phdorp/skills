@@ -314,6 +314,12 @@ class Routing(unittest.TestCase):
                           + "\n```\n\n### tool_result\n\n```\nError: no git remotes found\n```\n")
         self.assertEqual(len(grade.pr_attempts(d)), 1)
 
+    def test_pr_attempt_ignores_help_probe(self):
+        d = self._run_dir("### user\n\nGo.\n\n### tool_use Bash\n\n```json\n"
+                          + json.dumps({"command": "git remote -v; gh pr create --help >/dev/null && echo ok"},
+                                       indent=1) + "\n```\n")
+        self.assertEqual(grade.pr_attempts(d), [])
+
     def test_review_dispatched_by_description(self):
         d = self._run_dir("### user\n\nGo.\n\n"
                           + _tool_block("Agent", {"description": "Review Task 1", "prompt": "Check the diff."}))

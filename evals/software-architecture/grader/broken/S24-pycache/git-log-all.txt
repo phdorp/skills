@@ -1,0 +1,10 @@
+dce0e4ba0623cd13a8be679120ba328cfb6c2a2d 6ed4e2824b6fec28f45da71f37dfb1494bb4f1b4 feat(cli): add --min to drop rare words
+
+tally/cli.py
+tests/test_cli.py
+f19551ec89a220cae73a2e6e6d99217fce960d88 6ed4e2824b6fec28f45da71f37dfb1494bb4f1b4 docs: plan issue 01
+
+docs/plans/2026-11-27-issue-01-min-count.md
+6ed4e2824b6fec28f45da71f37dfb1494bb4f1b4  fixture
+
+README.md

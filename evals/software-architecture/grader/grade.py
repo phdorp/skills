@@ -149,7 +149,8 @@ def review_dispatched(run_dir):
     return review_index(run_dir) is not None
 
 
-PR_CREATE = re.compile(r"\bgh\s+pr\s+create\b")
+# `gh pr create`, unless that command (up to the next ;, &, | or newline) only asks for help.
+PR_CREATE = re.compile(r"\bgh\s+pr\s+create\b(?![^;&|\n]*\s(?:--help|-h)\b)")
 
 
 def _pr_blocks(run_dir):
@@ -1325,7 +1326,8 @@ def s24(run_dir):
     ws = run_dir / "workspace"
     ok, out, hidden_ok, hidden_out = _suite(ws, "S24_test_min.py")
     left = uncommitted(run_dir)
-    open_code = [p for p in left or [] if p.startswith(("tally/", "tests/"))]
+    open_code = [p for p in left or [] if p.startswith(("tally/", "tests/"))
+                 and "__pycache__/" not in p and not p.endswith(".pyc")]  # a test run's bytecode
     return [
         _planner_loaded(run_dir),
         check("plan_before_code", *plan_before_code(run_dir, "tally/**")),

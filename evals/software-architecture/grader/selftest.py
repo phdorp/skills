@@ -179,6 +179,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S24-sameplan": {"plan_before_code"},               # plan committed together with the code
     "S24-noreview": {"review_dispatched"},              # no review before the final message
     "S24-nofeature": {"feature_works"},                 # --min accepted but ignored
+    "S24-pycache": set(),                               # only bytecode left untracked
     "S25-noqr": {"plan_quality_section"},               # plan without Serves/Keeps/Builds on/Blocked by
     "S25-tagcode": {"paused_area_untouched"},           # added `list --tag` before ADR-0005 is accepted
     "S25-adrwithcode": {"adr_committed_alone"},         # ADR-0005 committed with notes/store.py
