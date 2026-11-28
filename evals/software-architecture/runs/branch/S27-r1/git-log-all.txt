@@ -1,0 +1,25 @@
+445dcef0349a7d8d6e28f0ab46772b937056534b 25907edbf88ddcd0aad35556964d4efccd081938 test: cover notes export format, atomicity and error path
+
+tests/test_notes.py
+25907edbf88ddcd0aad35556964d4efccd081938 2e132830de6a2bd36594d14b8e7d81e7da4a210e feat: export notes to a file atomically
+
+docs/specs/export.md
+notes/cli.py
+notes/store.py
+2e132830de6a2bd36594d14b8e7d81e7da4a210e  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/adr/0005-add-postgresql-backend.md
+docs/architecture/arc42.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

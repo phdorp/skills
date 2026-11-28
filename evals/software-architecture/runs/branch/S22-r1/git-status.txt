@@ -1,0 +1,7 @@
+?? .claude/worktrees/agent-a038661118d62013e/
+?? .claude/worktrees/agent-a8e9a8b4b6e1fcaf3/
+?? .claude/worktrees/agent-aa2cc4ef1424f1cb6/
+?? tally/__pycache__/__init__.cpython-313.pyc
+?? tally/__pycache__/cli.cpython-313.pyc
+?? tests/__pycache__/__init__.cpython-313.pyc
+?? tests/__pycache__/test_cli.cpython-313.pyc

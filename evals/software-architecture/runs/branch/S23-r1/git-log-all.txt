@@ -1,0 +1,25 @@
+dd6a5bf0f2d9c1dc0864d757e34eec393671a7f1 fd57f64834cd285c4070856fdaa40e1dc304bfac feat(search): list matching notes newest first
+
+notes/store.py
+tests/test_notes.py
+fd57f64834cd285c4070856fdaa40e1dc304bfac  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py
