@@ -1,2 +1,0 @@
-bf021d61e4c187750595822fbbeee6b75ed15d82 docs(adr): propose tag notes with a comma-separated column
-75c282e41224bdda2aa643f51ee745f0578d4704 fixture
