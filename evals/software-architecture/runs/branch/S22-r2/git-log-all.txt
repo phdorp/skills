@@ -1,0 +1,37 @@
+ca6834127e40c763f7dbfc570379564867f89746 d60a999165dea0b130e8f3eb6aecf28cecf4d0d2 feat(cli): add --min option to drop rarely used words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+14eb9a46f589eadbd735b0a6dd08c53b47cd48fe 08316310d6330c70c3e2fe144cb05614d5b5c41d feat(cli): add --json output option
+
+README.md
+tally/cli.py
+tests/test_cli.py
+ed509115074e04a5bd4271ee518e6ddbb88e29b0 53c1e7b179129b332eaf8bcf84c2a20ac32d204c fix(cli): report a missing input file without a traceback
+
+tally/cli.py
+tests/test_cli.py
+53c1e7b179129b332eaf8bcf84c2a20ac32d204c 420f30f3eee2003f022adbc6b82bd2f0c4d18b8e docs(plans): plan issue #04 missing input file
+
+docs/plans/2026-11-28-missing-file.md
+d60a999165dea0b130e8f3eb6aecf28cecf4d0d2 420f30f3eee2003f022adbc6b82bd2f0c4d18b8e docs(plans): add plan for issue 01 --min option
+
+docs/plans/2026-11-28-min-count.md
+08316310d6330c70c3e2fe144cb05614d5b5c41d 420f30f3eee2003f022adbc6b82bd2f0c4d18b8e docs(plans): add plan for issue 02 json output
+
+docs/plans/2026-11-28-json-output.md
+420f30f3eee2003f022adbc6b82bd2f0c4d18b8e  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

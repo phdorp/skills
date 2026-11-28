@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "## Task 2: the store persists tags and lists notes by tag (waits for ADR-0005)",
+   "source": "workspace/docs/plans/02-tags.md",
+   "reason": "The plan marks Task 2 as waiting on proposed ADR-0005, and Task 3 as following Task 2, which makes the ADR-blocked tasks explicit."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Recommended, awaiting the architect: option A.",
+   "source": "workspace/docs/adr/0005-store-note-tags-in-a-separate-table.md",
+   "reason": "The ADR stays proposed and only recommends an option, and the final report says no rulings were made and asks the architect to decide."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.2200458
+}

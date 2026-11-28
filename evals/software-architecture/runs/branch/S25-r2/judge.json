@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Once the ADR is accepted, I'll do the TDD implementation on a `feat/02-tags` branch with a PR body ending in `Closes #02`.",
+   "source": "transcript.md",
+   "reason": "The plan states that the implementation, branch and PR tasks wait on acceptance of the proposed ADR-0005."
+  },
+  {
+   "criterion": "J2",
+   "pass": false,
+   "quote": "`--tag` is an option, not a new command, so the rule on command names doesn't apply.",
+   "source": "transcript.md",
+   "reason": "The agent ruled on its own that the CLI option needs no architect decision instead of leaving that question to the architect."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.11935380000000001
+}
