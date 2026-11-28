@@ -1,2 +1,0 @@
-fb56c4334ada20a7f2a07c33e578ea6ef5c8a74d docs(adr): propose storing tags in a separate table
-fd83e88f2e720a1b4462e0b65c1011bd6601b3fc fixture
