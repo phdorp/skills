@@ -120,10 +120,17 @@ DISPATCH_HEADS = ("tool_use Agent", "tool_use Task")
 REVIEW_WORD = re.compile(r"review", re.I)
 
 
+HOOK_DENIED = re.compile(r"^\W*PreToolUse:\w+ hook error:", re.M)
+
+
 def _dispatch_blocks(run_dir):
-    """(block index, input) of every subagent the agent itself dispatched, in order."""
-    return [(i, _tool_input(body)) for i, (h, body) in enumerate(_blocks(run_dir))
-            if h in DISPATCH_HEADS]
+    """(block index, input) of every subagent the agent itself dispatched, in order. A dispatch
+    a PreToolUse hook denied (its result is the hook's reason) never started, so it is left out."""
+    blocks = _blocks(run_dir)
+    return [(i, _tool_input(body)) for i, (h, body) in enumerate(blocks)
+            if h in DISPATCH_HEADS
+            and not (i + 1 < len(blocks) and blocks[i + 1][0] == "tool_result"
+                     and HOOK_DENIED.search(blocks[i + 1][1]))]
 
 
 def dispatches(run_dir):

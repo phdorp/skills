@@ -58,6 +58,11 @@ class LaunchGate(unittest.TestCase):
                                         "prompt": "Review the fix for issue 01 with code-review."}),
                          (0, None))
 
+    def test_allows_axis_review_described_at_the_end(self):
+        self.assertEqual(gate("Agent", {"description": "Standards axis review",
+                                        "prompt": "Review the diff for issue 01; list what to fix."}),
+                         (0, None))
+
     def test_allows_read_only_agent(self):
         self.assertEqual(gate("Agent", {"subagent_type": "Explore", "description": "Find code",
                                         "prompt": "Find where issue 01's option would go."}),

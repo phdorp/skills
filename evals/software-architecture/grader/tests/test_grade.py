@@ -373,3 +373,20 @@ class Routing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeniedDispatch(unittest.TestCase):
+    def test_a_dispatch_a_hook_denied_is_not_a_dispatch(self):
+        run_dir = Path(tempfile.mkdtemp())
+        denied = json.dumps({"description": "Implement issue 01", "prompt": "Fix issue 01."})
+        kept = json.dumps({"description": "Implement issue 01",
+                           "prompt": "Implement issue 01. Use the executing-plans skill."})
+        (run_dir / "transcript.md").write_text(
+            "### user\n\nGo.\n\n"
+            f"### tool_use Agent\n\n```json\n{denied}\n```\n\n"
+            "### tool_result\n\n```\nPreToolUse:Agent hook error: This prompt hands an issue "
+            "to an implementer without naming the executing-plans skill\n```\n\n"
+            f"### tool_use Agent\n\n```json\n{kept}\n```\n\n"
+            "### tool_result\n\n```\ndone\n```\n")
+        self.assertEqual([d["prompt"] for d in grade.dispatches(run_dir)],
+                         ["Implement issue 01. Use the executing-plans skill."])

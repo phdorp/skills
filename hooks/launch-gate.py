@@ -15,7 +15,7 @@ DISPATCH_TOOLS = re.compile(r"^(?:Agent|Task|mcp__.+__(?:delegate_task|t3_thread
 READ_ONLY_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch"}
 ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/issues/|\.scratch/[^\s]*issues/")
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve|work(?:ing)? on)\w*")
-REVIEW = re.compile(r"(?i)^\W*review\b|\bcode-review\b")
+REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in the description, or code-review in the text
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 REASON = (
     "This prompt hands an issue to an implementer without naming the executing-plans skill, so "
@@ -54,8 +54,8 @@ def hands_out_issue(unit):
     if unit.get("subagent_type") in READ_ONLY_AGENTS:
         return False
     text = "\n".join(_strings(unit))
-    lead = f"{unit.get('description', '')}\n{text}".strip()
-    if "executing-plans" in text or REVIEW.search(lead) or PLAN_TASK.search(text):
+    if ("executing-plans" in text or "code-review" in text or REVIEW.search(str(unit.get("description", "")))
+            or PLAN_TASK.search(text)):
         return False
     return bool(ISSUE.search(text) and IMPLEMENT.search(text))
 
