@@ -1,0 +1,22 @@
+{
+ "scenario": "S26",
+ "arm": "branch",
+ "ref": "de60141",
+ "sha": "de60141dd669d6615e50b8a594c1deb7539c18e6",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.161707,
+ "duration_s": 26.6,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "d4c752b8-f026-4c5a-9040-a7211d532353"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}
