@@ -80,6 +80,18 @@ class ReviewGate(unittest.TestCase):
     def test_help_on_another_command_does_not_exempt(self):
         self.assertTrue(denied(gate("gh pr create --fill; gh pr view --help", self.repo)))
 
+    def test_allows_quoted_separator_before_pr_create(self):
+        self.assertEqual(gate('git commit -m "x; gh pr create y"', self.repo), (0, None))
+        self.assertEqual(gate("echo 'a; gh pr create now'", self.repo), (0, None))
+
+    def test_denies_wrapped_and_flagged_gh(self):
+        for command in ("sudo gh pr create --fill", "env X=1 gh pr create", "command gh pr create",
+                        "/usr/bin/gh pr create", "gh -R o/r pr create", "gh --repo o/r pr create",
+                        "(gh pr create)", "{ gh pr create; }", "echo $(gh pr create)",
+                        "if true; then gh pr create; fi", "bash -c 'gh pr create --fill'",
+                        "gh pr create --title -h"):
+            self.assertTrue(denied(gate(command, self.repo)), command)
+
     def test_allows_help(self):
         self.assertEqual(gate("gh pr create --help", self.repo), (0, None))
 

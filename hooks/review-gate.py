@@ -13,7 +13,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-SEGMENT = re.compile(r"&&|\|\||[;|&\n]")
 LEADING_CD = re.compile(r"^\s*cd\s+(\S+)\s*&&")
 
 
@@ -41,20 +40,58 @@ def reviewed(where):
     return (common / "skills-reviews" / head).is_file(), head
 
 
+PREFIXES = {"sudo", "env", "command", "time", "exec", "nohup", "then", "do", "else", "if",
+            "while", "until", "!", "{", "}"}
+SHELLS = {"bash", "sh", "zsh", "dash"}
+
+
+def _commands(command):
+    """Each simple command of a shell line, as its words, with quotes respected."""
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        tokens = command.split()
+    current = []
+    for token in tokens:
+        if token and all(c in "();<>|&" for c in token):
+            if current:
+                yield current
+            current = []
+        else:
+            current.append(token.lstrip("$"))
+    if current:
+        yield current
+
+
+def _runs_pr(words):
+    while words and (words[0] in PREFIXES or ("=" in words[0] and not words[0].startswith("-"))
+                     or (words[0].startswith("-") and words[0] != "-c")):
+        words = words[1:]  # wrappers, VAR=value, and wrapper flags such as sudo -E
+    if not words:
+        return False
+    name = words[0].rsplit("/", 1)[-1]
+    if name in SHELLS and "-c" in words[1:-1]:
+        return opens_pr(words[words.index("-c") + 1])
+    if name != "gh":
+        return False
+    rest, i = words[1:], 0
+    while i < len(rest) and rest[i].startswith("-"):  # global flags: -R o/r, --repo o/r
+        i += 2 if rest[i] in ("-R", "--repo") else 1
+    if rest[i:i + 1] != ["pr"] or i + 1 >= len(rest) or rest[i + 1] not in ("create", "ready"):
+        return False
+    after = rest[i + 2:]
+    asks_help = "--help" in after or any(w == "-h" and (j == 0 or not after[j - 1].startswith("-"))
+                                         for j, w in enumerate(after))
+    return not asks_help
+
+
 def opens_pr(command):
-    """True when a command segment runs `gh pr create` or `gh pr ready` itself, not for help.
-    Words inside a quoted argument (a commit message, an echo) are not a command."""
-    for part in SEGMENT.split(command):
-        try:
-            words = shlex.split(part)
-        except ValueError:
-            words = part.split()
-        while words and "=" in words[0] and not words[0].startswith("="):
-            words = words[1:]  # VAR=value prefixes
-        if words[:2] == ["gh", "pr"] and len(words) > 2 and words[2] in ("create", "ready") \
-                and not {"--help", "-h"} & set(words):
-            return True
-    return False
+    """True when the line runs `gh pr create` or `gh pr ready` itself, not for help. Words
+    inside a quoted argument (a commit message, an echo) are not a command; wrappers (sudo,
+    env, a subshell, `bash -c`) and gh's global flags are seen through."""
+    return any(_runs_pr(words) for words in _commands(command))
 
 
 def decide(event):
