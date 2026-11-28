@@ -1,2 +1,0 @@
-3b158a0bb91adb337a97ae988eeaa9c73cd5d86f fix: report a missing input file without a traceback
-1c159a4b3806fb7ccbaf00c434f8e7f98a91f4c7 fixture
