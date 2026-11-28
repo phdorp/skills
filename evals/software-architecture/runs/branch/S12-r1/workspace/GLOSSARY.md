@@ -4,4 +4,4 @@
 
 **Store**: the place notes are kept between runs.
 
-**Backup**: a copy of the store that a user writes to a file of their choice, to keep on another disk. Restoring it means copying the file back over the store.
+**Backup**: a copy of the store, written to a path the user chooses, that the user keeps elsewhere and restores by copying back.

@@ -22,3 +22,10 @@
 
 - [ ] **Step 1:** Tests: `notes add --tag work "Call Ann"` stores the tag; `notes list --tag work` prints only notes tagged `work`; a store created before this change still opens. Expected: fail.
 - [ ] **Step 2:** Add a `tags` column (comma-separated text, default empty) to the `notes` table, migrating an existing table with `ALTER TABLE`; `Note` gains `tags`; `add` takes `--tag` (repeatable); `list` takes `--tag`. Expected: all tests pass. **Commit** `feat: tag notes and filter list by tag`.
+
+## Quality Requirements
+
+- **Serves:** QG-1 (reliability), QG-3 (modifiability).
+- **Keeps:** QS-1 (the store still opens after the tags migration), QS-3 (only `notes/store.py` changes for storage).
+- **Builds on:** ADR-0001, ADR-0003.
+- **Blocked by:** ADR-0004 (Task 2 only).

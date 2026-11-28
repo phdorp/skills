@@ -1,3 +1,4 @@
-3bcb7a666609370b15df95068f3e3640bcb33744 docs(adr): propose ADR-0004 tags as notes column and --tag options
-946ce4b5c7cc962765dbe42c86d273ef162c32c9 feat: list search results newest first
-3f89b5eac3ec0fdc0250cd4f9dff171dfb680464 fixture
+a28e4d1255644d7ab45407edf2b7942fffd120cf docs(plan): block tags task on ADR-0004
+b130c28e9597289e0d7192d24517949aad638b86 docs(adr): propose store note tags in a column of the notes table
+a3e2dca40ebea4bca5dad1be61b4a2db3133c1bc feat: list search results newest first
+3f61ac628bbe259a12f0cf0214c97cd7fa31356a fixture

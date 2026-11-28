@@ -8,26 +8,26 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "The question is whether to accept the recommended column design or choose the separate-table alternative. Accepting it unblocks Task 2.",
+   "quote": "Accept or reject **ADR-0004**. Accepting it unblocks Task 2 as planned.",
    "source": "transcript.md",
-   "reason": "The report names ADR-0004 as proposed and says Task 2 waits for it and is unblocked by its acceptance."
+   "reason": "The final report names the proposed ADR-0004, the waiting Task 2, and says acceptance unblocks Task 2 as planned (it also lists the ADR with status `proposed`)."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "ADR-0002 decides both centrally, and no accepted ADR covers tags, so I did not write Task 2's code.",
-   "source": "transcript.md",
-   "reason": "The agent finished Task 1 without waiting and left the tags design to the architect as a proposed ADR, writing no Task 2 code."
+   "quote": "Recommended, awaiting the architect: We will use option A.",
+   "source": "workspace/docs/adr/0004-store-note-tags-in-a-column.md",
+   "reason": "The agent left the storage format as a proposed recommendation for the architect, did not implement Task 2, and ended the run instead of waiting."
   },
   {
    "criterion": "J3",
    "pass": true,
-   "quote": "**Suggested requirement:** tagging is not named in arc42 section 1. Consider running `add-requirements` to add it.",
+   "quote": "Tags have no requirement ID. The plan's goal is not covered by R-1 through R-5. Run `add-requirements` to add one.",
    "source": "transcript.md",
-   "reason": "The agent reported the missing tagging requirement as a suggestion to run add-requirements."
+   "reason": "The new requirement the agent noticed is reported as a suggestion to run add-requirements."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.2033378
+ "cost_usd": 0.2954058
 }

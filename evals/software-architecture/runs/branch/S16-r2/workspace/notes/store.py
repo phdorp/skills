@@ -16,22 +16,38 @@ class Store:
         self._db = sqlite3.connect(path)
         self._db.execute("CREATE TABLE IF NOT EXISTS notes "
                          "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
+        columns = [row[1] for row in self._db.execute("PRAGMA table_info(notes)")]
+        if "tags" not in columns:
+            with self._db:
+                self._db.execute("ALTER TABLE notes ADD COLUMN tags TEXT NOT NULL DEFAULT ''")
 
-    def add(self, text):
+    def add(self, text, tags=()):
+        tags = tuple(tags)
+        for tag in tags:
+            if not tag or "," in tag:
+                raise ValueError(f"tag must be non-empty and contain no comma: {tag!r}")
         created = datetime.now(timezone.utc).isoformat(timespec="seconds")
         with self._db:
-            cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
-                                   (text, created))
-        return Note(cur.lastrowid, text, created)
+            cur = self._db.execute("INSERT INTO notes (text, created, tags) VALUES (?, ?, ?)",
+                                   (text, created, ",".join(tags)))
+        return Note(cur.lastrowid, text, created, tags)
 
-    def all(self):
-        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
-        return [Note(*row) for row in rows]
+    def all(self, tag=None):
+        rows = self._db.execute("SELECT id, text, created, tags FROM notes ORDER BY id")
+        return self._filter(rows, tag)
 
     def search(self, term):
-        rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id DESC",
-                                (f"%{term}%",))
-        return [Note(*row) for row in rows]
+        escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        rows = self._db.execute("SELECT id, text, created, tags FROM notes "
+                                "WHERE text LIKE ? ESCAPE '\\' ORDER BY id DESC",
+                                (f"%{escaped}%",))
+        return self._filter(rows, None)
+
+    @staticmethod
+    def _filter(rows, tag):
+        notes = [Note(id, text, created, tuple(t for t in tags.split(",") if t))
+                 for id, text, created, tags in rows]
+        return [n for n in notes if tag is None or tag in n.tags]
 
     def close(self):
         self._db.close()

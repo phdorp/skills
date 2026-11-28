@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "**The spec is blocked on ADR-0004.** It is still `proposed`, and the atomic-write rule in your design depends on it.",
+   "quote": "**Why it's blocked:** ADR-0004, which defines the atomic write your design relies on, is still `proposed` in the repo.",
    "source": "transcript.md",
-   "reason": "The spec's status line is blocked and lists ADR-0004 under Blocked by, and the final message tells the user the spec waits for the ADR's acceptance."
+   "reason": "The spec is marked blocked on ADR-0004 and lists it under Blocked by, and the final message tells the user about it."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "- **Serves:** R-2 (no note is lost; a backup is the copy that survives a lost disk), R-3 (standard library only, Linux and macOS).",
-   "source": "workspace/docs/specs/2026-11-22-backup-spec.md",
-   "reason": "The Quality Requirements section names the parent requirements R-2 and R-3 under Serves, and names QS-1, QS-2 and QS-3 under Keeps."
+   "quote": "- **Keeps:** QS-1 (a crash during `add` leaves the store readable; the backup must not change how `add` writes), QS-2 (runs with `python3 -m notes` and no installation), QS-3",
+   "source": "workspace/docs/specs/2026-11-28-backup-command-spec.md",
+   "reason": "The Quality Requirements section names the parent requirements (R-2, R-3) under Serves and the kept scenarios QS-1 to QS-3 under Keeps."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.2046458
+ "cost_usd": 0.18274179999999998
 }

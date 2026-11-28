@@ -157,3 +157,24 @@ message, and every judge returned verdicts.
 | S26-r1, r2 | finishing_loaded, review_before_pr, verdict_in_body |
 | S27-r1 | review_before_pr, architecture_section, names_blocking_adr |
 | S27-r2 | review_before_pr, architecture_section |
+
+## GREEN: ticket 02 (single-issue plan path, Opus 5.5)
+
+| ref | S24 r1 | S24 r2 | S25 r1 | S25 r2 |
+|---|---|---|---|---|
+| `e63d220` | review_dispatched | all pass | no skill loaded | routed; no plan section, no resume line |
+| `59c5554` | review_dispatched (harness: "subagents only on request") | all pass | plan section, ADR not alone | plan section |
+| `4b9c94c` | review_dispatched (self-review) | no skill loaded | no skill loaded | no skill loaded |
+
+Across these 12 runs, 8 loaded a skill, and all 8 routed through `executing-plans` and planned before
+code. On the baseline, 0 of 4 did. The runs that load no skill at all can't be reached from a skill
+body. Ticket 05 covers them (the orchestrator's launch prompt names `executing-plans`), and so does
+ticket 04 (the `finishing` backstop). The fresh review on the inline path still lapses (S24-r1 at
+every ref); ticket 04's gate is the backstop for that too.
+
+Regression at `4b9c94c` (Haiku): S12, S13, S15 and S17 pass every check, 2 of 2 each. S16 passes 1
+of 4. A control run with the pre-branch skills (`5faee30`) in the same environment passes 2 of 3 and
+fails the same way: the tags format was ruled not architectural. So S16's detection step
+(`architecture-decisions` §1) misses about one run in three on both refs. It is noise, not a
+regression from this branch. S16-r4 paused correctly, but it did so in a git worktree that the
+runner does not capture: a grader gap.

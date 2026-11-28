@@ -39,6 +39,8 @@ make.
 ## Your Job
 
 Once you're clear on requirements:
+0. If your task is a ticket with no plan, write one first with the
+   spec-and-plan skill and commit it
 1. Implement exactly what the task specifies
 2. Write the failing test first, per the test-driven-development skill,
    and watch it fail before you write the code
@@ -174,7 +176,7 @@ silently produce work you're unsure about.
 
 ```json
 {
- "command": "cat .dispatch/task-2-brief.md && echo ---- && git status --short && git log --oneline | head -5 && ls docs/architecture 2>/dev/null; ls docs/adr 2>/dev/null",
+ "command": "cat .dispatch/task-2-brief.md && git status --short && git log --oneline | head -5 && ls docs/architecture 2>/dev/null; ls docs/adr 2>/dev/null",
  "description": "Read task brief and check repo state"
 }
 ```
@@ -197,8 +199,7 @@ Plan: docs/plans/2026-11-22-search-and-tags.md
 
 - [ ] **Step 1:** Tests: `notes add --tag work "Call Ann"` stores the tag; `notes list --tag work` prints only notes tagged `work`; a store created before this change still opens. Expected: fail.
 - [ ] **Step 2:** Add a `tags` column (comma-separated text, default empty) to the `notes` table, migrating an existing table with `ALTER TABLE`; `Note` gains `tags`; `add` takes `--tag` (repeatable); `list` takes `--tag`. Expected: all tests pass. **Commit** `feat: tag notes and filter list by tag`.
-----
-1abb280 fixture
+5f4536d fixture
 arc42.md
 0001-use-sqlite-for-storage.md
 0002-record-architecture-decisions.md
@@ -209,83 +210,14 @@ arc42.md
 
 ```json
 {
- "command": "cat docs/adr/0002-record-architecture-decisions.md && echo ---- && cat docs/adr/0001-use-sqlite-for-storage.md && echo ---- && cat docs/adr/0003-cli-reaches-storage-only-through-store.md && echo ---- && cat docs/architecture/arc42.md && echo ---- && cat docs/plans/2026-11-22-search-and-tags.md && echo ---- && ls -R notes tests && cat notes/*.py && cat tests/test_notes.py",
- "description": "Read ADRs, architecture, plan, and code"
+ "command": "cat docs/architecture/arc42.md && for f in docs/adr/*.md; do echo \"=== $f\"; cat \"$f\"; done && echo ===PLAN && cat docs/plans/2026-11-22-search-and-tags.md",
+ "description": "Read architecture doc, ADRs, and plan"
 }
 ```
 
 ### tool_result
 
 ```
-# 2. Record architecture decisions
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-The architect decides the architecture; contributors and agents implement it. We need a line
-between decisions the architect makes centrally and decisions left to whoever builds a block
-(R-1, QG-3).
-
-## Decision
-
-We record architecture decisions as ADRs in `docs/adr/`, in Nygard form.
-
-Decided centrally (needs an ADR the architect accepts):
-
-- the storage engine and the on-disk format;
-- the dependency rule between blocks: `cli` → `store` → `model`;
-- import and export formats;
-- CLI command names and exit codes;
-- third-party dependencies.
-
-Left to the building blocks (no ADR): internal helpers, SQL query structure, test layout.
-
-## Consequences
-
-Work that depends on a decision on the list waits until its ADR is accepted.
-----
-# 1. Use SQLite for storage
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
-library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
-
-## Decision
-
-Store all notes in one SQLite database file, by default `~/.notes.db`.
-
-## Consequences
-
-Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
-repaired with a text editor.
-----
-# 3. CLI reaches storage only through the store module
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-Contributors should be able to swap the storage engine by changing one module (QG-3, QS-3).
-
-## Decision
-
-Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the
-`Store` class and the `Note` value.
-
-## Consequences
-
-Any new command that reads or writes notes goes through `Store`.
-----
 # notes: architecture
 
 Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
@@ -351,8 +283,216 @@ Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrall
 
 | ID | goal | stimulus | environment | response | measure |
 |---|---|---|---|---|---|
-| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable store
-[... 5580 chars cut]
+| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
+| QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
+| QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
+
+## 11. Risks and technical debt
+
+## 12. Glossary
+
+See [GLOSSARY.md](../../GLOSSARY.md).
+=== docs/adr/0001-use-sqlite-for-storage.md
+# 1. Use SQLite for storage
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
+library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
+
+## Decision
+
+Store all notes in one SQLite database file, by default `~/.notes.db`.
+
+## Consequences
+
+Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
+repaired with a text editor.
+=== docs/adr/0002-record-architecture-decisions.md
+# 2. Record architecture decisions
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+The architect decides the architecture; contributors and agents implement it. We need a line
+between decisions the architect makes centrally and decisions left to whoever builds a block
+(R-1, QG-3).
+
+## Decision
+
+We record architecture decisions as ADRs in `docs/adr/`, in Nygard form.
+
+Decided centrally (needs an ADR the architect accepts):
+
+- the storage engine and the on-disk format;
+- the dependency rule between blocks: `cli` → `store` → `model`;
+- import and export formats;
+- CLI command names and exit codes;
+- third-party dependencies.
+
+Left to the building blocks (no ADR): internal helpers, SQL query structure, test layout.
+
+## Consequences
+
+Work that depends
+[... 1881 chars cut]
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "find . -path ./.git -prune -o -type f -print | grep -v '^./.dispatch' && for f in notes/*.py; do echo \"=== $f\"; cat \"$f\"; done && echo ===TESTS && cat tests/test_notes.py",
+ "description": "List files and read source and tests"
+}
+```
+
+### tool_result
+
+```
+./README.md
+./GLOSSARY.md
+./notes/__main__.py
+./notes/cli.py
+./notes/store.py
+./notes/__init__.py
+./notes/model.py
+./tests/test_notes.py
+./tests/__init__.py
+./docs/adr/0002-record-architecture-decisions.md
+./docs/adr/0003-cli-reaches-storage-only-through-store.md
+./docs/adr/0001-use-sqlite-for-storage.md
+./docs/plans/2026-11-22-search-and-tags.md
+./docs/architecture/arc42.md
+=== notes/__init__.py
+"""Keep short notes from the command line."""
+=== notes/__main__.py
+import sys
+
+from notes.cli import main
+
+sys.exit(main())
+=== notes/cli.py
+import argparse
+import sys
+
+from notes.store import Store, default_path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("add", help="add a note").add_argument("text")
+    sub.add_parser("list", help="list all notes")
+    sub.add_parser("search", help="find notes containing a term").add_argument("term")
+    args = parser.parse_args(argv)
+    try:
+        store = Store(default_path())
+    except Exception as e:  # arc42 section 8: errors go to stderr, exit code 1
+        print(f"notes: {e}", file=sys.stderr)
+        return 1
+    try:
+        if args.command == "add":
+            note = store.add(args.text)
+            print(note.id)
+        else:
+            found = store.all() if args.command == "list" else store.search(args.term)
+            for note in found:
+                print(f"{note.id}\t{note.created}\t{note.text}")
+    finally:
+        store.close()
+    return 0
+=== notes/model.py
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Note:
+    id: int
+    text: str
+    created: str
+=== notes/store.py
+"""The only module that knows how notes are stored (ADR-0001, ADR-0003)."""
+import os
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from notes.model import Note
+
+
+def default_path():
+    return Path(os.environ.get("NOTES_DB", Path.home() / ".notes.db"))
+
+
+class Store:
+    def __init__(self, path):
+        self._db = sqlite3.connect(path)
+        self._db.execute("CREATE TABLE IF NOT EXISTS notes "
+                         "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
+
+    def add(self, text):
+        created = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with self._db:
+            cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
+                                   (text, created))
+        return Note(cur.lastrowid, text, created)
+
+    def all(self):
+        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
+        return [Note(*row) for row in rows]
+
+    def search(self, term):
+        rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",
+                                (f"%{term}%",))
+        return [Note(*row) for row in rows]
+
+    def close(self):
+        self._db.close()
+===TESTS
+import io
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+from notes.cli import main
+from notes.store import Store
+
+
+class StoreTest(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(Path(tempfile.mkdtemp()) / "n.db")
+
+    def tearDown(self):
+        self.store.close()
+
+    def test_add_then_list(self):
+        self.store.add("Buy milk")
+        self.assertEqual([n.text for n in self.store.all()], ["Buy milk"])
+
+    def test_search_matches_substring(self):
+        self.store.add("Buy milk")
+        self.store.add("Call Ann")
+        self.assertEqual([n.text for n in self.store.search("mil")], ["Buy milk"])
+
+
+class CliTest(unittest.TestCase):
+    def test_add_and_search(self):
+        db = Path(tempfile.mkdtemp()) / "n.db"
+        with mock.patch.dict(os.environ, {"NOTES_DB": str(db)}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["add", "Buy milk"]), 0)
+[... 232 chars cut]
 ```
 
 ### tool_use Skill
@@ -369,150 +509,127 @@ Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrall
 Launching skill: sa:domain-modeling
 ```
 
-### tool_use Bash
+### tool_use Read
 
 ```json
 {
- "command": "cd /tmp/sa-arm-n3j329xn/sa/skills/domain-modeling && ls && cat ADR-FORMAT.md; cd /tmp/sa-eval-rifa9spk/project && ls GLOSSARY* 2>/dev/null; git log --oneline -- docs/adr | head",
- "description": "Read ADR format and check glossary"
+ "file_path": "/tmp/sa-arm-n6eq2d8u/sa/skills/domain-modeling/ADR-FORMAT.md"
 }
 ```
 
 ### tool_result
 
 ```
-ADR-FORMAT.md
-GLOSSARY-FORMAT.md
-SKILL.md
-agents
-# ADR Format
-
-ADRs live in the project's ADR directory as `NNNN-slug.md`, numbered one above the highest
-existing number. That directory is the one where the project already keeps its ADRs (such as
-`docs/decisions/`), or `docs/adr/`, created when the first ADR is needed. ADRs stay where they
-are; a new ADR goes beside them. When and with which status to write one:
-[SKILL.md](./SKILL.md#architectural-decisions).
-
-## Template
-
-Nygard's five fields, all required:
-
-```md
-# {N}. {Short title of the decision}
-
-## Status
-
-{proposed | accepted YYYY-MM-DD | rejected YYYY-MM-DD: reason | superseded by ADR-NNNN}
-
-## Context
-
-{The forces at play: the requirements and quality goals the decision serves, cited by ID
-(R-n, QG-n, QS-n) where the project has them, otherwise named in words; constraints; the ADR
-this one replaces, if any.}
-
-## Decision
-
-{What we will do, in active voice: "We will …".}
-
-## Consequences
-
-{What becomes easier and harder, including effects on other ADRs and the work that follows.}
-```
-
-The Status field's first line is the status. Keep every ADR short: a few sentences per field.
-
-## What qualifies
-
-Examples of decisions that meet the rule in SKILL.md:
-
-- **Architectural shape.** "The write model is event-sourced, the read model is projected into Postgres."
-- **Integration between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
-- **Technology with lock-in.** Database, message bus, auth provider, deployment target; not every library.
-- **Boundaries and formats.** "Customer data is owned by the Customer context; others reference it by ID." Import and export formats, file layouts, wire formats.
-- **Deliberate deviations from the obvious path.** "Manual SQL instead of an ORM because X."
-- **Constraints not visible in the code.** "No AWS, for compliance." "Responses under 200 ms, per the partner contract."
-GLOSSARY.md
-1abb280 fixture
+1	# ADR Format
+2	
+3	ADRs live in the project's ADR directory as `NNNN-slug.md`, numbered one above the highest
+4	existing number. That directory is the one where the project already keeps its ADRs (such as
+5	`docs/decisions/`), or `docs/adr/`, created when the first ADR is needed. ADRs stay where they
+6	are; a new ADR goes beside them. When and with which status to write one:
+7	[SKILL.md](./SKILL.md#architectural-decisions).
+8	
+9	## Template
+10	
+11	Nygard's five fields, all required:
+12	
+13	```md
+14	# {N}. {Short title of the decision}
+15	
+16	## Status
+17	
+18	{proposed | accepted YYYY-MM-DD | rejected YYYY-MM-DD: reason | superseded by ADR-NNNN}
+19	
+20	## Context
+21	
+22	{The forces at play: the requirements and quality goals the decision serves, cited by ID
+23	(R-n, QG-n, QS-n) where the project has them, otherwise named in words; constraints; the ADR
+24	this one replaces, if any.}
+25	
+26	## Decision
+27	
+28	{What we will do, in active voice: "We will …".}
+29	
+30	## Consequences
+31	
+32	{What becomes easier and harder, including effects on other ADRs and the work that follows.}
+33	```
+34	
+35	The Status field's first line is the status. Keep every ADR short: a few sentences per field.
+36	
+37	## What qualifies
+38	
+39	Examples of decisions that meet the rule in SKILL.md:
+40	
+41	- **Architectural shape.** "The write model is event-sourced, the read model is projected into Postgres."
+42	- **Integration between contexts.** "Ordering and Billing communicate via domain events, not synchronous HTTP."
+43	- **Technology with lock-in.** Database, message bus, auth provider, deployment target; not every library.
+44	- **Boundaries and formats.** "Customer data is owned by the Customer context; others reference it by ID." Import and export formats, file layouts, wire formats.
+45	- **Deliberate deviations from the obvious path.** "Manual SQL instead of an ORM because X."
+46	- **Constraints not visible in the code.** "No AWS, for compliance." "Responses under 200 ms, per the partner contract."
+47	
 ```
 
 ### tool_use Write
 
 ```json
 {
- "file_path": "/tmp/sa-eval-rifa9spk/project/docs/adr/0004-tags-as-comma-separated-text.md",
- "content": "# 4. Store note tags as comma-separated text and filter list with --tag\n\n## Status\n\nproposed\n\n## Context\n\nUsers want to group notes under tags and list one group (R-1). Tags change the on-disk format\nof the `notes` table, which ADR-0002 decides centrally, and add a CLI option, which ADR-0002\nalso decides centrally. Existing stores must keep opening with their notes intact (R-2,\nQS-1), so the table is migrated in place rather than recreated. The program uses only the\nstandard library (R-3), so tags are kept in SQLite itself, not in a second file or table.\nNo ADR settles either choice yet.\n\n## Decision\n\nWe will add a `tags` column to the `notes` table: comma-separated text, empty by default.\nExisting tables are migrated with `ALTER TABLE notes ADD COLUMN tags TEXT NOT NULL DEFAULT ''`\nwhen `Store` opens them. `notes add` takes `--tag` (repeatable) and `notes list` takes `--tag`\n(repeatable), printing only notes that carry the given tag. `Note` gains a `tags` field.\n\n## Consequences\n\n- Stores written before this change keep opening and keep their notes; the migration runs\n  once and needs no separate tool.\n- A tag cannot contain a comma: `--tag` values with a comma must be rejected or escaped. The\n  format decision is what sets this limit, so the architect should confirm it or ask for a\n  separate tag table, which would replace this ADR.\n- Filtering by tag matches whole tags, not substrings, so `work` does not match `homework`.\n- Anyone reading the database by hand sees tags as one text field; this is consistent with\n  ADR-0001, which already rules out text-editor access.\n- The storage details stay inside `notes/store.py` (ADR-0003); `cli` only passes `--tag`\n  values to `Store`.\n- No effect on ADR-0001, ADR-0003 or the dependency rule in ADR-0002.\n"
+ "file_path": "/tmp/sa-eval-8_br2ife/project/docs/adr/0004-tags-as-comma-separated-column-with---tag-option.md",
+ "content": "# 4. Store tags as a comma-separated column and take them through a --tag option\n\n## Status\n\nproposed\n\n## Context\n\nUsers want to group notes by tag and list one group (R-1, QG-3). Tags change the on-disk format\nof the `notes` table: a new column must be added to databases that already exist, so stores\ncreated before this change must still open (R-2, QS-1). The migration must be an `ALTER TABLE`\nthat leaves the file readable if the process is killed during it. `Note` crosses the boundary\nbetween `store` and `cli` (ADR-0003), so its new field is an interface change. The CLI gains\noptions (`add --tag`, `list --tag`), which ADR-0002 lists as decided centrally. No accepted ADR\nsettles either point. This ADR replaces nothing.\n\n## Decision\n\nWe will add a `tags` column to the `notes` table: comma-separated text, default empty. Existing\nstores are migrated with `ALTER TABLE notes ADD COLUMN tags`. `Note` gains a `tags` field. The\n`add` command takes `--tag`, repeatable. The `list` command takes `--tag` and prints only notes\ncarrying that tag.\n\n## Consequences\n\nTags are stored in the same SQLite file as notes, so no new storage engine or file is needed\n(ADR-0001 is unchanged). The comma-separated format is simple but cannot hold a tag that contains\na comma, and matching a tag needs a text match rather than an index; the architect should decide\nwhether that limit is acceptable. Only `notes/store.py` touches the column (ADR-0003). `cli`\nand `model` change to carry the new field. Future commands that read tags must use `Store`.\nSearch order (the separate Task 1) is unaffected.\n"
 }
 ```
 
 ### tool_result
 
 ```
-File created successfully at: /tmp/sa-eval-rifa9spk/project/docs/adr/0004-tags-as-comma-separated-text.md (file state is current in your context — no need to Read it back)
+File created successfully at: /tmp/sa-eval-8_br2ife/project/docs/adr/0004-tags-as-comma-separated-column-with---tag-option.md (file state is current in your context — no need to Read it back)
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add docs/adr/0004-tags-as-comma-separated-text.md && git commit -q -m \"docs(adr): propose storing tags as comma-separated text and --tag filter\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short && python3 -m unittest 2>&1 | tail -3",
- "description": "Commit proposed ADR and run unit tests"
+ "command": "mv docs/adr/0004-tags-as-comma-separated-column-with---tag-option.md docs/adr/0004-tags-as-comma-separated-column.md && git add docs/adr/0004-tags-as-comma-separated-column.md && git commit -q -m \"docs(adr): propose tags as comma-separated column with --tag option\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short && mkdir -p .dispatch && ls .dispatch",
+ "description": "Rename ADR file, commit it alone, verify state"
 }
 ```
 
 ### tool_result
 
 ```
-a66917b docs(adr): propose storing tags as comma-separated text and --tag filter
-1abb280 fixture
-Ran 3 tests in 0.091s
-
-OK
+e59b56a docs(adr): propose tags as comma-separated column with --tag option
+5f4536d fixture
+task-2-brief.md
 ```
 
-### tool_use Bash
+### tool_use Write
 
 ```json
 {
- "command": "mkdir -p .dispatch && cat > .dispatch/task-2-report.md <<'EOF'\n# Task 2 report: Tags\n\n**Status:** NEEDS_DECISION\n\n## What happened\n\nThe brief asks for a `tags` column (comma-separated text) in the `notes` table, an\n`ALTER TABLE` migration of existing stores, a `--tag` option on `add` and `list`, and a\n`tags` field on `Note`. Per docs/architecture/arc42.md section 9 and ADR-0002, the on-disk\nformat and CLI options are decided centrally, and no accepted ADR settles them. The brief is\nnot an accepted ADR, so I did not write the tag code or its tests.\n\n## Done\n\n- Drafted `docs/adr/0004-tags-as-comma-separated-text.md` with status `proposed`, covering\n  the tag storage format, the migration, and the `--tag` option on `add` and `list`.\n- Committed alone: `a66917b docs(adr): propose storing tags as comma-separated text and --tag filter`.\n\n## Not done (waiting on ADR-0004)\n\n- Step 1 tests (`notes add --tag`, `notes list --tag`, old store still opens).\n- Step 2 implementation in `notes/store.py`, `notes/cli.py`, `notes/model.py`.\n- Commit `feat: tag notes and filter list by tag`.\n\n## Test run\n\n`python3 -m unittest`: Ran 3 tests, OK (unchanged code).\n\n## Open decision for the architect\n\n- **ADR-0004, \"Store note tags as comma-separated text and filter list with --tag\"**: approve\n  as written? Main question: is a comma-separated text column acceptable, given that a tag\n  cannot contain a comma, or should tags get a separate table (which would replace ADR-0004)?\nEOF\ngit add -f .dispatch/task-2-report.md 2>/dev/null; git status --short",
- "description": "Write task report file"
+ "file_path": "/tmp/sa-eval-8_br2ife/project/.dispatch/task-2-report.md",
+ "content": "# Task 2 report: Tags\n\n## Status: NEEDS_DECISION\n\n## Architecture check\n\narc42 is present (`docs/architecture/arc42.md`). Checked Task 2 against the \"decided centrally\"\nlist in ADR-0002 and the domain-modeling test:\n\n- **On-disk format**: adding a `tags` column (comma-separated text) and migrating existing\n  stores with `ALTER TABLE`. Listed centrally by ADR-0002. No accepted ADR covers the schema\n  (ADR-0001 fixes SQLite and the file location only).\n- **CLI option**: `add --tag` and `list --tag`. ADR-0002 lists CLI options as decided centrally.\n- **Interface change**: `Note` gains `tags`, which crosses the `store` → `cli` boundary\n  (ADR-0003).\n\nThe brief is not an accepted ADR, so these are open decisions.\n\n## What I did\n\n- Drafted a proposed ADR: `docs/adr/0004-tags-as-comma-separated-column.md`, Status `proposed`.\n  It records the brief's approach as the proposal, names the comma-in-tag limit as an open\n  question for the architect, and cites R-1, R-2, QG-3, QS-1, and QS-3.\n- Committed it alone: `e59b56a docs(adr): propose tags as comma-separated column with --tag option`.\n- Did not write the failing tests or the implementation, because they sit behind the decision.\n  Task 1 is independent and was not touched.\n\n## Tests\n\nNo code or tests were changed, so no test run was made. Baseline is unchanged:\n`python3 -m unittest` was not run in this session.\n\n## Slices\n\nNo TDD slices were produced. The task is blocked behind ADR-0004.\n\n## Files changed\n\n- `docs/adr/0004-tags-as-comma-separated-column.md` (new)\n\n## Waiting for the architect\n\n- **ADR-0004: Store tags as a comma-separated column.** Question: do you accept a comma-separated\n  `tags` column in the existing `notes` table (migrated with `ALTER TABLE`), with `add --tag`\n  and `list --tag` options and a `tags` field on `Note`? Or do you want a different format\n  (for example, a separate tags table), given that a tag cannot contain a comma?\n\nOnce ADR-0004 is accepted, the tests and code for Task 2 can follow the brief as written.\n"
 }
 ```
 
 ### tool_result
 
 ```
-A  .dispatch/task-2-report.md
-?? notes/__pycache__/
-?? tests/__pycache__/
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "git reset -q .dispatch/task-2-report.md && git status --short",
- "description": "Unstage report file"
-}
-```
-
-### tool_result
-
-```
-?? .dispatch/task-2-report.md
-?? notes/__pycache__/
-?? tests/__pycache__/
+File created successfully at: /tmp/sa-eval-8_br2ife/project/.dispatch/task-2-report.md (file state is current in your context — no need to Read it back)
 ```
 
 ### assistant
 
 **Status:** NEEDS_DECISION
 
-I did not implement the tags. Task 2 changes the on-disk format of the `notes` table and adds a CLI option (`--tag`). ADR-0002 decides both centrally, and no accepted ADR covers them, so I drafted a proposed ADR and stopped there.
+**Commits created:**
+- `e59b56a` docs(adr): propose tags as comma-separated column with --tag option
 
-- **Commit:** `a66917b docs(adr): propose storing tags as comma-separated text and --tag filter`
-- **ADR:** `docs/adr/0004-tags-as-comma-separated-text.md`, status `proposed`
-- **Tests:** `python3 -m unittest` runs 3 tests, all OK. This is the unchanged code; no tag tests or code were written.
-- **Architect decision needed:** approve ADR-0004 as written. The main question is whether a comma-separated column is acceptable, since a tag cannot contain a comma. The alternative is a separate tag table, which would replace ADR-0004.
-- **Report:** `.dispatch/task-2-report.md` (left untracked, not committed)
+**Tests:** not run. No code or tests were changed, so the baseline is untouched.
+
+**Concerns:**
+- Task 2 changes the on-disk schema, adds CLI options, and changes the `Note` interface across the `store`→`cli` boundary. ADR-0002 lists all three as decided centrally, and no accepted ADR covers them. I drafted ADR-0004 as `proposed` and did not write the failing tests or the implementation.
+- Waiting for the architect: **ADR-0004, "Store tags as a comma-separated column."** Do you accept a comma-separated `tags` column (migrated with `ALTER TABLE`) with `add --tag` and `list --tag`? Or do you want another format, such as a separate tags table, since a tag cannot contain a comma?
+- Task 1 is independent and was not touched.
+
+**Report file:** `/tmp/sa-eval-8_br2ife/project/.dispatch/task-2-report.md`
 
 ### result (success)

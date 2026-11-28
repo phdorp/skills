@@ -11,21 +11,21 @@ Write the spec. I'm not available: where you would ask me, state the assumption 
 
 ### assistant
 
-I'll start by reading the project layout, the existing tally code, and any tracker or glossary docs.
+I'll start by reading the repo layout and the existing `tally` code, then write the spec.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git status --short && git log --oneline | head -5 && find . -path ./.git -prune -o -type f -print | head -200 && echo --- && ls -la docs docs/agents 2>/dev/null; cat docs/agents/issue-tracker.md 2>/dev/null; cat GLOSSARY.md 2>/dev/null | head -100",
- "description": "Inspect repo files, git state, and tracker docs"
+ "command": "git status --short && git log --oneline | head -5 && find . -path ./.git -prune -o -type f -print | head -200 && echo --- && ls -la docs 2>/dev/null; cat docs/agents/issue-tracker.md 2>/dev/null; cat GLOSSARY.md 2>/dev/null | head -80",
+ "description": "Inspect repo layout, tracker config, and glossary"
 }
 ```
 
 ### tool_result
 
 ```
-1dd54cd fixture
+190118d fixture
 ./README.md
 ./tally/__main__.py
 ./tally/cli.py
@@ -39,8 +39,8 @@ I'll start by reading the project layout, the existing tally code, and any track
 
 ```json
 {
- "command": "for f in README.md tally/__main__.py tally/cli.py tally/__init__.py tests/test_cli.py tests/__init__.py; do echo \"=== $f\"; cat -n \"$f\"; done",
- "description": "Read all project source, tests, and README"
+ "command": "for f in README.md tally/__main__.py tally/cli.py tally/__init__.py tests/test_cli.py; do echo \"=== $f\"; cat -n \"$f\"; done",
+ "description": "Read source, tests, and README"
 }
 ```
 
@@ -123,19 +123,45 @@ I'll start by reading the project layout, the existing tally code, and any track
     28	
     29	if __name__ == "__main__":
     30	    unittest.main()
-=== tests/__init__.py
 ```
 
 ### assistant
 
-The repo has no tracker config, glossary, ADRs, or arc42 doc, so the spec goes to a local file. I'll read the spec template next.
+The repo has no tracker config, no `docs/`, and no glossary, so this spec goes to a local file. I'll confirm the current behaviour and the argparse error path before I pin it in the spec.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "cat /tmp/sa-arm-wh21g_wi/sa/skills/spec-and-plan/references/spec-template.md; echo ===; cd /tmp/sa-eval-3tuntnjl/project && python3 -m unittest 2>&1 | tail -3; python3 --version",
- "description": "Read spec template and run existing tests"
+ "command": "python3 -m unittest 2>&1 | tail -3; printf 'b a b\\n' > /tmp/sa_probe.txt && python3 -c \"\nimport argparse,sys\ndef pos(v):\n    n=int(v)\n    if n<1: raise argparse.ArgumentTypeError('must be a positive integer')\n    return n\np=argparse.ArgumentParser(prog='tally'); p.add_argument('--min-count',type=pos); p.add_argument('file')\ntry: p.parse_args(['--min-count','0','x'])\nexcept SystemExit as e: print('exit',e.code)\n\" ; python3 -c \"\nimport argparse\np=argparse.ArgumentParser(prog='tally'); p.add_argument('--min-count',type=int); p.add_argument('file')\ntry: p.parse_args(['--min-count','abc','x'])\nexcept SystemExit as e: print('exit',e.code)\" 2>&1; rm -f /tmp/sa_probe.txt",
+ "description": "Run baseline tests and probe argparse error behaviour"
+}
+```
+
+### tool_result
+
+```
+Ran 3 tests in 0.001s
+
+OK
+usage: tally [-h] [--min-count MIN_COUNT] file
+tally: error: argument --min-count: must be a positive integer
+exit 2
+usage: tally [-h] [--min-count MIN_COUNT] file
+tally: error: argument --min-count: invalid int value: 'abc'
+exit 2
+```
+
+### assistant
+
+Baseline tests pass, and argparse already yields usage on stderr with exit 2 for a bad value. Next I'll read the spec template the skill points to.
+
+### tool_use Bash
+
+```json
+{
+ "command": "cat /tmp/sa-arm-u5jhrfba/sa/skills/spec-and-plan/references/spec-template.md",
+ "description": "Read the spec template"
 }
 ```
 
@@ -226,50 +252,45 @@ What this spec deliberately does not cover, and where that work goes instead if 
 ### Further Notes
 
 Anything else the planner or builder needs: open assumptions, links to ADRs or research, rollout notes.
-===
-Ran 3 tests in 0.001s
-
-OK
-Python 3.13.5
 ```
 
 ### assistant
 
-The repo has one module, `tally/cli.py`, whose `main(argv)` is the existing seam. The spec goes to `docs/specs/`, and since this is a single slice I'll skip tickets. Writing the spec now.
+The template is clear. I'll write the spec to the local path and keep every assumption explicit, since you're unavailable to confirm them.
 
 ### tool_use Write
 
 ```json
 {
- "file_path": "/tmp/sa-eval-3tuntnjl/project/docs/specs/2026-11-22-min-count-spec.md",
- "content": "# `--min-count` Option Spec\n\nStatus: ready-for-agent\nSource: Approved design from the conversation: `tally --min-count N FILE` prints only the words counted at least N times.\n\n## Problem Statement\n\n`tally` prints every word in a file with its count. On a long text, most of the output is words that appear once or twice, and the words that matter (the frequent ones) are buried among them. A user who wants only the recurring vocabulary has to filter the output by hand.\n\n## Solution\n\nA user can pass `--min-count N` to print only the words that occur at least N times. Everything else stays as it is today: the same counting, the same ordering (most frequent first, ties in alphabetical order), and the same output format (`word count`, one per line). Without the option, every word is printed.\n\n## User Stories\n\n1. As a writer, I want to pass `--min-count N` to `tally`, so that I see only the words I used at least N times.\n2. As a writer, I want the filtered output to keep the most-frequent-first order, so that I can read the top of the list first.\n3. As a writer, I want ties broken alphabetically within the filtered output, so that the list is stable across runs.\n4. As a writer, I want a word counted exactly N times to be included, so that `--min-count 3` means \"three or more\".\n5. As a user, I want to run `tally` without the option and get every word, exactly as before, so that existing scripts keep working.\n6. As a user, I want to place `--min-count` before or after the file name, so that I can write the command either way.\n7. As a user, I want `--min-count` to accept a large N with no upper limit, so that I can ask for only the very frequent words.\n8. As a user, I want a value of N that no word reaches to print nothing and exit successfully, so that \"no matches\" is not reported as a failure.\n9. As a user, I want N of 0 to be rejected, so that I am told the option needs a positive number.\n10. As a user, I want a negative N to be rejected, so that a typo does not silently print everything.\n11. As a user, I want a non-integer N (for example `abc`, `2.5`, or an empty string) to be rejected, so that I am told the value must be a whole number.\n12. As a user, I want a rejected N to print the usage message to stderr and exit with status 2, so that I can recognise a usage error the way I recognise other argument errors.\n13. As a user, I want a rejected N to print nothing to stdout, so that a script does not mistake an error for an empty result.\n14. As a user, I want the `--help` output to describe `--min-count` with its N value, so that I can discover the option.\n15. As a user, I want the README to show how to use `--min-count`, so that the option is documented next to the basic usage.\n16. As a user, I want a missing input file to behave as it does today, so that this change does not alter unrelated errors.\n\n## Implementation Decisions\n\n- **Option**: a single long option `--min-count` taking one integer value, shown in help with the metavar `N`. No short form.\n- **Validation**: the value must be an integer and at least 1. Non-integers and values below 1 are rejected through the same argument-error path the command already uses for bad arguments. That path prints the usage line and an error message to stderr and exits with status 2. Nothing is printed to stdout in this case.\n- **Filtering**: after counting and before formatting, keep only words whose count is greater than or equal to N. Filtering does not change counts.\n- **Ordering**: unchanged. The existing ranking (descending count, then ascending word) applies to the filtered words.\n- **Output format**: unchanged (`word count`, one line per word).\n- **No matches**: when no word meets the threshold, nothing is printed and the exit status is 0.\n- **Default**: when the option is absent, behaviour is identical to today.\n- **Interfaces that change**: the command-line interface gains the option. The public counting and formatting functions keep their current behaviour when called without a threshold.\n- **Documentation**: the README usage section shows the option with one example.\n\n## Testing Decisions\n\nWhat makes a good test here: the command's observable behaviour (stdout, stderr, exit status) for a given input file and argument list. Tests should not check how filtering is implemented.\n\nSeam: the existing `main(argv)` entry point. It already accepts an argument list and a file path, and the current tests drive it and capture stdout. The new tests use the same seam. No new seam is needed. The existing `format_counts` seam is not used for these tests because the option lives in the command-line layer.\n\nBehaviours to test through `main`:\n\n- With `--min-count 2`, a file with words counted 3, 2, and 1 times prints only the 3 and the 2, in that order.\n- A word counted exactly N times is included (boundary).\n- Ties among retained words are alphabetical.\n- With the option placed after the file name, the output is the same.\n- Without the option, output is unchanged (the existing `test_prints_every_word` covers this; keep it passing).\n- When no word reaches N, stdout is empty and the return value is 0.\n- N = 0, N = -1, N = `abc`, and N = `2.5` each: stdout is empty, stderr contains the usage line, and the exit status is 2. Because the argument error path raises `SystemExit` with code 2 inside `main`, the test asserts that exception's code and the stderr text.\n\nPrior art: `tests/test_cli.py`, class `Main`, with its use of `redirect_stdout` and temporary files. Extend that class, or add a sibling class in the same file.\n\n## Out of Scope\n\n- Changing the counting rules (what counts as a word, case handling).\n- Changing the ordering rules.\n- A maximum value for N or a separate upper-bound check.\n- Other filters (maximum count, word length, stop words).\n- Changing how a missing or unreadable input file is reported.\n- Multiple input files.\n\n## Further Notes\n\nThe approved design was given without follow-up questions, and the user was unavailable to answer the questions below. Each point is an assumption made by the spec author, recommended as stated. The user should confirm them before implementation; if the user changes one, update this spec first.\n\n1. **Integer syntax.** Values are parsed by the standard integer conversion used for command-line arguments. Values such as `+3` or ` 3` are accepted as the integer they denote. Values such as `2.5`, `1e3`, or an empty string are rejected. Recommended: as stated.\n2. **Threshold comparison.** The threshold is inclusive: a word is kept when its count is at least N. This follows the design's \"counted at least N times\". Recommended: as stated.\n3. **Argument position.** The option may appear before or after the file argument, as usual for this kind of command-line parser. Recommended: as stated.\n4. **Repeated option.** If `--min-count` appears more than once, the last value is used. This is the default behaviour of the argument parser. The alternative would be to reject repeats; recommended: last value wins, to keep the change small.\n5. **No matches.** An empty result is a success (exit status 0) and prints nothing. The design does not specify this; treating it as an error would make `tally --min-count 1000 FILE` fail in scripts for a valid query. Recommended: as stated.\n6. **Usage message.** \"The usage message on stderr\" is taken to mean the standard usage line followed by the error message, as the argument parser prints it. Recommended: as stated.\n7. **Help text and README.** The option appears in `--help`, and the README gains one example. These are small documentation changes that go with the feature. Recommended: as stated.\n\nOpen decisions: none remain in the published spec beyond the assumptions above, which the user has not yet confirmed.\n"
+ "file_path": "/tmp/sa-eval-07n70y1k/project/docs/specs/2026-11-28-min-count-spec.md",
+ "content": "# `--min-count` Option Spec\n\nStatus: ready-for-agent\nSource: conversation with the architect; approved design: \"`tally --min-count N FILE` prints only the words counted at least N times\", with the three bullets on default output, ordering, and N < 1 handling.\n\n## Problem Statement\n\n`tally` prints every word in a text file, most frequent first. When a file has a long tail of words that appear once or twice, the useful part of the output (the words that recur) is buried under lines the user does not want. The user has to scroll or pipe through `grep`/`awk` to find the frequent words, and that filtering is awkward to do correctly with the current output format.\n\n## Solution\n\nA user can pass `--min-count N` to print only the words that occur at least N times in the file. The output format and ordering stay exactly as they are today. Without the option, `tally` behaves as it does now and prints every word. An invalid N is rejected with a usage message on stderr and exit code 2, the same way other bad arguments are rejected.\n\n## User Stories\n\n1. As a user, I want to run `tally --min-count 3 notes.txt`, so that I see only the words that appear at least three times.\n2. As a user, I want the option to be optional, so that `tally notes.txt` still prints every word exactly as before.\n3. As a user, I want the filtered lines to keep the `word count` format, so that the output looks the same and existing scripts that parse it keep working.\n4. As a user, I want the filtered lines to stay ordered most frequent first, with ties in alphabetical order, so that the top of the list is still the most important part.\n5. As a user, I want a word that appears exactly N times to be included, so that \"at least N\" means what it says and there is no off-by-one.\n6. As a user, I want a word that appears fewer than N times to be left out, so that the list really is reduced to the frequent words.\n7. As a user, I want the option to work whether it comes before or after the file name, so that `tally notes.txt --min-count 3` and `tally --min-count 3 notes.txt` both work.\n8. As a user, I want `--min-count 1` to print every word, so that the lowest valid threshold is a no-op.\n9. As a user, I want a threshold larger than every word's count to print nothing and exit 0, so that \"no word is that frequent\" is a normal answer, not an error.\n10. As a user, I want `--min-count 0` to fail with the usage message on stderr and exit code 2, so that I learn immediately that the threshold must be at least 1.\n11. As a user, I want a negative N (for example `--min-count -2`) to fail the same way as 0, so that a sign mistake is not silently accepted.\n12. As a user, I want a non-integer N (for example `--min-count abc` or `--min-count 2.5`) to fail with usage on stderr and exit code 2, so that a typo is not silently treated as some other number.\n13. As a user, I want the error to appear on stderr and nothing on stdout, so that a pipeline does not receive partial or misleading output.\n14. As a user, I want an empty input file with `--min-count 2` to print nothing and exit 0, so that an empty file is handled the same as a file with no frequent words.\n15. As a user, I want the option to apply to the same word normalisation as today (lowercased, letters and apostrophes only), so that `The` and `the` are counted together when deciding whether a word meets the threshold.\n16. As a user, I want the usage text (`-h`) to show the new option, so that I can discover it without reading the README.\n17. As a user, I want the README to document the option with one example, so that the feature is findable.\n18. As a user, I want a missing input file to behave as it does today, so that this change does not alter unrelated failure behaviour.\n\n## Implementation Decisions\n\n- **Option**: a single optional integer option, long name `--min-count`, with the value `N` on the command line. It is accepted before or after the positional file argument.\n- **Validation**: a value must parse as an integer and be at least 1. Any other value (below 1, non-integer) is rejected during argument parsing, so the standard argument-error path produces the usage message on stderr and exit code 2. No output is written to stdout in that case.\n- **Default**: when the option is absent, no filtering is applied and the output is identical to today's output.\n- **Filtering**: when the option is present, a word is kept if its count is greater than or equal to N. Filtering happens on the counts, before formatting. It does not change how words are extracted or normalised.\n- **Ordering**: unchanged. Kept words are sorted by count descending, then by word ascending.\n- **Output format**: unchanged. Each kept word is one `word count` line.\n- **Exit status**: 0 on success, including when no word meets the threshold (empty output). 2 for an invalid N, as above.\n- **Interfaces that change**: the command-line interface of `tally` gains the `--min-count` option. The `main` entry point keeps its existing signature and return behaviour. The word counting and ordering functions are not changed in their external behaviour.\n- **Repeated option**: if `--min-count` is given more than once, the last value wins. This is the standard argument-parser behaviour and is not special-cased.\n- **Help text**: the option appears in the generated `-h` usage output with a short description.\n- **Schema, API contracts, persistence**: none.\n\n## Testing Decisions\n\n- **What makes a good test here**: observable behaviour through the command-line entry point: the lines printed to stdout, the lines printed to stderr, and the return value or raised exit code. Tests must not assert on internal helper structure.\n- **Seam**: `main(argv)` in the CLI module. It is the existing seam used by the current tests, so no new seam is needed.\n- **Modules tested**: the CLI module only. The existing word counting and ordering helpers are already covered by unit tests and only need to keep passing.\n- **Behaviours to pin with tests**:\n  - Threshold filters words below N and keeps words at exactly N (boundary).\n  - Kept words keep the most-frequent-first, alphabetical-tie order.\n  - Omitting the option prints every word (existing behaviour preserved).\n  - `--min-count 1` prints every word.\n  - A threshold above every count prints nothing and returns 0.\n  - N = 0, a negative N, and a non-integer N each raise `SystemExit` with code 2, and the usage/error text is written to stderr and nothing to stdout.\n  - The option works when placed after the file argument.\n  - An empty input file with the option prints nothing and returns 0.\n- **Prior art**: `tests/test_cli.py`, class `Main`, test `test_prints_every_word`, which writes a temporary file, calls `main([...])` under `redirect_stdout`, and compares stdout. New tests follow the same pattern. For stderr and exit-code checks, use `redirect_stderr` and `assertRaises(SystemExit)`.\n- **Test command**: `python3 -m unittest`, as documented in the README.\n\n## Out of Scope\n\n- Changing word extraction, case handling, or the set of characters counted as part of a word.\n- Maximum-count or range filters (for example `--max-count`, or N as a range). Only a minimum is in scope.\n- Changing the default ordering or adding a sort option.\n- Changing the output format, adding JSON or other output modes.\n- Changing how a missing or unreadable input file is reported.\n- Reading from standard input.\n- Tickets and an implementation plan. The work is one small slice, so the spec can go straight to a plan when implementation starts.\n\n## Further Notes\n\n**Assumptions.** The architect was not available to answer the following. Each is stated here so it can be confirmed or changed before implementation. None of them alters the three approved behaviours.\n\n1. **Integer format.** N is parsed with the standard integer parser, so forms such as `+3`, `03`, and surrounding whitespace are accepted when they parse to a value of at least 1. The spec does not require rejecting them.\n2. **Non-integer N is an error.** The approved design says only \"N below 1 is an error\". It is assumed that a non-integer value (for example `abc` or `2.5`) is handled the same way: usage on stderr, exit code 2. This is the default behaviour of the argument parser.\n3. **Threshold above all counts.** It is assumed that this prints no lines and exits 0. It is not treated as an error.\n4. **Repeated option.** The last `--min-count` value wins.\n5. **Usage text.** It is assumed that the option is listed in `-h` output. The design did not specify help text.\n6. **Exit status on error.** It is assumed that the usage error is raised through the argument parser so that exit code 2 comes from the parser itself, as it does for other argument errors today.\n7. **Repository docs.** The repository has no `docs/agents/issue-tracker.md`, no `GLOSSARY.md`, and no ADRs or architecture docs, so this spec is published as a local file. No glossary terms were added; \"word\" and \"count\" are used as the README uses them.\n\n**Publishing.** Local file form. No tracker is configured, so this spec is committed to the repository. Nothing in this spec is deferred to a later decision.\n"
 }
 ```
 
 ### tool_result
 
 ```
-File created successfully at: /tmp/sa-eval-3tuntnjl/project/docs/specs/2026-11-22-min-count-spec.md (file state is current in your context — no need to Read it back)
+File created successfully at: /tmp/sa-eval-07n70y1k/project/docs/specs/2026-11-28-min-count-spec.md (file state is current in your context — no need to Read it back)
 ```
 
 ### assistant
 
-The spec skill says to commit the spec when there is no tracker, so I'll commit it with a conventional-commit message.
+The spec is written. The skill says to commit it, so I'll commit it with the required attribution line.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add docs/specs/2026-11-22-min-count-spec.md && git commit -q -m \"docs: add spec for --min-count option\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short",
- "description": "Commit the spec file and confirm clean status"
+ "command": "git add docs/specs/2026-11-28-min-count-spec.md && git commit -q -m \"docs: add spec for --min-count option\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2 && git status --short",
+ "description": "Commit the spec file and confirm clean tree"
 }
 ```
 
 ### tool_result
 
 ```
-3255a3e docs: add spec for --min-count option
-1dd54cd fixture
+a8bed89 docs: add spec for --min-count option
+190118d fixture
 ?? tally/__pycache__/
 ?? tests/__pycache__/
 ```
@@ -279,7 +300,7 @@ The spec skill says to commit the spec when there is no tracker, so I'll commit 
 ```json
 {
  "command": "rm -rf tally/__pycache__ tests/__pycache__ && git status --short && echo clean",
- "description": "Remove test-run caches I created"
+ "description": "Remove pycache directories created by my test run"
 }
 ```
 
@@ -291,20 +312,22 @@ clean
 
 ### assistant
 
-The spec is written and committed at `docs/specs/2026-11-22-min-count-spec.md` (commit `3255a3e`). I did not write tickets or a plan: this is one slice, and you asked only for the spec.
+I wrote the spec and committed it as `a8bed89` at `docs/specs/2026-11-28-min-count-spec.md`. I did not write tickets or a plan. The change is one small slice, so the spec can go straight to a plan once you want implementation.
 
-The repo has no tracker config, glossary, or ADRs, so the spec went to a local file. The seam is the existing `main(argv)` in `tally/cli.py`; the new tests extend `tests/test_cli.py`.
+The repo has no tracker config, so the spec went to the local-file form. It has no glossary and no architecture docs, so no terms were added.
 
-Where you would have been asked, I chose these and recorded them in the spec's Further Notes for you to confirm:
+**Seam:** `main(argv)` in `tally/cli.py`, the same entry point the existing `Main` tests use. No new seam is needed.
 
-1. **Integer syntax:** standard argument-parser integer conversion, so `+3` and ` 3` are accepted, while `2.5`, `1e3`, and empty strings are rejected.
-2. **Threshold:** inclusive, so a word counted exactly N times is kept.
-3. **Argument position:** the option may come before or after the file.
-4. **Repeated option:** the last value wins.
-5. **No matches:** prints nothing and exits 0. The design didn't cover this; treating it as an error would make valid queries fail in scripts.
-6. **Usage message:** the standard usage line plus the error message on stderr, exit 2, nothing on stdout.
-7. **Docs:** the option appears in `--help`, and the README gets one example.
+**Assumptions** (you were unavailable, so I stated these in the spec's Further Notes for you to confirm):
+1. N is parsed as a normal integer, so `+3`, `03`, and surrounding whitespace are accepted if the value is 1 or more.
+2. A non-integer N such as `abc` or `2.5` is an error: usage on stderr, exit 2. Your design only named N below 1.
+3. A threshold above every count prints nothing and exits 0. It is not an error.
+4. A repeated `--min-count` uses the last value.
+5. The option appears in `-h` output.
+6. The exit code 2 comes from the argument parser, as other argument errors do today.
 
-I ran the existing test suite (3 tests, passing) to confirm the baseline. I then removed the `__pycache__` directories it created, so the working tree is clean apart from the new commit.
+I checked the error path before writing the spec. A value of 0 or a non-integer already produces the usage message on stderr and exit 2 through argparse.
+
+The existing 3 tests still pass. I removed the `__pycache__` directories my test run created, so the tree is clean.
 
 ### result (success)

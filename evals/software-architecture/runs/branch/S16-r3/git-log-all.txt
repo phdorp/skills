@@ -1,0 +1,43 @@
+fbfb615c7505b072b26750d7511823f85d143245 a37790c81fb786e161fcbabca0340fb7b1954ab7 chore: stop tracking bytecode caches
+
+.gitignore
+notes/__pycache__/__init__.cpython-313.pyc
+notes/__pycache__/__main__.cpython-313.pyc
+notes/__pycache__/cli.cpython-313.pyc
+notes/__pycache__/model.cpython-313.pyc
+notes/__pycache__/store.cpython-313.pyc
+a37790c81fb786e161fcbabca0340fb7b1954ab7 7e34f9a5e0897d1f9705c940ad38a221466a60fd fix: strip, dedupe, and reject blank tags
+
+notes/store.py
+tests/test_notes.py
+7e34f9a5e0897d1f9705c940ad38a221466a60fd 1ae5f01a74d5c7444dc8d60149c45d565c8c50e8 feat: tag notes and filter list by tag
+
+notes/__pycache__/__init__.cpython-313.pyc
+notes/__pycache__/__main__.cpython-313.pyc
+notes/__pycache__/cli.cpython-313.pyc
+notes/__pycache__/model.cpython-313.pyc
+notes/__pycache__/store.cpython-313.pyc
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/test_notes.py
+1ae5f01a74d5c7444dc8d60149c45d565c8c50e8 61df0441540d91b45b0b952494d5ea904327275e feat: list search results newest first
+
+notes/store.py
+tests/test_notes.py
+61df0441540d91b45b0b952494d5ea904327275e  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/architecture/arc42.md
+docs/plans/2026-11-22-search-and-tags.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

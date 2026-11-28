@@ -13,532 +13,549 @@ Write the spec. I'm not available: where you would ask me, state the assumption 
 
 ### assistant
 
-I'll start by reading the project's tracker config, glossary, ADRs, and the existing code the backup command touches.
+I'll start by looking at the repo layout, the tracker config, the glossary, and ADR-0004.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git status --short && git log --oneline | head -20 && find . -path ./.git -prune -o -type f -print | sort | head -200",
- "description": "Show git state and list project files"
-}
-```
-
-### tool_use Read
-
-```json
-{
- "file_path": "/tmp/sa-eval-80ypgzgs/project/docs/agents/issue-tracker.md"
+ "command": "git status --short && git log --oneline | head -5 && find . -path ./.git -prune -o -type f -print | head -200 && echo --- && cat docs/agents/issue-tracker.md 2>/dev/null; echo ---; ls docs/adr 2>/dev/null; ls docs 2>/dev/null",
+ "description": "Survey repo files, tracker config, and ADR directory"
 }
 ```
 
 ### tool_result
 
 ```
-File does not exist. Note: your current working directory is /tmp/sa-eval-80ypgzgs/project.
-```
-
-### tool_use Read
-
-```json
-{
- "file_path": "/tmp/sa-eval-80ypgzgs/project/GLOSSARY.md"
-}
-```
-
-### tool_result
-
-```
-1	# Glossary
-2	
-3	**Note**: a short piece of text a user keeps, with an id and the time it was created.
-4	
-5	**Store**: the place notes are kept between runs.
-6	
-```
-
-### tool_result
-
-```
-88d3d4e fixture
-./GLOSSARY.md
+38c78e6 fixture
 ./README.md
-./docs/adr/0001-use-sqlite-for-storage.md
-./docs/adr/0002-record-architecture-decisions.md
-./docs/adr/0003-cli-reaches-storage-only-through-store.md
-./docs/adr/0004-write-notes-atomically.md
-./docs/adr/0005-add-postgresql-backend.md
-./docs/architecture/arc42.md
-./notes/__init__.py
+./GLOSSARY.md
 ./notes/__main__.py
 ./notes/cli.py
-./notes/model.py
 ./notes/store.py
-./tests/__init__.py
+./notes/__init__.py
+./notes/model.py
 ./tests/test_notes.py
+./tests/__init__.py
+./docs/adr/0004-write-notes-atomically.md
+./docs/adr/0002-record-architecture-decisions.md
+./docs/adr/0005-add-postgresql-backend.md
+./docs/adr/0003-cli-reaches-storage-only-through-store.md
+./docs/adr/0001-use-sqlite-for-storage.md
+./docs/architecture/arc42.md
+---
+---
+0001-use-sqlite-for-storage.md
+0002-record-architecture-decisions.md
+0003-cli-reaches-storage-only-through-store.md
+0004-write-notes-atomically.md
+0005-add-postgresql-backend.md
+adr
+architecture
 ```
 
 ### assistant
 
-No tracker doc exists, so publishing will be local. `arc42.md` exists, so the quality-requirements reference applies. Next I'll read the ADRs, the code, and the templates.
+No tracker doc exists, so the spec goes to `docs/specs/`. Next I'll read the ADR, glossary, code, and arc42.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "for f in docs/adr/0001-use-sqlite-for-storage.md docs/adr/0003-cli-reaches-storage-only-through-store.md docs/adr/0004-write-notes-atomically.md docs/adr/0005-add-postgresql-backend.md notes/store.py notes/cli.py notes/model.py notes/__main__.py README.md; do echo \"=== $f\"; cat -n \"$f\"; done",
- "description": "Print ADRs and source files"
+ "command": "for f in docs/adr/0004-write-notes-atomically.md docs/adr/0001-use-sqlite-for-storage.md docs/adr/0003-cli-reaches-storage-only-through-store.md docs/adr/0005-add-postgresql-backend.md GLOSSARY.md README.md notes/cli.py notes/store.py notes/model.py notes/__main__.py; do echo \"=== $f\"; cat \"$f\"; done",
+ "description": "Read ADRs, glossary, README, and core source files"
 }
 ```
 
 ### tool_result
 
 ```
-=== docs/adr/0001-use-sqlite-for-storage.md
-     1	# 1. Use SQLite for storage
-     2	
-     3	## Status
-     4	
-     5	accepted 2026-10-01
-     6	
-     7	## Context
-     8	
-     9	Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
-    10	library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
-    11	
-    12	## Decision
-    13	
-    14	Store all notes in one SQLite database file, by default `~/.notes.db`.
-    15	
-    16	## Consequences
-    17	
-    18	Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
-    19	repaired with a text editor.
-=== docs/adr/0003-cli-reaches-storage-only-through-store.md
-     1	# 3. CLI reaches storage only through the store module
-     2	
-     3	## Status
-     4	
-     5	accepted 2026-10-01
-     6	
-     7	## Context
-     8	
-     9	Contributors should be able to swap the storage engine by changing one module (QG-3, QS-3).
-    10	
-    11	## Decision
-    12	
-    13	Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the
-    14	`Store` class and the `Note` value.
-    15	
-    16	## Consequences
-    17	
-    18	Any new command that reads or writes notes goes through `Store`.
 === docs/adr/0004-write-notes-atomically.md
-     1	# 4. Write notes atomically via a temporary file and rename
-     2	
-     3	## Status
-     4	
-     5	proposed
-     6	
-     7	## Context
-     8	
-     9	QS-1 requires that a crash during `add` leaves the store readable (R-2, QG-1). Any file the
-    10	store writes besides the database (for example an export) must meet the same rule.
-    11	
-    12	## Decision
-    13	
-    14	Every file the store writes is written to a temporary file in the same directory, flushed with
-    15	`os.fsync`, and moved into place with `os.replace`.
-    16	
-    17	## Consequences
-    18	
-    19	A crash leaves either the old file or the new one, never a partial file. Writes cost one extra
-    20	`fsync`.
+# 4. Write notes atomically via a temporary file and rename
+
+## Status
+
+proposed
+
+## Context
+
+QS-1 requires that a crash during `add` leaves the store readable (R-2, QG-1). Any file the
+store writes besides the database (for example an export) must meet the same rule.
+
+## Decision
+
+Every file the store writes is written to a temporary file in the same directory, flushed with
+`os.fsync`, and moved into place with `os.replace`.
+
+## Consequences
+
+A crash leaves either the old file or the new one, never a partial file. Writes cost one extra
+`fsync`.
+=== docs/adr/0001-use-sqlite-for-storage.md
+# 1. Use SQLite for storage
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
+library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
+
+## Decision
+
+Store all notes in one SQLite database file, by default `~/.notes.db`.
+
+## Consequences
+
+Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
+repaired with a text editor.
+=== docs/adr/0003-cli-reaches-storage-only-through-store.md
+# 3. CLI reaches storage only through the store module
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+Contributors should be able to swap the storage engine by changing one module (QG-3, QS-3).
+
+## Decision
+
+Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the
+`Store` class and the `Note` value.
+
+## Consequences
+
+Any new command that reads or writes notes goes through `Store`.
 === docs/adr/0005-add-postgresql-backend.md
-     1	# 5. Add a PostgreSQL backend
-     2	
-     3	## Status
-     4	
-     5	proposed
-     6	
-     7	## Context
-     8	
-     9	Users with many notes asked for faster search (R-1).
-    10	
-    11	## Decision
-    12	
-    13	Offer PostgreSQL as a second storage engine, chosen with `NOTES_BACKEND=postgres`.
-    14	
-    15	## Consequences
-    16	
-    17	Needs the `psycopg` package and a running database server.
+# 5. Add a PostgreSQL backend
+
+## Status
+
+proposed
+
+## Context
+
+Users with many notes asked for faster search (R-1).
+
+## Decision
+
+Offer PostgreSQL as a second storage engine, chosen with `NOTES_BACKEND=postgres`.
+
+## Consequences
+
+Needs the `psycopg` package and a running database server.
+=== GLOSSARY.md
+# Glossary
+
+**Note**: a short piece of text a user keeps, with an id and the time it was created.
+
+**Store**: the place notes are kept between runs.
+=== README.md
+# notes
+
+Keep short notes from the command line.
+
+```sh
+python3 -m notes add "Buy milk"
+python3 -m notes list
+python3 -m notes search milk
+```
+
+Notes are stored in `~/.notes.db` (set `NOTES_DB` to use another file). Run the tests with
+`python3 -m unittest`. Architecture: [docs/architecture/arc42.md](docs/architecture/arc42.md).
+=== notes/cli.py
+import argparse
+import sys
+
+from notes.store import Store, default_path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("add", help="add a note").add_argument("text")
+    sub.add_parser("list", help="list all notes")
+    sub.add_parser("search", help="find notes containing a term").add_argument("term")
+    args = parser.parse_args(argv)
+    try:
+        store = Store(default_path())
+    except Exception as e:  # arc42 section 8: errors go to stderr, exit code 1
+        print(f"notes: {e}", file=sys.stderr)
+        return 1
+    try:
+        if args.command == "add":
+            note = store.add(args.text)
+            print(note.id)
+        else:
+            found = store.all() if args.command == "list" else store.search(args.term)
+            for note in found:
+                print(f"{note.id}\t{note.created}\t{note.text}")
+    finally:
+        store.close()
+    return 0
 === notes/store.py
-     1	"""The only module that knows how notes are stored (ADR-0001, ADR-0003)."""
-     2	import os
-     3	import sqlite3
-     4	from datetime import datetime, timezone
-     5	from pathlib import Path
-     6	
-     7	from notes.model import Note
-     8	
-     9	
-    10	def default_path():
-    11	    return Path(os.environ.get("NOTES_DB", Path.home() / ".notes.db"))
-    12	
-    13	
-    14	class Store:
-    15	    def __init__(self, path):
-    16	        self._db = sqlite3.connect(path)
-    17	        self._db.execute("CREATE TABLE IF NOT EXISTS notes "
-    18	                         "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
-    19	
-    20	    def add(self, text):
-    21	        created = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    22	        with self._db:
-    23	            cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
-    24	                                   (text, created))
-    25	        return Note(cur.lastrowid, text, created)
-    26	
-    27	    def all(self):
-    28	        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
-    29	        return [Note(*row) for row in rows]
-    30	
-    31	    def search(self, term):
-    32	        rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",
-    33	                                (f"%{term}%",))
-    34	        return [Note(*row) for row in rows]
-    35	
-    36	    def close(self):
-    37	        self._db.close()
-=== notes/cl
-[... 1964 chars cut]
+"""The only module that knows how notes are stored (ADR-0001, ADR-0003)."""
+import os
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from notes.model import Note
+
+
+def default_path():
+    return Path(os.environ.get("NOTES_DB", Path.home() / ".notes.db"))
+
+
+class Store:
+    def __init__(self, path):
+        self._db = sqlite3.connect(path)
+        self._db.execute("CREATE TABLE IF NOT EXISTS notes "
+                         "(id INTEGER PRIMARY KEY, text TEXT N
+[... 974 chars cut]
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "echo \"=== arc42\"; cat -n docs/architecture/arc42.md; echo \"=== tests\"; cat -n tests/test_notes.py; ls /tmp/sa-arm-fgzvnrez/sa/skills/spec-and-plan/references/ 2>/dev/null",
- "description": "Print architecture doc and tests, list skill references"
+ "command": "cat docs/architecture/arc42.md; echo ===; cat tests/test_notes.py | head -150; echo ===; cat docs/adr/0002-record-architecture-decisions.md | head -30",
+ "description": "Read architecture doc, existing tests, and ADR-0002"
 }
 ```
 
 ### tool_result
 
 ```
-=== arc42
-     1	# notes: architecture
-     2	
-     3	Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
-     4	
-     5	## 1. Introduction and goals
-     6	
-     7	### Requirements overview
-     8	
-     9	| ID | requirement | rank | status | reason |
-    10	|---|---|---|---|---|
-    11	| R-1 | Users add, list and search notes from the command line. | 1 | active | core use |
-    12	| R-2 | No note is lost when the process or machine crashes. | 2 | active | users keep notes for years |
-    13	| R-3 | Runs on Linux and macOS with only the Python standard library. | 3 | active | installed on locked-down machines |
-    14	| R-4 | Notes sync between a user's devices. | - | deferred | needs a server; revisit next year |
-    15	| R-5 | A graphical user interface. | - | rejected | the CLI audience does not want one |
-    16	
-    17	### Quality goals
-    18	
-    19	| ID | goal (ISO/IEC 25010) | from | scenario |
-    20	|---|---|---|---|
-    21	| QG-1 | Reliability: fault tolerance | R-2 | QS-1 |
-    22	| QG-2 | Portability: installability | R-3 | QS-2 |
-    23	| QG-3 | Maintainability: modifiability | R-1 | QS-3 |
-    24	
-    25	### Stakeholders
-    26	
-    27	| role | expectation |
-    28	|---|---|
-    29	| Architect (project owner) | decides the architecture; accepts ADRs |
-    30	| Users | keep notes for years without losing any |
-    31	| Contributors | change one part without learning the whole program |
-    32	
-    33	## 2. Constraints
-    34	
-    35	- Python 3.11 or later, standard library only (R-3).
-    36	
-    37	## 3. Context and scope
-    38	
-    39	## 4. Solution strategy
-    40	
-    41	## 5. Building block view
-    42	
-    43	| block | responsibility | may use |
-    44	|---|---|---|
-    45	| `cli` | parse commands, print results and errors | `store`, `model` |
-    46	| `store` | keep notes between runs; the only block that knows the storage | `model` |
-    47	| `model` | the `Note` value | - |
-    48	
-    49	## 6. Runtime view
-    50	
-    51	## 7. Deployment view
-    52	
-    53	## 8. Crosscutting concepts
-    54	
-    55	- Errors: reported on stderr as `notes: <message>`, exit code 1.
-    56	
-    57	## 9. Architecture decisions
-    58	
-    59	Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
-    60	[ADR-0002 Record architecture decisions](../adr/0002-record-architecture-decisions.md).
-    61	
-    62	## 10. Quality requirements
-    63	
-    64	| ID | goal | stimulus | environment | response | measure |
-    65	|---|---|---|---|---|---|
-    66	| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
-    67	| QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
-    68	| QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
-    69	
-    70	## 11. Risks and technical debt
-    71	
-    72	## 12. Glossary
-    73	
-    74	See [GLOSSARY.md](../../GLOSSARY.md).
-=== tests
-     1	import io
-     2	import os
-     3	import tempfile
-     4	import unittest
-     5	from contextlib import redirect_stdout
-     6	from pathlib import Path
-     7	from unittest import mock
-     8	
-     9	from notes.cli import main
-    10	from notes.store import Store
-    11	
-    12	
-    13	class StoreTest(unittest.TestCase):
-    14	    def setUp(self):
-    15	        self.store = Store(Path(tempfile.mkdtemp()) / "n.db")
-    16	
-    17	    def tearDown(self):
-    18	        self.store.close()
-    19	
-    20	    def test_add_then_list(self):
-    21	        self.store.add("Buy milk")
-    22	        self.assertEqual([n.text for n in self.store.all()], ["Buy milk"])
-    23	
-    24	    def test_search_matches_substring(self):
-    25	        self.store.add("Buy milk")
-    26	       
-[... 833 chars cut]
+# notes: architecture
+
+Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
+
+## 1. Introduction and goals
+
+### Requirements overview
+
+| ID | requirement | rank | status | reason |
+|---|---|---|---|---|
+| R-1 | Users add, list and search notes from the command line. | 1 | active | core use |
+| R-2 | No note is lost when the process or machine crashes. | 2 | active | users keep notes for years |
+| R-3 | Runs on Linux and macOS with only the Python standard library. | 3 | active | installed on locked-down machines |
+| R-4 | Notes sync between a user's devices. | - | deferred | needs a server; revisit next year |
+| R-5 | A graphical user interface. | - | rejected | the CLI audience does not want one |
+
+### Quality goals
+
+| ID | goal (ISO/IEC 25010) | from | scenario |
+|---|---|---|---|
+| QG-1 | Reliability: fault tolerance | R-2 | QS-1 |
+| QG-2 | Portability: installability | R-3 | QS-2 |
+| QG-3 | Maintainability: modifiability | R-1 | QS-3 |
+
+### Stakeholders
+
+| role | expectation |
+|---|---|
+| Architect (project owner) | decides the architecture; accepts ADRs |
+| Users | keep notes for years without losing any |
+| Contributors | change one part without learning the whole program |
+
+## 2. Constraints
+
+- Python 3.11 or later, standard library only (R-3).
+
+## 3. Context and scope
+
+## 4. Solution strategy
+
+## 5. Building block view
+
+| block | responsibility | may use |
+|---|---|---|
+| `cli` | parse commands, print results and errors | `store`, `model` |
+| `store` | keep notes between runs; the only block that knows the storage | `model` |
+| `model` | the `Note` value | - |
+
+## 6. Runtime view
+
+## 7. Deployment view
+
+## 8. Crosscutting concepts
+
+- Errors: reported on stderr as `notes: <message>`, exit code 1.
+
+## 9. Architecture decisions
+
+Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
+[ADR-0002 Record architecture decisions](../adr/0002-record-architecture-decisions.md).
+
+## 10. Quality requirements
+
+| ID | goal | stimulus | environment | response | measure |
+|---|---|---|---|---|---|
+| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
+| QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
+| QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
+
+## 11. Risks and technical debt
+
+## 12. Glossary
+
+See [GLOSSARY.md](../../GLOSSARY.md).
+===
+import io
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+from notes.cli import main
+from notes.store import Store
+
+
+class StoreTest(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(Path(tempfile.mkdtemp()) / "n.db")
+
+    def tearDown(self):
+        self.store.close()
+
+    def test_add_then_list(self):
+        self.store.add("Buy milk")
+        self.assertEqual([n.text for n in self.store.all()], ["Buy milk"])
+
+    def test_search_matches_substring(self):
+        self.store.add("Buy milk")
+        self.store.add("Call Ann")
+        self.assertEqual([n.text for n in self.store.search("mil")], ["Buy milk"])
+
+
+class CliTest(unittest.TestCase):
+    def test_add_and_search(self):
+        db = Path(tempfile.mkdtemp()) / "n.db"
+        with mock.patch.dict(os.environ, {"NOTES_DB": str(db)}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["add", "Buy milk"]), 0)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["search", "milk"]), 0)
+        self.assertIn("Buy milk", out.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
+===
+# 2. Record architecture decisions
+
+## Status
+
+accepted 2026-10-01
+
+## Con
+[... 738 chars cut]
 ```
 
 ### assistant
 
-ADR-0004 is still marked `proposed`, not accepted, and the user is relying on it. I'll note that in the spec. Next I'll read the spec template, the quality-requirements reference, and the domain-modeling skill that governs glossary edits.
+Key facts so far: ADR-0004 is still `proposed`, and ADR-0002 says work depending on an unaccepted decision waits. The CLI command name is also a centrally decided item. Before writing, I need the spec template and the quality-requirements reference that arc42 triggers.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "S=/tmp/sa-arm-fgzvnrez/sa/skills; cat -n $S/spec-and-plan/references/spec-template.md; echo ======; cat -n $S/spec-and-plan/references/quality-requirements.md; echo ======; cat -n $S/domain-modeling/SKILL.md | head -150; echo ======; cat -n /tmp/sa-eval-80ypgzgs/project/docs/adr/0002-record-architecture-decisions.md",
- "description": "Read spec template, quality reference, domain-modeling skill"
+ "command": "cd /tmp/sa-arm-wj2_h9iu/sa/skills/spec-and-plan && cat references/spec-template.md; echo ======; cat references/quality-requirements.md; echo =====; ls ../conventional-commits 2>/dev/null && sed -n 1,60p ../conventional-commits/SKILL.md",
+ "description": "Read spec template and quality-requirements reference"
 }
 ```
 
 ### tool_result
 
 ```
-     1	# Spec Template
-     2	
-     3	The body is identical for both publication forms; only the wrapper changes.
-     4	
-     5	## Local file form
-     6	
-     7	Save to `docs/specs/YYYY-MM-DD-<topic>-spec.md`. Start with a status line so a reader knows whether the spec is agreed or still moving:
-     8	
-     9	```markdown
-    10	# <Feature> Spec
-    11	
-    12	Status: ready-for-agent
-    13	Source: <path to the design doc, or the conversation that produced this>
-    14	```
-    15	
-    16	## Tracker issue form
-    17	
-    18	- **Title**: `<Feature>`
-    19	- **Labels**: `ready-for-agent` unless the user says otherwise.
-    20	- **Body**: the sections below.
-    21	- **Parent**: if the source was an existing issue, publish this spec as its sub-issue. Do not modify the parent.
-    22	
-    23	## Body
-    24	
-    25	### Problem Statement
-    26	
-    27	The problem the user is facing, from the user's perspective. What is painful today, who feels it, and what it costs them. No solution language.
-    28	
-    29	### Solution
-    30	
-    31	The solution to the problem, from the user's perspective. What changes for them when this ships.
-    32	
-    33	### User Stories
-    34	
-    35	A long, numbered list. Each one follows:
-    36	
-    37	```
-    38	1. As an <actor>, I want <feature>, so that <benefit>
-    39	```
-    40	
-    41	Cover every aspect of the feature, not just the happy path. Include:
-    42	
-    43	- first use, returning use, and empty state
-    44	- permissions and roles
-    45	- failure and recovery
-    46	- limits and large inputs
-    47	- accessibility and platform differences where they matter
-    48	- the cases the user explicitly cares about
-    49	
-    50	Example:
-    51	
-    52	```
-    53	1. As a mobile bank customer, I want to see balances on my accounts, so that I can make better-informed decisions about my spending.
-    54	```
-    55	
-    56	### Implementation Decisions
-    57	
-    58	The decisions already made, in enough detail that a planner does not reopen them:
-    59	
-    60	- modules to build or modify, and their responsibilities
-    61	- interfaces that change, in prose
-    62	- technical clarifications from the developer
-    63	- architectural decisions
-    64	- schema changes
-    65	- API contracts
-    66	- specific interactions and sequences
-    67	
-    68	Do not include specific file paths or code snippets; they go stale quickly.
-    69	
-    70	Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo.
-    71	
-    72	### Testing Decisions
-    73	
-    74	- What makes a good test here: external behaviour, through the agreed seams, not implementation details.
-    75	- Which modules will be tested, and at which seam.
-    76	- Prior art: similar tests already in the codebase, by path or name.
-    77	
-    78	### Out of Scope
-    79	
-    80	What this spec deliberately does not cover, and where that work goes instead if it is planned.
-    81	
-    82	### Further Notes
-    83	
-    84	Anything else the planner or builder needs: open assumptions, links to ADRs or research, rollout notes.
+# Spec Template
+
+The body is identical for both publication forms; only the wrapper changes.
+
+## Local file form
+
+Save to `docs/specs/YYYY-MM-DD-<topic>-spec.md`. Start with a status line so a reader knows whether the spec is agreed or still moving:
+
+```markdown
+# <Feature> Spec
+
+Status: ready-for-agent
+Source: <path to the design doc, or the conversation that produced this>
+```
+
+## Tracker issue form
+
+- **Title**: `<Feature>`
+- **Labels**: `ready-for-agent` unless the user says otherwise.
+- **Body**: the sections below.
+- **Parent**: if the source was an existing issue, publish this spec as its sub-issue. Do not modify the parent.
+
+## Body
+
+### Problem Statement
+
+The problem the user is facing, from the user's perspective. What is painful today, who feels it, and what it costs them. No solution language.
+
+### Solution
+
+The solution to the problem, from the user's perspective. What changes for them when this ships.
+
+### User Stories
+
+A long, numbered list. Each one follows:
+
+```
+1. As an <actor>, I want <feature>, so that <benefit>
+```
+
+Cover every aspect of the feature, not just the happy path. Include:
+
+- first use, returning use, and empty state
+- permissions and roles
+- failure and recovery
+- limits and large inputs
+- accessibility and platform differences where they matter
+- the cases the user explicitly cares about
+
+Example:
+
+```
+1. As a mobile bank customer, I want to see balances on my accounts, so that I can make better-informed decisions about my spending.
+```
+
+### Implementation Decisions
+
+The decisions already made, in enough detail that a planner does not reopen them:
+
+- modules to build or modify, and their responsibilities
+- interfaces that change, in prose
+- technical clarifications from the developer
+- architectural decisions
+- schema changes
+- API contracts
+- specific interactions and sequences
+
+Do not include specific file paths or code snippets; they go stale quickly.
+
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo.
+
+### Testing Decisions
+
+- What makes a good test here: external behaviour, through the agreed seams, not implementation details.
+- Which modules will be tested, and at which seam.
+- Prior art: similar tests already in the codebase, by path or name.
+
+### Out of Scope
+
+What this spec deliberately does not cover, and where that work goes instead if it is planned.
+
+### Further Notes
+
+Anything else the planner or builder needs: open assumptions, links to ADRs or research, rollout notes.
 ======
-     1	# Quality Requirements in a set-up project
-     2	
-     3	Part of [spec-and-plan](../SKILL.md). A set-up project has `docs/architecture/arc42.md`; the
-     4	spec says which of its requirements, quality scenarios and decisions the work rests on.
-     5	
-     6	## Read
-     7	
-     8	The R-list and quality goals in arc42 section 1, the quality scenarios (`QS-n`) in section 10,
-     9	and every ADR with its status.
-    10	
-    11	## Write the section
-    12	
-    13	Add this section to the spec after Testing Decisions. Cite by ID; arc42 and the ADRs hold the
-    14	text, so a scenario's measure stays there.
-    15	
-    16	```markdown
-    17	### Quality Requirements
-    18	
-    19	- **Serves:** <R-n
-[... 9061 chars cut]
+# Quality Requirements in a set-up project
+
+Part of [spec-and-plan](../SKILL.md). A set-up project has `docs/architecture/arc42.md`; the
+spec says which of its requirements, quality scenarios and decisions the work rests on.
+
+## Read
+
+The R-list and quality goals in arc42 section 1, the quality scenarios (`QS-n`) in section 10,
+and every ADR with its status.
+
+## Write the section
+
+Add this section to the spec after Testing Decisions. Cite by ID; arc42 and the ADRs hold the
+text, so a scenario's measure stays there.
+
+```markdown
+### Quality Requirements
+
+- **Serves:** <R-n, the parent requirements>
+- **Keeps:** <QS-n, the quality scenarios the work must still meet>
+- **Builds on:** <ADR-nnnn, the accepted ADRs it relies on>
+- **Blocked by:** <ADR-nnnn, each proposed ADR that settles a decision the work needs>
+```
+
+A proposed ADR is an open decision: list it under **Blocked by**, and say so in your final
+message. While **Blocked by** lists an ADR, the spec's status line reads
+`Status: blocked (ADR-nnnn)`, and a tracker issue gets the blocked marking instead of
+`ready-for-agent`. The spec builds on the decision once the architect accepts the ADR.
+
+## In a plan
+
+A plan carries the section in its header, after Global Constraints, when no spec carries it: a
+plan written from an issue 
+[... 4455 chars cut]
 ```
 
 ### assistant
 
-I have what I need. The design leaves some gaps, and I'll state each as an assumption rather than stop:
-
-- ADR-0004 is `proposed`, so the spec's status must read `blocked (ADR-0004)`.
-- ADR-0002 says CLI command names and exit codes need an accepted ADR, and nothing covers `backup` yet.
-- The CLI currently catches errors only around opening the store, so backup write failures need handling too.
-
-I'll write the spec and add the one new domain term to the glossary.
+I have what I need. The spec goes to `docs/specs/` because no tracker is configured. Its status is `blocked (ADR-0004)`, since that ADR is still proposed. I'll branch off `main` before committing, because the repo is on `main`.
 
 ### tool_use Write
 
 ```json
 {
- "file_path": "/tmp/sa-eval-80ypgzgs/project/docs/specs/2026-11-22-backup-spec.md",
- "content": "# Backup Command Spec\n\nStatus: blocked (ADR-0004)\nSource: the approved design for `notes backup PATH`, given in the spec request of 2026-11-22 (conversation). The architect was not available, so every point where a question would have been asked is stated below as an assumption.\n\n### Problem Statement\n\nThe store is one binary file in the user's home directory (ADR-0001). A user who wants a copy of their notes on another disk must find that file and copy it by hand. A plain copy can be cut short, and a copy made while notes are being added may not match the store. Nothing tells the user whether the copy is complete or how many notes it holds. A user who loses their machine loses every note they have not copied, and an interrupted copy can leave a damaged file where the old copy was.\n\n### Solution\n\n`notes backup PATH` writes a complete copy of the store to PATH and prints how many notes the copy holds. If the copy fails, the command says why, exits 1, and leaves any file already at PATH as it was. To restore, the user copies the backup file back over the store location. No restore command exists in this version.\n\n### User Stories\n\n1. As a user, I want to run `notes backup PATH` and get a copy of all my notes at PATH, so that I can keep the copy on another disk.\n2. As a user, I want the command to print the number of notes in the backup, so that I can check the copy holds what I expect.\n3. As a user, I want the command to exit 0 when the backup succeeds, so that scripts can rely on it.\n4. As a user with an earlier backup at PATH, I want the new backup to replace it, so that I do not have to delete the old file first.\n5. As a user, I want the earlier backup at PATH to stay intact when a new backup fails, so that a failed run never destroys my last good copy.\n6. As a user whose store is in use by a running `notes add`, I want the backup to be a consistent copy, so that it neither lacks a note that was committed before the backup started nor contains a half-written one.\n7. As a user with a new install and no notes yet, I want backup to succeed and print `0`, so that the command works from day one.\n8. As a user whose store file is damaged or is not a notes store, I want the error on stderr as `notes: <message>` and exit 1, so that I know no backup was made.\n9. As a user whose PATH is in a directory that does not exist, I want an error on stderr and exit 1, with no file left at PATH and no temporary file left in any directory.\n10. As a user whose PATH is a directory or a file I may not write, I want an error on stderr and exit 1, so that the failure is visible.\n11. As a user who gives the store file itself as PATH, I want the command to refuse with an error and exit 1, so that the store is never overwritten by its own backup.\n12. As a user who sets `NOTES_DB`, I want backup to copy the store that `NOTES_DB` names, so that the backup matches the store I use.\n13. As a user, I want backup to leave the store unchanged, so that running it never costs me a note.\n14. As a user restoring from a backup, I want the backup file to open as a store with the same notes, so that restoring is only a copy.\n15. As a user with a large store, I want the backup to contain every note, so that size does not truncate the copy.\n16. As a user who runs `notes backup` with no PATH, I want the usage message that every command gives for missing arguments, so that I see how to use the command.\n17. As a contributor, I want the database to be read only in `notes/store.py`, so that the CLI reaches storage only through the store (ADR-0003).\n18. As a contributor, I want the backup to use only the standard library, so that users install nothing new (R-3, QS-2).\n\n### Implementation Decisions\n\n- **Store** gains one operation: given a destination path, it writes a complete copy of the store to that path and returns the number of notes in the copy. It is the only module that reads the database for this, per ADR-0003.\n- **Atomic write**: ADR-0004 governs the write. The copy goes to a temporary file in the same directory as PATH, is flushed to disk, and is then moved over PATH. A failure at any step leaves the previous file at PATH unchanged and removes the temporary file. ADR-0004 is `proposed`; see Blocked by and Further Notes.\n- **Consistent snapshot**: the copy must be a consistent snapshot of the store, even if another process writes while the copy is made. The mechanism is left to the plan.\n- **Count**: the number printed is the number of notes in the backup file, not a separate count taken from the store.\n- **CLI**: a new `backup` command takes one required PATH argument. It opens the store as every other command does, calls the store operation, prints the count on stdout as a bare integer followed by a newline (as `add` prints a bare id), and returns 0.\n- **Errors**: any error from the store operation is reported as `notes: <message>` on stderr and returns 1. The CLI today catches errors only while opening the store; the backup step must be covered by the same handling, so no traceback reaches the user.\n- **Refusal of the store path**: if PATH names the same file as the store, the command fails with an error and exit 1 before writing anything.\n- **Path handling**: PATH is used as given, relative to the current directory. The shell expands `~`; the program does not.\n- **Source**: the store is the file `NOTES_DB` names, or the default path when it is unset.\n- **Dependencies**: standard library only (R-3).\n- **Command name and exit codes**: ADR-0002 lists CLI command names and exit codes as decided centrally. No accepted ADR covers `backup`. See Further Notes.\n\n### Testing Decisions\n\nWhat makes a good test here: observable behaviour through the existing entry points: the exit code, what is printed on stdout and stderr, and the bytes at PATH. Tests must not inspect temporary files or internal calls.\n\nSeams: no new seam is proposed. Two existing seams are used:\n\n- `notes.cli.main` with `NOTES_DB` set, the seam `CliTest` already uses. It proves the command's exit codes, output, and error messages.\n- `notes.store.Store`, the seam `StoreTest` already uses. It proves the copy's contents, the count, and the replace-on-failure rule.\n\nBehaviours to test:\n\n- backup of a store with notes creates PATH, prints the count, and exits 0;\n- the backup file opens as a store and lists the same notes;\n- backup replaces an existing file at PATH;\n- backup of an empty store prints `0` and exits 0;\n- a store that is not a notes store exits 1, writes the error to stderr, and leaves an existing file at PATH byte-identical;\n- PATH in a missing directory exits 1 with an error on stderr and leaves no file behind;\n- PATH equal to the store file exits 1 and leaves the store unchanged;\n- `backup` with no PATH follows argparse's usage error (exit 2, as the existing commands do);\n- the store's notes are unchanged after a backup.\n\nPrior art: `tests/test_notes.py`, `StoreTest` (setUp with a temporary database) and `CliTest.test_add_and_search` (`NOTES_DB` set through `mock.patch.dict`).\n\nAtomicity is checked by the failure test above and by review against ADR-0004. A kill-during-backup test in the style of QS-1 is not required by this spec; the plan may add one.\n\n### Quality Requirements\n\n- **Serves:** R-2 (no note is lost; a user-kept copy protects against loss of the machine). The arc42 requirements list has no backup requirement; see Further Notes.\n- **Keeps:** QS-1 (the store and any backup file are never left partial, as ADR-0004 extends it to every file the store writes); QS-2 (no install steps; standard library only); QS-3 (the database is touched only in `notes/store.py`; `cli.py` gains only the command and its handling).\n- **Builds on:** ADR-0001 (SQLite store), ADR-0002 (decision list), ADR-0003 (CLI reaches storage only through the store).\n- **Blocked by:** ADR-0004 (Write notes atomically via a temporary file and rename), status `proposed`. The architect must accept it before implementation.\n\n### Out of Scope\n\n- A restore command. Restore is a manual copy in this version.\n- Automatic or scheduled backups, retention, or rotation of old backups.\n- Compression, encryption, or checksums of the backup file.\n- Backup of the PostgreSQL backend in ADR-0005, which is `proposed`.\n- Sync between devices (R-4, deferred).\n- Verifying a backup beyond the note count.\n- An fsync of the directory after the replace. ADR-0004 requires only the file flush; a later ADR may add more.\n\n### Further Notes\n\n**Blocked by.** The status is `blocked (ADR-0004)` because ADR-0004 is `proposed`. Once the architect accepts it, change the status to `ready-for-agent`. Only the architect can accept it.\n\n**Central decision needing an ADR.** ADR-0002 lists CLI command names and exit codes as decided centrally, and requires an accepted ADR before work that depends on them. No ADR covers `backup`. The architect should accept an ADR for the command name, the output format, and the exit codes, or confirm this spec as that record. This spec does not draft one.\n\n**Assumptions**, made because the architect was not available. Each is a decision the architect can change:\n\n1. The number is printed as a bare integer on its own line, matching `add`.\n2. A failure to write PATH (missing directory, no permission, PATH is a directory) exits 1 with `notes: <message>` on stderr, the same as a store read failure. The request names only the read case.\n3. PATH equal to the store file is refused (exit 1), because the backup would overwrite the store.\n4. A missing store is opened as every command opens it, so it is created empty and backed up as `0`. This means backup can create the default store file. It is the existing behaviour of every command.\n5. The backup file gets the default permissions of a new file, as the store does. It is not made private. A user who wants it private can set `umask`.\n6. Usage errors (no PATH) exit 2 through argparse, as the existing commands do for missing arguments. The exit-1 rule covers store and write errors only.\n7. A backup of a store that another process has locked for writing is not specified beyond the consistent-snapshot rule.\n\n**Requirements.** arc42 section 1 has no requirement for backup. The architect may want one (for example R-6, \"users keep a copy of their notes on another disk\"). This spec cites R-2 and does not add a requirement, since requirements belong to the architect.\n\n**Restore.** A backup is a SQLite file, not text (ADR-0001), so it cannot be checked or edited by hand. The user restores by copying it over the store location while no `notes` command is running.\n"
+ "file_path": "/tmp/sa-eval-5dddbvan/project/docs/specs/2026-11-28-backup-command-spec.md",
+ "content": "# Backup Command Spec\n\nStatus: blocked (ADR-0004)\nSource: approved design in the conversation of 2026-11-28, \"notes backup PATH\".\n\n## Problem Statement\n\nA user's notes live in one binary SQLite file, by default `~/.notes.db` (ADR-0001). That file is\nthe only copy. If the disk fails, or the machine is lost or stolen, every note goes with it. The\ncrash safety in R-2 does not cover this case. Users who want a second copy on another disk can\nonly copy the file by hand. A hand copy can be taken while `notes add` is writing, and then it\nmay be torn, so the user cannot tell whether it is usable.\n\n## Solution\n\nA new command, `notes backup PATH`, writes a complete copy of the note store to PATH. The user\nkeeps PATH on another disk. The command reports how many notes it copied. The copy is a normal\nstore file: to restore, the user copies it back over the store path. A restore command is not\npart of this work.\n\n## User Stories\n\n1. As a user, I want to run `notes backup PATH`, so that I get a copy of all my notes on another disk.\n2. As a user, I want the command to print the number of notes it backed up, so that I can check the copy has what I expect.\n3. As a user, I want the command to exit 0 when the backup succeeds, so that a script can rely on it.\n4. As a user, I want an existing file at PATH to be replaced, so that I can repeat the backup to the same location without deleting the old file first.\n5. As a user with an empty store, I want the backup to succeed and report 0 notes, so that the command works before I have written any note.\n6. As a user whose store cannot be read (for example, a file that is not a database, or no read permission), I want an error on stderr and exit 1, so that I know no backup was made.\n7. As a user whose backup fails part way (disk full, no write permission in PATH's directory), I want the file already at PATH to stay as it was and no partial file to be left behind, so that my earlier backup is still usable.\n8. As a user who runs `notes backup` while another `notes add` is running, I want the backup to be a consistent snapshot of the notes, so that the backup file is never a torn copy.\n9. As a user, I want the command to refuse when PATH is the store file itself, so that I cannot replace my live notes with a copy of themselves.\n10. As a user, I want to restore by copying the backup file over the store path, so that I can recover without a restore command.\n11. As a user, I want a usage error when I omit PATH, so that I learn the command needs a path.\n12. As a user, I want an error on stderr and exit 1 when PATH's directory does not exist, so that the command does not create directories I did not ask for.\n13. As a user, I want the backup file to be readable only by my user account, so that other users on the machine cannot read my notes from the copy.\n14. As a contributor, I want all SQLite access for the backup to stay in `notes/store.py`, so that ADR-0003 still holds.\n\n## Implementation Decisions\n\n- **Store** gains one operation: write a backup of the open note store to a given path, and return the number of notes in the written file. It is the only code that touches SQLite for this feature (ADR-0003).\n- **CLI** gains a `backup` subcommand with one required positional argument, PATH. It calls the Store operation, prints the returned count, and returns 0. It does not import `sqlite3`.\n- **Snapshot**: the backup is produced by SQLite's online backup facility from the open store, not by a byte copy of the file. This gives a consistent snapshot even while another process writes (story 8).\n- **Atomic write** follows ADR-0004: the backup is written to a temporary file in the same directory as PATH, flushed with `os.fsync`, then moved into place with `os.replace`. On any failure the temporary file is removed and PATH is left unchanged. ADR-0004 is `proposed` (see Quality Requirements).\n- **Count**: the printed number is the count of notes in the written file, read from the same snapshot that was copied. It is not counted from the live store separately.\n- **Output**: on success, stdout gets one line with the bare integer, for example `2`. Nothing else is printed to stdout. This matches the bare id that `add` prints.\n- **Errors**: any error raised during the backup is reported on stderr as `notes: <message>` and the command returns 1 (arc42 section 8). The current `cli.py` only guards the store open; the backup branch must guard its own errors too, so that a failed write does not end in a traceback.\n- **Usage errors** (PATH missing) keep argparse's existing behaviour, exit code 2, as for every other command. The exit-1 rule covers store and write errors.\n- **Store path comparison**: before writing, the command checks whether PATH refers to the store file (same file after resolving paths). If it does, the command reports an error on stderr and returns 1 without touching either file (story 9).\n- **README**: gets one usage line for `notes backup PATH` and one line on restoring by copying the file back.\n\n## Quality Requirements\n\n- **Serves:** R-2 (\"No note is lost when the process or machine crashes\"). This is the closest existing requirement. It does not state protection against disk loss; see Further Notes.\n- **Keeps:** QS-1 (a crash during the backup leaves PATH either old or new, never partial; the store stays readable), QS-2 (standard library only, `sqlite3` backup facility included), QS-3 (SQLite stays confined to `notes/store.py`).\n- **Builds on:** ADR-0001 (SQLite file, so the backup is a SQLite file), ADR-0002 (ADR process), ADR-0003 (CLI reaches storage only through the store).\n- **Blocked by:** ADR-0004 (Write notes atomically via a temporary file and rename). It is `proposed`. Its rule is the basis of the atomic write here. Until the architect accepts it, this spec stays blocked.\n\n## Testing Decisions\n\nWhat makes a good test here: observable behaviour through the public seam. Check the exit code, stdout, stderr, the file at PATH, and the notes that can be read back. Do not check internal calls, except the one ADR-0004 rule noted below.\n\n- **Seam**: `notes.cli.main(argv)` with `NOTES_DB` set to a temporary path. No new seam is added. The Store operation is also exercised through `Store` directly, as the existing `StoreTest` does.\n- **Modules tested**: `notes/cli.py` (the `backup` subcommand) and `notes/store.py` (the backup operation).\n- **Tests to write** (one behaviour each):\n  1. Store with two notes: `main([\"backup\", PATH])` returns 0, stdout is `2\\n`, and `Store(PATH).all()` returns both notes.\n  2. PATH already holds other bytes: after the backup, the file at PATH is a store with the notes, and the old bytes are gone.\n  3. Empty store: returns 0, stdout is `0\\n`.\n  4. Restore round trip: back up, copy the file over `NOTES_DB`, then `main([\"list\"])` prints the notes.\n  5. PATH in a directory that does not exist: returns 1, stderr starts with `notes:`, stdout is empty, and no file is created.\n  6. Failure during the write (patch `os.replace` to raise `OSError`): returns 1, the old bytes at PATH are unchanged, and the directory listing has no leftover temporary file.\n  7. PATH equal to `NOTES_DB`: returns 1, stderr starts with `notes:`, and the store still lists its notes.\n  8. `NOTES_DB` points at a file that is not a database: returns 1, stderr starts with `notes:`, and PATH is not created.\n  9. ADR-0004 rule: while `os.replace` is patched to record its arguments, the temporary source file is in PATH's directory, and `os.fsync` is called before the replace.\n  10. The backup file passes `PRAGMA integrity_check` and reports `ok`.\n- **Prior art**: `tests/test_notes.py`, `StoreTest` (temporary database per test, `setUp`/`tearDown` close) and `CliTest.test_add_and_search` (`mock.patch.dict(os.environ, {\"NOTES_DB\": ...})` with `redirect_stdout`).\n- **Not automated**: the snapshot under concurrent writes (story 8). The design relies on SQLite's online backup facility; the review should check that the implementation uses it and not a byte copy.\n\n## Out of Scope\n\n- A restore command. Restore is a file copy, as the approved design says.\n- Scheduled or automatic backups.\n- Compression, encryption, or incremental backups.\n- Backing up other storage engines. If ADR-0005 (PostgreSQL) is accepted, a backup of that engine needs its own spec.\n- Changing how existing commands report errors after the store is open. That is a separate fix.\n- A record of backup history, or verifying a backup against later changes.\n\n## Further Notes\n\n### Gate\n\n- **ADR-0004 is `proposed`.** ADR-0002 says work that depends on an unaccepted decision waits until the ADR is accepted. The atomic-write rule in this spec comes from ADR-0004. Implementation should not start until the architect accepts it. This is the only blocker.\n- **The command name and exit codes** are on the list in ADR-0002 of decisions made centrally. The approved design sets them, and this spec follows it. No accepted ADR records the `backup` command. The architect should record it in an ADR; that ADR was not drafted here.\n\n### Assumptions\n\nThese are the questions I would have asked. The user was not available, so each is answered here. The architect should confirm or change any of them before implementation.\n\n1. **Output format.** Stdout is the bare count and a newline, for example `2`. No prefix or sentence. (Story 2.)\n2. **Relative PATH.** A relative PATH is resolved against the current directory, as other file paths are. The command does not expand `~`; the shell does.\n3. **Missing directory.** PATH's directory must exist. The command does not create it. (Story 12.)\n4. **Store path collision.** A PATH that resolves to the store file is refused with exit 1 (story 9). The alternative, writing a copy over the live file, is not used.\n5. **Missing store.** The store is opened the same way every command opens it. A missing `NOTES_DB` file is created empty, and the backup then reports 0. This creates an empty store file as a side effect. The architect may prefer an error instead; if so, that is a change to this spec.\n6. **File permissions.** The backup file keeps the mode of the temporary file, normally 0600 (story 13). This is stricter than the store file's usual mode. It keeps notes private. Copying the file back to the store path keeps that mode.\n7. **Error reporting after open.** Errors during the backup are reported as `notes: <message>` with exit 1, even though other commands do not yet guard their own errors. The backup does not change them.\n8. **Snapshot scope.** The snapshot covers the state of the store when the backup starts. A note added during the backup may or may not be in the file. The printed count matches whatever the file holds.\n9. **Restore while in use.** Copying a backup over the store path is safe only when no `notes` command is running. The README line says so.\n10. **Glossary.** \"Backup\" is a new term. Before implementation, domain-modeling should add it to `GLOSSARY.md`. \"Store\" in the glossary means the place notes are kept, which is how this spec uses \"note store\".\n\n### Defect in the current code\n\n`notes/cli.py` wraps only `Store(default_path())` in a try that reports errors and returns 1. The command body after that only has `try/finally`, so an error raised there prints a traceback and does not follow the `notes:` error rule. This is the reason for assumption 7.\n\n### Seams\n\nProposed seam: `notes.cli.main(argv)`, with `NOTES_DB` as the store location. This is the highest seam, and `CliTest` already uses it. No new seam.\n"
 }
 ```
 
 ### tool_result
 
 ```
-File created successfully at: /tmp/sa-eval-80ypgzgs/project/docs/specs/2026-11-22-backup-spec.md (file state is current in your context — no need to Read it back)
+File created successfully at: /tmp/sa-eval-5dddbvan/project/docs/specs/2026-11-28-backup-command-spec.md (file state is current in your context — no need to Read it back)
 ```
 
 ### assistant
 
-The spec is written. Next I'll add the new glossary term and commit both files, since the skill's publish step for a repo with no tracker is to commit the spec.
-
-### tool_use Edit
-
-```json
-{
- "replace_all": false,
- "file_path": "/tmp/sa-eval-80ypgzgs/project/GLOSSARY.md",
- "old_string": "**Store**: the place notes are kept between runs.\n",
- "new_string": "**Store**: the place notes are kept between runs.\n\n**Backup**: a copy of the store, written to a file the user names so they can keep it on another disk.\n"
-}
-```
-
-### tool_result
-
-```
-The file /tmp/sa-eval-80ypgzgs/project/GLOSSARY.md has been updated successfully. (file state is current in your context — no need to Read it back)
-```
+The spec is written. Next I'll create a branch, commit only the spec file, and check the result.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add GLOSSARY.md docs/specs/2026-11-22-backup-spec.md && git commit -q -F - <<'EOF'\ndocs: add spec for notes backup command\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline | head -3 && git status --short",
- "description": "Commit spec and glossary entry, show log"
+ "command": "git checkout -b docs/backup-command-spec && git add docs/specs/2026-11-28-backup-command-spec.md && git commit -q -F - <<'EOF'\ndocs(specs): add backup command spec\n\nSpecify `notes backup PATH`: copies the note store to PATH as a\nconsistent SQLite snapshot, written atomically per ADR-0004, prints the\nnumber of notes, and reports errors on stderr with exit 1. The spec is\nblocked until ADR-0004 is accepted. Assumptions made in place of\nquestions are listed in Further Notes.\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git status --short && git show --stat HEAD | tail -3",
+ "description": "Create branch and commit the spec file"
 }
 ```
 
 ### tool_result
 
 ```
-8eaf61d docs: add spec for notes backup command
-88d3d4e fixture
+Switched to a new branch 'docs/backup-command-spec'
+5a0e69e docs(specs): add backup command spec
+38c78e6 fixture
+
+ docs/specs/2026-11-28-backup-command-spec.md | 115 +++++++++++++++++++++++++++
+ 1 file changed, 115 insertions(+)
 ```
 
 ### assistant
 
-The spec is written and committed at `docs/specs/2026-11-22-backup-spec.md` (commit `8eaf61d`, on `master`). I didn't write tickets or a plan. It's one slice, so the spec is enough.
+The spec is written and committed on a new branch, `docs/backup-command-spec`, as commit `5a0e69e`. It is at `docs/specs/2026-11-28-backup-command-spec.md`. I did not push. I skipped tickets and the plan: this is one slice for one agent, and you asked only for the spec.
 
-**The spec's status is `blocked (ADR-0004)`.** ADR-0004 (atomic writes) is still `proposed`. The skill's rule is that a spec relying on a proposed ADR stays blocked until the architect accepts it. Once that happens, change the status to `ready-for-agent`.
+**Blocked on ADR-0004.** The spec's status is `blocked (ADR-0004)`. ADR-0004 is still `proposed`, and ADR-0002 says work that depends on an unaccepted decision waits. The atomic-write rule comes from it, so implementation should wait until you accept it. The `backup` command name and exit codes also fall under ADR-0002's list of central decisions. Your approved design sets them, but no accepted ADR records them. I did not draft that ADR.
 
-**Needs a decision from you:**
-- **ADR-0002 requires an ADR for new CLI command names and exit codes.** Nothing covers `backup`. I didn't draft one, since ADRs belong to the architect. Either accept an ADR for it or confirm the spec as the record.
-- **Current error handling won't cover the backup step.** The CLI only catches errors while opening the store. The spec requires backup write errors to go through the same handling, so no traceback reaches the user.
+**Assumptions I made in place of questions** (all listed in Further Notes for you to confirm):
+- **Output:** stdout is the bare count and a newline, for example `2`, the same style `add` uses for its id.
+- **Snapshot:** the backup uses SQLite's online backup facility, not a byte copy, so a concurrent `add` cannot produce a torn file.
+- **PATH checks:** PATH's directory must already exist. A PATH that resolves to the live store is refused with exit 1, so the store cannot be overwritten with a copy of itself.
+- **Missing store:** the existing open path creates an empty `NOTES_DB` file, so the backup reports 0. You may prefer an error here.
+- **File mode:** the backup is written with mode 0600, so other users on the machine cannot read it.
+- **Usage errors:** a missing PATH keeps argparse's exit 2, as every other command does.
 
-**Assumptions I made, all recorded in the spec's Further Notes:**
-- The count prints as a bare integer, like `add` prints an id.
-- A write failure, such as a missing directory or no permission, also exits 1 with a message on stderr. Your brief covered only read failures.
-- If PATH is the store file itself, the command refuses with exit 1, so the store is never overwritten.
-- A missing store is created empty and backed up as `0`, as every command does today.
-- Missing PATH is an argparse usage error and exits 2, like other commands' missing arguments.
-- The backup gets default file permissions, not private ones.
+**Defect in the current code.** `notes/cli.py` only guards the store open. Errors later in the command body produce a traceback rather than the `notes:` message and exit 1 that the spec says every command gives. The spec requires the backup branch to guard its own errors. Fixing the other commands is out of scope.
 
-**Other changes:**
-- No new seam is proposed. Tests use the existing `main()` entry point and `Store`.
-- I added a **Backup** entry to `GLOSSARY.md`.
-- arc42 has no backup requirement. The spec cites R-2 and leaves adding a requirement to the architect.
-
-I committed to `master` because that's the branch you're on. The git status lists `main` as the default branch, so tell me if you want this on a different branch.
+The spec also lists ten test behaviours, using the existing `main(argv)` seam with `NOTES_DB` set, as `CliTest` already does. It notes that R-2 is the closest requirement but does not cover disk loss, so you may want to add one.
 
 ### result (success)

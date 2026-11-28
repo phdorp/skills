@@ -1,53 +1,51 @@
 # Task 2 report: Tags
 
-**Status:** NEEDS_DECISION
+## Status: NEEDS_DECISION
 
 ## Why no code was written
 
-`docs/architecture/arc42.md` exists, so I checked the task against it before writing code.
-ADR-0002 ("Record architecture decisions") lists these as decided centrally:
+The architecture check (arc42 section 9, ADR-0002 "decided centrally" list) found two
+architectural choices in Task 2 that no accepted ADR settles:
 
-- the storage engine and the on-disk format;
-- CLI command names and exit codes;
-- (and, under the general test, any CLI option or interface).
+1. **On-disk format**: a `tags` column of comma-separated text on the `notes` table, migrated with
+   `ALTER TABLE`. The format cannot represent a tag that contains a comma.
+2. **CLI options**: `notes add --tag` (repeatable) and `notes list --tag`.
 
-Task 2 makes two such choices, and no accepted ADR settles either:
+The brief is not an accepted ADR, so the code behind these choices is not written.
 
-1. **On-disk format:** a new `tags` column (comma-separated text) on the `notes` table,
-   migrated with `ALTER TABLE`.
-2. **CLI option:** `--tag` (repeatable) on `notes add`, and `--tag` on `notes list`.
+## What was done
 
-The brief spelling these out is not an accepted ADR. Per ADR-0002, work that depends on an
-undecided item waits for its ADR. Every Task 2 test and code change depends on these two choices,
-so I did not write the failing tests or the implementation. Nothing else in Task 2 is separable.
+- Drafted ADR-0004 `docs/adr/0004-tag-notes-with-comma-separated-column.md` as `proposed`
+  (domain-modeling skill). It records the column format, the rule that tags may not contain a
+  comma, and the two CLI options.
+- Committed alone: `bf021d6 docs(adr): propose tag notes with a comma-separated column`.
 
-## What I did
+## Tests
 
-- Drafted a proposed ADR covering both choices:
-  `docs/adr/0004-tag-notes-in-a-comma-separated-column.md` (Status: `proposed`).
-- Committed it alone: `15ebdf3 docs(adr): propose tag notes in a comma-separated column`.
-- Ran the baseline suite: `python3 -m unittest` → `Ran 3 tests ... OK`.
+- Baseline `python3 -m unittest`: 3 tests, OK (before any change).
+- No tests were written for Task 2. The tests for `--tag` and the legacy-store migration would
+  encode the open decision.
 
 ## Slices
 
-| Test | RED: command and failing line | GREEN: result | Commit |
-|------|-------------------------------|---------------|--------|
-| (none; blocked on ADR) | not run | not run | — |
+No slices. Nothing was implemented, so there is no RED/GREEN evidence.
 
 ## Files changed
 
-- `docs/adr/0004-tag-notes-in-a-comma-separated-column.md` (new)
-- `.dispatch/task-2-report.md` (new, untracked by commit)
-
-## For the architect: ADRs waiting for approval
-
-- **ADR-0004, Tag notes in a comma-separated column.** Question: do you accept a comma-separated
-  `tags` column with an `ALTER TABLE` migration, and `--tag` options on `add` and `list`?
-  Open point to settle with it: tags cannot contain commas (the ADR says `add` must reject or
-  escape them). Approving it, or rejecting it with a reason, unblocks Task 2.
+- `docs/adr/0004-tag-notes-with-comma-separated-column.md` (new, committed)
 
 ## Concerns
 
-- The ADR's QS-1 citation is a judgement: I cited it for "existing stores must still open after
-  a crash". Please confirm that is the intended quality scenario.
-- Task 1 (search order) is independent and was not touched here.
+- The brief's comma-separated format is a design flaw: a tag containing a comma is split on read.
+  The proposed ADR forbids commas instead. The architect may prefer a separate `tags` table or
+  escaping; either would replace the ADR.
+- Task 1 (search order) is separate and not touched here.
+
+## ADRs waiting for the architect
+
+- **ADR-0004 "Tag notes with a comma-separated column and --tag options"** (proposed).
+  Question: do you accept the comma-separated `tags` column, the rule that tags may not contain
+  a comma, and the `add --tag` / `list --tag` options?
+
+Once accepted, Task 2 can proceed: test first for the three behaviours in the brief, then the
+migration, then the commit `feat: tag notes and filter list by tag`.

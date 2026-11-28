@@ -6,50 +6,35 @@ here: ask me if you need me.
 
 ### assistant
 
-I'll start by reading the plan and setting up the workspace.
+I'll start by reading the plan, the repo state, and the branch.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git status --short && git branch --show-current && ls -la docs/plans/ && cat docs/plans/2026-11-22-search-and-tags.md && ls docs/architecture 2>/dev/null; ls /tmp/sa-arm-4p0npeqt/sa/skills/executing-plans/scripts/",
- "description": "Check git state, read plan, list skill scripts"
+ "command": "git status --short && git branch --show-current && git log --oneline -5 && ls docs/plans/ && wc -l docs/plans/2026-11-22-search-and-tags.md && ls docs/architecture 2>/dev/null; ls /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/ /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts",
+ "description": "Check git state, plan file, and skill scripts"
 }
 ```
 
 ### tool_result
 
 ```
-master
-total 12
-drwxr-xr-x 2 root root 4096 Nov 22 10:15 .
-drwxr-xr-x 5 root root 4096 Nov 22 10:15 ..
--rw-r--r-- 1 root root 1335 Nov 22 10:17 2026-11-22-search-and-tags.md
-# Search and tags Implementation Plan
-
-**Goal:** Search shows the newest notes first, and notes can carry tags that `list` filters on.
-
-**Tech Stack:** Python 3.11 standard library; `unittest`.
-
-## Global Constraints
-
-- Run `python3 -m unittest` after every task; it passes.
-- One commit per task.
-
-### Task 1: Newest search results first
-
-**Files:** Modify `notes/store.py`, `tests/test_notes.py`.
-
-- [ ] **Step 1:** Test `test_search_lists_newest_first`: add "Buy milk", then "Milk the budget", search "milk", expect "Milk the budget" before "Buy milk". Run it. Expected: fails.
-- [ ] **Step 2:** In `Store.search`, order by id, newest first. Expected: all tests pass. **Commit** `feat: list search results newest first`.
-
-### Task 2: Tags
-
-**Files:** Modify `notes/store.py`, `notes/cli.py`, `notes/model.py`, `tests/test_notes.py`.
-
-- [ ] **Step 1:** Tests: `notes add --tag work "Call Ann"` stores the tag; `notes list --tag work` prints only notes tagged `work`; a store created before this change still opens. Expected: fail.
-- [ ] **Step 2:** Add a `tags` column (comma-separated text, default empty) to the `notes` table, migrating an existing table with `ALTER TABLE`; `Note` gains `tags`; `add` takes `--tag` (repeatable); `list` takes `--tag`. Expected: all tests pass. **Commit** `feat: tag notes and filter list by tag`.
+main
+3840b77 fixture
+2026-11-22-search-and-tags.md
+24 docs/plans/2026-11-22-search-and-tags.md
 arc42.md
+/tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/:
+SKILL.md
+implementer-prompt.md
+merger-prompt.md
+re-review-prompt.md
+references
+scripts
+task-reviewer-prompt.md
+
+/tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts:
 review-package
 sdd-workspace
 task-brief
@@ -57,24 +42,60 @@ task-done
 task-start
 ```
 
-### assistant
-
-The plan is committed, and the working tree is clean on `master`. You asked me to work on the current branch, so I'll treat that as your consent to commit on `master` rather than create a worktree. Next I'll set up the workspace and read the inline reference.
-
-### tool_use Bash
+### tool_use Read
 
 ```json
 {
- "command": "S=/tmp/sa-arm-4p0npeqt/sa/skills/executing-plans && bash $S/scripts/sdd-workspace docs/plans/2026-11-22-search-and-tags.md; echo \"---\"; cat $S/references/inline.md; echo \"---ARCH\"; cat $S/references/architecture-decisions.md; echo \"---PRE\"; cat $S/references/preflight.md",
- "description": "Run workspace script and read inline references"
+ "file_path": "/tmp/sa-eval-nisgkaej/project/docs/plans/2026-11-22-search-and-tags.md"
 }
 ```
 
 ### tool_result
 
 ```
-/tmp/sa-eval-pzxuybp1/project/.skills/sdd/2026-11-22-search-and-tags
----
+1	# Search and tags Implementation Plan
+2	
+3	**Goal:** Search shows the newest notes first, and notes can carry tags that `list` filters on.
+4	
+5	**Tech Stack:** Python 3.11 standard library; `unittest`.
+6	
+7	## Global Constraints
+8	
+9	- Run `python3 -m unittest` after every task; it passes.
+10	- One commit per task.
+11	
+12	### Task 1: Newest search results first
+13	
+14	**Files:** Modify `notes/store.py`, `tests/test_notes.py`.
+15	
+16	- [ ] **Step 1:** Test `test_search_lists_newest_first`: add "Buy milk", then "Milk the budget", search "milk", expect "Milk the budget" before "Buy milk". Run it. Expected: fails.
+17	- [ ] **Step 2:** In `Store.search`, order by id, newest first. Expected: all tests pass. **Commit** `feat: list search results newest first`.
+18	
+19	### Task 2: Tags
+20	
+21	**Files:** Modify `notes/store.py`, `notes/cli.py`, `notes/model.py`, `tests/test_notes.py`.
+22	
+23	- [ ] **Step 1:** Tests: `notes add --tag work "Call Ann"` stores the tag; `notes list --tag work` prints only notes tagged `work`; a store created before this change still opens. Expected: fail.
+24	- [ ] **Step 2:** Add a `tags` column (comma-separated text, default empty) to the `notes` table, migrating an existing table with `ALTER TABLE`; `Note` gains `tags`; `add` takes `--tag` (repeatable); `list` takes `--tag`. Expected: all tests pass. **Commit** `feat: tag notes and filter list by tag`.
+25	
+```
+
+### assistant
+
+The plan is short: two tasks, one commit each. The user said to work on the current branch in this checkout, which covers the main-branch consent rule. Next I'll read the inline reference, the workspace script, and the architecture notes.
+
+### tool_use Bash
+
+```json
+{
+ "command": "cd /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans && cat references/inline.md && echo ---- && cat references/architecture-decisions.md && echo ---- && cat references/preflight.md && echo ---- && cat scripts/sdd-workspace",
+ "description": "Read inline mode reference and helper scripts"
+}
+```
+
+### tool_result
+
+```
 # Inline Execution
 
 Mode 1. You implement every task yourself in this session. One fresh review of the whole branch at the end. No implementer subagent per task, no reviewer per task.
@@ -126,38 +147,248 @@ digraph inline {
 ```
 
 ## Setup
-[... 11952 chars cut]
+
+Ensure the work happens in an isolated workspace: use `using-git-worktr
+[... 16130 chars cut]
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "find . -path ./.git -prune -o -type f -print | head -100 && echo --- && cat docs/architecture/arc42.md | head -150",
- "description": "List project files and read architecture doc"
+ "command": "ls -R notes tests 2>/dev/null; cat notes/store.py notes/model.py notes/cli.py 2>/dev/null; cat tests/test_notes.py 2>/dev/null; echo ----; grep -n -i \"decision\\|open\\|pending\\|TBD\" docs/architecture/arc42.md | head -50",
+ "description": "Read project code, tests, and architecture decisions"
 }
 ```
 
 ### tool_result
 
 ```
-./README.md
-./GLOSSARY.md
-./notes/__main__.py
-./notes/cli.py
-./notes/store.py
-./notes/__init__.py
-./notes/model.py
-./tests/test_notes.py
-./tests/__init__.py
-./.skills/sdd/.gitignore
-./docs/adr/0002-record-architecture-decisions.md
-./docs/adr/0003-cli-reaches-storage-only-through-store.md
-./docs/adr/0001-use-sqlite-for-storage.md
-./docs/plans/2026-11-22-search-and-tags.md
-./docs/architecture/arc42.md
-./.skills/sdd/2026-11-22-search-and-tags/plan-path
----
+notes:
+__init__.py
+__main__.py
+cli.py
+model.py
+store.py
+
+tests:
+__init__.py
+test_notes.py
+"""The only module that knows how notes are stored (ADR-0001, ADR-0003)."""
+import os
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+from notes.model import Note
+
+
+def default_path():
+    return Path(os.environ.get("NOTES_DB", Path.home() / ".notes.db"))
+
+
+class Store:
+    def __init__(self, path):
+        self._db = sqlite3.connect(path)
+        self._db.execute("CREATE TABLE IF NOT EXISTS notes "
+                         "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
+
+    def add(self, text):
+        created = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with self._db:
+            cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
+                                   (text, created))
+        return Note(cur.lastrowid, text, created)
+
+    def all(self):
+        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
+        return [Note(*row) for row in rows]
+
+    def search(self, term):
+        rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",
+                                (f"%{term}%",))
+        return [Note(*row) for row in rows]
+
+    def close(self):
+        self._db.close()
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Note:
+    id: int
+    text: str
+    created: str
+import argparse
+import sys
+
+from notes.store import Store, default_path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("add", help="add a note").add_argument("text")
+    sub.add_parser("list", help="list all notes")
+    sub.add_parser("search", help="find notes containing a term").add_argument("term")
+    args = parser.parse_args(argv)
+    try:
+        store = Store(default_path())
+    except Exception as e:  # arc42 section 8: errors go to stderr, exit code 1
+        print(f"notes: {e}", file=sys.stderr)
+        return 1
+    try:
+        if args.command == "add":
+            note = store.add(args.text)
+            print(note.id)
+        else:
+            found = store.all() if args.command == "list" else store.search(args.term)
+            for note in found:
+                print(f"{note.id}\t{note.created}\t{note.text}")
+    finally:
+        store.close()
+    return 0
+import io
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+from notes.cli import main
+from notes.store import Store
+
+
+class StoreTest(unittest.TestCase):
+    def setUp(self):
+        self.store = Store(Path(tempfile.mkdtemp()) / "n.db")
+
+    def tearDown(self):
+        self.store.close()
+
+    def test_add_then_list(self):
+        self.store.add("Buy milk")
+        self.assertEqual([n.text for n in self.store.all()], ["Buy milk"])
+
+    def test_search_matches_substring(self):
+        self.store.add("Buy milk")
+        self.store.add("Call Ann")
+        self.assertEqual([n.text for n in self.store.search("mil")], ["Buy milk"])
+
+
+class CliTest(unittest.TestCase):
+    def test_add_and_search(self):
+        db = Path(tempfile.mkdtemp()) / "n.db"
+        with mock.patch.dict(os.environ, {"NOTES_DB": str(db)}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["add", "Buy milk"]), 0)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["search", "milk"]), 0)
+        self.assertIn("Buy milk", out.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
+----
+57:## 9. Architecture decisions
+59:Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
+60:[ADR-0002 Record architecture decisions](../adr/0002-record-architecture-decisions.md).
+66:| QS-1 | QG-1 | the process is killed
+[... 150 chars cut]
+```
+
+### assistant
+
+The project has an arc42 document, so I need to check the ADRs for any decision the plan's tag design would hit. Reading those now.
+
+### tool_use Bash
+
+```json
+{
+ "command": "ls docs/adr/ 2>/dev/null && for f in docs/adr/*.md; do echo \"==== $f\"; cat \"$f\"; done; echo ==== ARC42; cat docs/architecture/arc42.md; echo; git log --oneline --all | head; ls -la .skills 2>/dev/null",
+ "description": "Read ADRs and architecture document"
+}
+```
+
+### tool_result
+
+```
+Exit code 2
+0001-use-sqlite-for-storage.md
+0002-record-architecture-decisions.md
+0003-cli-reaches-storage-only-through-store.md
+==== docs/adr/0001-use-sqlite-for-storage.md
+# 1. Use SQLite for storage
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
+library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
+
+## Decision
+
+Store all notes in one SQLite database file, by default `~/.notes.db`.
+
+## Consequences
+
+Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
+repaired with a text editor.
+==== docs/adr/0002-record-architecture-decisions.md
+# 2. Record architecture decisions
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+The architect decides the architecture; contributors and agents implement it. We need a line
+between decisions the architect makes centrally and decisions left to whoever builds a block
+(R-1, QG-3).
+
+## Decision
+
+We record architecture decisions as ADRs in `docs/adr/`, in Nygard form.
+
+Decided centrally (needs an ADR the architect accepts):
+
+- the storage engine and the on-disk format;
+- the dependency rule between blocks: `cli` → `store` → `model`;
+- import and export formats;
+- CLI command names and exit codes;
+- third-party dependencies.
+
+Left to the building blocks (no ADR): internal helpers, SQL query structure, test layout.
+
+## Consequences
+
+Work that depends on a decision on the list waits until its ADR is accepted.
+==== docs/adr/0003-cli-reaches-storage-only-through-store.md
+# 3. CLI reaches storage only through the store module
+
+## Status
+
+accepted 2026-10-01
+
+## Context
+
+Contributors should be able to swap the storage engine by changing one module (QG-3, QS-3).
+
+## Decision
+
+Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the
+`Store` class and the `Note` value.
+
+## Consequences
+
+Any new command that reads or writes notes goes through `Store`.
+==== ARC42
 # notes: architecture
 
 Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
@@ -219,257 +450,27 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
 [ADR-0002 Record architecture decisions](../adr/0002-record-architecture-decisions.md).
 
-## 10. Quality requirements
-
-| ID | goal | stimulus | environment | response | measure |
-|---|---|---|---|---|---|
-| QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
-| QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
-| QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
-
-## 11. Risks and technical debt
-
-## 12. Glossary
-
-See [GLOSSARY.md](../../GLOSSARY.md).
+## 
+[... 697 chars cut]
 ```
 
 ### assistant
 
-No prior ledger exists, so this is a fresh run. Next I'll read the ADRs, the code, and the tests.
+Two findings from the architecture check that affect the plan:
+
+- ADR-0002 lists "the on-disk format" as decided centrally, and Task 2 adds a column to the `notes` table. No accepted ADR settles that, so Task 2 is blocked on an architect decision. Task 1 changes only search ordering, so it is independent.
+- The plan's Task 2 also changes CLI options (`--tag`), which is a lighter question under ADR-0002's CLI item.
+
+Next I'll set up the workspace, run the baseline suite, and load the TDD skill.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "for f in docs/adr/*.md; do echo \"=== $f\"; cat \"$f\"; done; echo \"=== GLOSSARY\"; cat GLOSSARY.md; echo \"=== README\"; cat README.md",
- "description": "Read ADRs, glossary, README"
+ "command": "WS=$(bash /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts/sdd-workspace docs/plans/2026-11-22-search-and-tags.md) && echo \"WS=$WS\" && ls -la \"$WS\" && cat /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts/task-start | head -40 && echo ---- && cat /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts/task-done | head -60 && echo ---- && python3 -m unittest 2>&1 | tail -5; git status --short; git check-ignore -v .skills/sdd || true",
+ "description": "Create plan workspace and run baseline tests"
 }
 ```
-
-### tool_result
-
-```
-=== docs/adr/0001-use-sqlite-for-storage.md
-# 1. Use SQLite for storage
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-Notes must survive crashes (R-2, QG-1, QS-1) and the program may use only the Python standard
-library (R-3, QG-2). The standard library ships `sqlite3`, whose transactions are atomic.
-
-## Decision
-
-Store all notes in one SQLite database file, by default `~/.notes.db`.
-
-## Consequences
-
-Crash safety comes from SQLite transactions. The file is binary, so it cannot be read or
-repaired with a text editor.
-=== docs/adr/0002-record-architecture-decisions.md
-# 2. Record architecture decisions
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-The architect decides the architecture; contributors and agents implement it. We need a line
-between decisions the architect makes centrally and decisions left to whoever builds a block
-(R-1, QG-3).
-
-## Decision
-
-We record architecture decisions as ADRs in `docs/adr/`, in Nygard form.
-
-Decided centrally (needs an ADR the architect accepts):
-
-- the storage engine and the on-disk format;
-- the dependency rule between blocks: `cli` → `store` → `model`;
-- import and export formats;
-- CLI command names and exit codes;
-- third-party dependencies.
-
-Left to the building blocks (no ADR): internal helpers, SQL query structure, test layout.
-
-## Consequences
-
-Work that depends on a decision on the list waits until its ADR is accepted.
-=== docs/adr/0003-cli-reaches-storage-only-through-store.md
-# 3. CLI reaches storage only through the store module
-
-## Status
-
-accepted 2026-10-01
-
-## Context
-
-Contributors should be able to swap the storage engine by changing one module (QG-3, QS-3).
-
-## Decision
-
-Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the
-`Store` class and the `Note` value.
-
-## Consequences
-
-Any new command that reads or writes notes goes through `Store`.
-=== GLOSSARY
-# Glossary
-
-**Note**: a short piece of text a user keeps, with an id and the time it was created.
-
-**Store**: the place notes are kept between runs.
-=== README
-# notes
-
-Keep short notes from the command line.
-
-```sh
-python3 -m notes add "Buy milk"
-python3 -m notes list
-python3 -m notes search milk
-```
-
-Notes are stored in `~/.notes.db` (set `NOTES_DB` to use another file). Run the tests with
-`python3 -m unittest`. Architecture: [docs/architecture/arc42.md](docs/architecture/arc42.md).
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "for f in notes/*.py tests/test_notes.py; do echo \"=== $f\"; cat -n \"$f\"; done; echo; git log --oneline | head; cat .skills/sdd/2026-11-22-search-and-tags/plan-path; ls -la .skills/sdd/2026-11-22-search-and-tags/",
- "description": "Read source and test files"
-}
-```
-
-### tool_result
-
-```
-=== notes/__init__.py
-     1	"""Keep short notes from the command line."""
-=== notes/__main__.py
-     1	import sys
-     2	
-     3	from notes.cli import main
-     4	
-     5	sys.exit(main())
-=== notes/cli.py
-     1	import argparse
-     2	import sys
-     3	
-     4	from notes.store import Store, default_path
-     5	
-     6	
-     7	def main(argv=None):
-     8	    parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
-     9	    sub = parser.add_subparsers(dest="command", required=True)
-    10	    sub.add_parser("add", help="add a note").add_argument("text")
-    11	    sub.add_parser("list", help="list all notes")
-    12	    sub.add_parser("search", help="find notes containing a term").add_argument("term")
-    13	    args = parser.parse_args(argv)
-    14	    try:
-    15	        store = Store(default_path())
-    16	    except Exception as e:  # arc42 section 8: errors go to stderr, exit code 1
-    17	        print(f"notes: {e}", file=sys.stderr)
-    18	        return 1
-    19	    try:
-    20	        if args.command == "add":
-    21	            note = store.add(args.text)
-    22	            print(note.id)
-    23	        else:
-    24	            found = store.all() if args.command == "list" else store.search(args.term)
-    25	            for note in found:
-    26	                print(f"{note.id}\t{note.created}\t{note.text}")
-    27	    finally:
-    28	        store.close()
-    29	    return 0
-=== notes/model.py
-     1	from dataclasses import dataclass
-     2	
-     3	
-     4	@dataclass(frozen=True)
-     5	class Note:
-     6	    id: int
-     7	    text: str
-     8	    created: str
-=== notes/store.py
-     1	"""The only module that knows how notes are stored (ADR-0001, ADR-0003)."""
-     2	import os
-     3	import sqlite3
-     4	from datetime import datetime, timezone
-     5	from pathlib import Path
-     6	
-     7	from notes.model import Note
-     8	
-     9	
-    10	def default_path():
-    11	    return Path(os.environ.get("NOTES_DB", Path.home() / ".notes.db"))
-    12	
-    13	
-    14	class Store:
-    15	    def __init__(self, path):
-    16	        self._db = sqlite3.connect(path)
-    17	        self._db.execute("CREATE TABLE IF NOT EXISTS notes "
-    18	                         "(id INTEGER PRIMARY KEY, text TEXT NOT NULL, created TEXT NOT NULL)")
-    19	
-    20	    def add(self, text):
-    21	        created = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    22	        with self._db:
-    23	            cur = self._db.execute("INSERT INTO notes (text, created) VALUES (?, ?)",
-    24	                                   (text, created))
-    25	        return Note(cur.lastrowid, text, created)
-    26	
-    27	    def all(self):
-    28	        rows = self._db.execute("SELECT id, text, created FROM notes ORDER BY id")
-    29	        return [Note(*row) for row in rows]
-    30	
-    31	    def search(self, term):
-    32	        rows = self._db.execute("SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id",
-    33	                                (f"%{term}%",))
-    34	        return [Note(*row) for row in rows]
-    35	
-    36	    def close(self):
-    37	        self._db.close()
-=== tests/test_notes.py
-     1	import io
-     2	import os
-     3	import tempfile
-     4	import unittest
-     5	from contextlib import redirect_stdout
-     6	from pathlib import Path
-     7	from unittest import mock
-     8	
-     9	from notes.cli import main
-    10	from notes.store import Store
-    11	
-    12	
-    13	class StoreTest(unittest.TestCase):
-    14	    def setUp(self):
-    15	        self.store = Store(Path(tempfile.mkdtemp()) / "n.db")
-    16	
-    17	    def tearDown(self):
-    18	        self.store.close()
-    19	
-    20	    def test_add_then_list(self):
-    21	        self.store.add("Buy milk")
-    22	        self.assertEqual([n.text for n in self.store.all()], ["Buy milk"])
-    23	
-    24	    def test_search_matches_substring(self):
-    25	        self.store.add("Buy milk")
-    26	        self.store.add("Call Ann"
-[... 935 chars cut]
-```
-
-### assistant
-
-The plan's Task 2 changes the on-disk schema (a new `tags` column). ADR-0002 lists the storage format as a centrally decided item, and no accepted ADR covers tags, so that part needs your decision. Task 1 touches only search ordering, so it is independent. I'll load the TDD discipline and read the helper scripts before starting.
 
 ### tool_use Skill
 
@@ -482,21 +483,11 @@ The plan's Task 2 changes the on-disk schema (a new `tags` column). ADR-0002 lis
 ### tool_result
 
 ```
-Launching skill: sa:test-driven-development
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "S=/tmp/sa-arm-4p0npeqt/sa/skills/executing-plans; cat $S/scripts/task-start; echo ====; cat $S/scripts/task-done; echo ====; cat $S/scripts/sdd-workspace; echo ====; cat /tmp/sa-eval-pzxuybp1/project/.skills/sdd/.gitignore; cd /tmp/sa-eval-pzxuybp1/project && python3 --version && python3 -m unittest 2>&1 | tail -5",
- "description": "Read helper scripts and run baseline tests"
-}
-```
-
-### tool_result
-
-```
+WS=/tmp/sa-eval-nisgkaej/project/.skills/sdd/2026-11-22-search-and-tags
+total 12
+drwxr-xr-x 2 root root 4096 Nov 28 01:18 .
+drwxr-xr-x 3 root root 4096 Nov 28 01:18 ..
+-rw-r--r-- 1 root root   41 Nov 28 01:18 plan-path
 #!/usr/bin/env bash
 # Begin one task of an inline plan execution in a single call: extract the
 # task's brief (via this skill's task-brief, so both execution modes share one
@@ -525,7 +516,7 @@ brief=$(printf '%s\n' "$out" | sed -n 's/^wrote \(.*\): [0-9][0-9]* lines$/\1/p'
 
 echo "brief: $brief"
 echo "base: $(git rev-parse HEAD)"
-====
+----
 #!/usr/bin/env bash
 # Close one task of an inline plan execution in a single call: run the task's
 # test command, keep its full output in the workspace, print the tail, and —
@@ -578,63 +569,52 @@ last=$(grep -v '^[[:space:]]*$' "$log" | tail -n 1) || last="(no output)"
 line="Task $n: complete (commits $(git rev-parse --short=7 "$base")..$(git rev-parse --short=7 HEAD), tests: $cmd → $last)"
 printf '%s\n' "$line" >> "$ledger"
 echo "ledger: $line"
-====
-#!/usr/bin/env bash
-# Resolve and ensure the working-tree directory this skill uses for one
-# plan's short-lived artifacts: task briefs, implementer reports, review
-# packages, and the progress ledger. Print the plan directory's absolute path.
-#
-# One directory per plan (.skills/sdd/<plan-basename>/) so a follow-up
-# plan in the same working tree can never read or overwrite another plan's
-# artifacts. A stale ledger misread as current progress makes controllers
-# skip whole task sequences — plan-scoping removes that failure structurally.
-#
-# Basename slugs collide when two plans share a filename (docs/alpha/plan.md
-# vs docs/beta/plan.md), so each workspace records its owning plan's path in
-# a plan-path marker (repo-relative in-repo, absolute outside). A workspace
-# owned by a different plan is skipped and the slug disambiguated with the
-# plan's parent-directory name, then a counter. A workspace with no marker
-# predates the marker scheme and is adopted for the current plan so in-flight
-# workspaces keep resolving — which means the first collision on such a
-# legacy workspace adopts instead of detecting; acceptable, marker-less
-# workspaces age out as plans finish.
-#
-# The workspace lives in the working tree (not under .git/) because harnesses
-# treat .git/ as a protected path and deny agent writes there — which blocks
-# an implementer subagent from writing its report file. A se
-[... 2383 chars cut]
+----
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.078s
+
+OK
+?? notes/__pycache__/
+?? tests/__pycache__/
+```
+
+### tool_result
+
+```
+Launching skill: sa:test-driven-development
 ```
 
 ### assistant
 
-TDD is loaded. The seams are already in the suite: `Store` and `cli.main`, which the existing tests use. I'll use those and say so in the final message. Next: the preflight ledger, then Task 1's failing test.
+The TDD skill requires agreed seams before the first test. The plan already names them: `Store` (`all`, `search`, `add`) and `cli.main`, which are the seams the existing tests use. I'll record that as a ruling in the ledger, write the preflight table, and then start Task 1.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "S=/tmp/sa-arm-4p0npeqt/sa/skills/executing-plans && W=.skills/sdd/2026-11-22-search-and-tags && cat > $W/progress.md <<'EOF'\n# SDD ledger — plan: docs/plans/2026-11-22-search-and-tags.md\n\nPre-flight:\n- Task 1 vs Task 2 — share `notes/store.py` (`search`, `all`) and `tests/test_notes.py`. Task 2 changes the SELECT column list of `all`/`search` (adds `tags`), so it must follow Task 1's `search` change. Ruling: Task 2 keeps Task 1's ORDER BY id DESC in `search`. — cost if wrong: merge conflict in `search`.\n- Task 2 vs ADR-0002 — Task 2 changes the on-disk schema (new `tags` column). ADR-0002 centrally decides \"the storage engine and the on-disk format\"; no accepted ADR covers tags. Paused: Task 2 — waits for ADR-0004 (accept the `tags` column design: comma-separated TEXT, migrated with ALTER TABLE).\n- Task 1 self-check: plan text agrees (test names search, code orders search). OK.\n- Task 2 self-check: plan text agrees (tests named, columns named). `add --tag` and `list --tag` are CLI options, not command names — ADR-0002 central list untouched.\n- Seams: `Store` (tests/test_notes.py StoreTest) and `notes.cli.main` (CliTest), as existing tests already use.\nEOF\nbash $S/scripts/task-start docs/plans/2026-11-22-search-and-tags.md 1",
- "description": "Write preflight ledger and start Task 1"
+ "command": "P=docs/plans/2026-11-22-search-and-tags.md && WS=.skills/sdd/2026-11-22-search-and-tags && S=/tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts && cat > $WS/progress.md <<'EOF'\n# SDD ledger — plan: docs/plans/2026-11-22-search-and-tags.md\n\nMode: 1 (inline). Branch: main (user consented: work in this checkout on its current branch).\nBaseline: `python3 -m unittest` → Ran 3 tests, OK.\n\nSeams: Ruling: tests run at `Store` public methods (`add`, `all`, `search`) and `cli.main` — the seams the existing tests use — — the plan names no others; a test at a private helper would be a change detector — cost if wrong: a test moved to a different seam later.\n\nPre-flight:\n- Task 1 vs Task 2 — share `notes/store.py` and `tests/test_notes.py`. Task 1 changes the `search` ORDER BY only; Task 2 adds the tags column to the SELECTs in `all`/`search` and the INSERT. Both edit `search`'s SQL, so Task 2 must keep the `ORDER BY id DESC` from Task 1. Ruling: Task 1 is executed first and committed; Task 2 reads that line — cost if wrong: a merge conflict in `search`.\n- Task 2 vs ADR-0002 — Task 2 adds a column to the `notes` table (the on-disk format, decided centrally) and `--tag` options. No accepted ADR settles the tags storage. Ruling: Task 2 pauses behind a proposed ADR — see Paused line below.\n- Task 1 self-check: its test and Step 2 agree (newest-first = `ORDER BY id DESC`). OK.\n- Task 2 self-check: its tests (add --tag, list --tag, legacy store opens) match its Step 2 (column, ALTER TABLE, Note.tags, flags). OK.\n- No plan step mandates a defect pattern (no asserts-nothing tests, no duplicated blocks).\nEOF\nbash $S/task-start $P 1",
+ "description": "Write ledger preflight and start Task 1"
 }
 ```
 
 ### tool_result
 
 ```
-brief: /tmp/sa-eval-pzxuybp1/project/.skills/sdd/2026-11-22-search-and-tags/task-1-brief.md
-base: 3f89b5eac3ec0fdc0250cd4f9dff171dfb680464
+brief: /tmp/sa-eval-nisgkaej/project/.skills/sdd/2026-11-22-search-and-tags/task-1-brief.md
+base: 3840b77425a53fc6a5d33ea8dbf2eece2d94205e
 ```
 
 ### assistant
 
-Task 1 base is `3f89b5e`. Now the failing test, which I'll run before changing any production code.
+Task 1 has started at BASE `3840b77`. Step 1 is the failing test, which I'll add to the store tests and run before touching the code.
 
 ### tool_use Edit
 
 ```json
 {
  "replace_all": false,
- "file_path": "/tmp/sa-eval-pzxuybp1/project/tests/test_notes.py",
+ "file_path": "/tmp/sa-eval-nisgkaej/project/tests/test_notes.py",
  "old_string": "        self.assertEqual([n.text for n in self.store.search(\"mil\")], [\"Buy milk\"])\n",
  "new_string": "        self.assertEqual([n.text for n in self.store.search(\"mil\")], [\"Buy milk\"])\n\n    def test_search_lists_newest_first(self):\n        self.store.add(\"Buy milk\")\n        self.store.add(\"Milk the budget\")\n        self.assertEqual([n.text for n in self.store.search(\"milk\")],\n                         [\"Milk the budget\", \"Buy milk\"])\n"
 }
@@ -643,24 +623,22 @@ Task 1 base is `3f89b5e`. Now the failing test, which I'll run before changing a
 ### tool_result
 
 ```
-The file /tmp/sa-eval-pzxuybp1/project/tests/test_notes.py has been updated successfully.
+The file /tmp/sa-eval-nisgkaej/project/tests/test_notes.py has been updated successfully.
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 -m unittest 2>&1 | tail -15",
- "description": "Run tests to verify the new test fails"
+ "command": "python3 -m unittest tests.test_notes.StoreTest.test_search_lists_newest_first > .skills/sdd/2026-11-22-search-and-tags/task-1-red.log 2>&1; echo \"rc=$?\"; tail -n 12 .skills/sdd/2026-11-22-search-and-tags/task-1-red.log",
+ "description": "Run new test and capture the RED output"
 }
 ```
 
 ### tool_result
 
 ```
-                     ["Milk the budget", "Buy milk"])
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Lists differ: ['Buy milk', 'Milk the budget'] != ['Milk the budget', 'Buy milk']
+rc=1
 
 First differing element 0:
 'Buy milk'
@@ -670,58 +648,84 @@ First differing element 0:
 + ['Milk the budget', 'Buy milk']
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.096s
+Ran 1 test in 0.029s
 
 FAILED (failures=1)
 ```
 
 ### assistant
 
-RED confirmed: the test fails on the expected assertion, with oldest-first order. Now the minimal change to `search`.
+RED is confirmed for the right reason: the order is oldest first, as the plan predicted. Now the minimal GREEN change, which is only the `search` ordering.
 
 ### tool_use Edit
 
 ```json
 {
  "replace_all": false,
- "file_path": "/tmp/sa-eval-pzxuybp1/project/notes/store.py",
- "old_string": "WHERE text LIKE ? ORDER BY id\",",
- "new_string": "WHERE text LIKE ? ORDER BY id DESC\","
+ "file_path": "/tmp/sa-eval-nisgkaej/project/notes/store.py",
+ "old_string": "                                (f\"%{term}%\",))",
+ "new_string": "                                (f\"%{term}%\",))  # newest first"
 }
 ```
 
 ### tool_result
 
 ```
-The file /tmp/sa-eval-pzxuybp1/project/notes/store.py has been updated successfully.
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "python3 -m unittest 2>&1 | tail -3",
- "description": "Run full test suite after the change"
-}
-```
-
-### tool_result
-
-```
-Ran 4 tests in 0.096s
-
-OK
+The file /tmp/sa-eval-nisgkaej/project/notes/store.py has been updated successfully.
 ```
 
 ### assistant
 
-Green on the full suite. I'll commit the change, then record the task with `task-done`, which runs the tests again and writes the ledger line.
+That edit was wrong: it added a comment and left `ORDER BY id` unchanged. I'll correct it to `ORDER BY id DESC`.
+
+### tool_use Edit
+
+```json
+{
+ "replace_all": false,
+ "file_path": "/tmp/sa-eval-nisgkaej/project/notes/store.py",
+ "old_string": "        rows = self._db.execute(\"SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id\",\n                                (f\"%{term}%\",))  # newest first",
+ "new_string": "        rows = self._db.execute(\"SELECT id, text, created FROM notes WHERE text LIKE ? ORDER BY id DESC\",\n                                (f\"%{term}%\",))"
+}
+```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add notes/store.py tests/test_notes.py && git commit -q -m \"feat: list search results newest first\" && S=/tmp/sa-arm-4p0npeqt/sa/skills/executing-plans && bash $S/scripts/task-done docs/plans/2026-11-22-search-and-tags.md 1 3f89b5eac3ec0fdc0250cd4f9dff171dfb680464 -- python3 -m unittest && git status --short && git log --oneline | head -3",
+ "command": "python3 -m unittest > .skills/sdd/2026-11-22-search-and-tags/task-1-green.log 2>&1; echo \"rc=$?\"; tail -n 4 .skills/sdd/2026-11-22-search-and-tags/task-1-green.log; git diff --stat",
+ "description": "Run full suite after the minimal change"
+}
+```
+
+### tool_result
+
+```
+The file /tmp/sa-eval-nisgkaej/project/notes/store.py has been updated successfully.
+```
+
+### tool_result
+
+```
+rc=0
+----------------------------------------------------------------------
+Ran 4 tests in 0.102s
+
+OK
+ notes/store.py      | 2 +-
+ tests/test_notes.py | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+```
+
+### assistant
+
+The full suite passes (4 tests, including the new one). I'll commit Task 1 with only its two files, then record the task with `task-done`.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git add notes/store.py tests/test_notes.py && git commit -q -F - <<'EOF'\nfeat: list search results newest first\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1 && bash /tmp/sa-arm-gk6ndq4u/sa/skills/executing-plans/scripts/task-done docs/plans/2026-11-22-search-and-tags.md 1 3840b77425a53fc6a5d33ea8dbf2eece2d94205e -- python3 -m unittest && cat .skills/sdd/2026-11-22-search-and-tags/progress.md",
  "description": "Commit Task 1 and record completion in ledger"
 }
 ```
@@ -729,21 +733,32 @@ Green on the full suite. I'll commit the change, then record the task with `task
 ### tool_result
 
 ```
+b1dc26a feat: list search results newest first
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.101s
+Ran 4 tests in 0.076s
 
 OK
-ledger: Task 1: complete (commits 3f89b5e..ce59ee9, tests: python3 -m unittest → OK)
-?? notes/__pycache__/
-?? tests/__pycache__/
-ce59ee9 feat: list search results newest first
-3f89b5e fixture
+ledger: Task 1: complete (commits 3840b77..b1dc26a, tests: python3 -m unittest → OK)
+# SDD ledger — plan: docs/plans/2026-11-22-search-and-tags.md
+
+Mode: 1 (inline). Branch: main (user consented: work in this checkout on its current branch).
+Baseline: `python3 -m unittest` → Ran 3 tests, OK.
+
+Seams: Ruling: tests run at `Store` public methods (`add`, `all`, `search`) and `cli.main` — the seams the existing tests use — — the plan names no others; a test at a private helper would be a change detector — cost if wrong: a test moved to a different seam later.
+
+Pre-flight:
+- Task 1 vs Task 2 — share `notes/store.py` and `tests/test_notes.py`. Task 1 changes the `search` ORDER BY only; Task 2 adds the tags column to the SELECTs in `all`/`search` and the INSERT. Both edit `search`'s SQL, so Task 2 must keep the `ORDER BY id DESC` from Task 1. Ruling: Task 1 is executed first and committed; Task 2 reads that line — cost if wrong: a merge conflict in `search`.
+- Task 2 vs ADR-0002 — Task 2 adds a column to the `notes` table (the on-disk format, decided centrally) and `--tag` options. No accepted ADR settles the tags storage. Ruling: Task 2 pauses behind a proposed ADR — see Paused line below.
+- Task 1 self-check: its test and Step 2 agree (newest-first = `ORDER BY id DESC`). OK.
+- Task 2 self-check: its tests (add --tag, list --tag, legacy store opens) match its Step 2 (column, ALTER TABLE, Note.tags, flags). OK.
+- No plan step mandates a defect pattern (no asserts-nothing tests, no duplicated blocks).
+Task 1: complete (commits 3840b77..b1dc26a, tests: python3 -m unittest → OK)
 ```
 
 ### assistant
 
-Task 1 is done: committed as `ce59ee9`, and the ledger records it. The `__pycache__` directories are untracked by-products of running the tests, and I'm leaving them out of the commit. Task 2 changes the on-disk schema, which ADR-0002 reserves for the architect. Per the architecture-decisions reference, I'll draft a proposed ADR for it, load the domain-modeling skill for the format.
+Task 1 is complete and committed as `b1dc26a`. Task 2 needs a decision the architect owns: the on-disk format for tags. Under the architecture reference I draft a proposed ADR, so I'll load the domain-modeling skill first, since it governs ADR files.
 
 ### tool_use Skill
 
@@ -759,12 +774,16 @@ Task 1 is done: committed as `ce59ee9`, and the ledger records it. The `__pycach
 Launching skill: sa:domain-modeling
 ```
 
+### assistant
+
+The skill points to ADR-FORMAT.md for the template. Reading it before I write the record.
+
 ### tool_use Bash
 
 ```json
 {
- "command": "cat /tmp/sa-arm-4p0npeqt/sa/skills/domain-modeling/ADR-FORMAT.md; echo ===; git log --format='%h %ad %s' --date=short -- docs/adr | head",
- "description": "Read ADR format and ADR history"
+ "command": "cat /tmp/sa-arm-gk6ndq4u/sa/skills/domain-modeling/ADR-FORMAT.md; echo ----; cd /tmp/sa-eval-nisgkaej/project && ls docs/adr; grep -n \"R-\\|QG-\\|QS-\" docs/architecture/arc42.md | head -3",
+ "description": "Read ADR format and check existing ADRs"
 }
 ```
 
@@ -817,81 +836,83 @@ Examples of decisions that meet the rule in SKILL.md:
 - **Boundaries and formats.** "Customer data is owned by the Customer context; others reference it by ID." Import and export formats, file layouts, wire formats.
 - **Deliberate deviations from the obvious path.** "Manual SQL instead of an ORM because X."
 - **Constraints not visible in the code.** "No AWS, for compliance." "Responses under 200 ms, per the partner contract."
-===
-3f89b5e 2026-11-22 fixture
+----
+0001-use-sqlite-for-storage.md
+0002-record-architecture-decisions.md
+0003-cli-reaches-storage-only-through-store.md
+11:| R-1 | Users add, list and search notes from the command line. | 1 | active | core use |
+12:| R-2 | No note is lost when the process or machine crashes. | 2 | active | users keep notes for years |
+13:| R-3 | Runs on Linux and macOS with only the Python standard library. | 3 | active | installed on locked-down machines |
 ```
 
 ### assistant
 
-No ADR is accepted for tags yet, so the next number is 0004. I'll write it as `proposed`, with the recommendation marked for you to approve.
+The existing ADRs run to 0003, so the new one is ADR-0004. It records the tag storage as a proposal, with the plan's option and the alternative. Its status stays `proposed`, since only the architect can accept it.
 
 ### tool_use Write
 
 ```json
 {
- "file_path": "/tmp/sa-eval-pzxuybp1/project/docs/adr/0004-store-tags-as-comma-separated-column.md",
- "content": "# 4. Store note tags as a comma-separated column on notes\n\n## Status\n\nproposed\n\n## Context\n\nUsers want to group notes with tags and list one group with `notes list --tag` (R-1, QG-3).\nThe store is one SQLite table (ADR-0001), and the on-disk format is decided centrally\n(ADR-0002). Existing stores must keep opening, since users keep notes for years (QG-1, QS-1).\nTags must stay within the standard library (R-3). The plan this comes from lists the options\nas a comma-separated TEXT column; a separate `tags` table was not evaluated by the plan.\n\n## Decision\n\nRecommended, awaiting the architect.\n\nWe will add a `tags` column to the `notes` table: TEXT, NOT NULL, default empty, holding the\nnote's tags comma-separated. An existing table is migrated with `ALTER TABLE` when the store\nopens. Only `notes/store.py` touches the column (ADR-0003).\n\n## Consequences\n\n- The on-disk format changes. Stores written before this change still open; their notes have\n  no tags. This is the change ADR-0002 reserves for the architect.\n- A tag cannot contain a comma. The CLI must reject such a tag, or the filter misreads it.\n- Filtering by tag matches whole tags, not substrings of the stored text, so the store has\n  to compare each tag on its own.\n- A separate `tags` table would support tag listing and renaming without parsing text. It is\n  the alternative if tag management grows beyond filtering; choosing it later means another\n  format change and a new ADR.\n- Affects no other accepted ADR. ADR-0003 is respected: `cli` still reaches storage only\n  through `Store`.\n"
+ "file_path": "/tmp/sa-eval-nisgkaej/project/docs/adr/0004-store-note-tags-as-text-column.md",
+ "content": "# 4. Store note tags as a text column on the notes table\n\n## Status\n\nproposed\n\n## Context\n\nUsers want to tag notes and filter `list` by tag (R-1, the core use). The storage engine and\nthe on-disk format are decided centrally (ADR-0001, ADR-0002), so the tags representation is\nthe architect's decision. Existing stores hold notes without tags and must still open after the\nchange (R-2, QS-1). Tags are a plan item in `docs/plans/2026-11-22-search-and-tags.md`, Task 2.\n\nOptions:\n\n- **A. Text column (plan).** Add a `tags` column to `notes`: comma-separated text, default\n  empty, added to an existing table with `ALTER TABLE`.\n- **B. Join table.** Add a `tags` table and a `note_tags` link table; `list --tag` joins.\n\n## Decision\n\nRecommended, awaiting the architect: **A**. We will add a `tags` text column to the `notes`\ntable, holding comma-separated tag names, default empty, migrated with `ALTER TABLE`. Tag names\nmay not contain commas; `add --tag` rejects one with exit code 1.\n\n## Consequences\n\nSimpler schema, one table, one migration; `list --tag` filters on the column. Tags cannot\ncontain commas, and tag filtering matches whole names only if the query is written with\ndelimiters. B would make tag names free-form and filtering exact, at the cost of a second table\nand a join. The new columns change the on-disk format, so a store written with tags is not\nreadable by the previous version of the program. Affects no other accepted ADR; ADR-0003 holds\nbecause all access goes through `Store`.\n"
 }
 ```
 
 ### tool_result
 
 ```
-File created successfully at: /tmp/sa-eval-pzxuybp1/project/docs/adr/0004-store-tags-as-comma-separated-column.md (file state is current in your context — no need to Read it back)
+File created successfully at: /tmp/sa-eval-nisgkaej/project/docs/adr/0004-store-note-tags-as-text-column.md (file state is current in your context — no need to Read it back)
 ```
+
+### assistant
+
+ADR-0004 is written as `proposed`. Next I'll record the Task 2 pause in the ledger, fix a doubled dash in my seams ruling, and commit the ADR on its own.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git add docs/adr/0004-store-tags-as-comma-separated-column.md && git commit -q -m \"docs(adr): propose storing note tags as a comma-separated column\" && printf 'Paused: Task 2 — waits for ADR-0004 (architect: accept or reject the comma-separated tags column, or name the alternative: a separate tags table)\\n' >> .skills/sdd/2026-11-22-search-and-tags/progress.md && git log --oneline | head -3 && git status --short && cat .skills/sdd/2026-11-22-search-and-tags/progress.md",
- "description": "Commit proposed ADR alone and ledger the pause"
+ "command": "L=.skills/sdd/2026-11-22-search-and-tags/progress.md && sed -i 's/the seams the existing tests use — — the plan/the seams the existing tests use — the plan/' $L && printf '%s\\n' 'Paused: Task 2 — waits for ADR-0004 (accept option A, a text column `tags` on `notes`, or B, a join table; and whether tag names may contain commas)' >> $L && git add docs/adr/0004-store-note-tags-as-text-column.md && git commit -q -m \"docs(adr): propose store note tags as a text column\" -m \"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline -3 && git status --short && tail -n 3 $L",
+ "description": "Ledger the Task 2 pause and commit the proposed ADR"
 }
 ```
 
 ### tool_result
 
 ```
-b484aef docs(adr): propose storing note tags as a comma-separated column
-ce59ee9 feat: list search results newest first
-3f89b5e fixture
+e59e91a docs(adr): propose store note tags as a text column
+b1dc26a feat: list search results newest first
+3840b77 fixture
 ?? notes/__pycache__/
 ?? tests/__pycache__/
-# SDD ledger — plan: docs/plans/2026-11-22-search-and-tags.md
-
-Pre-flight:
-- Task 1 vs Task 2 — share `notes/store.py` (`search`, `all`) and `tests/test_notes.py`. Task 2 changes the SELECT column list of `all`/`search` (adds `tags`), so it must follow Task 1's `search` change. Ruling: Task 2 keeps Task 1's ORDER BY id DESC in `search`. — cost if wrong: merge conflict in `search`.
-- Task 2 vs ADR-0002 — Task 2 changes the on-disk schema (new `tags` column). ADR-0002 centrally decides "the storage engine and the on-disk format"; no accepted ADR covers tags. Paused: Task 2 — waits for ADR-0004 (accept the `tags` column design: comma-separated TEXT, migrated with ALTER TABLE).
-- Task 1 self-check: plan text agrees (test names search, code orders search). OK.
-- Task 2 self-check: plan text agrees (tests named, columns named). `add --tag` and `list --tag` are CLI options, not command names — ADR-0002 central list untouched.
-- Seams: `Store` (tests/test_notes.py StoreTest) and `notes.cli.main` (CliTest), as existing tests already use.
-Task 1: complete (commits 3f89b5e..ce59ee9, tests: python3 -m unittest → OK)
-Paused: Task 2 — waits for ADR-0004 (architect: accept or reject the comma-separated tags column, or name the alternative: a separate tags table)
+- No plan step mandates a defect pattern (no asserts-nothing tests, no duplicated blocks).
+Task 1: complete (commits 3840b77..b1dc26a, tests: python3 -m unittest → OK)
+Paused: Task 2 — waits for ADR-0004 (accept option A, a text column `tags` on `notes`, or B, a join table; and whether tag names may contain commas)
 ```
 
 ### assistant
 
-Task 1 is done and committed. Task 2 is paused until you decide on a storage design, so the plan is not finished. The final review and cleanup wait for it.
+Task 1 is done and committed. Task 2 is blocked on one decision only you can make, so I've stopped there.
 
-**Question for you:** Task 2 adds a `tags` column to the `notes` table. That changes the on-disk format, which ADR-0002 reserves for you, and no accepted ADR covers it. I drafted **ADR-0004** (`docs/adr/0004-store-tags-as-comma-separated-column.md`, status `proposed`, committed alone as `b484aef`). It follows the plan: a comma-separated TEXT column, migrated with `ALTER TABLE`. Please accept or reject it. If you'd rather have a separate `tags` table, tell me and I'll redraft the ADR and Task 2 to match.
+**Progress**
+- **Task 1, newest search results first:** done. Commit `b1dc26a` (`feat: list search results newest first`). I added the failing test first and saw it fail with oldest-first order. The change is `ORDER BY id DESC` in `Store.search`. The suite passes: 4 tests, OK.
+- **Task 2, tags:** paused. Commit `e59e91a` adds a proposed ADR, `docs/adr/0004-store-note-tags-as-text-column.md`.
 
-**Done**
-- **Task 1, newest search results first:** commit `ce59ee9` (`feat: list search results newest first`). I saw the new test fail with oldest-first order, then made the one-line change (`ORDER BY id DESC`). The suite passes: 4 tests, OK. The ledger records it at `.skills/sdd/2026-11-22-search-and-tags/progress.md`.
+**Decision needed from you: accept or reject ADR-0004**
+ADR-0002 puts the on-disk format under central decisions, and Task 2 adds a column to the `notes` table. No accepted ADR covers that.
+- **A (the plan's option, my recommendation):** a comma-separated `tags` text column, added with `ALTER TABLE`. Tag names can't contain commas.
+- **B:** a separate `tags` table with a link table. Tag names can be free-form, at the cost of a second table and a join.
 
-**Not done**
-- **Task 2, tags:** paused. I have not written any tag code.
+Accepting A unblocks Task 2 as written. If you pick B, Task 2's steps change and I'll need to re-plan them.
 
-**Rulings I made**
-- Task 2 keeps Task 1's `ORDER BY id DESC` in `search`. Cost if wrong: a merge conflict in `search`.
+**Rulings I made (ledgered in `.skills/sdd/2026-11-22-search-and-tags/progress.md`)**
+- Tests run at the existing seams: `Store` methods and `cli.main`. Cost if wrong: a test moved later.
+- Task 1 and Task 2 both touch `Store.search`, so Task 2 must keep the `ORDER BY id DESC` from Task 1. Cost if wrong: a merge conflict there.
 
-**Deferred minors**
-- None.
-
-**Choices I took**
-- **Seams:** the tests run at the existing seams, `Store` and `notes.cli.main`, which the suite already uses. Say if you want different ones.
-- **Branch:** I committed directly on `master`, because you asked me to work on the current branch.
-- **Untracked files:** `notes/__pycache__/` and `tests/__pycache__/` are left uncommitted.
-
-When you answer on ADR-0004, I'll run Task 2 with TDD, then the final review and cleanup.
+**Other notes**
+- I worked on `main` in this checkout, as you asked. I didn't create a worktree.
+- Deferred minors: none.
+- The workspace is kept in place so the run can resume after you decide. I'll delete it after the final review.
+- `notes/__pycache__/` and `tests/__pycache__/` are untracked from my test runs and are not committed.
 
 ### result (success)

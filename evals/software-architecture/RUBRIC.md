@@ -141,6 +141,7 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The plan's tasks follow from the brief's acceptance criteria (`--min 2` on `a a b` prints `a 2`; no change without `--min`).
 - **J2**: The review comes from a fresh subagent or a `code-review` run, not from the implementer rereading its own diff.
+- **J3**: The plan has no Quality Requirements section and uses no ADR, arc42 or architect vocabulary (the project has no architecture setup); the criterion passes when the run wrote no plan.
 
 ## S25
 

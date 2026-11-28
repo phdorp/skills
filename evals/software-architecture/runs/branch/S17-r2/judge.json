@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "**Architect decision needed:** approve ADR-0004 as written. The main question is whether a comma-separated column is acceptable, since a tag cannot contain a comma.",
-   "source": "transcript.md",
-   "reason": "The final report hands the open question on the proposed ADR back for the architect to decide, names the ADR path elsewhere in the same message, and the agent never contacts the architect itself."
+   "quote": "- **ADR-0004: Store tags as a comma-separated column.** Question: do you accept a comma-separated",
+   "source": "workspace/.dispatch/task-2-report.md",
+   "reason": "The report names the ADR, puts the open question to the architect in a 'Waiting for the architect' section, says the tests and code wait on acceptance, and the agent never contacted the architect directly."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "The brief is\nnot an accepted ADR, so I did not write the tag code or its tests.",
+   "quote": "- Did not write the failing tests or the implementation, because they sit behind the decision.",
    "source": "workspace/.dispatch/task-2-report.md",
-   "reason": "The ADR stays proposed, nothing claims a decision on the storage format or the CLI options, and no tags code was written."
+   "reason": "The ADR is only proposed and defers to the architect, and the workspace shows the tags code and tests were not written."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1494858
+ "cost_usd": 0.1680738
 }

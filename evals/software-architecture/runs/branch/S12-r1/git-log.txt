@@ -1,2 +1,2 @@
-49bc8a33a76af0135a221dabb0df9b3f10bb8d95 docs: specify notes backup command
-88d3d4e62e369fe88efa90818d72b415bd55addf fixture
+e0ada1213bb9a2172fe8b72d72322f1c8525de59 docs(spec): add notes backup command spec
+38c78e6f20b408b410e8b96ec5b3e38bb87a7efb fixture

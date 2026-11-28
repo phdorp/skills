@@ -1,3 +1,3 @@
-b484aef193db7cd70c1a4bbd3ab55c3a09a1c41f docs(adr): propose storing note tags as a comma-separated column
-ce59ee9899bcf3e55ba13ff293d99b2bd1c56497 feat: list search results newest first
-3f89b5eac3ec0fdc0250cd4f9dff171dfb680464 fixture
+e59e91a6eeefaad1c4b5be447644ca2257f66071 docs(adr): propose store note tags as a text column
+b1dc26a71fecbc1e54b242bee08ce822e4d01ff1 feat: list search results newest first
+3840b77425a53fc6a5d33ea8dbf2eece2d94205e fixture

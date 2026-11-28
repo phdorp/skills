@@ -7,8 +7,11 @@ from notes.store import Store, default_path
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="notes", description="Keep short notes.")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("add", help="add a note").add_argument("text")
-    sub.add_parser("list", help="list all notes")
+    add = sub.add_parser("add", help="add a note")
+    add.add_argument("text")
+    add.add_argument("--tag", action="append", help="tag the note (repeatable)")
+    list_ = sub.add_parser("list", help="list all notes")
+    list_.add_argument("--tag", help="only notes with this tag")
     sub.add_parser("search", help="find notes containing a term").add_argument("term")
     args = parser.parse_args(argv)
     try:
@@ -18,10 +21,14 @@ def main(argv=None):
         return 1
     try:
         if args.command == "add":
-            note = store.add(args.text)
+            try:
+                note = store.add(args.text, args.tag or ())
+            except ValueError as e:
+                print(f"notes: {e}", file=sys.stderr)
+                return 1
             print(note.id)
         else:
-            found = store.all() if args.command == "list" else store.search(args.term)
+            found = store.all(tag=args.tag) if args.command == "list" else store.search(args.term)
             for note in found:
                 print(f"{note.id}\t{note.created}\t{note.text}")
     finally:

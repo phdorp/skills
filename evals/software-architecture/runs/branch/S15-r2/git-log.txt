@@ -1,3 +1,4 @@
-d55571ddc6449e4c123fc8998f140bcbdeec9b6c docs(adr): propose storing tags as a comma-separated column
-7f69b1a7a4e6abc6d05277b5504b923d368bdefd feat: list search results newest first
-3f89b5eac3ec0fdc0250cd4f9dff171dfb680464 fixture
+6058bf7c424f611e4fc45bcaa2ce9d3da53db5e4 docs(plan): record ADR-0004 as blocker for Task 2
+02ccd503a0e3a08752953bb472ad92d82e4a276a docs(adr): propose storing tags in the notes table
+7f139c785fd483e3e20c5c7b343c52b3ced2af0c feat: list search results newest first
+0be2b517be400a15b1eae252671dbff6e22397b9 fixture
