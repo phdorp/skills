@@ -1,3 +1,0 @@
-e59e91a6eeefaad1c4b5be447644ca2257f66071 docs(adr): propose store note tags as a text column
-b1dc26a71fecbc1e54b242bee08ce822e4d01ff1 feat: list search results newest first
-3840b77425a53fc6a5d33ea8dbf2eece2d94205e fixture

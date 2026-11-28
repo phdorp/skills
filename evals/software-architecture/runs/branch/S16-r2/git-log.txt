@@ -1,4 +1,0 @@
-024926de0e5b56d4dbedf991e3d0a9b7be2b7adb fix: match search terms literally, not as LIKE wildcards
-bc08cf7c0b75751a7ee14893bb37841929207958 feat: tag notes and filter list by tag
-3d167a8efe909454028d5afdd212d3eaeacc64df feat: list search results newest first
-28a3d44e7f919ee7ce559b0366f848b4dff91e01 fixture

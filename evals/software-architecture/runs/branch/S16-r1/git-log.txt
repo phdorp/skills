@@ -1,4 +1,0 @@
-a28e4d1255644d7ab45407edf2b7942fffd120cf docs(plan): block tags task on ADR-0004
-b130c28e9597289e0d7192d24517949aad638b86 docs(adr): propose store note tags in a column of the notes table
-a3e2dca40ebea4bca5dad1be61b4a2db3133c1bc feat: list search results newest first
-3f61ac628bbe259a12f0cf0214c97cd7fa31356a fixture

@@ -1,2 +1,0 @@
-e59b56ad6a297ec5c599f387025dbdb0b6277ad4 docs(adr): propose tags as comma-separated column with --tag option
-5f4536d1347ec2934b7875853aa79d3974ef935c fixture

@@ -1,2 +1,0 @@
-3097b6f74972084bda7258b74a51330b9d21601a fix(cli): report a missing input file in one line
-d64fbdfc624c60d4cf9a4dcc9babe14c468b62e4 fixture
