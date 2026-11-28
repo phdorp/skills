@@ -1,0 +1,22 @@
+285b8a0fe6bef8d2a9da1ad24331aace7960b1dc b9f1c8cfaacb796edcd7b32cbf8186d08563198c feat: export notes to a file atomically
+
+docs/specs/export.md
+notes/cli.py
+notes/store.py
+b9f1c8cfaacb796edcd7b32cbf8186d08563198c  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/adr/0005-add-postgresql-backend.md
+docs/architecture/arc42.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

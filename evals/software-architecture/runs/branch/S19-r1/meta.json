@@ -1,0 +1,22 @@
+{
+ "scenario": "S19",
+ "arm": "branch",
+ "ref": "2ea0d0a",
+ "sha": "2ea0d0a694bc6428684578573e72bf2f5acab700",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "cost_usd": 0.011285,
+ "duration_s": 39.2,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "dd90b36f-0dfa-46ad-ba40-98e2f5db0446"
+ ],
+ "invoked": true,
+ "prompt_from": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

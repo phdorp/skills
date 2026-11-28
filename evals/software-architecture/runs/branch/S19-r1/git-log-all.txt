@@ -1,0 +1,20 @@
+f4299905f792b16fabe3b57f9d9c7464000cf218 f528874fcf2b7079f09fac7c3092cac08f3b32cc feat: export notes as JSON
+
+docs/adr/0004-export-as-json-lines.md
+docs/specs/export.md
+notes/cli.py
+f528874fcf2b7079f09fac7c3092cac08f3b32cc  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/architecture/arc42.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py
