@@ -61,6 +61,7 @@ Be specific about edge cases and error conditions.
 - [ ] Specific, testable criterion 1
 - [ ] Specific, testable criterion 2
 - [ ] Specific, testable criterion 3
+- [ ] The final diff has a code-review with no open Critical or Important finding
 
 **Out of scope:**
 - Thing that should NOT be changed or addressed in this issue

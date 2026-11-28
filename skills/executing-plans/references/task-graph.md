@@ -4,6 +4,8 @@ Mode 3. The work is published as a spec plus tickets, and the tickets are a grap
 
 **Goal:** the whole spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
 
+A separate thread or delegated task counts as an implementer: its merge still goes through a merger, and the whole-branch review still runs. The controller stays until both are done.
+
 **Communication is sparse.** Talk to subagents through **context pointers**: the spec, the ticket, research notes, previous commits. Never duplicate what a pointer already reaches.
 
 **Concurrency:** run implementer subagents in the background where the platform supports it, **at most three at a time**; a ready ticket beyond the cap waits for a slot. Parallel agents draw on one usage limit, and a wide frontier can exhaust it with every agent mid-ticket. Independent tickets in independent worktrees do not conflict; two agents in one worktree always do.

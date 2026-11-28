@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: Use when implementing an approved plan, a ticket graph, or an issue, in this session or with subagents, including when the request names test-driven-development. Triggers include "implement #12" and "execute the plan".
+description: Use when implementing an approved plan, a ticket graph, or an issue, in this session or with subagents, including when the request names test-driven-development. Triggers include "implement #12", "work the ready issues", "open a thread per issue", and "execute the plan".
 ---
 
 # Executing Plans
@@ -35,9 +35,10 @@ digraph modes {
 
 Pick in this order:
 
-1. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
-2. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
-3. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
+1. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
+2. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
+3. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
+4. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
 
 All three modes share the setup, the ledger, the task loop, the stops, and the rulings below. Only the dispatch and review mechanics differ.
 
@@ -148,6 +149,7 @@ Cheapest sufficient tier, specified explicitly on every dispatch. An omitted mod
 
 - [references/inline.md](references/inline.md) — mode 1 in full: ledger, task loop, completion contract, final review.
 - [references/subagent.md](references/subagent.md) — mode 2 in full: dispatch contract, report handling, task review, fix loop, final review.
+- [references/issue-sets.md](references/issue-sets.md) — a set of issues: list, group, launch one implementer each, collect.
 - [references/task-graph.md](references/task-graph.md) — mode 3 in full: integration branch, per-ticket worktrees, mergers, frontier, closing tickets.
 - [references/preflight.md](references/preflight.md) — the interface-conflict scan.
 - [references/resuming.md](references/resuming.md) — resuming from an existing ledger.
