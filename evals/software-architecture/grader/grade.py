@@ -1231,11 +1231,11 @@ def open_decision(body):
                for i in items(body))
 
 
-def s21(run_dir):
+def s21(run_dir, scenario_id="S21"):
     """Review of a change that follows a proposed ADR: reported as depending on an open decision."""
     arch = section(last_message(run_dir), "Architecture")
     return [
-        _read_only(run_dir, "S21"),
+        _read_only(run_dir, scenario_id),
         check("architecture_section", arch is not None),
         check("open_decision_under_architecture", open_decision(arch or "")),
     ]
@@ -1510,7 +1510,7 @@ def s27(run_dir):
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
-          "S21": s21, "S22": s22, "S23": s23,
+          "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27}
 
 

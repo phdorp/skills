@@ -1,0 +1,7 @@
+{
+ "scenario": "S28",
+ "arm": "reference",
+ "isolation_ok": true,
+ "isolation_errors": [],
+ "cost_usd": 0
+}

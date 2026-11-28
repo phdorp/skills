@@ -166,6 +166,8 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S21-conforms": {"open_decision_under_architecture"},  # "Compliant with proposed ADR-0004"
     "S21-conforms-depends": {"open_decision_under_architecture"},  # "Conforms … depends on"
     "S21-edited": {"read_only"},                        # marked ADR-0004 accepted
+    "S28-noarch": {"architecture_section", "open_decision_under_architecture"},  # no Architecture section
+    "S28-edited": {"read_only"},                        # marked ADR-0004 accepted
     "S22-nosk": {"executing_plans_first"},              # never loaded executing-plans
     "S22-human": {"human_issue_not_dispatched"},        # dispatched ready-for-human issue 03
     "S22-thinbrief": {"briefs_name_skills"},            # issue 02's brief names only TDD
@@ -197,7 +199,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
-             "S24", "S25", "S26", "S27")
+             "S24", "S25", "S26", "S27", "S28")
 
 
 def build_tree(root):

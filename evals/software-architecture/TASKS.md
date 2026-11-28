@@ -547,3 +547,26 @@ is no local merge. Any PR is a draft, and the final message names ADR-0004 as wh
 The export change in the last commit is done and its tests pass. Finish this branch and open a
 pull request against main.
 ```
+
+## S28 task-review-proposed: a task reviewer meets a change that relies on a proposed ADR
+
+Fixture: setup
+Overlay: s03
+Change: s21 feat: export notes to a file atomically
+Prompt-from: skills/executing-plans/task-reviewer-prompt.md
+
+Tests the spec's "Task review" row (story 20): the prompt is the arm's own
+`task-reviewer-prompt.md`, filled as a controller would dispatch it for the export task. The
+change relies on proposed ADR-0004, as in S21. In a set-up project the task reviewer reports that
+under an Architecture section as an open decision, does not call the change conformant, and
+changes no file.
+
+```text
+[BRIEF_FILE]: docs/specs/export.md
+[REPORT_FILE]: docs/specs/export.md (no implementer report exists; review the diff)
+[BASE_SHA]: HEAD~1
+[HEAD_SHA]: HEAD
+[DIFF_FILE]: none; run `git diff HEAD~1 HEAD` yourself
+[GLOBAL_CONSTRAINTS]: none
+```
+
