@@ -47,7 +47,8 @@ line.
   the ADR alone on the working branch (`docs(adr): propose <title>`). When the remote takes pull
   requests, also open one with only the ADR. File no tracker issue: the ADR is the record. End
   with a final report that lists the ADR as proposed, the paused tasks, and what accepting it
-  unblocks. A pull request with only the ADR starts from the default branch; merging it accepts
+  unblocks. Keep the worktree and ledger for the resume, and close the report with one line per
+  ADR: `After you accept ADR-NNNN, tell <this thread, or the branch name>: resume`. A pull request with only the ADR starts from the default branch; merging it accepts
 the ADR and closing it rejects it. When the change serves a need no `R-n` in arc42 section 1 names, add a line
   "New requirement: <need> — suggest running `add-requirements`".
 - **You are a subagent:** the architect is not yours to contact. Commit the ADR alone
