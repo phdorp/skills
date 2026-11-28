@@ -9,6 +9,15 @@
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/review-gate.py\""
           }
         ]
+      },
+      {
+        "matcher": "Agent|Task|mcp__.*__(delegate_task|t3_thread_launch|create_threads)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/launch-gate.py\""
+          }
+        ]
       }
     ]
   }

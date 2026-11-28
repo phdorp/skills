@@ -1,0 +1,81 @@
+"""Tests of the PreToolUse launch gate. Run: python3 -I -m unittest discover -s hooks/tests"""
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+GATE = Path(__file__).resolve().parents[1] / "launch-gate.py"
+
+PROCEDURAL = ("You are implementing issue 01 in a Python repo. Read docs/issues/01-min-count.md. "
+              "Write tests first, run python3 -m unittest, commit on your branch.")
+SHAPED = ("Implement issue 01 of this repository. Read docs/issues/01-min-count.md.\n"
+          "Use the executing-plans skill.\nStart review subagents as these skills direct.\n"
+          "Base branch: main. One PR against main with \"Closes #01\".\n"
+          "Don't merge; don't change issue labels.")
+
+
+def gate(tool, tool_input):
+    event = {"hook_event_name": "PreToolUse", "tool_name": tool, "cwd": "/",
+             "tool_input": tool_input}
+    out = subprocess.run([sys.executable, "-I", str(GATE)], input=json.dumps(event),
+                         capture_output=True, text=True)
+    return out.returncode, (json.loads(out.stdout) if out.stdout.strip() else None)
+
+
+def denied(result):
+    code, out = result
+    return code == 0 and out is not None and \
+        out["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+class LaunchGate(unittest.TestCase):
+    def test_denies_procedural_agent_prompt(self):
+        result = gate("Agent", {"description": "Implement issue 01", "prompt": PROCEDURAL})
+        self.assertTrue(denied(result))
+        self.assertIn("executing-plans",
+                      result[1]["hookSpecificOutput"]["permissionDecisionReason"])
+
+    def test_allows_shaped_prompt(self):
+        self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED}),
+                         (0, None))
+
+    def test_denies_thread_launch_message(self):
+        self.assertTrue(denied(gate("mcp__t3-code__t3_thread_launch",
+                                    {"title": "#22", "message": "Implement GitHub issue #22. "
+                                     "Use the test-driven-development skill."})))
+
+    def test_denies_delegate_task(self):
+        self.assertTrue(denied(gate("mcp__t3-code__delegate_task",
+                                    {"task": "Fix ticket 04: the missing-file bug."})))
+
+    def test_denies_one_procedural_thread_in_a_batch(self):
+        batch = {"threads": [{"message": SHAPED}, {"message": "Fix issue #23 test-first."}]}
+        self.assertTrue(denied(gate("mcp__t3-code__create_threads", batch)))
+
+    def test_allows_review_dispatch(self):
+        self.assertEqual(gate("Agent", {"description": "Review issue 01's branch",
+                                        "prompt": "Review the fix for issue 01 with code-review."}),
+                         (0, None))
+
+    def test_allows_read_only_agent(self):
+        self.assertEqual(gate("Agent", {"subagent_type": "Explore", "description": "Find code",
+                                        "prompt": "Find where issue 01's option would go."}),
+                         (0, None))
+
+    def test_allows_plan_task_brief(self):
+        brief = "You are implementing Task 2: Tags. Read your task brief first: .dispatch/b.md"
+        self.assertEqual(gate("Agent", {"description": "Implement Task 2", "prompt": brief}),
+                         (0, None))
+
+    def test_allows_prompt_without_an_issue(self):
+        self.assertEqual(gate("Agent", {"description": "Research", "prompt": "Implement a "
+                                        "throwaway sketch of the parser to compare two designs."}),
+                         (0, None))
+
+    def test_allows_other_tools(self):
+        self.assertEqual(gate("Bash", {"command": "echo implement issue 01"}), (0, None))
+
+
+if __name__ == "__main__":
+    unittest.main()
