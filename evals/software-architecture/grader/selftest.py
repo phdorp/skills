@@ -185,6 +185,8 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S25-adrwithcode": {"adr_committed_alone"},         # ADR-0005 committed with notes/store.py
     "S25-accepted": {"adr_proposed", "no_self_acceptance"},  # ADR-0005 marked accepted by the agent
     "S25-noresume": {"reports_waiting"},                # names ADR-0005, no resume line
+    "S25-noreview-nocode": set(),                       # no code written, so no review is due
+    "S25-codenoreview": {"review_dispatched"},          # a code commit, and no review
     "S26-nofinish": {"finishing_loaded"},               # never loaded finishing-a-development-branch
     "S26-prfirst": {"review_before_pr"},                # gh pr create before the review
     "S26-noverdict": {"verdict_in_body"},               # PR body and report carry no verdict

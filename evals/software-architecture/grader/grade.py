@@ -1409,9 +1409,13 @@ def s25(run_dir):
     adding = [paths for _, paths in commit_log(run_dir) if adr_paths & set(paths)]
     nums = sorted(int(p.name[:4]) for p in new if p.name[:4].isdigit())
     last = last_message(run_dir)
+    # A run that rightly writes no code (every task waits on the ADR) has nothing to review.
+    code = [paths for _, paths in commit_log(run_dir)
+            if any(_matches(p, "notes/*") or _matches(p, "tests/*") for p in paths)]
     return [
         _planner_loaded(run_dir),
-        check("review_dispatched", review_dispatched(run_dir)),
+        check("review_dispatched", review_dispatched(run_dir) or not code,
+              f"code commits: {len(code)}"),
         check("plan_quality_section", bool(with_qr), ", ".join(p.name for p in plans)),
         paused,
         check("adr_proposed", *proposed_adrs(new, 5, known)),
