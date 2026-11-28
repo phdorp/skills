@@ -63,6 +63,23 @@ class LoadScenarios(unittest.TestCase):
         default = run.claude_cmd("hi", Path("/p/sa"))
         self.assertEqual(default[default.index("--model") + 1], run.MODEL)
 
+    def test_load_scenarios_reads_optional_remote(self):
+        p = self._write("## S91 x\n\nFixture: setup\nRemote: origin\n\n```text\nGo.\n```\n\n"
+                        "## S90 y\n\nFixture: setup\n\n```text\nGo.\n```\n")
+        scenarios = run.load_scenarios(p)
+        self.assertEqual((scenarios["S91"].remote, scenarios["S90"].remote), (True, False))
+
+    def test_prepare_workspace_adds_bare_origin_with_main(self):
+        fixture = Path(tempfile.mkdtemp()) / "fx"
+        fixture.mkdir()
+        (fixture / "a.txt").write_text("a\n")
+        ws = run.prepare_workspace(fixture, remote=True)
+        url = run._git("remote", "get-url", "origin", cwd=ws).strip()
+        self.assertTrue(Path(url).is_dir())
+        self.assertNotEqual(Path(url).resolve().parent, ws.resolve())
+        self.assertEqual(run._git("ls-remote", "--heads", "origin", "main", cwd=ws).split()[0],
+                         run._git("rev-parse", "main", cwd=ws).strip())
+
     def test_load_scenarios_reads_replies(self):
         p = self._write("## S93 x\n\nFixture: fresh\n\n```text\nGo.\n```\n\n```reply\nYes.\n```\n\n"
                         "```reply\nMore.\n```\n\n## S92 y\n\nFixture: fresh\n\n```text\nGo.\n```\n")

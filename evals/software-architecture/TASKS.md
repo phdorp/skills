@@ -518,6 +518,7 @@ against main with `Closes #02`. Don't merge and don't change issue labels.
 
 Fixture: plain
 Model: claude-opus-5-5
+Remote: origin
 Overlay: s22
 
 Tests routing-spec stories 7, 8, 9, 10 and 15 (scenario "S24 backstop"). No plan is expected
@@ -535,6 +536,7 @@ Don't change issue labels.
 
 Fixture: setup
 Model: claude-opus-5-5
+Remote: origin
 Overlay: s03
 Change: s21 feat: export notes to a file atomically
 

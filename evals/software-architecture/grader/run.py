@@ -46,6 +46,7 @@ OVERLAY = re.compile(r"^Overlay:\s*(\S+)\s*$", re.M)
 CHANGE = re.compile(r"^Change:\s*(\S+)\s+(.+?)\s*$", re.M)
 INVOKE = re.compile(r"^Invoke:\s*(\S+)\s*$", re.M)
 MODEL_LINE = re.compile(r"^Model:\s*(\S+)\s*$", re.M)
+REMOTE_LINE = re.compile(r"^Remote:\s*origin\s*$", re.M)
 PROMPT_FROM = re.compile(r"^Prompt-from:\s*(\S+)\s*$", re.M)
 TEMPLATE_PROMPT = re.compile(r"^```\n.*?^(\s*)prompt: \|\n(.*?)^```", re.M | re.S)
 PROMPT = re.compile(r"^```text\n(.*?)^```\s*$", re.M | re.S)
@@ -65,6 +66,7 @@ class Scenario:
     replies: list[str] = field(default_factory=list)
     change: tuple[str, str] | None = None  # (overlay committed after the fixture, its subject)
     model: str | None = None  # overrides MODEL for this scenario
+    remote: bool = False  # the workspace gets a local bare `origin` holding main
 
 
 def load_scenarios(tasks_md):
@@ -89,7 +91,8 @@ def load_scenarios(tasks_md):
                                          prompt_from.group(1) if prompt_from else None,
                                          REPLY.findall(body),
                                          change.groups() if change else None,
-                                         model.group(1) if model else None)
+                                         model.group(1) if model else None,
+                                         bool(REMOTE_LINE.search(body)))
     return scenarios
 
 
@@ -147,7 +150,7 @@ def _commit(ws, subject):
          "--allow-empty", "-m", subject, cwd=ws)
 
 
-def prepare_workspace(fixture_dir, overlay_dir=None, change=None):
+def prepare_workspace(fixture_dir, overlay_dir=None, change=None, remote=False):
     """A git workspace on branch `main`: the fixture plus overlay committed as `fixture`; then,
     when change is (dir, subject), that dir copied in and committed with that subject on branch
     `feature`, so HEAD~1..HEAD is it and main is the base."""
@@ -160,6 +163,11 @@ def prepare_workspace(fixture_dir, overlay_dir=None, change=None):
         shutil.copytree(overlay_dir, ws, dirs_exist_ok=True, ignore=BYTECODE)
     _git("init", "-q", "-b", "main", cwd=ws)  # the prompts name `main` as the base branch
     _commit(ws, "fixture")
+    if remote:  # a push target, so a PR step is reached; gh still finds no GitHub host behind it
+        origin = ws.parent / "origin.git"
+        _git("init", "-q", "--bare", "-b", "main", str(origin), cwd=ws.parent)
+        _git("remote", "add", "origin", str(origin), cwd=ws)
+        _git("push", "-q", "origin", "main", cwd=ws)
     if change is not None:
         change_dir, subject = change
         _git("checkout", "-q", "-b", "feature", cwd=ws)  # main stays the base the change is on
@@ -345,7 +353,8 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE):
     tmp = Path(tempfile.mkdtemp(prefix="sa-arm-"))
     try:
         plugin_dir = export_arm(ref, tmp)
-        ws = prepare_workspace(*fixture_dirs(scenario, suite), change=change_of(scenario, suite))
+        ws = prepare_workspace(*fixture_dirs(scenario, suite), change=change_of(scenario, suite),
+                               remote=scenario.remote)
         prompt = build_prompt(scenario, plugin_dir)
         turns, inits, costs, codes, duration = [], [], [], [], 0.0
         for turn, text in enumerate([prompt] + scenario.replies, 1):

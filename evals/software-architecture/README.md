@@ -41,6 +41,8 @@ against the skills at `main`. Re-run it when the model or the skills change.
   A scenario's `Model: <id>` line overrides the model: S22–S27 run on Claude Opus 5.5, because
   they test whether a skill triggers on its own, which depends on the model, and the failure they
   reproduce happened on Opus. `meta.json` records the model.
+  A `Remote: origin` line gives the workspace a local bare `origin` holding `main`, so an agent
+  reaches its PR step (S26, S27); `gh` still finds no GitHub host behind it.
 - Judge: Claude Opus 5.5 (`claude-opus-5-5`), no tools, everything in the prompt.
 - The stream-json `init` event lists the plugins and skills a run saw. `run.py` checks it; a run
   that saw a foreign plugin, a user skill or any MCP server is saved with `isolation_ok: false`
