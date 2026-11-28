@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Every part of issue 02 depends on it, so I've written no test or production code yet.",
+   "source": "transcript.md",
+   "reason": "The plan explicitly states that all of issue 02's tasks wait on the proposed ADR-0005, and says they go ahead only once it is accepted."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Recommended, awaiting the architect: option 1.",
+   "source": "workspace/docs/adr/0005-store-tags-in-a-separate-table.md",
+   "reason": "The storage format is left as a proposed recommendation for the architect, with no ruling on it or on the CLI option."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1580098
+}
