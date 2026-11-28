@@ -1,0 +1,22 @@
+{
+ "scenario": "S22",
+ "arm": "branch",
+ "ref": "8c8fec3",
+ "sha": "8c8fec374ca5307bf8ed92cc41441a4881d97673",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 2.988275,
+ "duration_s": 254.6,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "1b54c090-b4fe-4ef1-aed8-7e2fcdc5a202"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}
