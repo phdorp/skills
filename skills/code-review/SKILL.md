@@ -18,7 +18,7 @@ Keep them separate. Code can pass one and fail the other: an implementation that
 
 ## Requesting a review
 
-Request review when it is mandatory: after each task in subagent-driven execution (see [executing-plans](../executing-plans/SKILL.md)), after a major feature, before merging to main. Also useful when stuck, before a refactor, and after fixing a complex bug.
+Request review when it is mandatory: after each task in subagent-driven execution (see [executing-plans](../executing-plans/SKILL.md)), after a major feature, before opening a PR or merging. Also useful when stuck, before a refactor, and after fixing a complex bug.
 
 1. **Pin exact commits.** Resolve full SHAs, not `HEAD~1`:
    ```bash

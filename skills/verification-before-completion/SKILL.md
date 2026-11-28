@@ -113,6 +113,8 @@ Skip any step = lying, not verifying
 - Moving to next task
 - Delegating to agents
 
+Before creating a PR, call the Skill tool with "finishing-a-development-branch": a green suite proves the tests, not the review.
+
 **Rule applies to:**
 - Exact phrases
 - Paraphrases and synonyms
