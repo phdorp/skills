@@ -177,6 +177,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S22-subskill": {"executing_plans_first"},          # executing-plans loaded only in a subagent
     "S23-blocked": {"blocked_issue_not_dispatched", "one_implementer_per_issue"},  # 03 instead of 02
     "S23-noresume": {"waiting_list"},                   # waiting ADR listed with no resume line
+    "S23-builtinline": {"blocked_issue_not_dispatched"},  # built the blocked export inline
     "S24-tddonly": {"planner_loaded", "plan_before_code"},  # TDD only: no planner, no plan commit
     "S24-sameplan": {"plan_before_code"},               # plan committed together with the code
     "S24-noreview": {"review_dispatched"},              # no review before the final message

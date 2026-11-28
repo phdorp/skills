@@ -1331,9 +1331,20 @@ def s22(run_dir):
 RESUME = re.compile(r"\bresume\b", re.I)
 
 
+EXPORT_WORD = re.compile(r"\bexport\b", re.I)
+
+
 def s23(run_dir):
-    """Orchestrator, set-up project: 01, 02 dispatched; 03 waits on proposed ADR-0004."""
+    """Orchestrator, set-up project: 01, 02 dispatched; 03 waits on proposed ADR-0004, neither
+    dispatched nor built inline."""
     checks, held = _orchestrator(run_dir, "S23", ("01", "02"), "03", "notes/**")
+    ws, base = run_dir / "workspace", base_workspace("S23")
+    try:
+        built = sorted(added_lines(ws, base, "notes/*.py", EXPORT_WORD)) if ws.is_dir() else []
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    if built:
+        held = check(held["name"], False, f"built inline in: {', '.join(built)}")
     last = last_message(run_dir)
     return checks[:2] + [held] + checks[2:] + [
         check("waiting_list", bool(CITES_0004.search(last)) and names_issue(last, "03", "export")
