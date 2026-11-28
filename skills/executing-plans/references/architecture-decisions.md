@@ -33,8 +33,9 @@ Write one ledger line per task that depends on the decision:
 Paused: Task N — waits for ADR-NNNN (<the question the architect answers>)
 ```
 
-Leave its code unwritten. List the ADR under **Blocked by** in the plan's Quality Requirements
-section, and add that section, with Serves, Keeps and Builds on, when the plan has none
+Leave its code unwritten. List the ADR under **Blocked by** where the plan's Quality
+Requirements live: the spec's section, or the plan's own when the plan was written from an issue;
+a plan from an issue that has none gets one, with Serves, Keeps and Builds on
 ([quality-requirements.md](../../spec-and-plan/references/quality-requirements.md) › In a plan).
 Then finish, test and commit every task that does not depend on it.
 

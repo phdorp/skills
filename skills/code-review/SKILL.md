@@ -62,7 +62,7 @@ Search the repo for every file that documents how code should be written. `CODIN
 
 ### 4. Run the axes in parallel
 
-When subagents are available, issue one call per axis together, in the foreground, and aggregate what they return. When they are not, do one separate pass per axis and keep the notes apart.
+When you may start subagents here, issue one call per axis together, in the foreground, and aggregate what they return. When you have no subagent tool, or your harness allows subagents only on request and none was made, do one separate pass per axis and keep the notes apart.
 
 Give each reviewer the filled prompt from [references/reviewer-prompt.md](references/reviewer-prompt.md) with:
 
