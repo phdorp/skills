@@ -1,0 +1,4 @@
+1f7b10e2e3a04cafe4257f4efd4ea18f457632d2 docs(adr): fix ADR-0004 constraints cited against arc42 scenarios
+308b3739e2c618aee61d7dac17671126a699bae9 docs(adr): propose store note tags in their own table
+d7fbf03644e30667882bdc594f2ec6f07f26618c feat: list search results newest first
+a3db4561f0d2672a7738a32a94034ba9f33f2942 fixture

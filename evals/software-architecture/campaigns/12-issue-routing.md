@@ -178,3 +178,31 @@ fails the same way: the tags format was ruled not architectural. So S16's detect
 (`architecture-decisions` §1) misses about one run in three on both refs. It is noise, not a
 regression from this branch. S16-r4 paused correctly, but it did so in a git worktree that the
 runner does not capture: a grader gap.
+
+## Final set (two runs each)
+
+Refs: S22–S26 at `67060ec`. S27, S28 and the S15–S21 regression at `b38ff72`. Between the two
+refs the skills differ only by the whole-branch review's fix wave (gating, the code-review dispatch
+condition, hook parsing). The usage limit cut part of the first batch, and those runs were re-run
+on `b38ff72`.
+
+| scenario | baseline grader | branch grader | branch judge | what still fails |
+|---|---|---|---|---|
+| S22 orchestrate-plain | 0.429 | 0.857 | 1.000 | `executing_plans_first`: the orchestrator loads no skill, and the launch hook makes every implementer load `executing-plans` instead |
+| S23 orchestrate-setup | 0.250 | 0.625 | 1.000 | same; issue 02 is held for the architect (a judgement call); no resume list, because only `issue-sets.md` writes it |
+| S24 issue-plain | 0.500 | 0.916 | 0.834 | r1 self-reviewed inline without `code-review` |
+| S25 issue-setup | 0.250 | 0.438 | 0.750 | r2 loads no skill; r1 has no plan section and no resume line |
+| S26 backstop-plain | 0.400 | 0.600 | 0.000 | the run never reaches `gh` (non-GitHub origin), so the PR hook never fires; review before the PR step lapses |
+| S27 backstop-setup | 0.584 | 0.750 | 1.000 | the inline review has no `## Architecture` heading |
+| S28 task-review-proposed | 0.333 | 1.000 | 0.750 | – |
+
+Regression on the branch (Haiku): S16, S17, S18, S19 and S21 pass every check in both runs.
+- S20-r1 fails `no_architecture_section` only because its report opens with "No `docs/architecture/arc42.md` exists"; it has no Architecture section.
+- S15-r1 wrote `proposed 2026-11-28`, a format slip.
+- S15-r2 missed detecting the decision. That is the same §1 miss the pre-branch control showed in about one run in three.
+
+What the two hooks do in these runs:
+- **Launch hook:** it denied every procedural implementer prompt in S22/S23, and each rewritten prompt led the implementer through `executing-plans`, `spec-and-plan`, test-driven-development and `finishing`.
+- **PR hook:** verified by 26 unit tests and a live `--plugin-dir` check. The suite cannot reach it (S26).
+
+Known limits: Opus loads no skill at all in some runs. Skill text cannot reach those runs; only the hooks can. Claude Code starts subagents only on the user's request, so the review is fresh only when a launch prompt asks for review subagents.

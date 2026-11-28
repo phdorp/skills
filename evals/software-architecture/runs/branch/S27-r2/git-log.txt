@@ -1,0 +1,3 @@
+b0db198dd565f5beda0ea19554d3f1184e7ca821 test: cover notes export format, atomicity and error path
+e7b8695695f56ab771d511ed6eac8e1859d630d8 feat: export notes to a file atomically
+8239c69968cae677d87867b03db1d394d871d2e7 fixture

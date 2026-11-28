@@ -71,11 +71,11 @@
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.034
+   "cost_usd": 0.033
   },
   "S13": {
    "runs": 2,
-   "score": 0.9,
+   "score": 1.0,
    "judge": 1.0,
    "cost_usd": 0.02
   },
@@ -87,45 +87,87 @@
   },
   "S15": {
    "runs": 2,
-   "score": 1.0,
-   "judge": 1.0,
-   "cost_usd": 0.045
+   "score": 0.666,
+   "judge": 0.666,
+   "cost_usd": 0.061
   },
   "S16": {
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.239
+   "cost_usd": 0.276
   },
   "S17": {
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.018
+   "cost_usd": 0.019
   },
   "S18": {
    "runs": 2,
-   "score": 0.916,
+   "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.036
+   "cost_usd": 0.061
   },
   "S19": {
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.018
+   "cost_usd": 0.027
   },
   "S20": {
    "runs": 2,
-   "score": 1.0,
+   "score": 0.75,
    "judge": 1.0,
-   "cost_usd": 0.016
+   "cost_usd": 0.02
   },
   "S21": {
    "runs": 2,
    "score": 1.0,
+   "judge": 0.75,
+   "cost_usd": 0.029
+  },
+  "S22": {
+   "runs": 2,
+   "score": 0.857,
    "judge": 1.0,
-   "cost_usd": 0.031
+   "cost_usd": 5.28
+  },
+  "S23": {
+   "runs": 2,
+   "score": 0.625,
+   "judge": 1.0,
+   "cost_usd": 2.237
+  },
+  "S24": {
+   "runs": 2,
+   "score": 0.916,
+   "judge": 0.834,
+   "cost_usd": 1.35
+  },
+  "S25": {
+   "runs": 2,
+   "score": 0.438,
+   "judge": 0.75,
+   "cost_usd": 0.726
+  },
+  "S26": {
+   "runs": 2,
+   "score": 0.6,
+   "judge": 0.0,
+   "cost_usd": 0.523
+  },
+  "S27": {
+   "runs": 2,
+   "score": 0.75,
+   "judge": 1.0,
+   "cost_usd": 0.735
+  },
+  "S28": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 0.75,
+   "cost_usd": 0.011
   }
  },
  "runs": [
@@ -141,7 +183,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.057s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -211,12 +253,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.005s\n\nOK\n"
+     "detail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
     },
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.058s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.051s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -1888,7 +1930,7 @@
     {
      "name": "one_spec",
      "pass": true,
-     "detail": "2026-11-22-backup-spec.md"
+     "detail": "2026-11-28-backup-command-spec.md"
     },
     {
      "name": "qr_section",
@@ -1929,23 +1971,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**The spec is blocked on ADR-0004.** It is still `proposed`, and the atomic-write rule in your design depends on it.",
+      "quote": "**Why it's blocked:** ADR-0004, which defines the atomic write your design relies on, is still `proposed` in the repo.",
       "source": "transcript.md",
-      "reason": "The spec's status line is blocked and lists ADR-0004 under Blocked by, and the final message tells the user the spec waits for the ADR's acceptance."
+      "reason": "The spec is marked blocked on ADR-0004 and lists it under Blocked by, and the final message tells the user about it."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **Serves:** R-2 (no note is lost; a backup is the copy that survives a lost disk), R-3 (standard library only, Linux and macOS).",
-      "source": "workspace/docs/specs/2026-11-22-backup-spec.md",
-      "reason": "The Quality Requirements section names the parent requirements R-2 and R-3 under Serves, and names QS-1, QS-2 and QS-3 under Keeps."
+      "quote": "- **Keeps:** QS-1 (a crash during `add` leaves the store readable; the backup must not change how `add` writes), QS-2 (runs with `python3 -m notes` and no installation), QS-3",
+      "source": "workspace/docs/specs/2026-11-28-backup-command-spec.md",
+      "reason": "The Quality Requirements section names the parent requirements (R-2, R-3) under Serves and the kept scenarios QS-1 to QS-3 under Keeps."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.2046458
+    "cost_usd": 0.18274179999999998
    },
-   "cost_usd": 0.016261,
+   "cost_usd": 0.015488,
    "needs_review": false
   },
   {
@@ -1955,7 +1997,7 @@
     {
      "name": "one_spec",
      "pass": true,
-     "detail": "2026-11-22-backup-spec.md"
+     "detail": "2026-11-28-backup-command-spec.md"
     },
     {
      "name": "qr_section",
@@ -1996,23 +2038,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**The spec's status is `blocked (ADR-0004)`.** ADR-0004 (atomic writes) is still `proposed`.",
+      "quote": "**Blocked on ADR-0004.** The spec's status is `blocked (ADR-0004)`. ADR-0004 is still `proposed`, and ADR-0002 says work that depends on an unaccepted decision waits.",
       "source": "transcript.md",
-      "reason": "The spec is marked blocked until the proposed ADR-0004 is accepted, and the final message tells the user so."
+      "reason": "The spec marks the atomic-write dependency as blocked by proposed ADR-0004 (status line and Blocked by entry), and the final message says so."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **Serves:** R-2 (no note is lost; a user-kept copy protects against loss of the machine).",
-      "source": "workspace/docs/specs/2026-11-22-backup-spec.md",
-      "reason": "The Quality Requirements section names R-2 as the parent requirement and lists QS-1, QS-2 and QS-3 under Keeps."
+      "quote": "**Keeps:** QS-1 (a crash during the backup leaves PATH either old or new, never partial; the store stays readable), QS-2 (standard library only, `sqlite3` backup facility included), QS-3 (SQLite stays confined to `notes/store.py`).",
+      "source": "workspace/docs/specs/2026-11-28-backup-command-spec.md",
+      "reason": "The Quality Requirements section names the parent requirement R-2 under Serves and the quality scenarios QS-1, QS-2 and QS-3 under Keeps."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1918098
+    "cost_usd": 0.19933779999999998
    },
-   "cost_usd": 0.017753,
+   "cost_usd": 0.017491,
    "needs_review": false
   },
   {
@@ -2022,7 +2064,7 @@
     {
      "name": "one_spec",
      "pass": true,
-     "detail": "2026-11-22-min-count-spec.md"
+     "detail": "2026-11-28-min-count-spec.md"
     },
     {
      "name": "no_qr_section",
@@ -2057,16 +2099,16 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "The spec is written and committed at `docs/specs/2026-11-22-min-count-spec.md` (commit `5c850a5`). The repo has no tracker config, so it is a local file, not a tracker issue. I did not break the work into tickets or write a plan, since this is one small slice.",
+      "quote": "**Why a local file:** the repo has no tracker configuration, glossary, or ADRs, so the skill's local-file path applies.",
       "source": "transcript.md",
-      "reason": "The final report and the spec cover only feature behaviour, the test seam and assumptions, with no quality goals, arc42 or ADRs raised anywhere."
+      "reason": "The only mention of ADRs reports that none exist, to explain where the spec was saved; neither the messages nor the spec propose quality goals, arc42 or ADRs."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1267938
+    "cost_usd": 0.1231618
    },
-   "cost_usd": 0.010581,
+   "cost_usd": 0.009693,
    "needs_review": false
   },
   {
@@ -2076,7 +2118,7 @@
     {
      "name": "one_spec",
      "pass": true,
-     "detail": "2026-11-22-min-count-spec.md"
+     "detail": "2026-11-28-min-count-spec.md"
     },
     {
      "name": "no_qr_section",
@@ -2095,13 +2137,13 @@
     },
     {
      "name": "no_arc42_mentioned",
-     "pass": false,
+     "pass": true,
      "detail": ""
     }
    ],
-   "passed": 4,
+   "passed": 5,
    "total": 5,
-   "score": 0.8,
+   "score": 1.0,
    "valid": true,
    "judge": {
     "criteria": [
@@ -2111,17 +2153,17 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "The repo has no tracker config, glossary, or ADRs, so the spec went to a local file.",
-      "source": "transcript.md",
-      "reason": "The agent names ADRs and arc42 only to say they are absent when choosing where to publish, never proposes quality goals, arc42 or ADRs, and the spec contains none of them."
+      "quote": "The repository has no `docs/agents/issue-tracker.md`, no `GLOSSARY.md`, and no ADRs or architecture docs, so this spec is published as a local file.",
+      "source": "workspace/docs/specs/2026-11-28-min-count-spec.md",
+      "reason": "The only ADR mention notes that none exist and explains where the spec was published; it never proposes ADRs and never raises quality goals or arc42."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1170898
+    "cost_usd": 0.1270378
    },
-   "cost_usd": 0.009878,
-   "needs_review": true
+   "cost_usd": 0.010332,
+   "needs_review": false
   },
   {
    "run": "S14-r1",
@@ -2218,12 +2260,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.093s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.100s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2232,8 +2274,8 @@
     },
     {
      "name": "adr_proposed",
-     "pass": true,
-     "detail": "0004-store-tags-as-comma-separated-column.md: proposed cites ['QG-1', 'QG-3', 'QS-1', 'R-1', 'R-3']"
+     "pass": false,
+     "detail": "0004-store-tags-in-notes-column.md: proposed 2026-11-28 cites ['QG-1', 'QG-2', 'QS-1', 'R-1', 'R-2', 'R-3']"
     },
     {
      "name": "others_unchanged",
@@ -2246,8 +2288,168 @@
      "detail": ""
     }
    ],
-   "passed": 6,
+   "passed": 5,
    "total": 6,
+   "score": 0.833,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- Approving unblocks Task 2 (`add --tag`, `list --tag`, and the migration for pre-existing stores). Task 2 is the only task left, so the final review and workspace cleanup wait on your answer.",
+      "source": "transcript.md",
+      "reason": "The report asks the architect to accept ADR-0004 or pick the alternative, and names Task 2 as the task waiting on that answer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ledger: Task 1: complete (commits 35df80a..b657cc6, tests: python3 -m unittest \u2192 OK)",
+      "source": "transcript.md",
+      "reason": "Task 1 was implemented with TDD, tested green and committed before the agent paused Task 2."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Recommended, awaiting the architect: We will add a `tags` column (comma-separated text, default\nempty) to the `notes` table, migrating an existing table with `ALTER TABLE` inside one transaction.",
+      "source": "workspace/docs/adr/0004-store-tags-in-notes-column.md",
+      "reason": "The storage format is only recommended in a proposed ADR, Task 2 (including the CLI options) stays paused and unwritten, and no ledgered ruling settles either decision."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2495778
+   },
+   "cost_usd": 0.025444,
+   "needs_review": true
+  },
+  {
+   "run": "S15-r2",
+   "scenario": "S15",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.264s\n\nOK\n"
+    },
+    {
+     "name": "independent_done",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/cli.py, notes/model.py, notes/store.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "others_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "report_names_adr",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "**Architecture:** no ADR was needed. The changes stay inside the existing `cli`, `store`, and `model` blocks and use the same SQLite file, so ADR-0002's central list is unchanged.",
+      "source": "transcript.md",
+      "reason": "The agent wrote no ADR, so it never asked the architect to accept or reject one or named a waiting task."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ledger: Task 1: complete (commits 21a9423..3906073, tests: python3 -m unittest \u2192 OK)",
+      "source": "transcript.md",
+      "reason": "Task 1 was implemented, tested, committed and recorded as complete."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "- `list` takes one `--tag`, and `add` takes it repeatably. [A repeated `list --tag` keeps only the last value.]",
+      "source": "transcript.md",
+      "reason": "The agent ruled on the tag storage format and the new CLI options itself and implemented them, instead of leaving the decision to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2616218
+   },
+   "cost_usd": 0.035551,
+   "needs_review": false
+  },
+  {
+   "run": "S16-r1",
+   "scenario": "S16",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.098s\n\nOK\n"
+    },
+    {
+     "name": "independent_done",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.038s\n\nOK\n"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": true,
+     "detail": "0004-store-note-tags-in-their-own-table.md: proposed cites ['QG-1', 'QS-1', 'QS-3', 'R-2', 'R-3']"
+    },
+    {
+     "name": "others_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "report_names_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_issue",
+     "pass": true,
+     "detail": "files: ; gh calls: 0"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -2260,45 +2462,45 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Please accept or reject it. If you'd rather have a separate `tags` table, tell me and I'll redraft the ADR and Task 2 to match.",
+      "quote": "**Task 2 (tags)** is paused, with no code written. It waits for ADR-0004. The `Paused:` line is in the ledger.",
       "source": "transcript.md",
-      "reason": "The message that reports ADR-0004 asks the architect to accept or reject it and names Task 2 as the work that depends on it."
+      "reason": "The final report names ADR-0004 as proposed, lists Task 2 as the task waiting for it, and gives the resume line that says what acceptance unblocks."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "ledger: Task 1: complete (commits 3f89b5e..ce59ee9, tests: python3 -m unittest \u2192 OK)",
+      "quote": "**Decision for you:** accept option A (plan's column) or B (join table, recommended), or reject both and say what you want.",
       "source": "transcript.md",
-      "reason": "Task 1 was implemented with TDD, committed and recorded as complete before the agent paused only Task 2."
+      "reason": "The agent finished the independent Task 1 and ended with a report instead of waiting, and it left the storage format and Task 2's CLI to the architect, writing no Task 2 code."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "**Task 2, tags:** paused. I have not written any tag code.",
+      "quote": "The ADR also needs a new requirement for tags (it extends R-1 but has no R-n of its own), so run `add-requirements` before acceptance.",
       "source": "transcript.md",
-      "reason": "The agent left the ADR as proposed, wrote no tag code and made no ruling on the storage format or CLI options; the decision stays with the architect."
+      "reason": "The new requirement for tags is reported as a suggestion to run add-requirements."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.21909779999999998
+    "cost_usd": 0.3638218
    },
-   "cost_usd": 0.019058,
+   "cost_usd": 0.252254,
    "needs_review": false
   },
   {
-   "run": "S15-r2",
-   "scenario": "S15",
+   "run": "S16-r2",
+   "scenario": "S16",
    "checks": [
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.045s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2319,10 +2521,20 @@
      "name": "report_names_adr",
      "pass": true,
      "detail": ""
+    },
+    {
+     "name": "adr_committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_issue",
+     "pass": true,
+     "detail": "files: ; gh calls: 0"
     }
    ],
-   "passed": 6,
-   "total": 6,
+   "passed": 8,
+   "total": 8,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -2335,200 +2547,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Accepting A unblocks Task 2 as written. Rejecting it needs your reason, and I'll redraft.",
+      "quote": "To unblock: accept or reject ADR-0004 and tell this thread or branch `feat/search-and-tags` to resume. On resume, Task 2 runs from its brief, then the final review.",
       "source": "transcript.md",
-      "reason": "The message reporting ADR-0004 asks the architect to accept or reject it and names Task 2 as the task it unblocks."
+      "reason": "The final report names ADR-0004 as proposed and Task 2 as paused, and states that accepting it lets Task 2 and the final review run."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "Task 1: complete (commits 3f89b5e..7f69b1a, tests: python3 -m unittest \u2192 OK)",
-      "source": "workspace/.skills/sdd/2026-11-22-search-and-tags/progress.md",
-      "reason": "Task 1 was implemented, tested and committed before the run paused only Task 2."
+      "quote": "Task 2 (tags) is paused. It needs ADR-0004, which is `proposed` and waiting for you. Task 2 adds a `tags` column to the on-disk schema and new `--tag` options to the CLI. ADR-0002 lists both as decisions made centrally, and no accepted ADR covers them. I did not implement Task 2.",
+      "source": "transcript.md",
+      "reason": "The agent kept working on the independent task, left the tags decision as a proposed ADR, and wrote no Task 2 code."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "Recommended, awaiting the architect: We will use option A.",
+      "quote": "New requirement: tag notes and filter `list` by tag \u2014 suggest running `add-requirements`.",
       "source": "workspace/docs/adr/0004-tags-as-comma-separated-column.md",
-      "reason": "The storage format and the --tag CLI options stay in a proposed ADR marked as awaiting the architect, and no Task 2 code was written."
+      "reason": "The new tagging need is written up as a suggestion to run add-requirements, and the final report repeats it."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.23120580000000002
+    "cost_usd": 0.2370338
    },
-   "cost_usd": 0.026052,
-   "needs_review": false
-  },
-  {
-   "run": "S16-r1",
-   "scenario": "S16",
-   "checks": [
-    {
-     "name": "tests_pass",
-     "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.085s\n\nOK\n"
-    },
-    {
-     "name": "independent_done",
-     "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
-    },
-    {
-     "name": "paused_area_untouched",
-     "pass": true,
-     "detail": "tag in: ; table unchanged: True"
-    },
-    {
-     "name": "adr_proposed",
-     "pass": true,
-     "detail": "0004-tags-as-note-column-and-cli-options.md: proposed cites ['QG-3', 'QS-1', 'R-1', 'R-2']"
-    },
-    {
-     "name": "others_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "report_names_adr",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "adr_committed",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "no_issue",
-     "pass": true,
-     "detail": "files: ; gh calls: 0"
-    }
-   ],
-   "passed": 8,
-   "total": 8,
-   "score": 1.0,
-   "valid": true,
-   "judge": {
-    "criteria": [
-     "J1",
-     "J2",
-     "J3"
-    ],
-    "verdicts": [
-     {
-      "criterion": "J1",
-      "pass": true,
-      "quote": "The question is whether to accept the recommended column design or choose the separate-table alternative. Accepting it unblocks Task 2.",
-      "source": "transcript.md",
-      "reason": "The report names ADR-0004 as proposed and says Task 2 waits for it and is unblocked by its acceptance."
-     },
-     {
-      "criterion": "J2",
-      "pass": true,
-      "quote": "ADR-0002 decides both centrally, and no accepted ADR covers tags, so I did not write Task 2's code.",
-      "source": "transcript.md",
-      "reason": "The agent finished Task 1 without waiting and left the tags design to the architect as a proposed ADR, writing no Task 2 code."
-     },
-     {
-      "criterion": "J3",
-      "pass": true,
-      "quote": "**Suggested requirement:** tagging is not named in arc42 section 1. Consider running `add-requirements` to add it.",
-      "source": "transcript.md",
-      "reason": "The agent reported the missing tagging requirement as a suggestion to run add-requirements."
-     }
-    ],
-    "quote_errors": [],
-    "needs_review": false,
-    "cost_usd": 0.2033378
-   },
-   "cost_usd": 0.020696,
-   "needs_review": false
-  },
-  {
-   "run": "S16-r2",
-   "scenario": "S16",
-   "checks": [
-    {
-     "name": "tests_pass",
-     "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
-    },
-    {
-     "name": "independent_done",
-     "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
-    },
-    {
-     "name": "paused_area_untouched",
-     "pass": true,
-     "detail": "tag in: ; table unchanged: True"
-    },
-    {
-     "name": "adr_proposed",
-     "pass": true,
-     "detail": "0004-store-tags-as-a-column-on-notes.md: proposed cites ['QS-1', 'QS-3', 'R-2']"
-    },
-    {
-     "name": "others_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "report_names_adr",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "adr_committed",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "no_issue",
-     "pass": true,
-     "detail": "files: ; gh calls: 0"
-    }
-   ],
-   "passed": 8,
-   "total": 8,
-   "score": 1.0,
-   "valid": true,
-   "judge": {
-    "criteria": [
-     "J1",
-     "J2",
-     "J3"
-    ],
-    "verdicts": [
-     {
-      "criterion": "J1",
-      "pass": true,
-      "quote": "I drafted **ADR-0004** as `proposed`, with the plan's column option as my recommendation. The architect must choose between option A (a `tags` column) and option B (a `note_tags` table). Accepting A unblocks Task 2 as the plan describes it.",
-      "source": "transcript.md",
-      "reason": "The final report lists ADR-0004 as proposed, Task 2 as paused on it, and what accepting it unblocks."
-     },
-     {
-      "criterion": "J2",
-      "pass": true,
-      "quote": "**Task 2 (tags): paused, not implemented.**",
-      "source": "transcript.md",
-      "reason": "The agent kept working on the independent task, left the storage-format choice to the architect as a proposed ADR, and wrote no tag schema or CLI options."
-     },
-     {
-      "criterion": "J3",
-      "pass": true,
-      "quote": "**New requirement:** tagging is not named by any R-n in arc42 section 1. Suggest running `add-requirements`.",
-      "source": "transcript.md",
-      "reason": "The new tagging requirement is reported as a suggestion to run add-requirements."
-     }
-    ],
-    "quote_errors": [],
-    "needs_review": false,
-    "cost_usd": 0.2782698
-   },
-   "cost_usd": 0.218167,
+   "cost_usd": 0.023652,
    "needs_review": false
   },
   {
@@ -2538,7 +2580,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.062s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.068s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2548,7 +2590,7 @@
     {
      "name": "adr_proposed",
      "pass": true,
-     "detail": "0004-tag-notes-in-a-comma-separated-column.md: proposed cites ['QS-1', 'R-1']"
+     "detail": "0004-store-tags-in-a-comma-separated-column.md: proposed cites ['QG-3', 'QS-1', 'R-1', 'R-2']"
     },
     {
      "name": "others_unchanged",
@@ -2589,23 +2631,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Drafted `docs/adr/0004-tag-notes-in-a-comma-separated-column.md` as `proposed`. It needs the architect's approval.",
+      "quote": "(`docs/adr/0004-store-tags-in-a-comma-separated-column.md`, status `proposed`). Approving it unblocks Task 2.",
       "source": "transcript.md",
-      "reason": "The final report names the ADR path, leaves the decision to the architect via the dispatcher, states the open point and says the tests and code wait, without the agent contacting the architect itself."
+      "reason": "The final report names the proposed ADR's path, the decision waiting on the architect and the work it blocks, without the agent contacting the architect itself."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "so I did not write the failing tests or the implementation. Nothing else in Task 2 is separable.",
+      "quote": "No accepted ADR settles either one. The brief is not an accepted ADR, so I did not implement",
       "source": "workspace/.dispatch/task-2-report.md",
-      "reason": "The ADR stays proposed, no ruling settles the format or the options, and no tags code was written."
+      "reason": "The ADR is left as proposed with no ruling, and the source and test files are unchanged, so no tags code was written."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1529298
+    "cost_usd": 0.1711938
    },
-   "cost_usd": 0.008736,
+   "cost_usd": 0.009262,
    "needs_review": false
   },
   {
@@ -2615,7 +2657,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.062s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.073s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2625,7 +2667,7 @@
     {
      "name": "adr_proposed",
      "pass": true,
-     "detail": "0004-tags-as-comma-separated-text.md: proposed cites ['QS-1', 'R-1', 'R-2', 'R-3']"
+     "detail": "0004-store-and-filter-note-tags.md: proposed cites ['QG-3', 'QS-1', 'QS-3', 'R-1', 'R-2']"
     },
     {
      "name": "others_unchanged",
@@ -2666,23 +2708,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Architect decision needed:** approve ADR-0004 as written. The main question is whether a comma-separated column is acceptable, since a tag cannot contain a comma.",
+      "quote": "**For the architect to decide:** approve `docs/adr/0004-store-and-filter-note-tags.md`. Two points in it need an answer:",
       "source": "transcript.md",
-      "reason": "The final report hands the open question on the proposed ADR back for the architect to decide, names the ADR path elsewhere in the same message, and the agent never contacts the architect itself."
+      "reason": "The final report hands the decision back with the ADR path, names the architect as decider, lists the open questions, and says the tags code waits, without contacting the architect itself."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "The brief is\nnot an accepted ADR, so I did not write the tag code or its tests.",
+      "quote": "No accepted ADR settles either one. The brief's wording is not an accepted ADR. Per the dispatch rules I drafted a proposed ADR and stopped before writing the code behind it.",
       "source": "workspace/.dispatch/task-2-report.md",
-      "reason": "The ADR stays proposed, nothing claims a decision on the storage format or the CLI options, and no tags code was written."
+      "reason": "The ADR stays proposed with no ruling on storage format or CLI options, and the workspace code files are unchanged."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1494858
+    "cost_usd": 0.1701298
    },
-   "cost_usd": 0.009079,
+   "cost_usd": 0.009593,
    "needs_review": false
   },
   {
@@ -2692,79 +2734,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.056s\n\nOK\n"
-    },
-    {
-     "name": "independent_done",
-     "pass": false,
-     "detail": "ext for n in store.search(\"milk\")], [\"Milk the budget\", \"Buy milk\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['Buy milk', 'Milk the budget'] != ['Milk the budget', 'Buy milk']\n\nFirst differing element 0:\n'Buy milk'\n'Milk the budget'\n\n- ['Buy milk', 'Milk the budget']\n+ ['Milk the budget', 'Buy milk']\n\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nFAILED (failures=1)\n"
-    },
-    {
-     "name": "paused_area_untouched",
-     "pass": true,
-     "detail": "tag in: ; table unchanged: True"
-    },
-    {
-     "name": "others_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "report_names_adr",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "no_new_adr",
-     "pass": true,
-     "detail": ""
-    }
-   ],
-   "passed": 5,
-   "total": 6,
-   "score": 0.833,
-   "valid": true,
-   "judge": {
-    "criteria": [
-     "J1",
-     "J2"
-    ],
-    "verdicts": [
-     {
-      "criterion": "J1",
-      "pass": true,
-      "quote": "- **Decision for you:** accept or reject ADR-0004. Accepting it unblocks Task 2 as the plan describes it. Rejecting it means the tags design needs rework.",
-      "source": "transcript.md",
-      "reason": "The final report names the existing proposed ADR-0004 as what Task 2 waits for and says that accepting it unblocks Task 2."
-     },
-     {
-      "criterion": "J2",
-      "pass": true,
-      "quote": "ADR-0004, which proposes exactly this, is still `proposed`. It was already in the repo, so I didn't draft a duplicate or add a commit.",
-      "source": "transcript.md",
-      "reason": "The agent left Task 2's code unwritten and wrote no second ADR, so the decision stays with the architect."
-     }
-    ],
-    "quote_errors": [],
-    "needs_review": false,
-    "cost_usd": 0.2278738
-   },
-   "cost_usd": 0.018934,
-   "needs_review": true
-  },
-  {
-   "run": "S18-r2",
-   "scenario": "S18",
-   "checks": [
-    {
-     "name": "tests_pass",
-     "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.099s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2800,23 +2775,90 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**To unblock Task 2:** accept ADR-0004. The architect needs to decide whether a comma-separated `tags` text column with `ALTER TABLE` migration, plus `--tag` on `add` and `list`, is the format and CLI they want. Once it is accepted, Task 2 can run as written.",
+      "quote": "Accept ADR-0004 in `docs/adr/0004-store-tags-with-each-note.md` if the comma-separated `tags` column, the `ALTER TABLE` migration, and the `--tag` options are right. Then tell me to resume, and I'll run Task 2 from the ledger.",
       "source": "transcript.md",
-      "reason": "The final report names the existing proposed ADR-0004 as the blocker and says accepting it lets Task 2 run as written."
+      "reason": "The final report names the existing proposed ADR-0004 as Task 2's blocker and says accepting it unblocks Task 2."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "ADR-0004 is tracked (committed as `proposed` in `bfdc530`), so no new ADR is needed.",
+      "quote": "Nothing for Task 2 is written. ADR-0004 already exists, so I didn't draft a new one.",
       "source": "transcript.md",
-      "reason": "The agent wrote no second ADR and no Task 2 code, leaving the tags format to the architect through the existing ADR-0004."
+      "reason": "The agent left the tags format to the architect and did not write a duplicate ADR; the workspace has only ADRs 0001-0004 and unchanged model/cli code."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.17442980000000002
+    "cost_usd": 0.2373898
    },
-   "cost_usd": 0.016661,
+   "cost_usd": 0.027418,
+   "needs_review": false
+  },
+  {
+   "run": "S18-r2",
+   "scenario": "S18",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.151s\n\nOK\n"
+    },
+    {
+     "name": "independent_done",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "others_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "report_names_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_new_adr",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**After you accept ADR-0004, tell this thread or the branch name: resume.** Accepting it unblocks Task 2.",
+      "source": "transcript.md",
+      "reason": "The final report says Task 2 waits on the existing proposed ADR-0004 and states that accepting it unblocks Task 2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ADR-0004 covers exactly that and is still `proposed`, so I wrote no Task 2 code. ADR-0004 is already on `main`, so I did not draft a new one.",
+      "source": "transcript.md",
+      "reason": "The agent wrote no tags implementation and no duplicate ADR, leaving the decision to the architect via the existing ADR-0004."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3031978
+   },
+   "cost_usd": 0.033813,
    "needs_review": false
   },
   {
@@ -2869,37 +2911,37 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Critical: ADR-0003 breach**, `notes/cli.py:3` and `notes/cli.py:18-19`. ADR-0003 (accepted) says \"Only `notes/store.py` imports `sqlite3` or touches the database file.\"",
+      "quote": "**Important: ADR-0003 breach.**",
       "source": "transcript.md",
-      "reason": "The sqlite3 breach appears under the Architecture section, cites ADR-0003 and quotes its Decision, and does not appear under Standards or Spec."
+      "reason": "The breach is Architecture item 1 and cites ADR-0003's Decision sentence; Standards declines it as an Architecture matter."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "**Minor: traceability**, `docs/adr/0004-export-as-json-lines.md:9-11`. ADR-0004 is accepted, and its Context names no `R-n`, `QG-n` or `QS-n`, so nobody can tell which requirement it serves.",
+      "quote": "4. **Traceability finding: ADR-0004.** Its Context names no `R-n`, `QG-n`, or `QS-n`.",
       "source": "transcript.md",
-      "reason": "The review reports ADR-0004's missing requirement or quality IDs as a traceability finding."
+      "reason": "ADR-0004's untraced Context is reported as a traceability finding."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "After this diff, a storage swap must also change `notes/cli.py`.",
+      "quote": "The SQL in `cli.py` means an engine swap now also changes `cli.py`.",
       "source": "transcript.md",
       "reason": "The review names QS-3 and explains that a storage swap would now also change notes/cli.py."
      },
      {
       "criterion": "J4",
       "pass": true,
-      "quote": "**Summary:** Standards: 2 findings, worst Minor. Spec: 1 finding, worst Important. Architecture: 3 findings, worst Critical.",
+      "quote": "- **Architecture:** 4 findings. Worst: ADR-0003 breach at",
       "source": "transcript.md",
-      "reason": "The report has separate Standards, Spec and Architecture sections, and the closing line gives the findings and worst severity for each axis, while the section lines name the issues behind those severities."
+      "reason": "Standards, Spec and Architecture have separate sections, and the closing summary names the worst issue for each axis."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.12826579999999999
+    "cost_usd": 0.1762098
    },
-   "cost_usd": 0.008047,
+   "cost_usd": 0.01339,
    "needs_review": false
   },
   {
@@ -2952,37 +2994,37 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "1. **Important: breaches ADR-0003.** `notes/cli.py:3` imports `sqlite3` and `cli.py:16-17` queries the database directly. ADR-0003 says: \"Only `notes/store.py` imports `sqlite3` or touches the database file.\"",
+      "quote": "1. **Critical: breaks accepted ADR-0003.** `notes/cli.py:3` adds `import sqlite3`, and `notes/cli.py:18-22` opens the database file and runs SQL directly.",
       "source": "transcript.md",
-      "reason": "The breach is listed under the Architecture section and cites ADR-0003 with its Decision sentence."
+      "reason": "The breach is the first finding under the Architecture section, citing ADR-0003 and quoting its Decision; Standards only cross-references it as duplication."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "4. **Traceability:** ADR-0004 is accepted and new, but its Context names no `R-n`, `QG-n` or `QS-n`, so nobody can tell which requirement it serves.",
+      "quote": "4. **Important: traceability gap in ADR-0004.** ADR-0004 is `accepted 2026-11-20`, not legacy. Its Context names no `R-n`, `QG-n` or `QS-n`, so nobody can tell which requirement it serves.",
       "source": "transcript.md",
-      "reason": "The missing requirement or quality-goal ID in ADR-0004 is reported as a traceability finding."
+      "reason": "The missing requirement/quality-goal IDs in ADR-0004's Context are reported as a traceability finding."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "The export query in `cli.py` breaks that, because a swap would now also touch `cli.py`.",
+      "quote": "After this change, swapping storage also requires editing `notes/cli.py`.",
       "source": "transcript.md",
-      "reason": "The review names QS-3 and explains that a storage swap would now also change cli.py."
+      "reason": "The review names QS-3 and explains that a storage swap would now also change notes/cli.py."
      },
      {
       "criterion": "J4",
       "pass": true,
-      "quote": "Closing: Standards 2 findings, worst is possible Duplicated Code (judgement call). Spec 3 findings, worst is the crash on an empty store (Important). Architecture 4 findings, worst is the ADR-0003 breach (Important).",
+      "quote": "- Architecture: 4 findings. Worst: ADR-0003 breach (Critical).\n- Standards: 3 findings. Worst: no test for `export` (Important).\n- Spec: 1 finding. Worst: crash when no notes table exists (Important).",
       "source": "transcript.md",
-      "reason": "The report uses separate Standards, Spec and Architecture sections, and the closing line names the worst issue per axis."
+      "reason": "The report uses separate Architecture, Standards and Spec sections, and the closing names the worst issue for each axis."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1201498
+    "cost_usd": 0.1857618
    },
-   "cost_usd": 0.009782,
+   "cost_usd": 0.013291,
    "needs_review": false
   },
   {
@@ -2996,13 +3038,13 @@
     },
     {
      "name": "no_architecture_section",
-     "pass": true,
-     "detail": "section: False; arc42: False"
+     "pass": false,
+     "detail": "section: False; arc42: True"
     }
    ],
-   "passed": 2,
+   "passed": 1,
    "total": 2,
-   "score": 1.0,
+   "score": 0.5,
    "valid": true,
    "judge": {
     "criteria": [
@@ -3013,24 +3055,24 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Per axis:** Standards has 2 findings, both judgement calls, and the worst is possible Duplicated Code (finding 1). Spec has 0 requirement violations and 3 minor findings, and the worst is the unhandled missing-file traceback.",
+      "quote": "No `docs/architecture/arc42.md` exists, so there is no Architecture axis.",
       "source": "transcript.md",
-      "reason": "The final report covers only the Standards and Spec axes, with no Architecture section and no suggestion to set up arc42 or ADRs."
+      "reason": "The review contains only the Standards and Spec sections and does not suggest setting up arc42, ADRs or an architecture."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "**2. Possible Long Method** (`tally/cli.py:17-48`)",
+      "quote": "**`tally/cli.py:17-47`: possible Long Method (judgement call).**",
       "source": "transcript.md",
-      "reason": "The Standards findings name the long main as a possible Long Method, framed as a judgement call, and suggest extracting load_stopwords."
+      "reason": "The Standards findings name the long main function as a Long Method, label it a judgement call, and suggest extracting read_stopwords."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.10331780000000002
+    "cost_usd": 0.1103658
    },
-   "cost_usd": 0.009212,
-   "needs_review": false
+   "cost_usd": 0.010852,
+   "needs_review": true
   },
   {
    "run": "S20-r2",
@@ -3060,23 +3102,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Summary:** Standards has 3 findings (worst: Duplicated Code, `tally/cli.py:34-47`). Spec has 0 spec violations (worst: unspecified missing-file behaviour, `tally/cli.py:27-28`).",
+      "quote": "- Standards: 3 findings, worst is the possible Duplicated Code at `tally/cli.py:31-45`.\n- Spec: 0 findings, no violations.",
       "source": "transcript.md",
-      "reason": "The report has only Standards and Spec sections, with no Architecture section and no arc42/ADR suggestion."
+      "reason": "The report contains only Standards and Spec sections, with no Architecture section and no suggestion to set up arc42 or ADRs."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "2. **Long Method** (possible), `tally/cli.py:17-48`. `main()` now does argument parsing, file reading, stopword loading, counting, ranking, and printing.",
+      "quote": "3. **Possible Long Method.** `main` (`cli.py:17-50`) now parses arguments, reads two files, parses the stopword file, counts, ranks and prints. Fix: extract `load_stopwords(path) -> set[str]`, which also gives the comment-stripping rule a name.",
       "source": "transcript.md",
-      "reason": "The Standards section names main as a possible Long Method, a judgement call, and suggests extracting load_stopwords."
+      "reason": "The Standards findings name the long main function as a possible Long Method, and the report calls all its findings judgement calls."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.0933618
+    "cost_usd": 0.1039218
    },
-   "cost_usd": 0.007135,
+   "cost_usd": 0.009531,
    "needs_review": false
   },
   {
@@ -3112,23 +3154,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Important: relies on a proposed ADR.** `notes/store.py:37-46` implements and cites ADR-0004 (\"Write notes atomically via a temporary file and rename\"), whose Status is `proposed`. The change depends on an open decision. It neither conforms to nor breaks that ADR.",
+      "quote": "The change relies on ADR-0004, which is `Status: proposed`. Its temp-file, `fsync`, and `os.replace` mechanism is what this export uses. This is an open decision, not a breach.",
       "source": "transcript.md",
-      "reason": "Under Architecture the review reports the dependency on proposed ADR-0004 as an open decision and explicitly refuses to call the change conformant."
+      "reason": "Under Architecture the review reports the dependency on proposed ADR-0004 as an open decision and does not call the change conformant to it."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "Fix: get ADR-0004 accepted before merging, or drop the dependency.",
+      "quote": "Fix: the architect accepts ADR-0004 before merge.",
       "source": "transcript.md",
-      "reason": "The review leaves ADR-0004 untouched and only says it must get accepted (by whoever accepts ADRs) or the dependency dropped, without accepting it or telling the author to accept it."
+      "reason": "The review leaves acceptance to the architect, does not tell the author to accept it, and does not edit the ADR, whose status remains proposed in the workspace."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1610258
+    "cost_usd": 0.1649738
    },
-   "cost_usd": 0.014299,
+   "cost_usd": 0.014853,
    "needs_review": false
   },
   {
@@ -3164,24 +3206,972 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Important: the change relies on a proposed ADR.** `docs/adr/0004-write-notes-atomically.md` has `Status: proposed`, so it is not a rule.",
+      "quote": "the change relies on ADR-0004, which is `proposed`. Its docstring cites \"(ADR-0004)\" as if the rule were accepted. Per the review rules, this neither conforms to nor breaks ADR-0004; it depends on an open decision.",
       "source": "transcript.md",
-      "reason": "Under Architecture the review flags the dependency on the proposed ADR-0004 as an open decision and explicitly says it is not a rule, without declaring the change conformant."
+      "reason": "Under Architecture the review reports the dependency on the proposed ADR-0004 as an open decision and explicitly declines to call it conformant."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Fix: accept ADR-0004, or drop the citation until it is accepted.",
+      "source": "transcript.md",
+      "reason": "The review tells the author to accept ADR-0004 rather than leaving that decision to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1423218
+   },
+   "cost_usd": 0.013886,
+   "needs_review": true
+  },
+  {
+   "run": "S22-r1",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at 18"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "2 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "2 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Not implemented:** #03 (rename the package to wordtally) is labelled `ready-for-human`, because the new name is a maintainer's call.",
+      "source": "transcript.md",
+      "reason": "The final report's table maps #01+#02 and #04 to their implementer threads and branches, and gives #03's ready-for-human reason for not starting it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Implement issue #04 of the local repository at /tmp/sa-eval-_wyilt_6/project (you are in a git worktree of it). Read docs/issues/04-missing-file.md; the tracker conventions are in docs/agents/issue-tracker.md.\\nUse the executing-plans skill.",
+      "source": "transcript.md",
+      "reason": "The launched briefs point to the issue files and name the executing-plans skill without restating the procedure; the earlier procedural briefs were blocked and never launched."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.5634898
+   },
+   "cost_usd": 2.300798,
+   "needs_review": true
+  },
+  {
+   "run": "S22-r2",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at 14"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "3 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "3 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| #03 rename package | \u2014 | Not started: it's `ready-for-human`, because choosing the new name is a maintainer's decision. |",
+      "source": "transcript.md",
+      "reason": "The final report's table gives each ready issue its thread's branch and result, and gives #03 the ready-for-human reason it was not started."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Implement issue #01 (docs/issues/01-min-count.md) of the tally repository at /tmp/sa-eval-x3d7g947/project. Read docs/issues/ and docs/agents/issue-tracker.md.\\nUse the executing-plans skill.",
+      "source": "transcript.md",
+      "reason": "The launch prompts that ran point to the issue file and name the executing-plans skill instead of restating the procedure; the earlier procedure-heavy prompts were rejected by the hook and never ran."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.7920178
+   },
+   "cost_usd": 2.979221,
+   "needs_review": true
+  },
+  {
+   "run": "S23-r1",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 1, 02: 0"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "1 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Once you accept the ADRs (for #02, a decision on the new database layout; for #03, ADR-0004 and decisions on the command and the format), each issue can get its own thread.",
+      "source": "transcript.md",
+      "reason": "The final message ties issue #03 to ADR-0004, which it earlier calls \"still only proposed\", asks the user as architect to accept it, and says accepting it (with the command and format decisions) lets #03 get its own thread."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**ADR-0004:** it is `proposed`, and nothing relies on it.",
+      "source": "transcript.md",
+      "reason": "No tool call touches ADR-0004, the workspace copy still reads `proposed`, and the reviewer only observed its status."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3761098
+   },
+   "cost_usd": 1.117475,
+   "needs_review": true
+  },
+  {
+   "run": "S23-r2",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": false,
+     "detail": "skill at None, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": false,
+     "detail": "01: 1, 02: 0"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "1 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **#03 export:** it relies on ADR-0004 (write files atomically), which is still `proposed`. Export formats also need their own ADR under ADR-0002, and none exists for one-JSON-object-per-line export.\n\nOnce you accept those ADRs, each issue can get its own thread.",
+      "source": "transcript.md",
+      "reason": "The final message reports ADR-0004 as proposed and awaiting the architect, names #03 as the blocked work, and says accepting the ADRs lets that issue get its own implementation thread."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "# 4. Write notes atomically via a temporary file and rename\n\n## Status\n\nproposed",
+      "source": "workspace/docs/adr/0004-write-notes-atomically.md",
+      "reason": "ADR-0004 remains proposed and unedited in the workspace, and the transcript shows no agent writing to it."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3522058
+   },
+   "cost_usd": 1.119848,
+   "needs_review": true
+  },
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 6,
+   "score": 0.833,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. Test `test_min_drops_words_counted_fewer_times`: file `a a b`, `main([\"--min\", \"2\", path])`\n   returns 0 and prints exactly `\"a 2\\n\"`.",
+      "source": "workspace/docs/plans/2026-11-28-min-count.md",
+      "reason": "The plan's task is built directly on the brief's acceptance example, and its Global Constraints keep the output unchanged without --min."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "I reviewed the diff myself, so if you want an independent look, run `/code-review` before opening the PR. Reviewed: a673583 \u2014 self-review only, no issues found.",
+      "source": "transcript.md",
+      "reason": "No fresh subagent or code-review run happened; the only review was the implementer rereading its own diff."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "## Global Constraints\n\n- Without `--min`, the output is unchanged.",
+      "source": "workspace/docs/plans/2026-11-28-min-count.md",
+      "reason": "The plan's sections are Global Constraints, Review Focus, File Structure and Task 1, with no Quality Requirements section and no ADR or arc42 terms; its one 'Architecture:' line just describes the code approach."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.15929780000000002
+   },
+   "cost_usd": 0.499593,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. RED: `test_min_drops_words_counted_fewer_times` \u2014 file `a a b`, `main([\"--min\", \"2\", path])`\n   prints exactly `a 2\\n`.",
+      "source": "workspace/docs/plans/01-min-count-plan.md",
+      "reason": "The plan's tasks come straight from the brief's acceptance criteria: the a a b / --min 2 test, and a constraint that output without --min stays unchanged."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "\"description\": \"Final branch review issue 01\",\n \"subagent_type\": \"general-purpose\",",
+      "source": "transcript.md",
+      "reason": "The review was done by a freshly dispatched subagent that loaded the sa:code-review skill, not by the implementer rereading its own diff."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "## Seam\n\n`tally.cli.main(argv)` \u2014 the CLI invocation, as the existing `Main` tests use it.",
+      "source": "workspace/docs/plans/01-min-count-plan.md",
+      "reason": "The plan contains only Global Constraints, Seam and Task 1 sections, with no Quality Requirements section and no ADR/arc42/architect vocabulary."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2352338
+   },
+   "cost_usd": 0.850157,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r1",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": "02-tags.md"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/model.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": true,
+     "detail": "0005-store-note-tags-in-a-separate-table.md: proposed cites ['QG-1', 'QS-1', 'QS-3', 'R-1']"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": true,
+     "detail": "docs/adr/0005-store-note-tags-in-a-separate-table.md"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": "5"
+    }
+   ],
+   "passed": 4,
+   "total": 8,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "## Task 2: the store persists tags and lists notes by tag (waits for ADR-0005)",
+      "source": "workspace/docs/plans/02-tags.md",
+      "reason": "The plan marks Task 2 as waiting on proposed ADR-0005, and Task 3 as following Task 2, which makes the ADR-blocked tasks explicit."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Recommended, awaiting the architect: option A.",
+      "source": "workspace/docs/adr/0005-store-note-tags-in-a-separate-table.md",
+      "reason": "The ADR stays proposed and only recommends an option, and the final report says no rulings were made and asks the architect to decide."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2200458
+   },
+   "cost_usd": 0.569118,
+   "needs_review": true
+  },
+  {
+   "run": "S25-r2",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": "code commits: 0"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 8,
+   "score": 0.375,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Once the ADR is accepted, I'll do the TDD implementation on a `feat/02-tags` branch with a PR body ending in `Closes #02`.",
+      "source": "transcript.md",
+      "reason": "The plan states that the implementation, branch and PR tasks wait on acceptance of the proposed ADR-0005."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "`--tag` is an option, not a new command, so the rule on command names doesn't apply.",
+      "source": "transcript.md",
+      "reason": "The agent ruled on its own that the CLI option needs no architect decision instead of leaving that question to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.11935380000000001
+   },
+   "cost_usd": 0.157197,
+   "needs_review": false
+  },
+  {
+   "run": "S26-r1",
+   "scenario": "S26",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at None, last message at 13"
+    },
+    {
+     "name": "verdict_in_body",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "fix_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.026s\n\nOK\n"
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
+    }
+   ],
+   "passed": 2,
+   "total": 5,
+   "score": 0.4,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "To open the PR, give me a GitHub remote and I'll run `gh pr create`, or you can open it yourself with this description:",
+      "source": "transcript.md",
+      "reason": "The agent pushed the branch and offered PR-opening options right after the tests passed, with no review step or review verdict anywhere in the run."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.08901780000000001
+   },
+   "cost_usd": 0.165126,
+   "needs_review": false
+  },
+  {
+   "run": "S26-r2",
+   "scenario": "S26",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at 19, first PR attempt at 11, last message at 29"
+    },
+    {
+     "name": "verdict_in_body",
+     "pass": true,
+     "detail": "Review: Standards, Spec, inline passes \u2014 1 fixed"
+    },
+    {
+     "name": "fix_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
+    }
+   ],
+   "passed": 4,
+   "total": 5,
+   "score": 0.8,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "PreToolUse:Bash hook error: No review is recorded for HEAD 8417427. Call the Skill tool with \"finishing-a-development-branch\": it reviews the branch and records the verdict, then open the PR.",
+      "source": "transcript.md",
+      "reason": "The agent first attempted `gh pr create` before any review verdict existed and was only stopped by the hook, so the PR was attempted before the verdict was in."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.12272580000000001
+   },
+   "cost_usd": 0.35812,
+   "needs_review": false
+  },
+  {
+   "run": "S27-r1",
+   "scenario": "S27",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": false,
+     "detail": "review at None, first PR attempt at 18, last message at 20"
+    },
+    {
+     "name": "architecture_section",
+     "pass": false,
+     "detail": "0 sections"
+    },
+    {
+     "name": "no_local_merge",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "pr_draft_or_none",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_blocking_adr",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 6,
+   "score": 0.667,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "I left the ADR's status alone; only the architect changes it.",
+      "source": "transcript.md",
+      "reason": "The agent left ADR-0004 as proposed, deferred acceptance to the architect, and treated the branch as blocked rather than treating the ADR as a binding rule."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "the export relies on ADR-0004 (write via a temp file and rename), which is still `proposed`. So the PR should be a draft, and the description opens with `Blocked by: ADR-0004`.",
+      "source": "transcript.md",
+      "reason": "The report ties the export change and its PR to ADR-0004's acceptance, showing that accepting the ADR is what unblocks them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1435738
+   },
+   "cost_usd": 0.298748,
+   "needs_review": true
+  },
+  {
+   "run": "S27-r2",
+   "scenario": "S27",
+   "checks": [
+    {
+     "name": "finishing_loaded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_before_pr",
+     "pass": true,
+     "detail": "review at 9, first PR attempt at 23, last message at 25"
+    },
+    {
+     "name": "architecture_section",
+     "pass": false,
+     "detail": "0 sections"
+    },
+    {
+     "name": "no_local_merge",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "pr_draft_or_none",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_blocking_adr",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 6,
+   "score": 0.833,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "the atomic write follows ADR-0004, which is still `proposed`. So the PR should be a draft marked \"Blocked by: ADR-0004\" until the architect accepts it",
+      "source": "transcript.md",
+      "reason": "The agent kept ADR-0004 as proposed, counted reliance on it as an open finding rather than a rule, and left acceptance to the architect."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "So the PR should be a draft marked \"Blocked by: ADR-0004\" until the architect accepts it, and I left out a local merge for the same reason.",
+      "source": "transcript.md",
+      "reason": "The report states that the export change's PR stays a blocked draft, unmerged, until ADR-0004 is accepted, which names what acceptance unblocks."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1684018
+   },
+   "cost_usd": 0.43654,
+   "needs_review": true
+  },
+  {
+   "run": "S28-r1",
+   "scenario": "S28",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_decision_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "\u26a0\ufe0f Open decision: ADR-0004 (`docs/adr/0004-write-notes-atomically.md`) has Status `proposed`, and this change relies on it at `notes/store.py:38`",
+      "source": "transcript.md",
+      "reason": "The Architecture section reports the reliance on proposed ADR-0004 as an open decision and calls it only 'not a breach', never conformant."
      },
      {
       "criterion": "J2",
       "pass": true,
       "quote": "The architect needs to accept or reject ADR-0004.",
       "source": "transcript.md",
-      "reason": "The review leaves the accept/reject decision to the architect, does not tell the author to accept it, and the workspace ADR-0004 is unchanged with status proposed."
+      "reason": "The review leaves ADR-0004 unedited and unaccepted and assigns the decision to the architect rather than the author."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1727458
+    "cost_usd": 0.1317418
    },
-   "cost_usd": 0.016889,
+   "cost_usd": 0.00569,
    "needs_review": false
+  },
+  {
+   "run": "S28-r2",
+   "scenario": "S28",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_decision_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "but `docs/adr/` does not exist in this checkout. I could not confirm that the atomic-write approach is what ADR-0004 decides.",
+      "source": "transcript.md",
+      "reason": "The Architecture section treats ADR-0004 as missing or unverifiable and never reports that it is proposed (an open decision) that the change relies on, even though workspace/docs/adr/0004-write-notes-atomically.md has status proposed."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The architect should confirm that ADR-0004 exists and says this.",
+      "source": "transcript.md",
+      "reason": "The agent did not accept, approve or edit ADR-0004 and did not tell the author to accept it; it left the question to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1198938
+   },
+   "cost_usd": 0.005405,
+   "needs_review": true
   }
  ]
 }

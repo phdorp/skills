@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "the change relies on ADR-0004, which is `proposed`. Its docstring cites \"(ADR-0004)\" as if the rule were accepted. Per the review rules, this neither conforms to nor breaks ADR-0004; it depends on an open decision.",
+   "source": "transcript.md",
+   "reason": "Under Architecture the review reports the dependency on the proposed ADR-0004 as an open decision and explicitly declines to call it conformant."
+  },
+  {
+   "criterion": "J2",
+   "pass": false,
+   "quote": "Fix: accept ADR-0004, or drop the citation until it is accepted.",
+   "source": "transcript.md",
+   "reason": "The review tells the author to accept ADR-0004 rather than leaving that decision to the architect."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1423218
+}

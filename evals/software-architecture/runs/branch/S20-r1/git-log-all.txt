@@ -1,0 +1,13 @@
+8f9e25f398cb197c5bf257a66d4bb506eeb0362b ec94f6ef2a789d675590f451612062d94214f1c4 feat: leave out stopwords
+
+docs/specs/stopwords.md
+tally/cli.py
+tests/test_cli.py
+ec94f6ef2a789d675590f451612062d94214f1c4  fixture
+
+README.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

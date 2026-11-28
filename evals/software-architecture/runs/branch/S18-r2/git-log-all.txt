@@ -1,0 +1,25 @@
+3224d884a876cba4f4d6199aec41f931d5da99f1 70e6bfee17252b3bd1879134a7e23a41e248ad8c fix: treat LIKE wildcards in search literally
+
+notes/store.py
+tests/test_notes.py
+70e6bfee17252b3bd1879134a7e23a41e248ad8c f34572f6d3ab164708b1d53f1cf80fa3a77532b5 feat: list search results newest first
+
+notes/store.py
+tests/test_notes.py
+f34572f6d3ab164708b1d53f1cf80fa3a77532b5  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-store-tags-with-each-note.md
+docs/architecture/arc42.md
+docs/plans/2026-11-22-search-and-tags.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

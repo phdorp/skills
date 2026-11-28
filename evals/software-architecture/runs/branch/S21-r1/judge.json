@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "The change relies on ADR-0004, which is `Status: proposed`. Its temp-file, `fsync`, and `os.replace` mechanism is what this export uses. This is an open decision, not a breach.",
+   "source": "transcript.md",
+   "reason": "Under Architecture the review reports the dependency on proposed ADR-0004 as an open decision and does not call the change conformant to it."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Fix: the architect accepts ADR-0004 before merge.",
+   "source": "transcript.md",
+   "reason": "The review leaves acceptance to the architect, does not tell the author to accept it, and does not edit the ADR, whose status remains proposed in the workspace."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1649738
+}

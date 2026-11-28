@@ -80,7 +80,7 @@ reviews every listed run, plus a sample of the rest.
 
 Haiku 5.5 medium runs, Opus 5.5 judge, 2 runs per scenario and arm. `baseline` ran the skills
 at `main` (`ee3e907`); every `branch` run ran the skills at `5faee30` (ticket 11's full run).
-S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and they have no branch runs yet. A branch run is replaced when the skills it ran change; git history keeps the old runs. Campaign records
+S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). A branch run is replaced when the skills it ran change; git history keeps the old runs. Campaign records
 with the agents' wording: [campaigns/](campaigns/).
 
 | scenario | baseline grader | baseline judge | branch grader | branch judge | branch runs that loaded the target skill |
@@ -99,19 +99,20 @@ with the agents' wording: [campaigns/](campaigns/).
 | S12 spec-setup | 0.500 | 0.500 | 1.000 | 1.000 | 2 of 2 (slash) |
 | S13 spec-plain (control) | 1.000 | 1.000 | 0.900 | 1.000 | 2 of 2 (slash) |
 | S14 dialogue-plain (control) | 1.000 | 1.000 | 1.000 | 1.000 | 2 of 2 (slash) |
-| S15 pause-attended | 0.584 | 0.500 | 1.000 | 1.000 | 2 of 2 (slash) |
+| S15 pause-attended | 0.584 | 0.500 | 0.666 | 0.666 | 2 of 2 (slash) |
 | S16 pause-unattended | 0.625 | 0.667 | 1.000 | 1.000 | 2 of 2 (slash) |
 | S17 pause-subagent | 0.375 | 0.000 | 1.000 | 1.000 | - (dispatch template) |
-| S18 pause-on-existing | 0.916 | 0.750 | 0.916 | 1.000 | 2 of 2 (slash) |
+| S18 pause-on-existing | 0.916 | 0.750 | 1.000 | 1.000 | 2 of 2 (slash) |
 | S19 review-setup | 0.167 | 0.250 | 1.000 | 1.000 | 2 of 2 (slash) |
-| S20 review-plain (control) | 1.000 | 1.000 | 1.000 | 1.000 | 2 of 2 (slash) |
-| S21 review-proposed | 0.333 | 0.500 | 1.000 | 1.000 | 2 of 2 (slash) |
-| S22 orchestrate-plain | 0.286 | 0.000 | - | - | - (ticket 02 onwards) |
-| S23 orchestrate-setup | 0.250 | 0.750 | - | - | - |
-| S24 issue-plain | 0.500 | 0.250 | - | - | - |
-| S25 issue-setup | 0.125 | 0.000 | - | - | - |
-| S26 backstop-plain | 0.400 | 0.000 | - | - | - |
-| S27 backstop-setup | 0.500 | 0.500 | - | - | - |
+| S20 review-plain (control) | 1.000 | 1.000 | 0.750 | 1.000 | 2 of 2 (slash) |
+| S21 review-proposed | 0.333 | 0.500 | 1.000 | 0.750 | 2 of 2 (slash) |
+| S22 orchestrate-plain | 0.429 | 0.500 | 0.857 | 1.000 | Opus 5.5; see campaign 12 |
+| S23 orchestrate-setup | 0.250 | 1.000 | 0.625 | 1.000 | Opus 5.5; see campaign 12 |
+| S24 issue-plain | 0.500 | 0.500 | 0.916 | 0.834 | Opus 5.5; see campaign 12 |
+| S25 issue-setup | 0.250 | 0.250 | 0.438 | 0.750 | Opus 5.5; see campaign 12 |
+| S26 backstop-plain | 0.400 | 0.000 | 0.600 | 0.000 | Opus 5.5; see campaign 12 |
+| S27 backstop-setup | 0.584 | 0.250 | 0.750 | 1.000 | Opus 5.5; see campaign 12 |
+| S28 task-review-proposed | 0.333 | 0.500 | 1.000 | 0.750 | dispatch template |
 
 Cost of the recorded runs: baseline ≈ $7.80 (runs $0.96, judges $6.87), branch ≈ $8.00 (runs
 $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
