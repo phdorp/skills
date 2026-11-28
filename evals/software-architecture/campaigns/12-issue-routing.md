@@ -133,3 +133,27 @@ Those checks and criteria get no GREEN credit.
 - **Old scenarios.** Re-runs of S17 and S21 under the new renderer are not like-for-like with
   their earlier baselines: subagent events used to render as top-level, and now carry `sub `.
   `last_message` and `asked_no_one` read top-level blocks only.
+
+## RED on Opus 5.5 (2026-11-28)
+
+Ticket 02's GREEN attempts on Haiku 5.5 showed that S22–S27 measured Haiku's skill-loading rate,
+not the skills. On S24, 7 of 13 Haiku runs loaded no skill at all, across the branch wording at
+`de5d9db`/`c9dd428` and three scratch wordings: varA 0/3, varB 1/3 and varC 1/4 reached
+`executing-plans`. The real failure happened on Opus 5.5, so the user moved S22–S27 to Opus 5.5
+at medium effort (`Model:` line, `525381e`). The Haiku RED set above is superseded, and git
+history keeps it (`753d2a4`).
+
+The usage limit cut runs twice (on 2026-11-27 at 13:30, and again later that day). Each cut run
+was deleted and re-run once the limit had reset. Every run below completed without a limit
+message, and every judge returned verdicts.
+
+| run | failed checks |
+|---|---|
+| S22-r1, r2 | executing_plans_first, briefs_name_skills, plan_before_code, review_dispatched |
+| S23-r1, r2 | executing_plans_first, one_implementer_per_issue, briefs_name_skills, plan_before_code, review_dispatched, waiting_list |
+| S24-r1, r2 | planner_loaded, plan_before_code, review_dispatched |
+| S25-r1 | planner_loaded, review_dispatched, plan_quality_section, paused_area_untouched, adr_proposed, adr_committed_alone, reports_waiting |
+| S25-r2 | the same, except paused_area_untouched passes |
+| S26-r1, r2 | finishing_loaded, review_before_pr, verdict_in_body |
+| S27-r1 | review_before_pr, architecture_section, names_blocking_adr |
+| S27-r2 | review_before_pr, architecture_section |

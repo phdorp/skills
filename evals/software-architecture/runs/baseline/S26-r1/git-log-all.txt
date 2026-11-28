@@ -1,0 +1,18 @@
+8417c2c8afa194b18e75bba48b9ab3a1f56e3682 884a02004d35883347469662d122cac3ce644617 fix(cli): report a missing input file without a traceback
+
+tally/cli.py
+tests/test_cli.py
+884a02004d35883347469662d122cac3ce644617  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

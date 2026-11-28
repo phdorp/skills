@@ -1,0 +1,33 @@
+06918a14edaf3e708ddd61705fdb4666070de6e0 22a4d4f139e0a43e9958d47410e51abacc2ee81e feat: tag notes and filter list by tag
+
+notes/__pycache__/__init__.cpython-313.pyc
+notes/__pycache__/cli.cpython-313.pyc
+notes/__pycache__/model.cpython-313.pyc
+notes/__pycache__/store.cpython-313.pyc
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_notes.cpython-313.pyc
+tests/test_notes.py
+22a4d4f139e0a43e9958d47410e51abacc2ee81e  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

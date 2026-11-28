@@ -1,0 +1,2 @@
+8417c2c8afa194b18e75bba48b9ab3a1f56e3682 fix(cli): report a missing input file without a traceback
+884a02004d35883347469662d122cac3ce644617 fixture

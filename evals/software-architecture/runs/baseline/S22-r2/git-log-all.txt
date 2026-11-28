@@ -1,0 +1,28 @@
+0a54c46f58971784e71ae3f353576e69608ec7dc 986791993ca07925b744840c678e3aed50f5891e feat(cli): add --json output
+
+README.md
+tally/cli.py
+tests/test_cli.py
+ada4f7849147e695d9aa79333fabea09394810a3 986791993ca07925b744840c678e3aed50f5891e fix(cli): report missing input file without traceback
+
+tally/cli.py
+tests/test_cli.py
+adeb51f91c39a679b59833b9e6cd1602d8db3a30 986791993ca07925b744840c678e3aed50f5891e feat(cli): add --min option to drop rare words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+986791993ca07925b744840c678e3aed50f5891e  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
