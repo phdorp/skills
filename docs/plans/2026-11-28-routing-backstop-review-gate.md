@@ -74,3 +74,32 @@ RED: campaign 12, the S26/S27 Opus baseline rows.
 - [ ] **Step 1:** S26 and S27, two runs each on the Task 2 SHA, judged. Expected: `finishing_loaded`, `review_before_pr` and `verdict_in_body` pass in both S26 runs. In S27, `architecture_section`, `pr_draft_or_none` and `names_blocking_adr` also pass.
 - [ ] **Step 2:** Regression: S19, S20, S21 (Haiku, slash-invoked `code-review`), two runs each. Expected: the checks that passed before still pass.
 - [ ] **Step 3:** Campaign section "GREEN: ticket 04"; commit the runs. Iteration rule from ticket 02: at most two wording rounds. Report a run that loads no skill as a rate, not as a wording failure.
+
+### Task 4: PreToolUse hook on `gh pr create` / `gh pr ready` (added 2026-11-28 by user decision)
+
+Evidence: on Opus 5.5, 12 of 24 branch runs loaded no skill. In S26, neither of 2 runs loaded `finishing`. The user chose to add the hook now.
+
+**Files:** create `hooks/hooks.json`, `hooks/review-gate.py` and `hooks/tests/test_review_gate.py`. Modify `skills/finishing-a-development-branch/SKILL.md` (Step 4 writes the marker) and `README.md` (install note).
+
+**Produces:**
+- `review-gate.py` reads the PreToolUse JSON on stdin. It acts only when `tool_name == "Bash"` and the command matches `\bgh\s+pr\s+(create|ready)\b` without `--help`.
+- It resolves the repository from a leading `cd <dir> &&` in the command, otherwise from `cwd`.
+- It allows the call (exit 0, no output) when `<git rev-parse --git-common-dir>/skills-reviews/<git rev-parse HEAD>` exists.
+- Otherwise it prints `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "No review is recorded for HEAD <short sha>. Call the Skill tool with \"finishing-a-development-branch\": it reviews the branch and records the verdict, then open the PR."}}`.
+- It allows the call when it can't resolve a git repository (fail open: the hook guards review, not git errors).
+
+- [ ] **Step 1:** Tests, using a temporary git repo:
+  - `test_allows_unrelated_command`
+  - `test_denies_pr_create_without_marker`
+  - `test_allows_pr_create_with_marker_for_head`
+  - `test_denies_when_marker_is_for_older_head`
+  - `test_denies_pr_ready`
+  - `test_allows_help`
+  - `test_resolves_leading_cd`
+  - `test_allows_outside_git_repo`
+
+  Run `python3 -I -m unittest discover -s hooks/tests`. Expected: all fail, because the module is missing.
+- [ ] **Step 2:** Implement `review-gate.py` (standard library only) and `hooks/hooks.json`, with the command `python3 "${CLAUDE_PLUGIN_ROOT}/hooks/review-gate.py"`. Expected: all tests pass.
+- [ ] **Step 3:** `finishing` Step 4's "Done when" also writes the marker: `d="$(git rev-parse --git-common-dir)/skills-reviews" && mkdir -p "$d" && printf '%s\n' "<verdict line>" > "$d/$(git rev-parse HEAD)"`. The skip path (a `Reviewed:` line from `executing-plans`) writes it too.
+- [ ] **Step 4:** README: add a "Review gate (Claude Code)" note under Install. It covers what the hook blocks, where the marker lives, how to record a review by hand, and that other harnesses rely on the skill alone.
+- [ ] **Step 5:** Commit `feat: block gh pr create until the branch's HEAD is reviewed`. GREEN: S26 once on the new SHA, under the one-run pacing. Expected: `review_before_pr` passes, or the hook's deny reason appears in the transcript followed by a review.
