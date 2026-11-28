@@ -122,6 +122,15 @@ Subagent (general-purpose):
     already large, or significantly grow existing ones? (Don't flag
     pre-existing file sizes — focus on what this change contributed.)
 
+    ## Part 3: Architecture (only if docs/architecture/arc42.md exists)
+
+    Check this task's diff against the architecture as the code-review
+    skill's references/architecture-axis.md section 2 says, limited to two
+    checks: ADR conformance (quote the Decision sentence a change breaks)
+    and open decisions (a change that relies on a proposed ADR is a finding,
+    neither conformant nor a breach). Leave every ADR as it is; the
+    architect decides. Without that file, skip this part.
+
     Point at evidence: file:line references for every finding and for any
     check you would otherwise answer with a bare "yes."
 
@@ -158,6 +167,12 @@ Subagent (general-purpose):
       diff alone, and what the controller should check — report alongside the
       ✅/❌ verdict for everything you could verify]
 
+    ### Architecture (set-up project only)
+
+    - ✅ Conforms to the accepted ADRs | ❌ ADR-NNNN: [the Decision sentence
+      broken, file:line] | ⚠️ Open decision: ADR-NNNN is proposed and the
+      change relies on it, file:line
+
     ### Strengths
     [What's well done? Be specific.]
 
@@ -186,4 +201,4 @@ Subagent (general-purpose):
 - `[HEAD_SHA]` — current commit
 - `[DIFF_FILE]` — REQUIRED: the path `bash scripts/review-package PLAN_FILE BASE HEAD` printed; the package never enters the controller's context
 
-**Reviewer returns:** spec compliance verdict (✅/❌/⚠️), strengths, issues (Critical/Important/Minor), task quality verdict.
+**Reviewer returns:** spec compliance verdict (✅/❌/⚠️), architecture verdict (set-up project), strengths, issues (Critical/Important/Minor), task quality verdict.
