@@ -73,13 +73,15 @@ agents propose, you decide.
 | 1 | call it once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
 | 2 | call it for each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
 | 3 | choose each issue's state | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | an agent brief and `ready-for-agent`, or a reason it waits |
-| 4 | say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | issues grouped; one implementer (thread, task or subagent) per group; tickets with blocking edges on one integration branch |
+| 4 | say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | issues grouped; one implementer (thread, task or subagent) per group, launched with a prompt that names `executing-plans` and asks for review subagents; tickets with blocking edges on one integration branch |
 | 5 | nothing | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | a plan per issue, checked against arc42 and the ADRs: what it serves, keeps, builds on, and is blocked by |
 | 6 | nothing, unless a decision is open | `executing-plans` | tasks done test-first, each reviewed; tasks behind an open decision paused |
 | 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
-| 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body; a draft PR while an ADR it relies on is open |
+| 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
 
-Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves.
+Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, two hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
+
+**Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. In a thread you start by hand, say "use review subagents" if you want a fresh reviewer, otherwise the review runs as `code-review`'s inline passes and the verdict line says so.
 
 ### The IDs that connect the steps
 
@@ -122,7 +124,8 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 - **[design-dialogue](skills/design-dialogue/SKILL.md)** - Draw out what the user actually
   wants, then stress-test the decisions through rounds of questions before building.
 - **[spec-and-plan](skills/spec-and-plan/SKILL.md)** - Turn an agreed design into a written
-  spec, tracer-bullet tickets with blocking edges, and an executable plan.
+  spec, tracer-bullet tickets with blocking edges, and an executable plan, including a plan for
+  one issue before it is implemented.
 - **[codebase-design](skills/codebase-design/SKILL.md)** - Shared vocabulary for deep modules,
   seams, adapters, leverage, and locality, mapped to object-oriented, imperative and dataflow
   code, with principle, pattern and anti-pattern tables.
@@ -146,7 +149,8 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 ### Implementation
 
 - **[executing-plans](skills/executing-plans/SKILL.md)** - Execute a plan inline, with a fresh
-  subagent per task, or across a parallel task graph.
+  subagent per task, or across a parallel task graph; plan an issue that arrives without one;
+  hand a set of ready issues to one implementer each.
 - **[test-driven-development](skills/test-driven-development/SKILL.md)** - Red-green-refactor
   with pre-agreed seams, honest tests, and proof that each test can fail.
 - **[systematic-debugging](skills/systematic-debugging/SKILL.md)** - Build a feedback loop,
@@ -163,7 +167,7 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 - **[code-review](skills/code-review/SKILL.md)** - Review on two axes (Standards and Spec), with
   a third, Architecture, in a set-up project, plus how to request, receive, and act on feedback.
 - **[finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md)** - Verify,
-  choose merge/PR/keep, and clean up; includes the PR body shape.
+  review the branch, choose merge/PR/keep, and clean up; includes the PR body shape.
 - **[conventional-commits](skills/conventional-commits/SKILL.md)** - Write commit messages in
   the Conventional Commits format: type, optional scope, breaking-change marker, a required
   body, and closing footers.
