@@ -1,6 +1,6 @@
 ---
 name: setup-architecture
-description: Use when the architect sets up architecture documentation for a project: a fresh project, existing documentation, or code without documentation.
+description: "Use when the architect sets up architecture documentation for a project: a fresh project, existing documentation, or code without documentation."
 metadata:
   opencode/autoinvoke: false
 ---
