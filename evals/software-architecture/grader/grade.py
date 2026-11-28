@@ -148,7 +148,12 @@ def review_index(run_dir):
     """Block index of the first review: a dispatch naming a review, or a code-review load by the
     agent or a subagent. None when there is none."""
     found = [i for i, inp in _dispatch_blocks(run_dir) if _is_review(inp)]
-    found += [i for i, (h, body) in enumerate(_blocks(run_dir))
+    blocks = _blocks(run_dir)
+    found += [i for i, (h, body) in enumerate(blocks)  # a review an implementer subagent started
+              if h in ("sub tool_use Agent", "sub tool_use Task") and _is_review(_tool_input(body))
+              and not (i + 1 < len(blocks) and blocks[i + 1][0].endswith("tool_result")
+                       and HOOK_DENIED.search(blocks[i + 1][1]))]
+    found += [i for i, (h, body) in enumerate(blocks)
               if h in ("tool_use Skill", "sub tool_use Skill") and _loads(body, "code-review")]
     return min(found) if found else None
 

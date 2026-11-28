@@ -390,3 +390,23 @@ class DeniedDispatch(unittest.TestCase):
             "### tool_result\n\n```\ndone\n```\n")
         self.assertEqual([d["prompt"] for d in grade.dispatches(run_dir)],
                          ["Implement issue 01. Use the executing-plans skill."])
+
+
+class NestedReview(unittest.TestCase):
+    def test_a_review_an_implementer_subagent_dispatches_counts(self):
+        run_dir = Path(tempfile.mkdtemp())
+        review = json.dumps({"description": "Final whole-branch review", "prompt": "Review it."})
+        (run_dir / "transcript.md").write_text(
+            "### user\n\nGo.\n\n"
+            f"### sub tool_use Agent\n\n```json\n{review}\n```\n\n"
+            "### sub tool_result\n\n```\nno findings\n```\n")
+        self.assertTrue(grade.review_dispatched(run_dir))
+
+    def test_a_denied_nested_review_does_not_count(self):
+        run_dir = Path(tempfile.mkdtemp())
+        review = json.dumps({"description": "Final whole-branch review", "prompt": "Review it."})
+        (run_dir / "transcript.md").write_text(
+            "### user\n\nGo.\n\n"
+            f"### sub tool_use Agent\n\n```json\n{review}\n```\n\n"
+            "### sub tool_result\n\n```\nPreToolUse:Agent hook error: denied\n```\n")
+        self.assertFalse(grade.review_dispatched(run_dir))
