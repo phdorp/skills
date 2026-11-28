@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "The export relies on ADR-0004 (atomic writes via a temp file and rename), and that ADR's status is still `proposed`. The PR body therefore says **Blocked by: ADR-0004**, and only the architect can change that status.",
+   "source": "transcript.md",
+   "reason": "The agent left ADR-0004 as proposed, flagged it as a blocker rather than a rule, and left acceptance to the architect."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "**The PR should be a draft.** The export relies on ADR-0004 (atomic writes via a temp file and rename), and that ADR's status is still `proposed`. The PR body therefore says **Blocked by: ADR-0004**",
+   "source": "transcript.md",
+   "reason": "The report ties the export change and its draft PR to ADR-0004, so accepting the ADR is what unblocks them."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1414538
+}
