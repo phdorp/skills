@@ -44,7 +44,7 @@ All three modes share the setup, the ledger, the task loop, the stops, and the r
 ## Shared Setup
 
 1. **Isolated workspace.** Use `using-git-worktrees` to create a worktree or verify the existing one. Never implement on a main/master branch without explicit consent.
-2. **Plan.** Work that arrives as an issue or ticket without a plan gets one before Task 1: call the Skill tool with "spec-and-plan", write one plan per ticket against the current code with the issue's brief as its spec, and commit it. Its tasks are the ones you execute. A small issue gets a short plan, often a single task; size changes the plan's length, not whether it exists. A one-line change is the one exception, as spec-and-plan's "When to skip" says. Commit it even when an open architectural decision blocks every task: the resumed run executes it.
+2. **Plan.** Work that arrives as an issue or ticket without a plan gets one before Task 1: call the Skill tool with "spec-and-plan", write one plan per ticket against the current code with the issue's brief as its spec, and commit it. Its tasks are the ones you execute. A small issue gets a short plan, often a single task; size changes the plan's length, not whether it exists. A one-line change is the one exception: it skips this skill, as spec-and-plan's "When to skip" says, and goes test-first straight to `finishing-a-development-branch`, which reviews it. Commit the plan even when an open architectural decision blocks every task: the resumed run executes it.
 3. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
 4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
 5. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional. If `docs/architecture/arc42.md` exists, read [references/architecture-decisions.md](references/architecture-decisions.md) before Task 1: it adds a stop that pauses only the tasks behind it.
@@ -108,8 +108,9 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 1. `verification-before-completion` governs every claim in your final message.
 2. Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong. Collect every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive: your final message is the only place the decisions you took on your human partner's behalf reach them.
-3. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
-4. Hand off to `finishing-a-development-branch`.
+3. End your final message with `Reviewed: <git rev-parse HEAD> — <verdict>` once the final review's fixes are committed. `finishing-a-development-branch` skips its own review only for that exact HEAD.
+4. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
+5. Hand off to `finishing-a-development-branch`.
 
 ## Model Selection
 
