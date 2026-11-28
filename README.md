@@ -29,6 +29,15 @@ Or link every skill into the global skills directory:
 OpenCode discovers each `skills/<id>/SKILL.md` as the skill with ID `<id>`. See
 [opencode.example.jsonc](opencode.example.jsonc).
 
+### Review gate (Claude Code)
+
+Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json`](hooks/hooks.json):
+a `PreToolUse` hook that holds `gh pr create` and `gh pr ready` until the branch's HEAD has a
+recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
+records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`, an untracked
+file shared by every worktree. A commit after the review needs a new one. To record a review you
+did yourself, write that file with your verdict line. Other harnesses rely on the skill alone.
+
 ## The workflow
 
 The skills are designed to chain. A typical feature runs:

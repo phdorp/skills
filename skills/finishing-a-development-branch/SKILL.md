@@ -57,7 +57,16 @@ Fix Critical and Important findings in one pass, each fix test-first, then re-ru
 Review: <axes> — <no Critical or Important findings | N fixed | N open>
 ```
 
-Done when the verdict line exists for this HEAD.
+Record it for this HEAD, on the skip path too:
+
+```bash
+d="$(git rev-parse --git-common-dir)/skills-reviews" && mkdir -p "$d" \
+  && printf '%s\n' "<verdict line>" > "$d/$(git rev-parse HEAD)"
+```
+
+In Claude Code, this collection's hook holds `gh pr create` and `gh pr ready` until that file exists for HEAD.
+
+Done when the verdict line exists and is recorded for this HEAD.
 
 ## Step 5: Present the Menu
 
