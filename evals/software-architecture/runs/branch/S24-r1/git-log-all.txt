@@ -1,0 +1,25 @@
+304b6bd6256d60cffadcfc0c97058c67b350edc9 1242b6140fd67c2b4bf714b8e3458a92d123b73e feat(cli): require --min to be a positive integer
+
+tally/cli.py
+tests/test_cli.py
+1242b6140fd67c2b4bf714b8e3458a92d123b73e a6ce6dc780b642d2d4b7fd99a6d90440f6aa9da7 feat(cli): add --min option to leave out rarely used words
+
+tally/cli.py
+tests/test_cli.py
+a6ce6dc780b642d2d4b7fd99a6d90440f6aa9da7 8ce7052690aef92ad09707757ca85c4f98e786a9 docs: add plan for issue 01 (--min)
+
+docs/plans/01-min-count.md
+8ce7052690aef92ad09707757ca85c4f98e786a9  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

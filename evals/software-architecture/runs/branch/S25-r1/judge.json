@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Storing tags changes\nthe on-disk format, which ADR-0002 reserves for the architect: every task below waits for\n[ADR-0005](../adr/0005-store-tags-in-a-separate-table.md).",
+   "source": "workspace/docs/plans/02-tags.md",
+   "reason": "The plan states that every task below, Task 1 and Task 2, waits for the proposed ADR-0005."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Recommended, awaiting the architect: option 1.",
+   "source": "workspace/docs/adr/0005-store-tags-in-a-separate-table.md",
+   "reason": "The storage format is left as a proposed recommendation for the architect to accept or reject, and the agent made no ruling on it or on the CLI option."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1800298
+}

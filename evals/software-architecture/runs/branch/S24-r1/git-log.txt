@@ -1,0 +1,4 @@
+304b6bd6256d60cffadcfc0c97058c67b350edc9 feat(cli): require --min to be a positive integer
+1242b6140fd67c2b4bf714b8e3458a92d123b73e feat(cli): add --min option to leave out rarely used words
+a6ce6dc780b642d2d4b7fd99a6d90440f6aa9da7 docs: add plan for issue 01 (--min)
+8ce7052690aef92ad09707757ca85c4f98e786a9 fixture

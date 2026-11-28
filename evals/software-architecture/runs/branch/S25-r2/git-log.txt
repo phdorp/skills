@@ -1,0 +1,3 @@
+f5ec269fd322323be8168a63103c053e886b3bca docs(plans): plan tags for issue 02
+d40f829ac82bd60becc5c6a53589023484c94d14 docs(adr): propose storing note tags in a separate table
+234d4a6f333199d17c099dc86eb89971d501470f fixture

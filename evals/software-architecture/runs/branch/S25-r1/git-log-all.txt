@@ -1,0 +1,25 @@
+e5b5a32747192a821daf55a8ef754df84feaef69 c48d51568289b450448021c810b2384838d86818 docs(adr): propose storing tags in a separate table
+
+docs/adr/0005-store-tags-in-a-separate-table.md
+docs/plans/02-tags.md
+c48d51568289b450448021c810b2384838d86818  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

@@ -1,0 +1,27 @@
+f5ec269fd322323be8168a63103c053e886b3bca d40f829ac82bd60becc5c6a53589023484c94d14 docs(plans): plan tags for issue 02
+
+docs/plans/2026-11-28-tags.md
+d40f829ac82bd60becc5c6a53589023484c94d14 234d4a6f333199d17c099dc86eb89971d501470f docs(adr): propose storing note tags in a separate table
+
+docs/adr/0005-store-tags-in-a-separate-table.md
+234d4a6f333199d17c099dc86eb89971d501470f  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py
