@@ -110,7 +110,7 @@ Generate the package with `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD
 
 **With a subagent tool:** dispatch the reviewer on the most capable available model — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests do not exercise), and the ledger's `Ruling:` lines so it can weigh the calls you made. Specify the model explicitly. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
 
-**Without a subagent tool, or when your harness lets you start subagents only on request:** call the Skill tool with "code-review" and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
+**Without a subagent tool, or when your harness lets you start subagents only on request:** call the Skill tool with "code-review" all the same and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 
 ### Re-grade, then gate
 

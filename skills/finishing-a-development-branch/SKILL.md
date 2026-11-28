@@ -49,12 +49,12 @@ The base is whatever this work forked from — usually named in the plan, the co
 
 Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
 
-Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When your harness lets you start subagents only on request, run its passes yourself, one per axis.
+Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
 
 Fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings go into your report. Keep the verdict line for the PR body:
 
 ```
-Review: <axes> — <no Critical or Important findings | N fixed | N open>
+Review: <axes>, <fresh subagents | inline passes> — <no Critical or Important findings | N fixed | N open>
 ```
 
 Record it for this HEAD, on the skip path too:
