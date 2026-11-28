@@ -49,7 +49,7 @@ The base is whatever this work forked from — usually named in the plan, the co
 
 Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
 
-Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When you have no subagent tool (you are a subagent yourself), or your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
+Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When you have no subagent tool, or your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
 
 Fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings go into your report. Keep the verdict line for the PR body:
 
@@ -211,7 +211,6 @@ Use [references/pr-body.md](references/pr-body.md). Three sections: **Summary** 
 
 | Excuse | Reality |
 |---|---|
-| "Tests pass and the review is clean, so the proposed ADR can ride along" | A proposed ADR is an open decision. Draft PR, ADR-only PR, and the architect decides. |
 | "The suite is green, so the review can wait for the PR" | The review comes before the menu. A PR opened unreviewed is the failure this step exists for. |
 | "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. |
 | "They obviously want it merged" | Integration is their decision. Present the menu and wait. |

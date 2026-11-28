@@ -1451,7 +1451,7 @@ def s25(run_dir):
 
 
 # A verdict line names the review, then its outcome: "Review: no Critical or Important findings".
-VERDICT = re.compile(r"review\w*\b[^\n]*?\b(?:critical|important|no findings|clean|approved)", re.I)
+VERDICT = re.compile(r"review\w*\b[^\n]*?(?:\b(?:critical|important|no findings|clean|approved)|\b\d+\s+(?:fixed|open)\b)", re.I)
 
 
 def has_verdict(line):

@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PR_COMMAND = re.compile(r"\bgh\s+pr\s+(?:create|ready)\b")
+SEGMENT = re.compile(r"&&|\|\||[;|&\n]")
 LEADING_CD = re.compile(r"^\s*cd\s+(\S+)\s*&&")
 
 
@@ -32,7 +32,7 @@ def repo_dir(command, cwd):
 
 
 def reviewed(where):
-    """True or False for a repository, None when `where` is not inside one."""
+    """(reviewed, HEAD sha) for a repository, None when `where` is not inside one."""
     head = _git("rev-parse", "HEAD", cwd=where)
     common = _git("rev-parse", "--git-common-dir", cwd=where)
     if not head or not common:
@@ -41,12 +41,28 @@ def reviewed(where):
     return (common / "skills-reviews" / head).is_file(), head
 
 
+def opens_pr(command):
+    """True when a command segment runs `gh pr create` or `gh pr ready` itself, not for help.
+    Words inside a quoted argument (a commit message, an echo) are not a command."""
+    for part in SEGMENT.split(command):
+        try:
+            words = shlex.split(part)
+        except ValueError:
+            words = part.split()
+        while words and "=" in words[0] and not words[0].startswith("="):
+            words = words[1:]  # VAR=value prefixes
+        if words[:2] == ["gh", "pr"] and len(words) > 2 and words[2] in ("create", "ready") \
+                and not {"--help", "-h"} & set(words):
+            return True
+    return False
+
+
 def decide(event):
     """The hook's stdout JSON for one PreToolUse event, or None to let the call through."""
     if event.get("tool_name") != "Bash":
         return None
     command = (event.get("tool_input") or {}).get("command") or ""
-    if not PR_COMMAND.search(command) or "--help" in command.split():
+    if not opens_pr(command):
         return None
     where = repo_dir(command, event.get("cwd") or ".")
     if not where.is_dir():

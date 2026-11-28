@@ -78,6 +78,11 @@ class LaunchGate(unittest.TestCase):
                                         "throwaway sketch of the parser to compare two designs."}),
                          (0, None))
 
+    def test_allows_word_that_only_starts_with_a_verb(self):
+        self.assertEqual(gate("Agent", {"description": "Survey",
+                                        "prompt": "Read issue 3 and the fixture; list what users asked for."}),
+                         (0, None))
+
     def test_allows_other_tools(self):
         self.assertEqual(gate("Bash", {"command": "echo implement issue 01"}), (0, None))
 

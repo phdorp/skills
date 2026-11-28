@@ -40,6 +40,6 @@ When the implementers report back, write one report:
 
 - **Per issue:** its implementer, branch and PR, or why it has none.
 - **Set aside:** each issue and its reason, from step 1.
-- **Waiting for the architect:** one entry per proposed ADR: its number, title and question; the issues and threads that wait on it; and `After you accept ADR-NNNN, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept 0015 and 0016, reject 0017: <reason>."
+- **Waiting for the architect** (in a project with `docs/architecture/arc42.md`): one entry per proposed ADR: its number, title and question; the issues and threads that wait on it; and `After you accept ADR-NNNN, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept 0015 and 0016, reject 0017: <reason>."
 
 Done when every issue appears in the report exactly once.

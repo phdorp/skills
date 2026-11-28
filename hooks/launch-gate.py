@@ -14,7 +14,7 @@ import sys
 DISPATCH_TOOLS = re.compile(r"^(?:Agent|Task|mcp__.+__(?:delegate_task|t3_thread_launch|create_threads))$")
 READ_ONLY_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch"}
 ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/issues/|\.scratch/[^\s]*issues/")
-IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve|work(?:ing)? on)\w*")
+IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in the description, or code-review in the text
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 REASON = (

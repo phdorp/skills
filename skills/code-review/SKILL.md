@@ -29,7 +29,7 @@ Request review when it is mandatory: after each task in subagent-driven executio
 3. **Confirm the range is real** before dispatching: `git rev-parse` both SHAs, and check the diff is non-empty. A bad ref or empty diff should fail here, not inside a subagent.
 4. **Act on findings by severity**: Critical immediately, Important before continuing, Minor noted for later. Push back with evidence when the reviewer is wrong, not with deference.
 
-Reviewing the diff yourself instead of dispatching a reviewer is a false economy: the diff and its evaluation consume the context you need to keep driving the work. Dispatch, and let only the findings come back.
+Where you may start subagents (step 4 says when), reviewing the diff yourself instead of dispatching a reviewer is a false economy: the diff and its evaluation consume the context you need to keep driving the work. Dispatch, and let only the findings come back.
 
 ## Performing the review
 
@@ -104,7 +104,7 @@ Patterns, phrasing, and the GitHub thread-reply rule are in [references/receivin
 
 | Excuse | Reality |
 |---|---|
-| "I'll review the diff inline instead of dispatching" | The diff and its evaluation consume the context you need to keep working. Dispatch; only findings come back. |
+| "I'll review the diff inline instead of dispatching" | Where you may start subagents, the diff and its evaluation consume the context you need to keep working. Dispatch; only findings come back. Where you may not, run the passes inline as step 4 says. |
 | "It's a simple change, skip review" | Simple changes cause outages. Mandatory means mandatory. |
 | "The reviewer needs my session history" | Crafted context only. History anchors the reviewer to your reasoning instead of the work. |
 | "The reviewer suggested it, so it must be right" | Verify against the codebase first. Reviewers lack context and can be wrong. |

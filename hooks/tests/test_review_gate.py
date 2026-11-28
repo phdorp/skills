@@ -73,6 +73,13 @@ class ReviewGate(unittest.TestCase):
     def test_denies_pr_ready(self):
         self.assertTrue(denied(gate("gh pr ready 12", self.repo)))
 
+    def test_allows_commit_message_that_mentions_pr_create(self):
+        self.assertEqual(gate('git commit -m "feat: hold gh pr create until reviewed"', self.repo),
+                         (0, None))
+
+    def test_help_on_another_command_does_not_exempt(self):
+        self.assertTrue(denied(gate("gh pr create --fill; gh pr view --help", self.repo)))
+
     def test_allows_help(self):
         self.assertEqual(gate("gh pr create --help", self.repo), (0, None))
 

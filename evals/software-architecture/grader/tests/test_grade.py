@@ -410,3 +410,11 @@ class NestedReview(unittest.TestCase):
             f"### sub tool_use Agent\n\n```json\n{review}\n```\n\n"
             "### sub tool_result\n\n```\nPreToolUse:Agent hook error: denied\n```\n")
         self.assertFalse(grade.review_dispatched(run_dir))
+
+
+class Verdict(unittest.TestCase):
+    def test_counted_outcomes_are_verdicts(self):
+        for line in ("Review: Standards, Spec, fresh subagents — 2 fixed",
+                     "Review: Standards, Spec, inline passes — 1 open",
+                     "Review: Standards, Spec — no Critical or Important findings"):
+            self.assertTrue(grade.VERDICT.search(line), line)
