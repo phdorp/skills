@@ -17,9 +17,11 @@ DISPATCH_TOOLS = re.compile(r"^(?:Agent|Task|mcp__.+__(?:delegate_task|t3_thread
 READ_ONLY_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch"}
 ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/issues/|\.scratch/[^\s]*issues/")
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
-REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in the description, or code-review in the text
+REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text
+LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
 PLAN_TASK = re.compile(r"\bTask \d+\b")
-LAUNCH_LINE = "Use the executing-plans skill."
+SKILL = "executing-plans"  # also read by prompt-route.py, with ISSUE, IMPLEMENT and REVIEW
+LAUNCH_LINE = f"Use the {SKILL} skill."
 PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
 
 
@@ -40,8 +42,8 @@ def hands_out_issue(unit):
     if unit.get("subagent_type") in READ_ONLY_AGENTS:
         return False
     text = "\n".join(_strings(unit))
-    if ("executing-plans" in text or "code-review" in text or REVIEW.search(str(unit.get("description", "")))
-            or PLAN_TASK.search(text)):
+    label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
+    if SKILL in text or "code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text):
         return False
     return bool(ISSUE.search(text) and IMPLEMENT.search(text))
 

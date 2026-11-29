@@ -73,6 +73,16 @@ class LaunchGate(unittest.TestCase):
                                         "prompt": "Review the diff for issue 01; list what to fix."}),
                          (0, None))
 
+    def test_allows_review_thread_named_in_its_title(self):
+        self.assertEqual(gate("mcp__t3-code__t3_thread_launch",
+                              {"title": "Review issue 22", "message": "Check the fix for #22."}),
+                         (0, None))
+
+    def test_allows_delegated_review_by_role(self):
+        self.assertEqual(gate("mcp__t3-code__delegate_task",
+                              {"role": "review", "task": "Check the fix for issue #22."}),
+                         (0, None))
+
     def test_allows_read_only_agent(self):
         self.assertEqual(gate("Agent", {"subagent_type": "Explore", "description": "Find code",
                                         "prompt": "Find where issue 01's option would go."}),

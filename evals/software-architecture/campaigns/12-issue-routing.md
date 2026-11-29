@@ -218,7 +218,9 @@ The line "A review subagent that a skill directs counts as my request." in a use
 | `branch` at `67060ec` (earlier control) | 1/2 |
 | `mem-on` | 2/2, both PR bodies say "fresh subagent" |
 
-The line removes the refusal in every run so far; the sample is small. `README.md` now tells users
+Counted by hand from each transcript's `Agent` calls and PR body: the grader's `review_dispatched`
+passes in all four runs, because an inline `code-review` load counts. The line removes the
+refusal in every run so far; the sample is small. `README.md` now tells users
 to add it.
 
 ## Both hooks in (S22–S25, Opus, `be3ad2f`, arm `hooks`)
@@ -253,3 +255,17 @@ S25 at the same ref matches the `hooks` arm run for run: 0.75 and 0.375, with th
 checks. The 0.375 run commits ADR-0005 alone, then the plan and Task 1, and pauses for the
 architect; `adr_proposed` still reports "no new ADR", the grader gap noted above. The removal
 stays.
+
+## Live check of `updatedInput` (Claude Code 2.1.326, `--plugin-dir`)
+
+A probe plugin's PreToolUse hook appended a marker line through `updatedInput`, with no
+`permissionDecision`:
+
+- `Agent`: the subagent received the marker and obeyed it.
+- An MCP tool named `delegate_task` on a stub stdio server: the server received the edited
+  arguments. `t3_thread_launch` and `create_threads` go through the same MCP path but were not
+  probed one by one, and the real T3 server was not in the loop.
+- Without an allow rule the call was still refused in `-p` mode, so the user's permission rules
+  keep deciding. Returning `permissionDecision: "allow"` would have skipped them.
+
+No tool needed the deny kept.
