@@ -206,3 +206,17 @@ What the two hooks do in these runs:
 - **PR hook:** verified by 26 unit tests and a live `--plugin-dir` check. The suite cannot reach it (S26).
 
 Known limits: Opus loads no skill at all in some runs. Skill text cannot reach those runs; only the hooks can. Claude Code starts subagents only on the user's request, so the review is fresh only when a launch prompt asks for review subagents.
+
+## Standing subagent request (S24, Opus, `c42323a`)
+
+The line "A review subagent that a skill directs counts as my request." in a user-level
+`CLAUDE.md`, loaded with `run.py --user-memory` (its own config dir, user settings source on).
+
+| arm | review subagent dispatched |
+|---|---|
+| `mem-off` | 1/2: r1 "I can only start subagents when you ask for them", then inline passes |
+| `branch` at `67060ec` (earlier control) | 1/2 |
+| `mem-on` | 2/2, both PR bodies say "fresh subagent" |
+
+The line removes the refusal in every run so far; the sample is small. `README.md` now tells users
+to add it.

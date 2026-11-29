@@ -83,9 +83,15 @@ agents propose, you decide.
 | 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
 | 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
 
-Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, two hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
+Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
 
-**Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. In a thread you start by hand, say "use review subagents" if you want a fresh reviewer, otherwise the review runs as `code-review`'s inline passes and the verdict line says so.
+**Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. For every thread, add this line to your own `~/.claude/CLAUDE.md`:
+
+```text
+A review subagent that a skill directs counts as my request.
+```
+
+Without it, a thread you start by hand reviews with `code-review`'s inline passes unless you say "use review subagents", and the verdict line says so. The collection never writes this line for you: the request has to come from you.
 
 ### The IDs that connect the steps
 

@@ -1,0 +1,24 @@
+1fec29fbe6c025fde4d49abf2b9ab598cb39fac4 6e9fd2455c828d5e29d3293a01d2d11d082a91ce test(cli): pin alphabetical tie order after --min filtering
+
+tests/test_cli.py
+6e9fd2455c828d5e29d3293a01d2d11d082a91ce e33ca9bfe580ab842ddd814ae20c7a1bb66f7c89 feat(cli): add --min option to drop rarely used words
+
+tally/cli.py
+tests/test_cli.py
+e33ca9bfe580ab842ddd814ae20c7a1bb66f7c89 aeef4eb529b822f118a83d92f8d0c7e72ecef4ba docs(plans): plan for issue 01 --min option
+
+docs/plans/2026-11-29-min-count.md
+aeef4eb529b822f118a83d92f8d0c7e72ecef4ba  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
