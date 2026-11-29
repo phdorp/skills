@@ -1,13 +1,9 @@
 ---
 name: test-driven-development
-description: Use when implementing a feature, fixing a bug, or changing behavior, and the work needs a test that proves it — especially when the user mentions red-green-refactor, test-first, integration tests, or asks for TDD. An issue or ticket with no plan yet starts with executing-plans, which runs this skill for each task.
+description: Use when implementing a feature, fixing a bug, or changing behavior, and the work needs a test that proves it — especially when the user mentions red-green-refactor, test-first, integration tests, or asks for TDD.
 ---
 
 # Test-Driven Development
-
-## Before the first test
-
-The work is an issue or ticket, and no plan for it exists yet: call the Skill tool with "executing-plans" now, before any test. It writes the plan and brings you back to this skill for each task. This holds when the request names this skill: executing-plans runs every task through it, so you follow both. A task from a plan, or a fix inside an executing-plans run: continue below.
 
 ## The iron law
 
