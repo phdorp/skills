@@ -121,6 +121,7 @@ Cheapest sufficient tier, specified explicitly on every dispatch. An omitted mod
 - **Mechanical tasks** (1-2 files, complete spec): cheap tier.
 - **Integration and judgment** (multi-file coordination, pattern matching, debugging): standard tier.
 - **Architecture and design**, and the final whole-branch review: most capable available.
+- **Issue implementers** ([issue-sets.md](references/issue-sets.md)): most capable available. Each one plans, reviews and finishes its issue.
 - **Reviews**: scale to the diff's size, complexity, and risk. Scoped re-reviews of small fix diffs take cheap-to-mid.
 - **Fix-loop escalation**: at least one tier above the implementer that got stuck.
 
