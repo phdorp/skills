@@ -3,9 +3,11 @@
 
 An orchestrator that launches threads, delegated tasks or subagents for issues tends to write
 its own procedure into each prompt ("write tests first, open a PR"), and the implementers then
-never plan or review. This hook denies such a dispatch with the launch shape from
-executing-plans/references/issue-sets.md, so the prompt gets rewritten to name the skill.
-It leaves alone reviews, read-only agents, plan-task briefs, and prompts that name no issue.
+never plan or review. This hook adds the skill line from executing-plans/references/issue-sets.md
+step 3 to such a dispatch's prompt, so the implementer loads executing-plans. It sets no
+permission decision, so the user's permission rules still apply to the call. It leaves alone
+reviews, read-only agents, plan-task briefs, and prompts that name no issue: the skill line would
+send a reviewer or a plan-task implementer down the wrong workflow.
 """
 import json
 import re
@@ -17,16 +19,8 @@ ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in the description, or code-review in the text
 PLAN_TASK = re.compile(r"\bTask \d+\b")
-REASON = (
-    "This prompt hands an issue to an implementer without naming the executing-plans skill, so "
-    "the implementer would skip planning and review. Rewrite it in the launch shape from "
-    "executing-plans' references/issue-sets.md, step 3:\n"
-    "Implement <issue references> of <repository>. Read <where the issues live>.\n"
-    "Use the executing-plans skill.\n"
-    "Start review subagents as these skills direct.\n"
-    "Base branch: <base>. <PR rule>.\n"
-    "Don't merge; don't change issue labels."
-)
+LAUNCH_LINE = "Use the executing-plans skill."
+PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
 
 
 def _strings(value):
@@ -41,14 +35,6 @@ def _strings(value):
             yield from _strings(v)
 
 
-def _units(tool_input):
-    """The dispatches one call makes: each thread of a batch, otherwise the whole input."""
-    threads = tool_input.get("threads")
-    if isinstance(threads, list) and threads:
-        return [t for t in threads if isinstance(t, dict)]
-    return [tool_input]
-
-
 def hands_out_issue(unit):
     """True when this dispatch assigns an issue to implement without naming executing-plans."""
     if unit.get("subagent_type") in READ_ONLY_AGENTS:
@@ -60,15 +46,32 @@ def hands_out_issue(unit):
     return bool(ISSUE.search(text) and IMPLEMENT.search(text))
 
 
+def _with_launch_line(unit):
+    """The unit with the launch line appended to its prompt field, when it hands out an issue."""
+    if not hands_out_issue(unit):
+        return unit
+    for field in PROMPT_FIELDS:
+        if isinstance(unit.get(field), str):
+            return dict(unit, **{field: unit[field] + "\n\n" + LAUNCH_LINE})
+    return unit
+
+
 def decide(event):
     if not DISPATCH_TOOLS.match(str(event.get("tool_name", ""))):
         return None
     tool_input = event.get("tool_input") or {}
-    if not isinstance(tool_input, dict) or not any(hands_out_issue(u) for u in _units(tool_input)):
+    if not isinstance(tool_input, dict):
+        return None
+    threads = tool_input.get("threads")
+    if isinstance(threads, list) and threads:
+        updated = dict(tool_input, threads=[_with_launch_line(t) if isinstance(t, dict) else t
+                                            for t in threads])
+    else:
+        updated = _with_launch_line(tool_input)
+    if updated == tool_input:
         return None
     return {"hookSpecificOutput": {"hookEventName": "PreToolUse",
-                                   "permissionDecision": "deny",
-                                   "permissionDecisionReason": REASON}}
+                                   "updatedInput": updated}}
 
 
 def main():

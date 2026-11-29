@@ -23,35 +23,45 @@ def gate(tool, tool_input):
     return out.returncode, (json.loads(out.stdout) if out.stdout.strip() else None)
 
 
-def denied(result):
+LAUNCH_LINE = "Use the executing-plans skill."
+
+
+def edited(result):
+    """The updated tool input, when the gate edits the call and leaves its permission to the user."""
     code, out = result
-    return code == 0 and out is not None and \
-        out["hookSpecificOutput"]["permissionDecision"] == "deny"
+    if code != 0 or out is None:
+        return None
+    hso = out["hookSpecificOutput"]
+    return None if "permissionDecision" in hso else hso.get("updatedInput")
 
 
 class LaunchGate(unittest.TestCase):
-    def test_denies_procedural_agent_prompt(self):
-        result = gate("Agent", {"description": "Implement issue 01", "prompt": PROCEDURAL})
-        self.assertTrue(denied(result))
-        self.assertIn("executing-plans",
-                      result[1]["hookSpecificOutput"]["permissionDecisionReason"])
+    def test_adds_launch_line_to_procedural_agent_prompt(self):
+        tool_input = {"description": "Implement issue 01", "prompt": PROCEDURAL,
+                      "subagent_type": "general-purpose"}
+        self.assertEqual(edited(gate("Agent", tool_input)),
+                         dict(tool_input, prompt=PROCEDURAL + "\n\n" + LAUNCH_LINE))
 
     def test_allows_shaped_prompt(self):
         self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED}),
                          (0, None))
 
-    def test_denies_thread_launch_message(self):
-        self.assertTrue(denied(gate("mcp__t3-code__t3_thread_launch",
-                                    {"title": "#22", "message": "Implement GitHub issue #22. "
-                                     "Use the test-driven-development skill."})))
+    def test_adds_launch_line_to_thread_launch_message(self):
+        message = "Implement GitHub issue #22. Use the test-driven-development skill."
+        self.assertEqual(edited(gate("mcp__t3-code__t3_thread_launch",
+                                     {"title": "#22", "message": message})),
+                         {"title": "#22", "message": message + "\n\n" + LAUNCH_LINE})
 
-    def test_denies_delegate_task(self):
-        self.assertTrue(denied(gate("mcp__t3-code__delegate_task",
-                                    {"task": "Fix ticket 04: the missing-file bug."})))
+    def test_adds_launch_line_to_delegated_task(self):
+        task = "Fix ticket 04: the missing-file bug."
+        self.assertEqual(edited(gate("mcp__t3-code__delegate_task", {"task": task})),
+                         {"task": task + "\n\n" + LAUNCH_LINE})
 
-    def test_denies_one_procedural_thread_in_a_batch(self):
-        batch = {"threads": [{"message": SHAPED}, {"message": "Fix issue #23 test-first."}]}
-        self.assertTrue(denied(gate("mcp__t3-code__create_threads", batch)))
+    def test_edits_only_the_procedural_thread_of_a_batch(self):
+        batch = {"threads": [{"prompt": SHAPED}, {"prompt": "Fix issue #23 test-first."}]}
+        self.assertEqual(edited(gate("mcp__t3-code__create_threads", batch)),
+                         {"threads": [{"prompt": SHAPED},
+                                      {"prompt": "Fix issue #23 test-first.\n\n" + LAUNCH_LINE}]})
 
     def test_allows_review_dispatch(self):
         self.assertEqual(gate("Agent", {"description": "Review issue 01's branch",

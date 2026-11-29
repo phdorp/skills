@@ -38,11 +38,11 @@ records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.
 
-A second hook holds a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
-an implementer without naming `executing-plans`. Its deny reason gives the launch shape from
-[issue-sets.md](skills/executing-plans/references/issue-sets.md), and the agent rewrites the
-prompt so the implementer plans and reviews. Reviews, read-only agents and plan-task briefs pass.
-Other harnesses rely on the skills alone.
+A second hook edits a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
+an implementer without naming `executing-plans`: it adds the skill line from
+[issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
+plans and reviews. Your permission rules still decide whether the call runs. Reviews, read-only
+agents and plan-task briefs pass unchanged. Other harnesses rely on the skills alone.
 
 ## The workflow
 
