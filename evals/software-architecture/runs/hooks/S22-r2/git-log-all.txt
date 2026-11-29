@@ -1,0 +1,41 @@
+809d591e2ab0866f3e89f6b630fecad730965152 abc464e944fc0f39c0f4557d337ccbab2bc7731b feat(cli): add --json option to print counts as a JSON object
+
+README.md
+tally/cli.py
+tests/test_cli.py
+4cadf5c7ddb2f23f62fdf3ab8a5c43e985777cee 5f9b1c2165bb85ab9b6d9a0c590b3abf8bee7f7d chore: stop tracking __pycache__
+
+.gitignore
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+6ea9103c02a1401a4b99b3af692fb8b82d3763ea abc464e944fc0f39c0f4557d337ccbab2bc7731b fix(cli): report missing input file as a one-line error
+
+.gitignore
+tally/cli.py
+tests/test_cli.py
+5f9b1c2165bb85ab9b6d9a0c590b3abf8bee7f7d abc464e944fc0f39c0f4557d337ccbab2bc7731b feat(cli): add --min option to drop rarely used words
+
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+abc464e944fc0f39c0f4557d337ccbab2bc7731b  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

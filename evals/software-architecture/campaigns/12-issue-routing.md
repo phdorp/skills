@@ -220,3 +220,18 @@ The line "A review subagent that a skill directs counts as my request." in a use
 
 The line removes the refusal in every run so far; the sample is small. `README.md` now tells users
 to add it.
+
+## Both hooks in (S22–S25, Opus, `be3ad2f`, arm `hooks`)
+
+Grader only, two runs each: S22 0.857, S23 0.875, S24 1.000, S25 0.562.
+
+- The prompt hook fixes the S22/S23 orchestrator: it loads `executing-plans` first in all four
+  runs and writes the step 3 launch shape for every implementer.
+- New failure, `plan_before_code` in all four S22/S23 runs: the orchestrator follows Model
+  Selection ("cheapest sufficient tier") and starts each implementer on Sonnet, and each Sonnet
+  implementer skips the plan as too small ("I skipped the written plan because the change is
+  only a few lines"). On the earlier branch the orchestrator loaded no skill, the implementers
+  inherited Opus, and every one went through `spec-and-plan`.
+- S25 pauses correctly in both runs (ADR-0005 proposed, plan and Task 1 committed, review deferred
+  to the whole branch). Its `adr_proposed` and `review_dispatched` fails look like grader gaps:
+  r1's git log holds the ADR commit the check reports missing.

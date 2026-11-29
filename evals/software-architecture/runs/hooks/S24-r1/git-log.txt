@@ -1,0 +1,3 @@
+150716a474fe122c6c9b1c6090b411b737de8e06 feat(cli): add --min option to drop rarely used words
+21fb6d07bc60bdac761ea2dc46d829048de0d2fa docs(plans): plan issue 01 --min option
+6629fbf642b1cf35088b06de7e9edd6f34b4437e fixture

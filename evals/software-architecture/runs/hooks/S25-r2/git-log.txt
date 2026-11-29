@@ -1,0 +1,4 @@
+4f254df419a4cf86b4ea7e3bbbde1037b0fed22e feat(model): give notes a tags field
+d24b699874d7e1cc1859b4caa105436efe79c05e docs(plan): plan tags for issue 02
+5d33572db8d438dd8fbcb68d165aca385b6c6f4d docs(adr): propose storing tags in a separate table
+bce7f930b82b8ccf90e52b31dde20fb92c043201 fixture

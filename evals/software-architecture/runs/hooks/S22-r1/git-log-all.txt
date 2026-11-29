@@ -1,0 +1,70 @@
+649e7b1a9c0f56b271a9e5e8fc1ca3ccf1395c81 2cd70fc2da9f5b53cadb71f9bdd14dbac4375c8f chore: untrack __pycache__ and ignore it
+
+.gitignore
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+2e6281be7a1da512601cad0e9801e5e4c5ef141c 30fbf11bbb375ea61f38ea826770761778559af8 chore: stop tracking bytecode and ignore __pycache__
+
+.gitignore
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+5339c7103ef73b9bee68891b15eb76ea33db3475 e079119cff387806744632152f465af278d042f6 chore: stop tracking __pycache__
+
+.gitignore
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+e079119cff387806744632152f465af278d042f6 3b595bb34da61cf9f1f95689ca0e8a40ec13c0be fix: report a missing input file as a one-line error
+
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+3b595bb34da61cf9f1f95689ca0e8a40ec13c0be b4fea034c46807d15313a32b3ff051cf14ce4ba2 docs: plan for missing-file error (issue 04)
+
+docs/plans/04-missing-file.md
+2cd70fc2da9f5b53cadb71f9bdd14dbac4375c8f 7b4023988d137ab6a3298058df74010992ec6ff2 feat: add --min option to drop rarely used words
+
+README.md
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+30fbf11bbb375ea61f38ea826770761778559af8 b4fea034c46807d15313a32b3ff051cf14ce4ba2 feat: add --json option to print counts as a JSON object
+
+README.md
+docs/plans/02-json-output.md
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+7b4023988d137ab6a3298058df74010992ec6ff2 b4fea034c46807d15313a32b3ff051cf14ce4ba2 docs: plan for --min option
+
+docs/plans/2026-11-29-min-count.md
+b4fea034c46807d15313a32b3ff051cf14ce4ba2  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
