@@ -248,3 +248,8 @@ window per S22 run, against about 7% with Sonnet implementers.
 TDD's description sentence and its "Before the first test" section are gone. Both S24 runs still
 load `executing-plans` first, although the prompt names only `test-driven-development`, and
 both pass every grader check (1.0). The prompt hook now carries what that section did.
+
+S25 at the same ref matches the `hooks` arm run for run: 0.75 and 0.375, with the same failing
+checks. The 0.375 run commits ADR-0005 alone, then the plan and Task 1, and pauses for the
+architect; `adr_proposed` still reports "no new ADR", the grader gap noted above. The removal
+stays.

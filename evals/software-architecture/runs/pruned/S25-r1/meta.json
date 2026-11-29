@@ -1,0 +1,23 @@
+{
+ "scenario": "S25",
+ "arm": "pruned",
+ "ref": "0458007",
+ "sha": "04580078a1f65c25004309bdcd6acc5815003675",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.624372,
+ "duration_s": 109.6,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "52e505aa-aa38-4342-aac2-d63220d4e703"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

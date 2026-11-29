@@ -6,6 +6,12 @@
    "score": 1.0,
    "judge": null,
    "cost_usd": 1.175
+  },
+  "S25": {
+   "runs": 2,
+   "score": 0.562,
+   "judge": null,
+   "cost_usd": 1.05
   }
  },
  "runs": [
@@ -93,6 +99,112 @@
    "valid": true,
    "judge": null,
    "cost_usd": 0.562924,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r1",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": true,
+     "detail": "2026-11-29-tags.md"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/model.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": true,
+     "detail": "0005-store-tags-in-a-separate-table.md: proposed cites ['QG-1', 'QS-1', 'QS-3', 'R-1', 'R-2']"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": true,
+     "detail": "docs/adr/0005-store-tags-in-a-separate-table.md"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": true,
+     "detail": "5"
+    }
+   ],
+   "passed": 6,
+   "total": 8,
+   "score": 0.75,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.624372,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r2",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 8,
+   "score": 0.375,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.425407,
    "needs_review": false
   }
  ]
