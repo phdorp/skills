@@ -242,3 +242,9 @@ Model Selection gains an "Issue implementers" bullet. The orchestrator now start
 implementer on Opus, and all four runs pass every grader check: S22 1.0, S23 1.0
 (`plan_before_code` failed in all four runs at `be3ad2f`). Cost: about 18% of the five-hour
 window per S22 run, against about 7% with Sonnet implementers.
+
+## TDD routing text removed (S24, Opus, `0458007`, arm `pruned`)
+
+TDD's description sentence and its "Before the first test" section are gone. Both S24 runs still
+load `executing-plans` first, although the prompt names only `test-driven-development`, and
+both pass every grader check (1.0). The prompt hook now carries what that section did.
