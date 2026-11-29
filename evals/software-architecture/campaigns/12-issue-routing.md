@@ -235,3 +235,10 @@ Grader only, two runs each: S22 0.857, S23 0.875, S24 1.000, S25 0.562.
 - S25 pauses correctly in both runs (ADR-0005 proposed, plan and Task 1 committed, review deferred
   to the whole branch). Its `adr_proposed` and `review_dispatched` fails look like grader gaps:
   r1's git log holds the ADR commit the check reports missing.
+
+## Issue implementers on the most capable model (S22/S23, Opus, `513637d`, arm `model-fix`)
+
+Model Selection gains an "Issue implementers" bullet. The orchestrator now starts every
+implementer on Opus, and all four runs pass every grader check: S22 1.0, S23 1.0
+(`plan_before_code` failed in all four runs at `be3ad2f`). Cost: about 18% of the five-hour
+window per S22 run, against about 7% with Sonnet implementers.

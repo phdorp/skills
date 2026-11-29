@@ -1,0 +1,50 @@
+b6cd132f427ab990630d4e01ca563166a274dbf7 29216ad7fdaee81a6a51e7ef967d8466c7ef0210 chore: untrack bytecode and ignore __pycache__
+
+.gitignore
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+70661e9f566efc79129fc0f3f470b5d6b7aa6d8a 855bb43a46fe74e779efe7d6c780bd9275649da9 fix(cli): report missing input file without a traceback
+
+tally/cli.py
+tests/test_cli.py
+bb7b613e19e000f23c59b63af91e35fe42142dda a81f12d45bc32628231dd863057aea2898c17399 feat(cli): add --json output (#02)
+
+README.md
+tally/cli.py
+tests/test_cli.py
+29216ad7fdaee81a6a51e7ef967d8466c7ef0210 899ededa42d9ad9acd42e791986e873c0d35efd8 feat(cli): add --min option to drop rarely used words
+
+README.md
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+855bb43a46fe74e779efe7d6c780bd9275649da9 4c069444f8c24ea09ea7d10b5f40756b32697712 docs(plans): add plan for missing input file error
+
+docs/plans/2026-11-29-missing-file.md
+a81f12d45bc32628231dd863057aea2898c17399 4c069444f8c24ea09ea7d10b5f40756b32697712 docs(plans): add plan for issue 02 json output
+
+docs/plans/2026-11-29-json-output.md
+899ededa42d9ad9acd42e791986e873c0d35efd8 4c069444f8c24ea09ea7d10b5f40756b32697712 docs(plans): add plan for issue 01 min count
+
+docs/plans/2026-11-29-min-count.md
+4c069444f8c24ea09ea7d10b5f40756b32697712  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
