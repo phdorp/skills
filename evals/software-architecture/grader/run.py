@@ -3,13 +3,15 @@
 
 Usage:
   python3 -I run.py probe --ref REF
-  python3 -I run.py run SCENARIO --arm ARM --ref REF -k K
+  python3 -I run.py run SCENARIO --arm ARM --ref REF -k K [--user-memory FILE]
 
 An arm's skills come from `git archive REF` exported into a directory named `sa`, loaded with
 --plugin-dir, so they appear as `sa:<skill>` on every arm. The scenario runs in a fresh temp
 workspace outside this repository (so the repo's AGENTS.md and git root stay invisible), with
 --setting-sources project (so ~/.claude/skills stays out) and a clean environment (so the child
-is not treated as a child session of whoever starts it). The stream-json init event proves
+is not treated as a child session of whoever starts it). --user-memory FILE tests a line of a
+global CLAUDE.md: the child gets its own config dir holding only FILE as CLAUDE.md and a copy of
+the login, with the user settings source on. The stream-json init event proves
 isolation; a run that fails it is still saved, with isolation_ok false, and is not scored.
 
 Writes runs/<arm>/<scenario>-r<k>/: workspace/ (without .git), git-log.txt, git-log-all.txt,
@@ -39,6 +41,7 @@ TOOL_RESULT_MAX = 4000
 SUITE = Path(__file__).resolve().parents[1]
 REPO_ROOT = SUITE.parents[1]
 USER_SKILLS = Path.home() / ".claude" / "skills"
+USER_CREDENTIALS = Path.home() / ".claude" / ".credentials.json"
 
 SECTION = re.compile(r"^## (S\d+)\b.*$", re.M)
 FIXTURE = re.compile(r"^Fixture:\s*(\S+)\s*$", re.M)
@@ -295,26 +298,39 @@ def new_run_dir(suite, arm, scenario_id, k):
     return run_dir
 
 
-def _child_env():
+def _child_env(config_dir=None):
     env = {k: os.environ[k] for k in CHILD_ENV_KEYS if k in os.environ}
     env["IS_SANDBOX"] = "1"
     env["ENABLE_CLAUDEAI_MCP_SERVERS"] = "false"  # the account's claude.ai connectors stay out
+    if config_dir:
+        env["CLAUDE_CONFIG_DIR"] = str(config_dir)
     return env
 
 
-def claude_cmd(prompt, plugin_dir, resume=None, model=MODEL):
+def user_config_dir(memory, dest, credentials=USER_CREDENTIALS):
+    """A config dir whose only user-level content is `memory` as CLAUDE.md, plus the login."""
+    dest = Path(dest)
+    dest.mkdir(parents=True)
+    shutil.copyfile(memory, dest / "CLAUDE.md")
+    shutil.copyfile(credentials, dest / ".credentials.json")
+    os.chmod(dest / ".credentials.json", 0o600)
+    return dest
+
+
+def claude_cmd(prompt, plugin_dir, resume=None, model=MODEL, config_dir=None):
+    sources = "user,project" if config_dir else "project"
     cmd = ["claude", "-p", prompt, "--model", model, "--effort", EFFORT,
-           "--setting-sources", "project", "--plugin-dir", str(plugin_dir), "--strict-mcp-config",
+           "--setting-sources", sources, "--plugin-dir", str(plugin_dir), "--strict-mcp-config",
            "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions"]
     return cmd + ["--resume", resume] if resume else cmd
 
 
-def _claude(prompt, cwd, plugin_dir, out_jsonl, resume=None, model=MODEL):
-    cmd = claude_cmd(prompt, plugin_dir, resume, model)
+def _claude(prompt, cwd, plugin_dir, out_jsonl, resume=None, model=MODEL, config_dir=None):
+    cmd = claude_cmd(prompt, plugin_dir, resume, model, config_dir)
     start = time.time()
     with open(out_jsonl, "w") as out:
         try:
-            code = subprocess.run(cmd, cwd=cwd, env=_child_env(), stdout=out,
+            code = subprocess.run(cmd, cwd=cwd, env=_child_env(config_dir), stdout=out,
                                   stderr=subprocess.DEVNULL, timeout=TIMEOUT_S).returncode
         except subprocess.TimeoutExpired:
             code = "timeout"
@@ -348,11 +364,12 @@ def record_git(ws, run_dir):
         _git("status", "--porcelain", "--untracked-files=all", cwd=ws))
 
 
-def run_scenario(scenario, arm, ref, k, suite=SUITE):
+def run_scenario(scenario, arm, ref, k, suite=SUITE, user_memory=None):
     run_dir = new_run_dir(suite, arm, scenario.id, k)
     tmp = Path(tempfile.mkdtemp(prefix="sa-arm-"))
     try:
         plugin_dir = export_arm(ref, tmp)
+        config_dir = user_config_dir(user_memory, tmp / "config") if user_memory else None
         ws = prepare_workspace(*fixture_dirs(scenario, suite), change=change_of(scenario, suite),
                                remote=scenario.remote)
         prompt = build_prompt(scenario, plugin_dir)
@@ -366,7 +383,7 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE):
             if turn > 1 and not session:
                 break
             code, seconds = _claude(text, ws, plugin_dir, jsonl, resume=session,
-                                    model=scenario.model or MODEL)
+                                    model=scenario.model or MODEL, config_dir=config_dir)
             init, cost = _init_and_cost(jsonl)
             turns.append((jsonl, text))
             inits.append(init)
@@ -386,6 +403,7 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE):
                 "turns": len(turns), "session_ids": [i.get("session_id") for i in inits],
                 "invoked": prompt.startswith(f"/{PLUGIN_NAME}:"),
                 "prompt_from": scenario.prompt_from,
+                "user_memory": Path(user_memory).read_text() if user_memory else None,
                 "isolation_ok": not errors, "isolation_errors": errors}
         (run_dir / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
         shutil.rmtree(ws.parent, ignore_errors=True)
@@ -424,11 +442,12 @@ def main():
     r.add_argument("--arm", required=True)
     r.add_argument("--ref", required=True)
     r.add_argument("-k", type=int, required=True)
+    r.add_argument("--user-memory", help="a file the child reads as its global CLAUDE.md")
     a = ap.parse_args()
     if a.cmd == "probe":
         return probe(a.ref)
     scenario = load_scenarios(SUITE / "TASKS.md")[a.scenario]
-    run_dir = run_scenario(scenario, a.arm, a.ref, a.k)
+    run_dir = run_scenario(scenario, a.arm, a.ref, a.k, user_memory=a.user_memory)
     meta = json.loads((run_dir / "meta.json").read_text())
     print(f"{run_dir}: exit {meta['exit_code']}, isolation_ok {meta['isolation_ok']}, "
           f"${meta['cost_usd']}")

@@ -201,6 +201,25 @@ class ClaudeCmd(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("-p") + 1], "hi")
         self.assertNotIn("--resume", run.claude_cmd("hi", Path("/p/sa")))
 
+    def test_config_dir_turns_on_user_settings(self):
+        cmd = run.claude_cmd("hi", Path("/p/sa"), config_dir=Path("/c"))
+        self.assertEqual(cmd[cmd.index("--setting-sources") + 1], "user,project")
+        default = run.claude_cmd("hi", Path("/p/sa"))
+        self.assertEqual(default[default.index("--setting-sources") + 1], "project")
+
+    def test_child_env_points_the_cli_at_the_config_dir(self):
+        self.assertEqual(run._child_env(Path("/c"))["CLAUDE_CONFIG_DIR"], "/c")
+        self.assertNotIn("CLAUDE_CONFIG_DIR", run._child_env())
+
+    def test_user_config_dir_holds_only_the_memory_and_the_login(self):
+        src = Path(tempfile.mkdtemp())
+        (src / "memory.md").write_text("A line.\n")
+        (src / "creds.json").write_text('{"token": "t"}')
+        dest = run.user_config_dir(src / "memory.md", src / "cfg", credentials=src / "creds.json")
+        self.assertEqual(sorted(p.name for p in dest.iterdir()), [".credentials.json", "CLAUDE.md"])
+        self.assertEqual((dest / "CLAUDE.md").read_text(), "A line.\n")
+        self.assertEqual((dest / ".credentials.json").read_text(), '{"token": "t"}')
+
 
 class Isolation(unittest.TestCase):
     def setUp(self):

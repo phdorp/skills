@@ -42,7 +42,11 @@ A second hook edits a dispatch (a subagent, a delegated task, a new thread) that
 an implementer without naming `executing-plans`: it adds the skill line from
 [issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
 plans and reviews. Your permission rules still decide whether the call runs. Reviews, read-only
-agents and plan-task briefs pass unchanged. Other harnesses rely on the skills alone.
+agents and plan-task briefs pass unchanged.
+
+A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
+#22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
+to load that skill first. Other harnesses rely on the skills alone.
 
 ## The workflow
 
