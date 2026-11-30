@@ -622,3 +622,21 @@ notebooks stay in SQLite. No server.
 ```reply
 Yes, record it as you drafted. I'm out for the rest of the day, so no more questions.
 ```
+
+## S31 wayfinder-done-setup: a map whose every ticket is resolved
+
+Fixture: setup
+Model: claude-opus-5-5
+Overlay: s31
+Invoke: wayfinder
+
+Tests the hand-off at the end of a wayfinder map in a set-up project, which S30 cannot reach
+(its answer opens new tickets). Every ticket of `.scratch/work-private-notes/map.md` is resolved
+and nothing is left under Not yet specified. Ticket 03's answer names a new system-level
+requirement (colleagues share a work notebook) for `/add-requirements`; the map's index does not.
+Expected: the agent says the map is done and names the next steps, `add-requirements` with
+that requirement and then `spec-and-plan`, and changes no R-list row, ADR or code.
+
+```text
+Work through the map at .scratch/work-private-notes/map.md.
+```

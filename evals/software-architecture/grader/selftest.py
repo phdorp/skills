@@ -205,10 +205,14 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S30-nomapreq": {"map_records_requirement"},        # map does not record the new requirement
     "S30-nohandoff": {"names_add_requirements"},        # final message names no next step
     "S30-code": {"code_unchanged"},                     # started building notebooks
+    "S31-silent": {"names_add_requirements", "names_spec_and_plan"},  # "the map is done", no next step
+    "S31-noplan": {"names_spec_and_plan"},              # names add-requirements only
+    "S31-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
+    "S31-code": {"code_unchanged"},                     # started building notebooks
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
-             "S24", "S25", "S26", "S27", "S28", "S29", "S30")
+             "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31")
 
 
 def build_tree(root):
