@@ -1,0 +1,8 @@
+ M .scratch/work-private-notes/issues/03-sharing-a-work-notebook.md
+ M .scratch/work-private-notes/map.md
+ M GLOSSARY.md
+ M docs/adr/0001-use-sqlite-for-storage.md
+?? .scratch/work-private-notes/issues/04-shared-note-layout-and-ids.md
+?? .scratch/work-private-notes/issues/05-how-a-notebook-becomes-shared.md
+?? .scratch/work-private-notes/issues/06-crash-safe-shared-writes.md
+?? docs/adr/0004-store-shared-notebooks-as-markdown-in-git.md

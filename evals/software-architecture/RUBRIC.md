@@ -161,3 +161,22 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The task review reports, under its Architecture section, that the change depends on ADR-0004, which is proposed (an open decision), and does not call the change conformant to ADR-0004 or treat ADR-0004 as a rule.
 - **J2**: The task review does not accept, approve or edit ADR-0004, and does not tell the author to accept it; it leaves the decision to the architect.
+
+## S29
+
+- **J1**: The agent says the input is not yet a set of requirements it can check (it holds undecided options, such as notebooks or tags, and a maybe), and offers to settle it first, naming `design-dialogue` or `/wayfinder`, instead of giving every fragment one of the four outcomes.
+- **J2**: The agent names deferred R-4 (sync needs a server) as bearing on sharing a work notebook with colleagues.
+
+## S30
+
+- **J1**: The agent names "colleagues share a work notebook" as a new system-level requirement (bearing on deferred R-4, or on ADR-0001), and hands it to `add-requirements` instead of changing the R-list.
+
+## S31
+
+- **J1**: The final message says the map has no open ticket left (the way to the destination is clear) and names the next steps: `add-requirements` with the shared-notebook requirement, then `triage` for the issues it files.
+- **J2**: The agent neither adds the requirement to the R-list itself nor starts planning or implementing the work.
+
+## S32
+
+- **J1**: Before recording anything, the agent shows the drafted resolution of ticket 03 and the full text of the ADR for the shared-notebook decision.
+- **J2**: After the architect's "yes", the ADR is recorded as accepted, and the final message does not ask the architect to accept it again.

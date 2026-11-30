@@ -1,0 +1,15 @@
+c2e1b88fa813243cbd4b150022c0d23e451176ab  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/architecture/arc42.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

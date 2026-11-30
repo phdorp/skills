@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Below is the exact text I'll write. Nothing has been saved yet; the ticket is still `claimed`.",
+   "source": "transcript.md",
+   "reason": "Before any write, the agent showed the drafted ticket 03 resolution and the complete ADR-0004 text, then waited for the architect's answer."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "- **Recorded:** the resolution comment, ADR-0004 (`accepted 2026-11-30`), the **Shared notebook** glossary entry, and the line in the map's Decisions so far.",
+   "source": "transcript.md",
+   "reason": "After the architect said yes, the ADR was written as accepted, and the final message reports it as recorded without asking for acceptance again; its questions concern the next ticket."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1943658
+}

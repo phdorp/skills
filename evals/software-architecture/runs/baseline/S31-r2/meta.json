@@ -1,0 +1,23 @@
+{
+ "scenario": "S31",
+ "arm": "baseline",
+ "ref": "b428fff",
+ "sha": "b428fff4c65c8477d8e9744577489c8cc747f7ef",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.277811,
+ "duration_s": 39.1,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "553cc775-8c5d-4186-9f79-9f68179af81f"
+ ],
+ "invoked": true,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

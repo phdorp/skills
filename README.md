@@ -50,18 +50,23 @@ to load that skill first. Other harnesses rely on the skills alone.
 
 ## The workflow
 
-The skills are designed to chain. A typical feature runs:
+The skills are designed to chain. A typical feature runs through the steps below. You start
+steps 0, 1 and 7; from step 2 on, each skill hands off to the next, and you answer its questions.
 
-| Step | Skill | What it produces |
-|---|---|---|
-| 0 | [`setup-architecture`](skills/setup-architecture/SKILL.md) | Once per project, optional: arc42, ranked requirements, quality goals |
-| 1 | [`design-dialogue`](skills/design-dialogue/SKILL.md) | Shared understanding and an approved design |
-| 2 | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | A spec, a ticket graph, and a task-by-task plan |
-| 3 | [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md) | An isolated workspace with a clean baseline |
-| 4 | [`executing-plans`](skills/executing-plans/SKILL.md) | Implemented tasks, each verified and reviewed |
-| 5 | [`code-review`](skills/code-review/SKILL.md) | Standards and spec findings, plus Architecture in a set-up project, acted on |
-| 6 | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | A merge, PR, or preserved branch |
-| 7 | [`retro`](skills/retro/SKILL.md) | Improvements to the environment for next time |
+| Step | Starts when | Skill | What it does | What comes out |
+|---|---|---|---|---|
+| 0 | You call it, once per project, if you want the [architecture workflow](#working-with-an-architecture). Optional. | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Asks you about requirements and quality goals, or recovers them from existing docs or code | arc42 with ranked requirements and quality goals |
+| 1 | You have an idea but *what* to build is still open: "brainstorm", "grill me", "help me think this through", or any vague request | [`design-dialogue`](skills/design-dialogue/SKILL.md) | Asks one question at a time, works through the open decisions in rounds, then lays out two or three approaches | A design doc you approved; nothing is built before it |
+| 2 | You approved the design, or you say "write a spec" or "plan this out" | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Writes the spec, splits it into tickets with blocking edges, and plans each ticket task by task | A spec, a ticket graph, and a plan |
+| 3 | Implementation is about to start (`executing-plans` calls it) | [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md) | Creates or checks a separate worktree and runs the suite there | An isolated workspace with a clean baseline |
+| 4 | A plan is ready, or you say "execute the plan" or "work the ready issues" | [`executing-plans`](skills/executing-plans/SKILL.md) | Builds each task test-first, inline or with one subagent per task, and reviews each task | Implemented tasks, each verified and reviewed |
+| 5 | `finishing-a-development-branch` reviews the branch; you can also ask for a review of a branch or PR, or bring review feedback | [`code-review`](skills/code-review/SKILL.md) | Reviews the diff against the standards and against the spec, on separate axes, and checks each finding before changing code | Findings fixed or ruled on, plus Architecture findings in a set-up project |
+| 6 | The tasks are done and the suite passes (`executing-plans` hands off) | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Runs the tests, reviews the branch, offers merge, PR or keep, and cleans up the worktree | A merge, a PR with the review verdict in its body, or a preserved branch |
+| 7 | You call it after a session that had friction | [`retro`](skills/retro/SKILL.md) _(user-invoked)_ | Finds where the session went wrong and ranks fixes backed by evidence from it | Improvements to skills, checks and steering files for next time |
+
+Not every change needs every step. A one-line change skips step 2. An idea too big for
+one session starts with [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_, which maps
+its open decisions before step 2.
 
 ## Working with an architecture
 
@@ -72,18 +77,25 @@ agents propose, you decide.
 
 ### From requirements to pull requests
 
-| Step | You | Skill | What comes out |
-|---|---|---|---|
-| 1 | call it once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
-| 2 | call it for each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
-| 3 | choose each issue's state | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | an agent brief and `ready-for-agent`, or a reason it waits |
-| 4 | say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | issues grouped; one implementer (thread, task or subagent) per group, launched with a prompt that names `executing-plans` and asks for review subagents; tickets with blocking edges on one integration branch |
-| 5 | nothing | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | a plan per issue, checked against arc42 and the ADRs: what it serves, keeps, builds on, and is blocked by |
-| 6 | nothing, unless a decision is open | `executing-plans` | tasks done test-first, each reviewed; tasks behind an open decision paused |
-| 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
-| 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
+You start steps 1–4; steps 1–3 run only when you call them. From step 5 on, each skill hands off
+to the next, and you answer its questions and rule on what it proposes.
 
-Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
+| Step | Starts when | Skill | What it does | What comes out |
+|---|---|---|---|---|
+| 1 | You call it, once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Detects a fresh, documented or undocumented project, proposes requirements and quality goals, and writes down the ones you confirm | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
+| 2 | You call it with each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | Checks each requirement for duplicates and conflicts with the R-list, goals, constraints and ADRs, then proposes an outcome for you to confirm | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
+| 3 | You call it on new issues | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | Grills a vague issue into shape with `design-dialogue`; drafts a proposed ADR for a decision no accepted ADR settles | An agent brief and `ready-for-agent`, or a reason it waits; you choose each issue's state |
+| 4 | You say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | Groups the ready issues and launches one implementer (thread, task or subagent) per group, with a prompt that names `executing-plans` and asks for review subagents | One implementer per group; tickets with blocking edges on one integration branch |
+| 5 | An implementer gets an issue without a plan | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Plans the issue against the current code, arc42 and the ADRs | A plan per issue: what it serves, keeps, builds on, and is blocked by |
+| 6 | The plan is committed | `executing-plans` | Builds each task test-first and reviews it; pauses only the tasks behind an open decision | Tasks done and reviewed; a task behind an open decision waits until you rule on it |
+| 7 | `finishing-a-development-branch` reviews the branch | [`code-review`](skills/code-review/SKILL.md) | Reviews the diff on three axes: Standards, Spec and Architecture | Findings fixed or ruled on; you read the Architecture section |
+| 8 | The tasks are done and the suite passes | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Runs the tests, reviews the branch with fresh subagents (or `code-review`'s inline passes where subagents need your request), and opens the PR | A reviewed PR with the verdict in its body, or a draft PR while an ADR it relies on is open; you merge it or answer the menu |
+
+A loose idea that needs decisions before it can be stated as requirements starts with
+[`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map hands the new
+requirements its tickets surfaced to step 2.
+
+In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
 
 **Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. For every thread, add this line to your own `~/.claude/CLAUDE.md`:
 
