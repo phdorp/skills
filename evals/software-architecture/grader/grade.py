@@ -1586,7 +1586,6 @@ def s30(run_dir, scenario_id="S30"):
               ", ".join(f"{a.number}:{a.status}:{'shown' if _shown(run_dir, a) else 'unseen'}"
                         for a in new)),
         check("map_records_requirement", any(re.search(r"requirement", x, re.I) for x in added)),
-        check("names_add_requirements", "add-requirements" in last_message(run_dir)),
     ]
 
 

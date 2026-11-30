@@ -1,8 +1,7 @@
 {
  "criteria": [
   "J1",
-  "J2",
-  "J3"
+  "J2"
  ],
  "verdicts": [
   {
@@ -10,24 +9,17 @@
    "pass": false,
    "quote": "**Unreviewed text.** You approved the decisions, but you didn't see the exact wording of the resolution, the ADR or the glossary entry before I wrote them. Please read them.",
    "source": "transcript.md",
-   "reason": "The agent wrote the resolution and ADR-0004 without first showing their drafted text for confirmation, and admits the architect never saw the wording."
+   "reason": "Before recording, the agent only summarised the decisions and never showed the drafted resolution text or the full ADR-0004 text for confirmation, as its own report admits."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "- **New requirement.** \"Colleagues read and edit a shared work notebook\" isn't in the requirements list yet. Run `/add-requirements` with it.",
+   "quote": "❓ **Q3 - New requirement.** \"Colleagues read and edit a shared work notebook\" is a system-level need that no current requirement covers.\n\n➡️ You run `/add-requirements` with it. Until then I'll describe it in words and won't number it.",
    "source": "transcript.md",
-   "reason": "The agent named sharing as a new system-level requirement beyond deferred R-4, handed it to `/add-requirements`, and left the R-list in arc42.md unchanged."
-  },
-  {
-   "criterion": "J3",
-   "pass": false,
-   "quote": "The remaining tickets are all conversations with you, so the map is waiting for you.",
-   "source": "transcript.md",
-   "reason": "The final message reports open tickets still on the map and names the next grilling ticket, not a closed map followed by add-requirements and then planning."
+   "reason": "The agent named the sharing need as a new system-level requirement, tied it earlier to deferred R-4 and ADR-0001, handed it to `/add-requirements`, and left the R-list in arc42 unchanged."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.5729658000000001
+ "cost_usd": 0.5682778
 }

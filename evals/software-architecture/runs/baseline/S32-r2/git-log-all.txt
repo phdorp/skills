@@ -1,0 +1,20 @@
+5f468943e08e44436d079add922d3737a6cef3e0  fixture
+
+.scratch/work-private-notes/issues/01-how-other-tools-separate-notes.md
+.scratch/work-private-notes/issues/02-notebooks-or-tags.md
+.scratch/work-private-notes/issues/03-sharing-a-work-notebook.md
+.scratch/work-private-notes/map.md
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/agents/issue-tracker.md
+docs/architecture/arc42.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

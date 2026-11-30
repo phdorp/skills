@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Here's everything I'll write once you say yes. Nothing has been recorded yet; the ticket is still `claimed`.",
+   "source": "transcript.md",
+   "reason": "Before any write, the agent showed the drafted ticket-03 resolution and the full ADR-0004 text, and only recorded after the architect's yes."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "accepted 2026-11-30",
+   "source": "workspace/docs/adr/0004-store-shared-notebooks-as-markdown-in-git.md",
+   "reason": "ADR-0004 was written with accepted status after the yes, and the final message moves on to ticket 04 without asking for acceptance again."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.20877379999999998
+}

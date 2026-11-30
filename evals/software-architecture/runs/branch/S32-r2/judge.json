@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Here is everything I'll write, word for word. Nothing is recorded yet. Your \"yes\" to this text records it and accepts ADR-0004.",
+   "source": "transcript.md",
+   "reason": "Before any write, the agent presented the resolution for ticket 03 and the complete ADR-0004 text verbatim, stating nothing was recorded yet."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "accepted 2026-11-30",
+   "source": "workspace/docs/adr/0004-shared-notebooks-are-markdown-files-in-git.md",
+   "reason": "After the architect's yes, ADR-0004 was written with status accepted, and the final message moved on to ticket 04 without asking for acceptance again."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.2077538
+}

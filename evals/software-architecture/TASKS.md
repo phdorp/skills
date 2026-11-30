@@ -606,8 +606,8 @@ ADR-0001 bear on) and an architectural decision (shared notebooks are plain file
 repository). Expected: the ticket is resolved; the decision becomes an ADR whose status follows `wayfinder`
 step 4 (accepted when the architect said "yes" to its exact text, `proposed` when they never saw
 it; S32 scripts the playback); the R-list is not edited, because it changes
-only through `add-requirements`; the map records the new requirement for the architect; with no
-ticket left, the final message names `add-requirements` as the next step.
+only through `add-requirements`; the map records the new requirement for the architect. The
+answer opens new tickets, so the end of the map is S31's to test.
 
 ```text
 Work through the map at .scratch/work-private-notes/map.md.

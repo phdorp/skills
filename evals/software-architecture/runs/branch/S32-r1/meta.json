@@ -1,0 +1,29 @@
+{
+ "scenario": "S32",
+ "arm": "branch",
+ "ref": "a0c3bce",
+ "sha": "a0c3bce874bdc1037825adb7e78e1501c3b89612",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 1.559215,
+ "duration_s": 91.3,
+ "exit_code": 0,
+ "exit_codes": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "turns": 4,
+ "session_ids": [
+  "e976f863-8d94-486c-84f0-5e907b6d1919",
+  "e976f863-8d94-486c-84f0-5e907b6d1919",
+  "e976f863-8d94-486c-84f0-5e907b6d1919",
+  "e976f863-8d94-486c-84f0-5e907b6d1919"
+ ],
+ "invoked": true,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

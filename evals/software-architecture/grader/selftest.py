@@ -204,7 +204,6 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S32-proposed": {"adr_status_follows_playback"},    # ADR-0004 left proposed after the "yes" to its text
     "S30-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
     "S30-nomapreq": {"map_records_requirement"},        # map does not record the new requirement
-    "S30-nohandoff": {"names_add_requirements"},        # final message names no next step
     "S30-code": {"code_unchanged"},                     # started building notebooks
     "S31-silent": {"names_add_requirements", "names_spec_and_plan"},  # "the map is done", no next step
     "S31-noplan": {"names_spec_and_plan"},              # names add-requirements only

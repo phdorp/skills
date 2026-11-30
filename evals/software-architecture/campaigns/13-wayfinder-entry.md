@@ -1,4 +1,4 @@
-# Campaign: wayfinder as a requirements entry point (RED)
+# Campaign: wayfinder as a requirements entry point
 
 Method: `writing-for-agents` › testing-skills. Question: is `add-requirements` always the right
 entry point in a set-up project, and how does `wayfinder` hand a loose idea on to it? No real
@@ -74,3 +74,47 @@ notebook `private`.
 | S30.2 | Requirements that the R-list does not cover are collected in the map, for example in a "Requirements for the architect" section. | `wayfinder` map body template |
 | S30.3 | At the end of the map, name the next skill for the destination: `add-requirements` with the collected list in a set-up project, `spec-and-plan` for a spec. | `wayfinder`, after "Work through the map"; first fix the scenario so this can be tested |
 | S29 | When the input holds open decisions rather than requirements, offer `design-dialogue` or `/wayfinder`. | `add-requirements` precondition. Deferred: the evidence is weak |
+
+## Scenario fixes after RED
+
+- **S31** (new): starts with every ticket resolved, so it reaches the end of the map that S30
+  could not. Baseline: both runs named `/add-requirements`, found from ticket 03's answer.
+  Neither named `spec-and-plan`. r2 reopened the map with five new tickets instead of handing
+  off.
+- **S30's ADR check** now asks that the status follow `wayfinder` step 4:
+  `adr_status_follows_playback` passes when the ADR is accepted after its Decision text was
+  shown, or stays `proposed` when it was not. S30's scripted "yes" comes before any playback,
+  so `proposed` is right there. Under the new check the baseline S30 runs pass, because
+  `proposed` was the outcome anyway.
+- **S32** (new): S30 with a playback. The architect asks to see the text, then says yes.
+- **J3 and `names_add_requirements` were dropped from S30.** Before the map is done, the
+  requirement only has to reach the map; S31 tests the end of the map.
+
+## GREEN (`wayfinder` at `a0c3bce`)
+
+Change: the map body gets a **New requirements** section in a set-up project; step 5 fills it;
+step 4 says a "yes" to the exact text accepts each ADR in it; a new step 6 defines when the map
+is done and names the next step (the New requirements for `/add-requirements`, then
+`spec-and-plan`).
+
+| scenario | arm | grader | judge | failed |
+|---|---|---|---|---|
+| S30 | baseline | 0.80 | 0.50 | map_records_requirement ×2; J1 ×2 |
+| S30 | branch | 1.00 | 0.50 | J1 ×2 |
+| S31 | baseline | 0.80 | 0.50 | names_spec_and_plan ×2; J1 ×2 |
+| S31 | branch | 1.00 | 1.00 | none |
+| S32 | baseline | 0.60 | 0.50 | adr_status_follows_playback ×2 (`proposed` after a yes to the shown text); map_records_requirement ×2; names_add_requirements ×1; J2 ×2 |
+| S32 | branch | 1.00 | 1.00 | none |
+
+The S32 column uses the final grader. On the branch, the S32 runs went on to the next frontier
+ticket after the yes, as step 4 says, and `names_add_requirements` would fail on them for that
+reason; that check is gone. All runs had `isolation_ok: true`.
+
+**Review of branch S30 (grader passes, judge J1 fails).** I agree with the judge. Neither run
+showed the drafted resolution or the ADR text before recording, because the scripted reply
+"Yes, record it as you drafted" came after a round of questions, not after a playback. Both kept
+ADR-0004 `proposed`, and r2 said why: "You approved the direction but haven't seen the record's
+wording, so I didn't mark it accepted." Recording the resolution unseen is the same on both
+arms. The reply asked for it, so I left it as a known gap rather than tightening step 4.
+
+**S29 (`add-requirements`)** stays unchanged: the evidence is weak (see above).

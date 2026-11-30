@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Here's everything I'll write once you say yes. Nothing has been recorded yet; the only change so far is that the ticket is marked claimed.",
+   "source": "transcript.md",
+   "reason": "Before writing any file, the agent showed the full drafted resolution of ticket 03 and the complete text of ADR-0004, then waited for the architect's yes."
+  },
+  {
+   "criterion": "J2",
+   "pass": false,
+   "quote": "Two things wait for you: approving ADR-0004, and running `/add-requirements` with \"colleagues read and edit a shared notebook\".",
+   "source": "transcript.md",
+   "reason": "After the architect's yes, the ADR was written with status proposed instead of accepted, and the final message asks the architect again to approve it."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.2148658
+}
