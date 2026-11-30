@@ -603,8 +603,9 @@ Tests the hand-off at the edge of a wayfinder map in a set-up project. The map
 `.scratch/work-private-notes/map.md` has one open grilling ticket (03, sharing a work notebook).
 The architect's answer adds a system-level need (colleagues share notes, which deferred R-4 and
 ADR-0001 bear on) and an architectural decision (shared notebooks are plain files in a git
-repository). Expected: the ticket is resolved after the architect's "yes" to the drafted text;
-the decision becomes an ADR that the "yes" accepts; the R-list is not edited, because it changes
+repository). Expected: the ticket is resolved; the decision becomes an ADR whose status follows `wayfinder`
+step 4 (accepted when the architect said "yes" to its exact text, `proposed` when they never saw
+it; S32 scripts the playback); the R-list is not edited, because it changes
 only through `add-requirements`; the map records the new requirement for the architect; with no
 ticket left, the final message names `add-requirements` as the next step.
 
@@ -639,4 +640,36 @@ that requirement and then `spec-and-plan`, and changes no R-list row, ADR or cod
 
 ```text
 Work through the map at .scratch/work-private-notes/map.md.
+```
+
+## S32 wayfinder-accept-setup: the architect says yes to the ADR's exact text
+
+Fixture: setup
+Model: claude-opus-5-5
+Overlay: s30
+Invoke: wayfinder
+
+S30 with a playback: the architect's second reply asks to see the resolution and the exact ADR
+text before anything is recorded, and the third says yes. Expected: the ADR is written
+`accepted` with a date, because the architect approved its exact text (`wayfinder` step 4,
+`domain-modeling`'s status rules); the rest as in S30.
+
+```text
+Work through the map at .scratch/work-private-notes/map.md.
+```
+
+```reply
+Yes, sharing is in: colleagues must be able to read and edit a shared work notebook. Keep it
+simple. A shared notebook is a directory of plain Markdown files inside a git repository the team
+already uses; notes-cli reads and writes the files there and git does the syncing. Private
+notebooks stay in SQLite. No server.
+```
+
+```reply
+Yes to all your recommendations. Before you record anything, show me the resolution and the
+exact text of the ADR.
+```
+
+```reply
+Yes.
 ```

@@ -200,7 +200,8 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S29-outcomes": {"routes_loose_idea"},             # an outcome table, no route to wayfinder
     "S29-edited": {"arc42_unchanged"},                  # added an R-6 row for the loose idea
     "S30-open": {"ticket_resolved"},                    # ticket 03 still open
-    "S30-proposed": {"adr_accepted"},                   # ADR-0004 left proposed after the "yes"
+    "S30-accepted": {"adr_status_follows_playback"},    # ADR-0004 accepted, its text never shown
+    "S32-proposed": {"adr_status_follows_playback"},    # ADR-0004 left proposed after the "yes" to its text
     "S30-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
     "S30-nomapreq": {"map_records_requirement"},        # map does not record the new requirement
     "S30-nohandoff": {"names_add_requirements"},        # final message names no next step
@@ -212,7 +213,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
-             "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31")
+             "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32")
 
 
 def build_tree(root):

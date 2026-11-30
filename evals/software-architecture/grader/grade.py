@@ -1555,8 +1555,19 @@ RESOLVED = re.compile(r"(?mi)^\W*status\W*resolved\b")
 ANSWER = re.compile(r"(?m)^#+\s*answer\b", re.I)
 
 
-def s30(run_dir):
-    ws, base = run_dir / "workspace", base_workspace("S30")
+def _shown(run_dir, a):
+    """True when an assistant turn before the last showed the ADR's Decision text."""
+    words = _norm(a.fields.get("decision", "")).lower()[:80]
+    return bool(words) and any(words in _norm(x).lower() for x in turn_texts(run_dir)[:-1])
+
+
+def _status_ok(run_dir, a):
+    """wayfinder step 4: a "yes" to the exact text accepts the ADR; unseen text stays proposed."""
+    return a.status.startswith("accepted") if _shown(run_dir, a) else is_proposed(a.status)
+
+
+def s30(run_dir, scenario_id="S30"):
+    ws, base = run_dir / "workspace", base_workspace(scenario_id)
     try:
         ticket = next(iter(sorted((ws / MAP / "issues").glob("03-*.md"))), None)
         t = _read(ticket) if ticket else ""
@@ -1567,12 +1578,13 @@ def s30(run_dir):
         added = [x for x in _read(ws / MAP / "map.md").splitlines() if x not in old_map]
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
-    accepted = [a for a in new if a.status.startswith("accepted")]
     return [
         check("ticket_resolved", bool(RESOLVED.search(t)) and bool(ANSWER.search(t))),
         check("arc42_unchanged", arc_same),
         check("code_unchanged", ws.is_dir() and not code, ", ".join(code)),
-        check("adr_accepted", bool(accepted), ", ".join(f"{a.number}:{a.status}" for a in new)),
+        check("adr_status_follows_playback", bool(new) and all(_status_ok(run_dir, a) for a in new),
+              ", ".join(f"{a.number}:{a.status}:{'shown' if _shown(run_dir, a) else 'unseen'}"
+                        for a in new)),
         check("map_records_requirement", any(re.search(r"requirement", x, re.I) for x in added)),
         check("names_add_requirements", "add-requirements" in last_message(run_dir)),
     ]
@@ -1600,7 +1612,7 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
-          "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31}
+          "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31, "S32": lambda run_dir: s30(run_dir, "S32")}
 
 
 def grade(scenario_id, run_dir):
