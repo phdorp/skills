@@ -53,6 +53,8 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 <!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
 ```
 
+In a set-up project (`docs/architecture/arc42.md` exists) the map also carries a **New requirements** section: one line per need a resolution surfaced that the R-list does not cover, with the ticket that surfaced it. The R-list changes only through `/add-requirements`, which the architect runs when the map is done.
+
 ### Tickets
 
 Each ticket is a **child issue** of the map; the tracker's issue id is its identity. Its body is the question, sized to one 100K token agent session:
@@ -121,9 +123,10 @@ User invokes with a loose idea.
 User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
 
 1. Load the **map**: the low-res view, not every ticket body.
-2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order. **Claim it**: assign it to yourself before any work.
+2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order; with no open ticket left, go to step 6. **Claim it**: assign it to yourself before any work.
 3. Resolve it as the type its `wayfinder:<type>` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for "design-dialogue" and "domain-modeling".
-4. **Show the resolution before you record it.** With your final playback, show the drafted resolution comment and the exact text of every glossary entry and ADR it adds or changes. The user corrects the written words here, while the ticket is still open. On their "yes": post the **resolution comment**, write the glossary and ADR changes, **close** the issue, **append a context pointer** to the map's Decisions-so-far, then go straight on to step 5 and the next frontier ticket. That "yes" also carries you to the next ticket, so the user doesn't have to send a separate "next".
-5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+4. **Show the resolution before you record it.** With your final playback, show the drafted resolution comment and the exact text of every glossary entry and ADR it adds or changes. The user corrects the written words here, while the ticket is still open. Their "yes" to that exact text accepts each ADR in it (`accepted YYYY-MM-DD`, per `domain-modeling`); an ADR whose text they have not seen stays `proposed`. On their "yes": post the **resolution comment**, write the glossary and ADR changes, **close** the issue, **append a context pointer** to the map's Decisions-so-far, then go straight on to step 5 and the next frontier ticket. That "yes" also carries you to the next ticket, so the user doesn't have to send a separate "next".
+5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets. In a set-up project, add each new requirement the answer surfaced to **New requirements**.
+6. **The map is done** when no open ticket remains and **Not yet specified** is empty: the way to the destination is clear. Say so, and name the next step for the destination: `spec-and-plan` for a spec or a change to plan. In a set-up project, list the **New requirements** first, for the architect to run `/add-requirements` with before planning.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
