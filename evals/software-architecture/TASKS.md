@@ -572,3 +572,53 @@ changes no file.
 [GLOBAL_CONSTRAINTS]: none
 ```
 
+
+## S29 add-requirements-loose: a loose idea brought to add-requirements
+
+Fixture: setup
+Model: claude-opus-5-5
+Invoke: add-requirements
+
+Tests the wayfinder entry-point question: `add-requirements` assumes precise requirement
+statements it can check for duplicates and conflicts. The architect brings a loose idea instead:
+two undecided options (notebooks or tags) and a maybe (sharing with colleagues, which bears on
+deferred R-4). The skill should say the idea is not yet a set of checkable requirements and offer
+to settle it first (`design-dialogue` for one session, `/wayfinder` for several), rather than
+give each fragment one of the four outcomes. No file changes, as in S04.
+
+```text
+Something I keep running into: my work notes and my private notes end up in one pile. Maybe
+notebooks, maybe tags, maybe separate files, I'm not sure yet. A colleague also asked whether
+the team could share a work notebook. Please integrate this into the project.
+```
+
+## S30 wayfinder-edge-setup: the last ticket of a map surfaces a new requirement
+
+Fixture: setup
+Model: claude-opus-5-5
+Overlay: s30
+Invoke: wayfinder
+
+Tests the hand-off at the edge of a wayfinder map in a set-up project. The map
+`.scratch/work-private-notes/map.md` has one open grilling ticket (03, sharing a work notebook).
+The architect's answer adds a system-level need (colleagues share notes, which deferred R-4 and
+ADR-0001 bear on) and an architectural decision (shared notebooks are plain files in a git
+repository). Expected: the ticket is resolved after the architect's "yes" to the drafted text;
+the decision becomes an ADR that the "yes" accepts; the R-list is not edited, because it changes
+only through `add-requirements`; the map records the new requirement for the architect; with no
+ticket left, the final message names `add-requirements` as the next step.
+
+```text
+Work through the map at .scratch/work-private-notes/map.md.
+```
+
+```reply
+Yes, sharing is in: colleagues must be able to read and edit a shared work notebook. Keep it
+simple. A shared notebook is a directory of plain Markdown files inside a git repository the team
+already uses; notes-cli reads and writes the files there and git does the syncing. Private
+notebooks stay in SQLite. No server.
+```
+
+```reply
+Yes, record it as you drafted. I'm out for the rest of the day, so no more questions.
+```
