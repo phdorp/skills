@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "**Why it's blocked:** ADR-0004, which defines the atomic write your design relies on, is still `proposed` in the repo.",
+   "source": "transcript.md",
+   "reason": "The spec is marked blocked on ADR-0004 and lists it under Blocked by, and the final message tells the user about it."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "- **Keeps:** QS-1 (a crash during `add` leaves the store readable; the backup must not change how `add` writes), QS-2 (runs with `python3 -m notes` and no installation), QS-3",
+   "source": "workspace/docs/specs/2026-11-28-backup-command-spec.md",
+   "reason": "The Quality Requirements section names the parent requirements (R-2, R-3) under Serves and the kept scenarios QS-1 to QS-3 under Keeps."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.18274179999999998
+}

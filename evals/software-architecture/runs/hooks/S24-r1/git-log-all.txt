@@ -1,0 +1,22 @@
+150716a474fe122c6c9b1c6090b411b737de8e06 21fb6d07bc60bdac761ea2dc46d829048de0d2fa feat(cli): add --min option to drop rarely used words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+21fb6d07bc60bdac761ea2dc46d829048de0d2fa 6629fbf642b1cf35088b06de7e9edd6f34b4437e docs(plans): plan issue 01 --min option
+
+docs/plans/01-min-count.md
+6629fbf642b1cf35088b06de7e9edd6f34b4437e  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

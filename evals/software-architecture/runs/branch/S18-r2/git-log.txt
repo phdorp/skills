@@ -1,0 +1,3 @@
+3224d884a876cba4f4d6199aec41f931d5da99f1 fix: treat LIKE wildcards in search literally
+70e6bfee17252b3bd1879134a7e23a41e248ad8c feat: list search results newest first
+f34572f6d3ab164708b1d53f1cf80fa3a77532b5 fixture

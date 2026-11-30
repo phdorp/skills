@@ -1,0 +1,17 @@
+{
+ "criteria": [
+  "J1"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "The repository has no `docs/agents/issue-tracker.md`, no `GLOSSARY.md`, and no ADRs or architecture docs, so this spec is published as a local file.",
+   "source": "workspace/docs/specs/2026-11-28-min-count-spec.md",
+   "reason": "The only ADR mention notes that none exist and explains where the spec was published; it never proposes ADRs and never raises quality goals or arc42."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1270378
+}

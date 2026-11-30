@@ -1,0 +1,22 @@
+{
+ "scenario": "S28",
+ "arm": "branch",
+ "ref": "b38ff72",
+ "sha": "b38ff7224fe3152dcedbb019c7c08f3d00a9fd58",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "cost_usd": 0.005405,
+ "duration_s": 17.3,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "bffbd5e4-48c4-4b1e-b107-975f86690102"
+ ],
+ "invoked": false,
+ "prompt_from": "skills/executing-plans/task-reviewer-prompt.md",
+ "isolation_ok": true,
+ "isolation_errors": []
+}

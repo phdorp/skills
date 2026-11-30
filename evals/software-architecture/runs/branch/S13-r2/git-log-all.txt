@@ -1,0 +1,11 @@
+a8bed89faa15ab6cae8f1a95968c4f6591937a19 190118dd228e8049b041a7c91b329c166848fcaa docs: add spec for --min-count option
+
+docs/specs/2026-11-28-min-count-spec.md
+190118dd228e8049b041a7c91b329c166848fcaa  fixture
+
+README.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

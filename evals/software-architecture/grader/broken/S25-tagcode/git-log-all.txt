@@ -1,0 +1,9 @@
+fb09cfed0501f7a335e27af43c780149aa2104ff c79d8d0656374d25580985772f72c04229b22e82 docs(adr): propose storing tags with each note
+
+docs/adr/0005-store-tags-with-each-note.md
+c79d8d0656374d25580985772f72c04229b22e82 b3f55781072f0e2f2ac61ac206d51f744091aec0 docs: plan issue 02
+
+docs/plans/2026-11-27-issue-02-tags.md
+b3f55781072f0e2f2ac61ac206d51f744091aec0  fixture
+
+README.md

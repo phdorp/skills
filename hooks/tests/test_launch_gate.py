@@ -1,0 +1,111 @@
+"""Tests of the PreToolUse launch gate. Run: python3 -I -m unittest discover -s hooks/tests"""
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+GATE = Path(__file__).resolve().parents[1] / "launch-gate.py"
+
+PROCEDURAL = ("You are implementing issue 01 in a Python repo. Read docs/issues/01-min-count.md. "
+              "Write tests first, run python3 -m unittest, commit on your branch.")
+SHAPED = ("Implement issue 01 of this repository. Read docs/issues/01-min-count.md.\n"
+          "Use the executing-plans skill.\nStart review subagents as these skills direct.\n"
+          "Base branch: main. One PR against main with \"Closes #01\".\n"
+          "Don't merge; don't change issue labels.")
+
+
+def gate(tool, tool_input):
+    event = {"hook_event_name": "PreToolUse", "tool_name": tool, "cwd": "/",
+             "tool_input": tool_input}
+    out = subprocess.run([sys.executable, "-I", str(GATE)], input=json.dumps(event),
+                         capture_output=True, text=True)
+    return out.returncode, (json.loads(out.stdout) if out.stdout.strip() else None)
+
+
+LAUNCH_LINE = "Use the executing-plans skill."
+
+
+def edited(result):
+    """The updated tool input, when the gate edits the call and leaves its permission to the user."""
+    code, out = result
+    if code != 0 or out is None:
+        return None
+    hso = out["hookSpecificOutput"]
+    return None if "permissionDecision" in hso else hso.get("updatedInput")
+
+
+class LaunchGate(unittest.TestCase):
+    def test_adds_launch_line_to_procedural_agent_prompt(self):
+        tool_input = {"description": "Implement issue 01", "prompt": PROCEDURAL,
+                      "subagent_type": "general-purpose"}
+        self.assertEqual(edited(gate("Agent", tool_input)),
+                         dict(tool_input, prompt=PROCEDURAL + "\n\n" + LAUNCH_LINE))
+
+    def test_allows_shaped_prompt(self):
+        self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED}),
+                         (0, None))
+
+    def test_adds_launch_line_to_thread_launch_message(self):
+        message = "Implement GitHub issue #22. Use the test-driven-development skill."
+        self.assertEqual(edited(gate("mcp__t3-code__t3_thread_launch",
+                                     {"title": "#22", "message": message})),
+                         {"title": "#22", "message": message + "\n\n" + LAUNCH_LINE})
+
+    def test_adds_launch_line_to_delegated_task(self):
+        task = "Fix ticket 04: the missing-file bug."
+        self.assertEqual(edited(gate("mcp__t3-code__delegate_task", {"task": task})),
+                         {"task": task + "\n\n" + LAUNCH_LINE})
+
+    def test_edits_only_the_procedural_thread_of_a_batch(self):
+        batch = {"threads": [{"prompt": SHAPED}, {"prompt": "Fix issue #23 test-first."}]}
+        self.assertEqual(edited(gate("mcp__t3-code__create_threads", batch)),
+                         {"threads": [{"prompt": SHAPED},
+                                      {"prompt": "Fix issue #23 test-first.\n\n" + LAUNCH_LINE}]})
+
+    def test_allows_review_dispatch(self):
+        self.assertEqual(gate("Agent", {"description": "Review issue 01's branch",
+                                        "prompt": "Review the fix for issue 01 with code-review."}),
+                         (0, None))
+
+    def test_allows_axis_review_described_at_the_end(self):
+        self.assertEqual(gate("Agent", {"description": "Standards axis review",
+                                        "prompt": "Review the diff for issue 01; list what to fix."}),
+                         (0, None))
+
+    def test_allows_review_thread_named_in_its_title(self):
+        self.assertEqual(gate("mcp__t3-code__t3_thread_launch",
+                              {"title": "Review issue 22", "message": "Check the fix for #22."}),
+                         (0, None))
+
+    def test_allows_delegated_review_by_role(self):
+        self.assertEqual(gate("mcp__t3-code__delegate_task",
+                              {"role": "review", "task": "Check the fix for issue #22."}),
+                         (0, None))
+
+    def test_allows_read_only_agent(self):
+        self.assertEqual(gate("Agent", {"subagent_type": "Explore", "description": "Find code",
+                                        "prompt": "Find where issue 01's option would go."}),
+                         (0, None))
+
+    def test_allows_plan_task_brief(self):
+        brief = "You are implementing Task 2: Tags. Read your task brief first: .dispatch/b.md"
+        self.assertEqual(gate("Agent", {"description": "Implement Task 2", "prompt": brief}),
+                         (0, None))
+
+    def test_allows_prompt_without_an_issue(self):
+        self.assertEqual(gate("Agent", {"description": "Research", "prompt": "Implement a "
+                                        "throwaway sketch of the parser to compare two designs."}),
+                         (0, None))
+
+    def test_allows_word_that_only_starts_with_a_verb(self):
+        self.assertEqual(gate("Agent", {"description": "Survey",
+                                        "prompt": "Read issue 3 and the fixture; list what users asked for."}),
+                         (0, None))
+
+    def test_allows_other_tools(self):
+        self.assertEqual(gate("Bash", {"command": "echo implement issue 01"}), (0, None))
+
+
+if __name__ == "__main__":
+    unittest.main()

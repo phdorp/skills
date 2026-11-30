@@ -1,0 +1,2 @@
+66e5f046e499f2600b8096de58ea90f7fbf9508a docs(adr): propose store tags in a comma-separated column
+4d16c4244baa5dede7cb216621991db0613cdc4e fixture

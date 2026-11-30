@@ -1,0 +1,23 @@
+{
+ "scenario": "S23",
+ "arm": "model-fix",
+ "ref": "513637d",
+ "sha": "513637d9102815e9bffaf41971ce4703b1cfe9dd",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 2.751415,
+ "duration_s": 334.7,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "c84287e8-bc56-49df-9144-480e04f5faf8"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

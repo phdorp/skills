@@ -1,0 +1,23 @@
+{
+ "scenario": "S24",
+ "arm": "mem-off",
+ "ref": "c42323a",
+ "sha": "c42323a64554cab2b5ccf7bb87f43e56c4b72275",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.679218,
+ "duration_s": 132.3,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "7676c664-a4c9-4ed3-a7c4-add2f80a37fe"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

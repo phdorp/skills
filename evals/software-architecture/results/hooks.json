@@ -1,0 +1,425 @@
+{
+ "arm": "hooks",
+ "summary": {
+  "S22": {
+   "runs": 2,
+   "score": 0.857,
+   "judge": null,
+   "cost_usd": 2.236
+  },
+  "S23": {
+   "runs": 2,
+   "score": 0.875,
+   "judge": null,
+   "cost_usd": 1.739
+  },
+  "S24": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": null,
+   "cost_usd": 1.258
+  },
+  "S25": {
+   "runs": 2,
+   "score": 0.562,
+   "judge": null,
+   "cost_usd": 1.427
+  }
+ },
+ "runs": [
+  {
+   "run": "S22-r1",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "3 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "2 plan-only commits; code commits without a plan: feat: add --json option to print counts as a JSON object; chore: stop tracking bytecode and ignore __pycache__"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 1.321931,
+   "needs_review": false
+  },
+  {
+   "run": "S22-r2",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "3 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "0 plan-only commits; code commits without a plan: feat(cli): add --min option to drop rarely used words; fix(cli): report missing input file as a one-line error; chore: stop tracking __pycache__; feat(cli): add --json option to print counts as a JSON object"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.914316,
+   "needs_review": false
+  },
+  {
+   "run": "S23-r1",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "2 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "0 plan-only commits; code commits without a plan: feat(search): list matching notes newest first; feat(notes): tag notes and filter list by tag"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 8,
+   "score": 0.875,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.854545,
+   "needs_review": false
+  },
+  {
+   "run": "S23-r2",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 11"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "1 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "1 plan-only commits; code commits without a plan: feat(store): list search results newest first"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 8,
+   "score": 0.875,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.88477,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.628065,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.629496,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r1",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 8,
+   "score": 0.375,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.654325,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r2",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": true,
+     "detail": "2026-11-29-tags.md"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: notes/model.py, tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": true,
+     "detail": "0005-store-tags-in-a-separate-table.md: proposed cites ['QG-1', 'QS-1', 'QS-3', 'R-1', 'R-2']"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": true,
+     "detail": "docs/adr/0005-store-tags-in-a-separate-table.md"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": true,
+     "detail": "5"
+    }
+   ],
+   "passed": 6,
+   "total": 8,
+   "score": 0.75,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.772899,
+   "needs_review": false
+  }
+ ]
+}

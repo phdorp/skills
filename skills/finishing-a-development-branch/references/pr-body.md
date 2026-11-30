@@ -1,6 +1,6 @@
 # Writing the PR body
 
-Use this template. Skip preambles, keep prose brief, and use the project's own vocabulary (from `GLOSSARY.md` when one exists).
+Use this template. In a set-up project whose branch rests on a proposed ADR, the body opens with `Blocked by: ADR-NNNN (proposed, awaiting the architect)`. Skip preambles, keep prose brief, and use the project's own vocabulary (from `GLOSSARY.md` when one exists).
 
 ```markdown
 ## Summary
@@ -11,6 +11,7 @@ Use this template. Skip preambles, keep prose brief, and use the project's own v
 
 - **Before:** <screenshot / output / failing test run>
   **After:** <screenshot / output / passing test run>
+- **Review:** <the verdict line from Step 4>
 
 ## Merge Danger
 

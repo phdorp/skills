@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: Use when implementing an approved plan or ticket graph, in this session or with subagents.
+description: Use when implementing an approved plan, a ticket graph, or an issue, in this session or with subagents, including when the request names test-driven-development. Triggers include "implement #12", "work the ready issues", "open a thread per issue", and "execute the plan".
 ---
 
 # Executing Plans
@@ -35,20 +35,22 @@ digraph modes {
 
 Pick in this order:
 
-1. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
-2. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
-3. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
+1. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
+2. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
+3. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
+4. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
 
 All three modes share the setup, the ledger, the task loop, the stops, and the rulings below. Only the dispatch and review mechanics differ.
 
 ## Shared Setup
 
 1. **Isolated workspace.** Use `using-git-worktrees` to create a worktree or verify the existing one. Never implement on a main/master branch without explicit consent.
-2. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
-3. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
-4. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional.
-5. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
-6. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
+2. **Plan.** Work that arrives as an issue or ticket without a plan gets one before Task 1: call the Skill tool with "spec-and-plan", write one plan per ticket against the current code with the issue's brief as its spec, and commit it. Its tasks are the ones you execute. A small issue gets a short plan, often a single task; size changes the plan's length, not whether it exists. A one-line change is the one exception: it skips this skill, as spec-and-plan's "When to skip" says, and goes test-first straight to `finishing-a-development-branch`, which reviews it. In a project with `docs/architecture/arc42.md`, commit the plan even when an open architectural decision blocks every task: the resumed run executes it.
+3. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
+4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
+5. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional. If `docs/architecture/arc42.md` exists, read [references/architecture-decisions.md](references/architecture-decisions.md) before Task 1: it adds a stop that pauses only the tasks behind it.
+6. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
+7. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
 
 ## The Task Loop
 
@@ -69,14 +71,14 @@ Same loop in every mode. Mode 1 runs it yourself; mode 2 hand it to a fresh impl
 
 ## Continuous Execution
 
-Do not pause between tasks. Do not ask "should I continue?", do not post progress summaries. The human asked you to execute the plan; execute it. Exactly four things stop you:
+Do not pause between tasks. Do not ask "should I continue?", do not post progress summaries. The human asked you to execute the plan; execute it. Exactly four things stop the whole run:
 
 1. An irreversible or destructive operation.
 2. A security-sensitive action.
 3. A side effect outside this worktree that norms say you ask about first — a merge, a push to a shared branch, a publish.
 4. A plan so broken that every path forward is a guess.
 
-For those, stop and ask. Everything else, decide and keep going.
+For those, stop and ask. In a project with `docs/architecture/arc42.md`, an open architectural decision also stops the tasks behind it, and only those ([references/architecture-decisions.md](references/architecture-decisions.md)). Everything else, decide and keep going.
 
 ## Rulings, Not Stalls
 
@@ -107,8 +109,9 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 1. `verification-before-completion` governs every claim in your final message.
 2. Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong. Collect every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive: your final message is the only place the decisions you took on your human partner's behalf reach them.
-3. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
-4. Hand off to `finishing-a-development-branch`.
+3. End your final message with `Reviewed: <git rev-parse HEAD> — <verdict>` once the final review's fixes are committed. `finishing-a-development-branch` skips its own review only for that exact HEAD.
+4. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
+5. Hand off to `finishing-a-development-branch`.
 
 ## Model Selection
 
@@ -118,6 +121,7 @@ Cheapest sufficient tier, specified explicitly on every dispatch. An omitted mod
 - **Mechanical tasks** (1-2 files, complete spec): cheap tier.
 - **Integration and judgment** (multi-file coordination, pattern matching, debugging): standard tier.
 - **Architecture and design**, and the final whole-branch review: most capable available.
+- **Issue implementers** ([issue-sets.md](references/issue-sets.md)): most capable available. Each one plans, reviews and finishes its issue.
 - **Reviews**: scale to the diff's size, complexity, and risk. Scoped re-reviews of small fix diffs take cheap-to-mid.
 - **Fix-loop escalation**: at least one tier above the implementer that got stuck.
 
@@ -132,19 +136,21 @@ Cheapest sufficient tier, specified explicitly on every dispatch. An omitted mod
 | "I'll run the full suite at the end instead of per step" | Per-step runs tell you which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Let me check in before the next task" | They asked you to execute. Progress prompts spend their time instead. Only the four stops stop you. |
+| "Let me check in before the next task" | They asked you to execute. Progress prompts spend their time instead. Only the stops in Continuous Execution stop you. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
 | "The reviewer said Minor, so it's Minor" | The label may have graded the spec's silence. Grade what the person using the software gets. |
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Otherwise you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run nobody asked for. Ledger them; your human partner decides. |
 | "One more round will converge" | Past the cap, rounds do not converge — the failure is structural. Adjudicate and route. |
-| "The implementer spawned its own reviewer — free extra assurance" | A duplicate seat reviewing the same diff. The task review is the gate; a worker-spawned reviewer is a defect to flag. |
+| "The change is small, I'll review the branch myself" | Your own read of the diff is the implementer's seat. Dispatch the fresh reviewer, or run `code-review`'s passes where subagents need a request: a small diff makes the review cheap, not optional. |
+| "The task implementer spawned its own reviewer — free extra assurance" | In modes 2 and 3 the task review is the gate, so a reviewer the task implementer spawns is a duplicate seat and a defect to flag. An implementer launched for a whole issue runs this skill itself, review included. |
 | "Ledger bookkeeping is overhead" | The ledger is what survives compaction. Controllers without one have re-dispatched entire completed task sequences. |
 
 ## Files
 
 - [references/inline.md](references/inline.md) — mode 1 in full: ledger, task loop, completion contract, final review.
 - [references/subagent.md](references/subagent.md) — mode 2 in full: dispatch contract, report handling, task review, fix loop, final review.
+- [references/issue-sets.md](references/issue-sets.md) — a set of issues: list, group, launch one implementer each, collect.
 - [references/task-graph.md](references/task-graph.md) — mode 3 in full: integration branch, per-ticket worktrees, mergers, frontier, closing tickets.
 - [references/preflight.md](references/preflight.md) — the interface-conflict scan.
 - [references/resuming.md](references/resuming.md) — resuming from an existing ledger.

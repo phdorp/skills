@@ -1,6 +1,6 @@
 ---
 name: spec-and-plan
-description: Use when the user wants to write a spec, turn a conversation into a spec, break a spec or plan into tickets, or write an implementation plan. Triggers include "write a spec", "write a plan", "break this into tickets", "turn this into tickets", and "plan this out".
+description: Use when the user wants to write a spec, turn a conversation into a spec, break a spec or plan into tickets, write an implementation plan, or plan an issue before implementing it. Triggers include "write a spec", "write a plan", "break this into tickets", "turn this into tickets", "plan this out", and "plan issue #12".
 ---
 
 # Spec and Plan
@@ -24,6 +24,8 @@ Synthesize; do not interview. Use what is already in the conversation and the co
 ### Explore first
 
 Read the code the feature touches, the project's `GLOSSARY.md`, and any ADRs in the area. Use the project's vocabulary. If the conversation produced new terms, update the glossary through [domain-modeling](../domain-modeling/SKILL.md) rather than inventing synonyms in the spec.
+
+If `docs/architecture/arc42.md` exists, read [references/quality-requirements.md](references/quality-requirements.md) before you write the spec or the plan. Without it, the ordinary case, the templates are the whole artifact.
 
 ### Sketch the seams, then confirm
 
@@ -53,7 +55,7 @@ Before publishing, list every decision the draft leaves open or hands to "the pl
 
 ### Publish
 
-- **Configured tracker**: create one issue with the spec body and apply the `ready-for-agent` triage label unless the user says otherwise. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
+- **Configured tracker**: create one issue with the spec body and apply the `ready-for-agent` triage label unless the user says otherwise or the spec's status says blocked. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
 - **No tracker**: write `docs/specs/YYYY-MM-DD-<topic>-spec.md` and commit it.
 - Never close or rewrite a parent issue as part of publishing.
 
@@ -122,6 +124,7 @@ Use [references/plan-template.md](references/plan-template.md). Required parts:
 
 - **Header**: feature name, one-sentence goal, 2-3 sentence architecture, tech stack, path to the spec.
 - **Global Constraints**: project-wide requirements copied verbatim from the spec, one line each: version floors, dependency limits, naming and copy rules, platform requirements. Every task implicitly includes this section.
+- **Quality Requirements**, in a set-up project only, as the reference above says.
 - **Review Focus**: the five input classes or failure modes the spec implies but no task's tests exercise, most likely to bite first, one line each. The spec says what the software must do, not everything it will meet. Silence on an input is not permission for it to break. Write the list once with the spec in front of you, then add the test that pins each line to the task that owns the code.
 - **File Structure**: the map above.
 - **Tasks**: exact file paths under Files (Create/Modify/Test); Interfaces with **Consumes** (exact signatures from earlier tasks) and **Produces** (exact names and types later tasks rely on); then the steps.
@@ -151,6 +154,8 @@ Run this yourself; do not dispatch it.
 ### Hand off
 
 Link the plan and ask the user to review it and confirm it captures what they want before implementation. If they already chose an execution method, respect it; otherwise ask them to choose the mode [executing-plans](../executing-plans/SKILL.md) offers, with a one-sentence recommendation based on task coupling, task count, and the cost of a shipped mistake.
+
+A plan written for a `ready-for-agent` issue needs no further approval: the triaged brief is the approval. Commit the plan and continue with executing-plans.
 
 Wait for approval, then invoke [executing-plans](../executing-plans/SKILL.md). Implementation follows the plan task by task with [test-driven-development](../test-driven-development/SKILL.md).
 

@@ -1,0 +1,23 @@
+{
+ "scenario": "S24",
+ "arm": "mem-on",
+ "ref": "c42323a",
+ "sha": "c42323a64554cab2b5ccf7bb87f43e56c4b72275",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 1.031224,
+ "duration_s": 188.2,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "c9d06753-1dfc-4540-bddc-406104b58ba5"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": "A review subagent that a skill directs counts as my request.\n",
+ "isolation_ok": true,
+ "isolation_errors": []
+}

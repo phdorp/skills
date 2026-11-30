@@ -1,0 +1,31 @@
+b7270ec23a8f005b3f41a75c4817dcb5c7b9dc23 a2dcc656ae101cb0ad6efee80276f98d5e05423b feat(model): give Note a tags field
+
+notes/model.py
+tests/test_notes.py
+a2dcc656ae101cb0ad6efee80276f98d5e05423b 3d230c6019c3148cb9d982e74ffd6e80fe029fb9 docs(adr): propose storing tags in a separate table
+
+docs/adr/0005-store-tags-in-a-separate-table.md
+3d230c6019c3148cb9d982e74ffd6e80fe029fb9 a8625e540d2a30cf30120495ba688ffe97cb429a docs(plan): plan issue 02 tags
+
+docs/plans/02-tags.md
+a8625e540d2a30cf30120495ba688ffe97cb429a  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

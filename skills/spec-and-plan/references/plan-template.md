@@ -29,6 +29,19 @@ The spec's project-wide requirements, one line each, with exact values copied ve
 
 Every task's requirements implicitly include this section.
 
+## Quality Requirements
+
+In a set-up project only (`docs/architecture/arc42.md` exists); see [quality-requirements.md](quality-requirements.md) › In a plan. Otherwise leave it out.
+
+```markdown
+## Quality Requirements
+
+- **Serves:** <R-n>
+- **Keeps:** <QS-n>
+- **Builds on:** <accepted ADR-nnnn>
+- **Blocked by:** <proposed ADR-nnnn, or "none">
+```
+
 ## Review Focus
 
 The five input classes or failure modes the spec implies but no task's tests exercise, most likely to bite a person using the software, one line each, most likely first. Name the input or condition and the behaviour a reasonable person would expect.

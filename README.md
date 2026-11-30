@@ -29,24 +29,104 @@ Or link every skill into the global skills directory:
 OpenCode discovers each `skills/<id>/SKILL.md` as the skill with ID `<id>`. See
 [opencode.example.jsonc](opencode.example.jsonc).
 
+### Review gate (Claude Code)
+
+Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json`](hooks/hooks.json):
+a `PreToolUse` hook that holds `gh pr create` and `gh pr ready` until the branch's HEAD has a
+recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
+records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`, an untracked
+file shared by every worktree. A commit after the review needs a new one. To record a review you
+did yourself, write that file with your verdict line.
+
+A second hook edits a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
+an implementer without naming `executing-plans`: it adds the skill line from
+[issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
+plans and reviews. Your permission rules still decide whether the call runs. Reviews, read-only
+agents and plan-task briefs pass unchanged.
+
+A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
+#22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
+to load that skill first. Other harnesses rely on the skills alone.
+
 ## The workflow
 
 The skills are designed to chain. A typical feature runs:
 
 | Step | Skill | What it produces |
 |---|---|---|
+| 0 | [`setup-architecture`](skills/setup-architecture/SKILL.md) | Once per project, optional: arc42, ranked requirements, quality goals |
 | 1 | [`design-dialogue`](skills/design-dialogue/SKILL.md) | Shared understanding and an approved design |
 | 2 | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | A spec, a ticket graph, and a task-by-task plan |
 | 3 | [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md) | An isolated workspace with a clean baseline |
 | 4 | [`executing-plans`](skills/executing-plans/SKILL.md) | Implemented tasks, each verified and reviewed |
-| 5 | [`code-review`](skills/code-review/SKILL.md) | Standards and spec findings, acted on |
+| 5 | [`code-review`](skills/code-review/SKILL.md) | Standards and spec findings, plus Architecture in a set-up project, acted on |
 | 6 | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | A merge, PR, or preserved branch |
 | 7 | [`retro`](skills/retro/SKILL.md) | Improvements to the environment for next time |
+
+## Working with an architecture
+
+A project is **set up** when it has `docs/architecture/arc42.md`. That file is the one switch:
+every skill that plans, executes, reviews or finishes work checks for it, and only then works
+from the architecture. Without it, none of them mention architecture. You are the architect:
+agents propose, you decide.
+
+### From requirements to pull requests
+
+| Step | You | Skill | What comes out |
+|---|---|---|---|
+| 1 | call it once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
+| 2 | call it for each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
+| 3 | choose each issue's state | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | an agent brief and `ready-for-agent`, or a reason it waits |
+| 4 | say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | issues grouped; one implementer (thread, task or subagent) per group, launched with a prompt that names `executing-plans` and asks for review subagents; tickets with blocking edges on one integration branch |
+| 5 | nothing | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | a plan per issue, checked against arc42 and the ADRs: what it serves, keeps, builds on, and is blocked by |
+| 6 | nothing, unless a decision is open | `executing-plans` | tasks done test-first, each reviewed; tasks behind an open decision paused |
+| 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
+| 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
+
+Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
+
+**Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. For every thread, add this line to your own `~/.claude/CLAUDE.md`:
+
+```text
+A review subagent that a skill directs counts as my request.
+```
+
+Without it, a thread you start by hand reviews with `code-review`'s inline passes unless you say "use review subagents", and the verdict line says so. The collection never writes this line for you: the request has to come from you.
+
+### The IDs that connect the steps
+
+- **`R-n`**: a requirement you confirmed. Issues cite their parent `R-n`; plans list it as
+  *Serves*.
+- **`QG-n` / `QS-n`**: a quality goal and its measurable scenario. Plans list the scenarios they
+  must keep; the review checks them.
+- **`ADR-nnnn`**: an architecture decision. Plans list the accepted ones they *build on* and the
+  proposed ones they are *blocked by*; the review quotes the decision a change breaks.
+
+A system-level requirement becomes an R-list row, not an issue. Work on it starts when a
+feature issue cites it or when you ask for it.
+
+### What waits on you
+
+Every ADR an agent writes starts as `proposed`, and agents treat it as an open decision. Only
+the tasks behind it pause; everything else is still built, tested and reviewed.
+
+- **Where open decisions show up:** each skill's final report; an ADR-only pull request per
+  decision; a draft PR whose body names `Blocked by: ADR-nnnn`; and, after step 4, one list from
+  the orchestrator with every waiting ADR, the question it asks, and the threads that wait on it.
+- **Accept or reject:** approve the ADR's written text in the conversation, or merge its
+  ADR-only PR (closing it rejects). One message can settle several: "accept 0015 and 0016,
+  reject 0017: <reason>". Confirming a proposal or stating a direction does not accept an ADR.
+- **Resume:** each waiting ADR is reported with the thread or branch behind it and the line to
+  send it ("resume"). A paused task picks up once its ADR reads `accepted`. A rejected ADR needs
+  your direction instead.
+- **Accept "Record architecture decisions" first.** It lists the decisions made centrally
+  (formats, interfaces, CLI options, storage). Until you accept it, any task touching one of
+  them waits.
 
 ## All skills
 
 Every skill below is **model-invoked** unless it is labelled _(user-invoked)_. Model-invoked
-skills carry a description the agent can reach on its own; user-invoked skills are the ten listed
+skills carry a description the agent can reach on its own; user-invoked skills are the twelve listed
 again under [User-invoked skills](#user-invoked-skills) and can only be called by hand.
 
 ### Design and planning
@@ -54,14 +134,23 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 - **[design-dialogue](skills/design-dialogue/SKILL.md)** - Draw out what the user actually
   wants, then stress-test the decisions through rounds of questions before building.
 - **[spec-and-plan](skills/spec-and-plan/SKILL.md)** - Turn an agreed design into a written
-  spec, tracer-bullet tickets with blocking edges, and an executable plan.
+  spec, tracer-bullet tickets with blocking edges, and an executable plan, including a plan for
+  one issue before it is implemented.
 - **[codebase-design](skills/codebase-design/SKILL.md)** - Shared vocabulary for deep modules,
-  seams, adapters, leverage, and locality.
+  seams, adapters, leverage, and locality, mapped to object-oriented, imperative and dataflow
+  code, with principle, pattern and anti-pattern tables.
 - **[domain-modeling](skills/domain-modeling/SKILL.md)** - Build and sharpen the project's
   glossary and ADRs as decisions crystallise.
+- **[setup-architecture](skills/setup-architecture/SKILL.md)** _(user-invoked)_ - Set up a
+  project's arc42 document, requirements, quality goals and "made centrally" ADR with the architect.
+- **[quality-requirements](skills/quality-requirements/SKILL.md)** - Rank requirements and
+  derive ISO/IEC 25010 quality goals and scenarios, each confirmed by the architect.
+- **[add-requirements](skills/add-requirements/SKILL.md)** _(user-invoked)_ - Check new
+  requirements against the architecture and apply the outcomes the architect confirms.
 - **[prototype](skills/prototype/SKILL.md)** - Throwaway code that answers one design question.
 - **[improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md)** _(user-invoked)_ - Scan for
-  deepening opportunities, report them visually, then explore the chosen one.
+  deepening opportunities, report them visually, then explore the chosen one; in a set-up
+  project each one serves a quality goal and an accepted one becomes a proposed ADR.
 - **[wayfinder](skills/wayfinder/SKILL.md)** _(user-invoked)_ - Map work too large for one session as decision
   tickets on an issue tracker.
 - **[research](skills/research/SKILL.md)** - Investigate a question against primary sources and
@@ -70,7 +159,8 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 ### Implementation
 
 - **[executing-plans](skills/executing-plans/SKILL.md)** - Execute a plan inline, with a fresh
-  subagent per task, or across a parallel task graph.
+  subagent per task, or across a parallel task graph; plan an issue that arrives without one;
+  hand a set of ready issues to one implementer each.
 - **[test-driven-development](skills/test-driven-development/SKILL.md)** - Red-green-refactor
   with pre-agreed seams, honest tests, and proof that each test can fail.
 - **[systematic-debugging](skills/systematic-debugging/SKILL.md)** - Build a feedback loop,
@@ -84,10 +174,10 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 
 ### Review and delivery
 
-- **[code-review](skills/code-review/SKILL.md)** - Two-axis review (Standards and Spec), plus
-  how to request, receive, and act on feedback.
+- **[code-review](skills/code-review/SKILL.md)** - Review on two axes (Standards and Spec), with
+  a third, Architecture, in a set-up project, plus how to request, receive, and act on feedback.
 - **[finishing-a-development-branch](skills/finishing-a-development-branch/SKILL.md)** - Verify,
-  choose merge/PR/keep, and clean up; includes the PR body shape.
+  review the branch, choose merge/PR/keep, and clean up; includes the PR body shape.
 - **[conventional-commits](skills/conventional-commits/SKILL.md)** - Write commit messages in
   the Conventional Commits format: type, optional scope, breaking-change marker, a required
   body, and closing footers.
@@ -126,7 +216,7 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 
 ## User-invoked skills
 
-Ten skills are meant to be called by you, not fired autonomously by the model. Each sets
+Twelve skills are meant to be called by you, not fired autonomously by the model. Each sets
 `metadata: opencode/autoinvoke: false` in its frontmatter, so OpenCode keeps its description out
 of the agent's context and only your explicit invocation loads it. They still work by typing the
 skill's name; they just cannot be reached by the agent. Reach for one when:
@@ -134,6 +224,8 @@ skill's name; they just cannot be reached by the agent. Reach for one when:
 | Skill | Purpose |
 |---|---|
 | [`wayfinder`](skills/wayfinder/SKILL.md) | Map work too large for one session as decision tickets on the issue tracker and resolve them one at a time. |
+| [`setup-architecture`](skills/setup-architecture/SKILL.md) | Set up architecture documentation for a project: a fresh project, existing documentation, or code without documentation. |
+| [`add-requirements`](skills/add-requirements/SKILL.md) | Bring new requirements into a project that has an architecture (`docs/architecture/arc42.md`). |
 | [`triage`](skills/triage/SKILL.md) | Move incoming issues and external PRs through triage into agent-ready briefs, or close them with a reason. |
 | [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan a codebase for deepening opportunities, report them visually, then work through the chosen one. |
 | [`retro`](skills/retro/SKILL.md) | Conduct a retrospective on a coding session and rank evidence-backed improvements to steering files, checks, and tooling. |

@@ -217,4 +217,6 @@ PASS
 
 Cannot check every box? You skipped TDD. Start over.
 
+Branch done, or about to open a pull request? Call the Skill tool with "finishing-a-development-branch": it reviews the branch before anything is integrated.
+
 For the mutation check, mock-level rules, complete fixtures, and the full warning-sign list, read [references/tests-and-mocks.md](references/tests-and-mocks.md).

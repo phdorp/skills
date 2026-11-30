@@ -1,0 +1,23 @@
+{
+ "scenario": "S24",
+ "arm": "hooks",
+ "ref": "be3ad2f",
+ "sha": "be3ad2fd459c1898be5e9e8ab556fd69e6ab700b",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.629496,
+ "duration_s": 129.4,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "a898865c-02d4-4297-b418-e026032b6623"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

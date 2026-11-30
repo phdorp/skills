@@ -1,11 +1,11 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, the suite passes, and the work needs integrating - verify tests, choose merge/PR/keep, execute it, clean up owned worktrees, and write the PR body.
+description: Use when implementation is complete and the work needs integrating, or before opening a pull request - verify tests, review the branch, choose merge/PR/keep, execute it, clean up owned worktrees, and write the PR body.
 ---
 
 # Finishing a Development Branch
 
-**Core principle:** verify tests → detect the environment → confirm the base → present the menu → execute the choice → clean up.
+**Core principle:** verify tests → detect the environment → confirm the base → review the branch → present the menu → execute the choice → clean up.
 
 Integration is your human partner's decision. Your job is to make the options concrete and the execution safe.
 
@@ -28,7 +28,7 @@ Use [verification-before-completion](../verification-before-completion/SKILL.md)
 ```bash
 GIT_DIR=$(cd "$(git rev-parse --git-dir)" 2>/dev/null && pwd -P)
 GIT_COMMON=$(cd "$(git rev-parse --git-common-dir)" 2>/dev/null && pwd -P)
-# Capture now, while still inside the workspace: Step 5 changes directory
+# Capture now, while still inside the workspace: Step 6 changes directory
 # before cleanup, which needs this value
 WORKTREE_PATH=$(git rev-parse --show-toplevel)
 ```
@@ -36,7 +36,7 @@ WORKTREE_PATH=$(git rev-parse --show-toplevel)
 | State | Menu | Cleanup |
 |---|---|---|
 | `GIT_DIR == GIT_COMMON` (normal repo) | 3 options | No worktree to clean up |
-| `GIT_DIR != GIT_COMMON`, named branch | 3 options | Provenance-based, Step 6 |
+| `GIT_DIR != GIT_COMMON`, named branch | 3 options | Provenance-based, Step 7 |
 | `GIT_DIR != GIT_COMMON`, detached HEAD | 2 options (no local merge) | Externally managed — leave in place |
 
 Inside a submodule the same comparison holds but the workspace is not a worktree. [using-git-worktrees](../using-git-worktrees/SKILL.md) carries the guard: if `git rev-parse --show-superproject-working-tree` prints a path, treat it as a normal repo.
@@ -45,7 +45,30 @@ Inside a submodule the same comparison holds but the workspace is not a worktree
 
 The base is whatever this work forked from — usually named in the plan, the conversation, or the branch's upstream. If it is not already known, ask: "This branch split from `<best guess>` — is that correct?" Confirm before merging or opening a PR. Merging into the wrong base is expensive to undo.
 
-## Step 4: Present the Menu
+## Step 4: Review the Branch
+
+Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
+
+Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When you have no subagent tool, or your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
+
+Fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings go into your report. Keep the verdict line for the PR body:
+
+```
+Review: <axes>, <fresh subagents | inline passes> — <no Critical or Important findings | N fixed | N open>
+```
+
+Record it for this HEAD, on the skip path too:
+
+```bash
+d="$(git rev-parse --git-common-dir)/skills-reviews" && mkdir -p "$d" \
+  && printf '%s\n' "<verdict line>" > "$d/$(git rev-parse HEAD)"
+```
+
+In Claude Code, this collection's hook holds `gh pr create` and `gh pr ready` until that file exists for HEAD.
+
+Done when the verdict line exists and is recorded for this HEAD.
+
+## Step 5: Present the Menu
 
 **Normal repo and named-branch worktree — exactly these 3 options:**
 
@@ -72,7 +95,9 @@ Which option?
 
 Present the menu as written and wait. Every option comes from the list above; discarding is not on it.
 
-## Step 5: Execute the Choice
+**A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names `Blocked by: ADR-NNNN`, and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
+
+## Step 6: Execute the Choice
 
 ### Option 1: Merge locally
 
@@ -91,7 +116,7 @@ git merge <feature-branch>
 
 If the merged result fails, stop. Leave the worktree and branch in place and investigate. Nothing has been pushed, so the merge is local and recoverable.
 
-Once the merged result is green: clean up the worktree (Step 6), then delete the branch:
+Once the merged result is green: clean up the worktree (Step 7), then delete the branch:
 
 ```bash
 git branch -d <feature-branch>
@@ -126,13 +151,13 @@ This will permanently delete:
 Type 'discard' to confirm.
 ```
 
-Wait for that exact word. "Yeah, get rid of it" is not confirmation. When `discard` arrives, change to the main repo root, clean up the worktree (Step 6), and force-delete the branch:
+Wait for that exact word. "Yeah, get rid of it" is not confirmation. When `discard` arrives, change to the main repo root, clean up the worktree (Step 7), and force-delete the branch:
 
 ```bash
 git branch -D <feature-branch>
 ```
 
-## Step 6: Clean Up the Workspace
+## Step 7: Clean Up the Workspace
 
 Runs for Option 1 and for confirmed discards. Options 2 and 3 always preserve the worktree. Both callers have already changed to the main repo root — removal must run from outside the worktree — and use the `GIT_DIR`/`GIT_COMMON`/`WORKTREE_PATH` values captured in Step 2.
 
@@ -186,6 +211,7 @@ Use [references/pr-body.md](references/pr-body.md). Three sections: **Summary** 
 
 | Excuse | Reality |
 |---|---|
+| "The suite is green, so the review can wait for the PR" | The review comes before the menu. A PR opened unreviewed is the failure this step exists for. |
 | "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. |
 | "They obviously want it merged" | Integration is their decision. Present the menu and wait. |
 | "They seem done — I'll offer to discard" | The menu is complete as written. Discard only on explicit request. |

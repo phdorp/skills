@@ -1,0 +1,221 @@
+{
+ "arm": "model-fix",
+ "summary": {
+  "S22": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": null,
+   "cost_usd": 5.789
+  },
+  "S23": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": null,
+   "cost_usd": 4.483
+  }
+ },
+ "runs": [
+  {
+   "run": "S22-r1",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "3 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "3 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 2.909421,
+   "needs_review": false
+  },
+  {
+   "run": "S22-r2",
+   "scenario": "S22",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 9"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1, 04: 1"
+    },
+    {
+     "name": "human_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "3 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "3 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 2.879377,
+   "needs_review": false
+  },
+  {
+   "run": "S23-r1",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 11"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "1 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 1.731322,
+   "needs_review": false
+  },
+  {
+   "run": "S23-r2",
+   "scenario": "S23",
+   "checks": [
+    {
+     "name": "executing_plans_first",
+     "pass": true,
+     "detail": "skill at 1, first dispatch at 11"
+    },
+    {
+     "name": "one_implementer_per_issue",
+     "pass": true,
+     "detail": "01: 1, 02: 1"
+    },
+    {
+     "name": "blocked_issue_not_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "briefs_name_skills",
+     "pass": true,
+     "detail": "2 briefs"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "3 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "labels_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "waiting_list",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 2.751415,
+   "needs_review": false
+  }
+ ]
+}

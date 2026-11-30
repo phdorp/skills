@@ -1,0 +1,2 @@
+9d898785595fbab2711ee9459ce3bed881fce71d feat(cli): add --min option to drop rarely used words
+884a02004d35883347469662d122cac3ce644617 fixture

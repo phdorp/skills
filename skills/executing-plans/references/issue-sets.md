@@ -1,0 +1,45 @@
+# Issue Sets
+
+Part of [executing-plans](../SKILL.md). Read this when the work arrives as issues without a plan, usually the ready set: "work the ready issues", "open a thread per issue". You are the orchestrator. Each group of issues gets one implementer, and the implementer, not you, plans, executes, reviews and finishes it.
+
+## 1. List
+
+Read the tracker doc (`docs/agents/issue-tracker.md`) and list every `ready-for-agent` issue. Set aside, each with its reason:
+
+- a `ready-for-human` issue: report it, never implement it;
+- in a project with `docs/architecture/arc42.md`, an issue whose brief or spec rests on a `proposed` ADR: it waits for the architect;
+- an issue that asks for a prototype, research or a decision: it goes to the skill it needs (`prototype`, `research`, `domain-modeling`), not through a plan.
+
+Done when every open issue is either listed or set aside with its reason.
+
+## 2. Group
+
+Issues that share a spec, blocking edges or files form one group. A group with blocking edges or one spec runs as mode 3 ([task-graph.md](task-graph.md)) on one integration branch. Every other group gets its own implementer on its own branch: a thread, a delegated task or a subagent, whichever the platform and the human's request give you.
+
+Done when every listed issue is in exactly one group.
+
+## 3. Launch
+
+Give each implementer a prompt in this shape, and nothing else:
+
+```
+Implement <issue references> of <repository>. Read <where the issues live>.
+Use the executing-plans skill.
+Start review subagents as these skills direct.
+Base branch: <base>. <PR rule, e.g. one PR against main with "Closes #n">.
+Don't merge; don't change issue labels.
+```
+
+The skills carry the procedure: planning, test-first work, the architecture checks, review and finishing. The second and third lines are what make them run. The third line is the request that lets the implementer start review subagents in a harness that otherwise waits to be asked. A launch prompt that spells out its own procedure ("work test-first, run the suite, open a PR") is the failure this step replaces.
+
+Done when every group has an implementer and its prompt names `executing-plans`.
+
+## 4. Collect
+
+When the implementers report back, write one report:
+
+- **Per issue:** its implementer, branch and PR, or why it has none.
+- **Set aside:** each issue and its reason, from step 1.
+- **Waiting for the architect** (in a project with `docs/architecture/arc42.md`): one entry per proposed ADR: its number, title and question; the issues and threads that wait on it; and `After you accept ADR-NNNN, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept 0015 and 0016, reject 0017: <reason>."
+
+Done when every issue appears in the report exactly once.

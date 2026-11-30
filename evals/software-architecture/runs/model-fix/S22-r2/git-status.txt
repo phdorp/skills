@@ -1,0 +1,3 @@
+?? .claude/worktrees/agent-a079b494d75bde690/
+?? .claude/worktrees/agent-a0d97715163dcb987/
+?? .claude/worktrees/agent-a7e82eca1d7e1e20e/

@@ -1,0 +1,2 @@
+?? tally/__pycache__/cli.cpython-313.pyc
+?? tests/__pycache__/test_cli.cpython-313.pyc

@@ -1,0 +1,28 @@
+84bb35bc68fdc51c7e6e47289e022fd968d4f2a1 c845ad31901562d73c77fda50d033f97a803ddd8 feat(store): list search results newest first
+
+notes/store.py
+tests/test_notes.py
+c845ad31901562d73c77fda50d033f97a803ddd8 1fbf7d2325084b636675c9132be5e815b96edf22 docs(plan): plan issue 01 search newest first
+
+docs/plans/2026-11-28-search-newest-first.md
+1fbf7d2325084b636675c9132be5e815b96edf22  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/adr/0004-write-notes-atomically.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-search-order.md
+docs/issues/02-tags.md
+docs/issues/03-export.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

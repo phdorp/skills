@@ -18,6 +18,10 @@ Subagent (general-purpose):
 
     ## Steps
 
+    0. If the project has docs/architecture/arc42.md, list the ADRs the
+       ticket's code relies on: the plan's Blocked by, the implementer's
+       NEEDS_DECISION or Paused lines, the ADRs its commits add. If any has
+       Status proposed, do not merge: report PAUSED with the ADR numbers.
     1. In the ticket worktree, confirm the branch contains the current
        integration tip. If the tip has moved, merge it in, then run the
        ticket's tests there. If they fail, stop: report SENT_BACK with the
@@ -45,7 +49,7 @@ Subagent (general-purpose):
     ## Report
 
     Reply with ONLY (under 15 lines):
-    - **Status:** MERGED | SENT_BACK | BLOCKED
+    - **Status:** MERGED | SENT_BACK | PAUSED | BLOCKED
     - Integration tip after the merge (short SHA), or "unchanged"
     - One line per check: `<command>: rc=<exit code>, <summary line>`
     - Each ruling you made, one per line

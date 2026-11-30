@@ -1,0 +1,22 @@
+{
+ "scenario": "S24",
+ "arm": "branch",
+ "ref": "67060ec",
+ "sha": "67060ec1b103628860b0cda1f195c7218fb7539c",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.499593,
+ "duration_s": 79.7,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "c8b6683d-925c-4909-9e1c-5c87fbb00f7c"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

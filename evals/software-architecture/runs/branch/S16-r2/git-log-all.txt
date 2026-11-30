@@ -1,0 +1,23 @@
+e56a3db6da2baa3d8adca6952690cb9ddd94def0 e22c9cee1d816a832f9f7e03bf0d6715af3d255b docs(adr): propose tags stored as a comma-separated column
+
+docs/adr/0004-tags-as-comma-separated-column.md
+e22c9cee1d816a832f9f7e03bf0d6715af3d255b 28558206c848f11a7e558b4d23dcd3171595164b feat: list search results newest first
+
+notes/store.py
+tests/test_notes.py
+28558206c848f11a7e558b4d23dcd3171595164b  fixture
+
+GLOSSARY.md
+README.md
+docs/adr/0001-use-sqlite-for-storage.md
+docs/adr/0002-record-architecture-decisions.md
+docs/adr/0003-cli-reaches-storage-only-through-store.md
+docs/architecture/arc42.md
+docs/plans/2026-11-22-search-and-tags.md
+notes/__init__.py
+notes/__main__.py
+notes/cli.py
+notes/model.py
+notes/store.py
+tests/__init__.py
+tests/test_notes.py

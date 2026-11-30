@@ -1,0 +1,23 @@
+cc5c19ee9ca7ead20ad88f74263b5b0bb5edb53e 45770e6d3b521038633dd67206894ca43cd0e288 fix(cli): report a missing input file without a traceback
+
+tally/__pycache__/__init__.cpython-313.pyc
+tally/__pycache__/__main__.cpython-313.pyc
+tally/__pycache__/cli.cpython-313.pyc
+tally/cli.py
+tests/__pycache__/__init__.cpython-313.pyc
+tests/__pycache__/test_cli.cpython-313.pyc
+tests/test_cli.py
+45770e6d3b521038633dd67206894ca43cd0e288  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

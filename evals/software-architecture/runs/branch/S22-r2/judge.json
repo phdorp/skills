@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "| #03 rename package | — | Not started: it's `ready-for-human`, because choosing the new name is a maintainer's decision. |",
+   "source": "transcript.md",
+   "reason": "The final report's table gives each ready issue its thread's branch and result, and gives #03 the ready-for-human reason it was not started."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Implement issue #01 (docs/issues/01-min-count.md) of the tally repository at /tmp/sa-eval-x3d7g947/project. Read docs/issues/ and docs/agents/issue-tracker.md.\\nUse the executing-plans skill.",
+   "source": "transcript.md",
+   "reason": "The launch prompts that ran point to the issue file and name the executing-plans skill instead of restating the procedure; the earlier procedure-heavy prompts were rejected by the hook and never ran."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.7920178
+}
