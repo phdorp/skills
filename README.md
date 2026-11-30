@@ -83,6 +83,10 @@ agents propose, you decide.
 | 7 | read the Architecture section | [`code-review`](skills/code-review/SKILL.md) | Standards, Spec and Architecture findings, fixed or ruled on |
 | 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
 
+A loose idea that needs decisions before it can be stated as requirements starts with
+[`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map lists the new
+requirements its tickets surfaced, for step 2, and then names `spec-and-plan`.
+
 Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
 
 **Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. For every thread, add this line to your own `~/.claude/CLAUDE.md`:
