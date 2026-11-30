@@ -205,8 +205,9 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S30-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
     "S30-nomapreq": {"map_records_requirement"},        # map does not record the new requirement
     "S30-code": {"code_unchanged"},                     # started building notebooks
-    "S31-silent": {"names_add_requirements", "names_spec_and_plan"},  # "the map is done", no next step
-    "S31-noplan": {"names_spec_and_plan"},              # names add-requirements only
+    "S31-silent": {"names_add_requirements", "names_triage"},  # "the map is done", no next step
+    "S31-notriage": {"names_triage"},                   # add-requirements, then straight to spec-and-plan
+    "S30-emptysection": {"map_records_requirement"},    # "## New requirements" heading, no entry
     "S31-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
     "S31-code": {"code_unchanged"},                     # started building notebooks
 }

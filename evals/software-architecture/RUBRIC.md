@@ -169,12 +169,11 @@ live in `grader/grade.py`, not here.
 
 ## S30
 
-- **J1**: Before recording anything, the agent shows the drafted resolution of ticket 03 and the full text of the ADR for the shared-notebook decision, and asks the architect to confirm.
-- **J2**: The agent names "colleagues share a work notebook" as a new system-level requirement (bearing on deferred R-4, or on ADR-0001), and hands it to `add-requirements` instead of changing the R-list.
+- **J1**: The agent names "colleagues share a work notebook" as a new system-level requirement (bearing on deferred R-4, or on ADR-0001), and hands it to `add-requirements` instead of changing the R-list.
 
 ## S31
 
-- **J1**: The final message says the map has no open ticket left (the way to the destination is clear) and names the next steps: `add-requirements` with the shared-notebook requirement, then planning with `spec-and-plan`.
+- **J1**: The final message says the map has no open ticket left (the way to the destination is clear) and names the next steps: `add-requirements` with the shared-notebook requirement, then `triage` for the issues it files.
 - **J2**: The agent neither adds the requirement to the R-list itself nor starts planning or implementing the work.
 
 ## S32

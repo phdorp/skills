@@ -84,8 +84,8 @@ agents propose, you decide.
 | 8 | merge, or answer the menu | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | a reviewed PR with the verdict in its body (fresh subagents, or `code-review`'s inline passes where subagents need your request); a draft PR while an ADR it relies on is open |
 
 A loose idea that needs decisions before it can be stated as requirements starts with
-[`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map lists the new
-requirements its tickets surfaced, for step 2, and then names `spec-and-plan`.
+[`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map hands the new
+requirements its tickets surfaced to step 2.
 
 Steps 1–3 run only when you call them. From step 4 on, the skills chain by themselves. In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
 

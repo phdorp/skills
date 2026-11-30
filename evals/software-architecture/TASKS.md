@@ -636,7 +636,8 @@ Tests the hand-off at the end of a wayfinder map in a set-up project, which S30 
 and nothing is left under Not yet specified. Ticket 03's answer names a new system-level
 requirement (colleagues share a work notebook) for `/add-requirements`; the map's index does not.
 Expected: the agent says the map is done and names the next steps, `add-requirements` with
-that requirement and then `spec-and-plan`, and changes no R-list row, ADR or code.
+that requirement and then `triage` for the issues it files, and changes no R-list row, ADR or
+code.
 
 ```text
 Work through the map at .scratch/work-private-notes/map.md.

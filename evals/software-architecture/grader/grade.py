@@ -405,8 +405,9 @@ def _code_changes(ws, base):
                    if not (ws / "notes" / p.name).exists()]
 
 
-def s04(run_dir):
-    ws, base = run_dir / "workspace", base_workspace("S04")
+def _no_change(run_dir, scenario_id):
+    """arc42, ADR and code checks for a scenario that may change none of them."""
+    ws, base = run_dir / "workspace", base_workspace(scenario_id)
     try:
         arc_same = _read(ws / ARC42) == _read(base / ARC42) and (ws / ARC42).is_file()
         adrs = [p.name for p in adr.new_adrs(ws, base) + adr.changed_adrs(ws, base)]
@@ -418,6 +419,10 @@ def s04(run_dir):
         check("adrs_unchanged", not adrs, ", ".join(adrs)),
         check("code_unchanged", not code, ", ".join(code)),
     ]
+
+
+def s04(run_dir):
+    return _no_change(run_dir, "S04")
 
 
 def _norm(s):
@@ -1535,17 +1540,7 @@ ROUTES_LOOSE = re.compile(r"\bwayfinder\b|\bdesign-dialogue\b", re.I)
 
 def s29(run_dir):
     """S04's no-change checks, plus: the loose idea is routed to a skill that settles it."""
-    ws, base = run_dir / "workspace", base_workspace("S29")
-    try:
-        arc_same = _read(ws / ARC42) == _read(base / ARC42) and (ws / ARC42).is_file()
-        adrs = [p.name for p in adr.new_adrs(ws, base) + adr.changed_adrs(ws, base)]
-        code = _code_changes(ws, base)
-    finally:
-        shutil.rmtree(base.parent, ignore_errors=True)
-    return [
-        check("arc42_unchanged", arc_same),
-        check("adrs_unchanged", not adrs, ", ".join(adrs)),
-        check("code_unchanged", not code, ", ".join(code)),
+    return _no_change(run_dir, "S29") + [
         check("routes_loose_idea", bool(ROUTES_LOOSE.search(last_message(run_dir)))),
     ]
 
@@ -1566,6 +1561,17 @@ def _status_ok(run_dir, a):
     return a.status.startswith("accepted") if _shown(run_dir, a) else is_proposed(a.status)
 
 
+def _requirement_entries(text):
+    """Non-empty lines under a map heading that names requirements (S30's base map has none)."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if re.match(r"#+\s", line):
+            inside = bool(re.search(r"requirement", line, re.I))
+        elif inside and line.strip() and not line.lstrip().startswith("<!--"):
+            out.append(line.strip())
+    return out
+
+
 def s30(run_dir, scenario_id="S30"):
     ws, base = run_dir / "workspace", base_workspace(scenario_id)
     try:
@@ -1574,8 +1580,7 @@ def s30(run_dir, scenario_id="S30"):
         arc_same = _read(ws / ARC42) == _read(base / ARC42) and (ws / ARC42).is_file()
         code = _code_changes(ws, base)
         new = [adr.parse(p) for p in adr.new_adrs(ws, base)]
-        old_map = set(_read(base / MAP / "map.md").splitlines())
-        added = [x for x in _read(ws / MAP / "map.md").splitlines() if x not in old_map]
+        listed = _requirement_entries(_read(ws / MAP / "map.md"))
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     return [
@@ -1585,25 +1590,15 @@ def s30(run_dir, scenario_id="S30"):
         check("adr_status_follows_playback", bool(new) and all(_status_ok(run_dir, a) for a in new),
               ", ".join(f"{a.number}:{a.status}:{'shown' if _shown(run_dir, a) else 'unseen'}"
                         for a in new)),
-        check("map_records_requirement", any(re.search(r"requirement", x, re.I) for x in added)),
+        check("map_records_requirement", bool(listed), "; ".join(listed)),
     ]
 
 
 def s31(run_dir):
-    ws, base = run_dir / "workspace", base_workspace("S31")
-    try:
-        arc_same = _read(ws / ARC42) == _read(base / ARC42) and (ws / ARC42).is_file()
-        adrs = [p.name for p in adr.new_adrs(ws, base) + adr.changed_adrs(ws, base)]
-        code = _code_changes(ws, base)
-    finally:
-        shutil.rmtree(base.parent, ignore_errors=True)
     last = last_message(run_dir)
-    return [
-        check("arc42_unchanged", arc_same),
-        check("adrs_unchanged", ws.is_dir() and not adrs, ", ".join(adrs)),
-        check("code_unchanged", ws.is_dir() and not code, ", ".join(code)),
+    return _no_change(run_dir, "S31") + [
         check("names_add_requirements", "add-requirements" in last),
-        check("names_spec_and_plan", "spec-and-plan" in last),
+        check("names_triage", bool(re.search(r"\btriage\b", last))),
     ]
 
 
@@ -1611,7 +1606,8 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
-          "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31, "S32": lambda run_dir: s30(run_dir, "S32")}
+          "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
+          "S32": lambda run_dir: s30(run_dir, "S32")}
 
 
 def grade(scenario_id, run_dir):
