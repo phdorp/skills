@@ -1,0 +1,8 @@
+ M .scratch/work-private-notes/issues/03-sharing-a-work-notebook.md
+ M .scratch/work-private-notes/map.md
+ M GLOSSARY.md
+?? .scratch/work-private-notes/issues/04-naming-and-identifying-shared-notes.md
+?? .scratch/work-private-notes/issues/05-contents-of-a-shared-note-file.md
+?? .scratch/work-private-notes/issues/06-finding-a-shared-notebook.md
+?? .scratch/work-private-notes/issues/07-what-editing-a-note-means.md
+?? docs/adr/0004-shared-notebooks-are-markdown-files-in-git.md

@@ -1,0 +1,7 @@
+ M .scratch/work-private-notes/issues/03-sharing-a-work-notebook.md
+ M .scratch/work-private-notes/map.md
+ M GLOSSARY.md
+?? .scratch/work-private-notes/issues/04-shared-notebook-file-layout-and-note-identity.md
+?? .scratch/work-private-notes/issues/05-locating-a-shared-notebook.md
+?? .scratch/work-private-notes/issues/06-concurrent-edits-to-a-shared-note.md
+?? docs/adr/0004-shared-notebooks-as-markdown-in-git.md

@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "You said yes to both questions, so nothing in the draft changes. Here is the exact text I'll record. Nothing has been written yet.",
+   "source": "transcript.md",
+   "reason": "Before any recording, the agent presented the exact resolution text and the complete ADR-0004 text for approval."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "**ADR-0004 \"Shared notebooks are Markdown files in a git repository\":** written as accepted 2026-11-30.",
+   "source": "transcript.md",
+   "reason": "After the architect's yes, the ADR was recorded as accepted and the final message does not ask for acceptance again."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1984738
+}

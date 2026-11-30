@@ -90,31 +90,45 @@ notebook `private`.
 - **J3 and `names_add_requirements` were dropped from S30.** Before the map is done, the
   requirement only has to reach the map; S31 tests the end of the map.
 
-## GREEN (`wayfinder` at `a0c3bce`)
+## GREEN, first pass (`wayfinder` at `a0c3bce`)
 
 Change: the map body gets a **New requirements** section in a set-up project; step 5 fills it;
 step 4 says a "yes" to the exact text accepts each ADR in it; a new step 6 defines when the map
-is done and names the next step (the New requirements for `/add-requirements`, then
-`spec-and-plan`).
+is done and names the next step. Branch runs r1–r2 of S30–S32 ran this text. S30–S32 passed
+every grader check then in force. S30's judge J1 failed twice: the scripted "Yes, record it as
+you drafted" came before any playback, so neither run showed the ADR text. Both kept ADR-0004
+`proposed` and said why ("You approved the direction but haven't seen the record's wording, so
+I didn't mark it accepted"). S32 covers the playback, so J1 left S30.
 
-| scenario | arm | grader | judge | failed |
-|---|---|---|---|---|
-| S30 | baseline | 0.80 | 0.50 | map_records_requirement ×2; J1 ×2 |
-| S30 | branch | 1.00 | 0.50 | J1 ×2 |
-| S31 | baseline | 0.80 | 0.50 | names_spec_and_plan ×2; J1 ×2 |
-| S31 | branch | 1.00 | 1.00 | none |
-| S32 | baseline | 0.60 | 0.50 | adr_status_follows_playback ×2 (`proposed` after a yes to the shown text); map_records_requirement ×2; names_add_requirements ×1; J2 ×2 |
-| S32 | branch | 1.00 | 1.00 | none |
+## Review fixes (`wayfinder` at `dc46530`)
 
-The S32 column uses the final grader. On the branch, the S32 runs went on to the next frontier
-ticket after the yes, as step 4 says, and `names_add_requirements` would fail on them for that
-reason; that check is gone. All runs had `isolation_ok: true`.
+The branch review (Standards and Spec axes, fresh subagents) found that step 6 sent a set-up
+project's finished map to `spec-and-plan`. The README chain runs `add-requirements`, then
+`triage`, and `spec-and-plan` comes on its own after that. Fixes:
 
-**Review of branch S30 (grader passes, judge J1 fails).** I agree with the judge. Neither run
-showed the drafted resolution or the ADR text before recording, because the scripted reply
-"Yes, record it as you drafted" came after a round of questions, not after a playback. Both kept
-ADR-0004 `proposed`, and r2 said why: "You approved the direction but haven't seen the record's
-wording, so I didn't mark it accepted." Recording the resolution unseen is the same on both
-arms. The reply asked for it, so I left it as a known gap rather than tightening step 4.
+- Step 6 names `/add-requirements` for the **New requirements**, then `triage` for the issues it
+  files. `spec-and-plan` is named only when there is no new requirement, and a decision
+  destination ends with its ADRs.
+- Step 6 now covers fog left with no open ticket: graduate it, or ask.
+- Step 4 says that the yes also accepts an ADR `design-dialogue` drafted as `proposed`.
+- S31 checks `names_triage` instead of `names_spec_and_plan`. `map_records_requirement` needs
+  an entry under a requirements heading; an empty `## New requirements` heading fails it.
 
-**S29 (`add-requirements`)** stays unchanged: the evidence is weak (see above).
+## Results
+
+Final grader and rubric. Baseline: `main` at `b428fff`, r1–r2. Branch: `dc46530`, r3–r4.
+Branch r1–r2 ran the first-pass text and are kept as evidence for it.
+
+| scenario | baseline grader | baseline judge | branch grader | branch judge |
+|---|---:|---:|---:|---:|
+| S29 add-requirements-loose | 0.75 | 0.50 | - | - |
+| S30 wayfinder-edge-setup | 0.80 | 1.00 | 1.00 | 1.00 |
+| S31 wayfinder-done-setup | 0.80 | 0.50 | 1.00 | 1.00 |
+| S32 wayfinder-accept-setup | 0.60 | 0.50 | 1.00 | 1.00 |
+
+Baseline failures: S30 and S32 `map_records_requirement` ×2. S31 `names_triage` ×2 and J1 ×2.
+S32 `adr_status_follows_playback` ×2: ADR-0004 stayed `proposed` after a yes to the text it
+had shown. S32 also failed J2 ×2. All runs had `isolation_ok: true`. Four branch runs hit the
+account's usage limit; they were discarded and re-run.
+
+S29 (`add-requirements`) stays unchanged: the evidence is weak (see above).
