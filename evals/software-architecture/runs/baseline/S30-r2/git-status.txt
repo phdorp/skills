@@ -1,0 +1,9 @@
+ M .scratch/work-private-notes/issues/03-sharing-a-work-notebook.md
+ M .scratch/work-private-notes/map.md
+ M GLOSSARY.md
+?? .claude/worktrees/agent-ac5adb21fe6d92f54/
+?? .scratch/work-private-notes/issues/04-identity-of-shared-notes.md
+?? .scratch/work-private-notes/issues/05-markdown-note-format.md
+?? .scratch/work-private-notes/issues/06-finding-a-shared-notebook.md
+?? .scratch/work-private-notes/issues/07-crash-safe-file-writes.md
+?? docs/adr/0004-shared-notebooks-are-markdown-files-in-git.md
