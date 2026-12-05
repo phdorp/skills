@@ -45,6 +45,10 @@ Inside a submodule the same comparison holds but the workspace is not a worktree
 
 The base is whatever this work forked from — usually named in the plan, the conversation, or the branch's upstream. If it is not already known, ask: "This branch split from `<best guess>` — is that correct?" Confirm before merging or opening a PR. Merging into the wrong base is expensive to undo.
 
+When the branch implements an accepted ADR, add `Implemented by #n`, naming the issue this branch implements, to that ADR's Links ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)) and commit it on this branch; the line lands when the change merges.
+
+Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
+
 ## Step 4: Review the Branch
 
 Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
@@ -98,8 +102,6 @@ Present the menu as written and wait. Every option comes from the list above; di
 **A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names `Blocked by: ADR-NNNN`, and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
 
 ## Step 6: Execute the Choice
-
-Before merging (Option 1) or pushing (Option 2), add `Implemented by #n`, naming the issue this branch implements, to the Links of each accepted ADR it implements ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)); the line lands when the change merges.
 
 ### Option 1: Merge locally
 
