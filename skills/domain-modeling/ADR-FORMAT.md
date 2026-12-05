@@ -8,7 +8,7 @@ are; a new ADR goes beside them. When and with which status to write one:
 
 ## Template
 
-Nygard's five fields, all required:
+Nygard's five fields plus `Links`, all required:
 
 ```md
 # {N}. {Short title of the decision}
@@ -20,8 +20,7 @@ Nygard's five fields, all required:
 ## Context
 
 {The forces at play: the requirements and quality goals the decision serves, cited by ID
-(R-n, QG-n, QS-n) where the project has them, otherwise named in words; constraints; the ADR
-this one replaces, if any.}
+(R-n, QG-n, QS-n) where the project has them, otherwise named in words; constraints.}
 
 ## Decision
 
@@ -30,9 +29,27 @@ this one replaces, if any.}
 ## Consequences
 
 {What becomes easier and harder, including effects on other ADRs and the work that follows.}
+
+## Links
+
+{One tie per line, or `none`.}
 ```
 
-The Status field's first line is the status. Keep every ADR short: a few sentences per field.
+The Status field holds only the status. Links is the one section that changes after
+acceptance. Each line is one of these ties; the pairs are the two ends of one tie, and a
+`<part>` reads the same at both ends:
+
+- `Supersedes ADR-NNNN` / `Superseded by ADR-NNNN`
+- `Partly supersedes ADR-NNNN: <part>` / `Partly superseded by ADR-NNNN: <part>`
+- `Extends ADR-NNNN` / `Extended by ADR-NNNN`
+- `Amends ADR-NNNN: <what>` / `Amended by <ADR-NNNN | #n> (YYYY-MM-DD): <what>`
+- `Implemented by #n`
+
+The ADR that makes a tie writes its own line when it is drafted; the mirror line in the other
+ADR is written when the tying ADR is accepted, so a proposed ADR leaves accepted ones as they
+are. An `Implemented by #n` or `Amended by #n` line is written when that issue's or pull
+request's change merges; the issue or pull request body stays as it is. Keep every ADR short:
+a few sentences per field.
 
 ## What qualifies
 

@@ -45,6 +45,10 @@ Inside a submodule the same comparison holds but the workspace is not a worktree
 
 The base is whatever this work forked from — usually named in the plan, the conversation, or the branch's upstream. If it is not already known, ask: "This branch split from `<best guess>` — is that correct?" Confirm before merging or opening a PR. Merging into the wrong base is expensive to undo.
 
+When the branch implements an accepted ADR, add `Implemented by #n`, naming the issue this branch implements, to that ADR's Links ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)) and commit it on this branch; the line lands when the change merges.
+
+Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
+
 ## Step 4: Review the Branch
 
 Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
