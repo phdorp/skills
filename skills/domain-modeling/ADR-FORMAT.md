@@ -8,7 +8,7 @@ are; a new ADR goes beside them. When and with which status to write one:
 
 ## Template
 
-Nygard's five fields, all required:
+Nygard's five fields plus `Links`, all required:
 
 ```md
 # {N}. {Short title of the decision}
@@ -30,9 +30,17 @@ this one replaces, if any.}
 ## Consequences
 
 {What becomes easier and harder, including effects on other ADRs and the work that follows.}
+
+## Links
+
+{One tie per line, or `none`: `Supersedes ADR-NNNN`, `Superseded by ADR-NNNN`,
+`Partly supersedes ADR-NNNN: <which part>`, `Partly superseded by ADR-NNNN: <which part>`,
+`Extends ADR-NNNN`, `Extended by ADR-NNNN`, `Implemented by #n`.}
 ```
 
-The Status field's first line is the status. Keep every ADR short: a few sentences per field.
+The Status field holds only the status. Links is the one section that changes after
+acceptance: when another ADR, issue or pull request ties to a record, add the line to both
+ends. Keep every ADR short: a few sentences per field.
 
 ## What qualifies
 

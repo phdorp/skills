@@ -32,6 +32,10 @@ Left to the building blocks (no ADR):
 ## Consequences
 
 Work that depends on a decision on the list waits until its ADR is accepted.
+
+## Links
+
+none
 ```
 
 ## Default list

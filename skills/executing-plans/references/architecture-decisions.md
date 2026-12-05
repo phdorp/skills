@@ -23,7 +23,7 @@ directory, Status `proposed`, its Context citing the requirement and quality-goa
 exist. Write the options the plan implies, and put the one you recommend in Decision, marked
 "Recommended, awaiting the architect"; the architect chooses.
 
-Done when the ADR file exists with five fields and Status `proposed`.
+Done when the ADR file exists with the five Nygard fields, Links, and Status `proposed`.
 
 ## 3. Pause and continue
 
