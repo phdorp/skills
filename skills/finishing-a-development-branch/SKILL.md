@@ -99,6 +99,8 @@ Present the menu as written and wait. Every option comes from the list above; di
 
 ## Step 6: Execute the Choice
 
+Before merging (Option 1) or pushing (Option 2), add `Implemented by #n`, naming the issue this branch implements, to the Links of each accepted ADR it implements ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)); the line lands when the change merges.
+
 ### Option 1: Merge locally
 
 ```bash

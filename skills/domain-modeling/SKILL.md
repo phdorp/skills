@@ -94,13 +94,13 @@ and when the architect is away. Their approval of the written record is what mak
 |---|---|
 | The architect explicitly approves this ADR in the conversation | `accepted YYYY-MM-DD` |
 | The architect rejects it | `rejected YYYY-MM-DD: <their reason in one line>`; the file stays |
-| The architect changes a decision | a new `proposed` ADR whose Context names the ADR it replaces; the old ADR keeps `accepted` |
-| The replacing ADR is accepted | the old ADR becomes `superseded by ADR-NNNN`; both ADRs' Links name each other |
+| The architect changes a decision | a new `proposed` ADR whose Links name the ADR it replaces (`Supersedes` or `Partly supersedes`); the old ADR keeps `accepted` |
+| The replacing ADR is accepted | the old ADR becomes `superseded by ADR-NNNN` and gains the mirror line in its Links ([ADR-FORMAT.md](./ADR-FORMAT.md)) |
 | An existing ADR has no Status | treat it as accepted (legacy); its decision is not reopened |
-| The architect confirms upgrading the legacy ADRs (offered in one batch at setup) | add the missing fields, including Links, and the IDs its Context serves; Status `accepted (legacy)`; the Decision text stays as it was |
+| The architect confirms upgrading the legacy ADRs (offered in one batch at setup) | add the missing fields, including Links, and the IDs its Context serves; tie notes found under Status or Context move into Links; Status `accepted (legacy)`; the Decision text stays as it was |
 
-Edit only the ADRs the architect's instruction names, plus the ADR an accepted ADR replaces;
-any ADR's Links section gains a line when another record ties to it ([ADR-FORMAT.md](./ADR-FORMAT.md)). When a decision affects another accepted
+Edit only the ADRs the architect's instruction names, plus the ADR an accepted ADR replaces,
+and the Links of any ADR another record ties to ([ADR-FORMAT.md](./ADR-FORMAT.md)). When a decision affects another accepted
 ADR, name it in the new ADR's Consequences and in your report. ADRs are never deleted.
 
 Context cites the requirement and quality-goal IDs that already exist (`R-n`, `QG-n`, `QS-n`
