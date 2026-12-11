@@ -24,3 +24,17 @@ for skill_dir in "$source_dir"/*/; do
   ln -s "$skill_dir" "$target"
   echo "linked $name -> $target"
 done
+
+# Link the hooks plugin, which runs hooks/*.py under OpenCode.
+plugin_dir="${OPENCODE_PLUGINS_DIR:-$HOME/.config/opencode/plugins}"
+plugin="$plugin_dir/phdorp-skills.js"
+mkdir -p "$plugin_dir"
+if [ -L "$plugin" ]; then
+  rm "$plugin"
+fi
+if [ -e "$plugin" ]; then
+  echo "skip hooks plugin: $plugin exists and is not a symlink" >&2
+else
+  ln -s "$repo_root/hooks/opencode.js" "$plugin"
+  echo "linked hooks plugin -> $plugin"
+fi
