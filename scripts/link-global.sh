@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Link every skill in this repository into the global OpenCode skills directory.
+# Link every skill in this repository into the global OpenCode skills directory, and the
+# hooks plugin (hooks/opencode.js) into the global OpenCode plugins directory.
 # Existing links are replaced; real directories are never touched.
 set -euo pipefail
 

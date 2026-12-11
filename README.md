@@ -36,8 +36,8 @@ Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json
 In OpenCode, [`hooks/opencode.js`](hooks/opencode.js) runs the same Python hooks as a plugin;
 `link-global.sh` links it into `~/.config/opencode/plugins/`. Both need `python3`.
 
-The first is a `PreToolUse` hook that holds `gh pr create` and `gh pr ready` until the branch's HEAD has a
-recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
+The first hook, the review gate, holds `gh pr create` and `gh pr ready` until the branch's HEAD
+has a recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
 records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`, an untracked
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.

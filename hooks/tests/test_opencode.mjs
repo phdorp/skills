@@ -91,3 +91,39 @@ test("prompt route leaves other prompts alone", async () => {
   const hooks = await SkillsHooks({ directory: "/" })
   assert.equal((await message(hooks, "explain the review gate")).length, 1)
 })
+
+// OpenCode sends subagent prompts and expanded slash commands through chat.message too;
+// Claude Code's UserPromptSubmit sees neither, so the route must skip them.
+test("prompt route skips a subagent session", async () => {
+  const client = { session: { get: async () => ({ data: { id: "ses_1", parentID: "ses_0" } }) } }
+  const hooks = await SkillsHooks({ directory: "/", client })
+  assert.equal((await message(hooks, "implement #22")).length, 1)
+})
+
+test("prompt route skips the prompt a slash command expands to", async () => {
+  const hooks = await SkillsHooks({ directory: "/" })
+  await hooks["command.execute.before"](
+    { command: "work", sessionID: "ses_1", arguments: "#22" }, { parts: [] })
+  assert.equal((await message(hooks, "implement #22")).length, 1)
+  assert.equal((await message(hooks, "implement #22")).length, 2)
+})
+
+test("review gate resolves a relative workdir against the project directory", async () => {
+  const { dir } = repo()
+  const hooks = await SkillsHooks({ directory: join(dir, "..") })
+  const args = { command: "gh pr create --fill", workdir: dir.split("/").pop() }
+  await assert.rejects(before(hooks, "bash", args), /No review is recorded/)
+})
+
+test("hooks fail open when python3 cannot start", async () => {
+  const { dir } = repo()
+  const hooks = await SkillsHooks({ directory: dir })
+  const path = process.env.PATH
+  process.env.PATH = ""
+  try {
+    const args = { command: "gh pr create --fill" }
+    assert.deepEqual(await before(hooks, "bash", { ...args }), args)
+  } finally {
+    process.env.PATH = path
+  }
+})
