@@ -13,8 +13,9 @@ import json
 import re
 import sys
 
+# hooks.json and LAUNCH_MCP in opencode.js repeat these tool names.
 DISPATCH_TOOLS = re.compile(r"^(?:Agent|Task|mcp__.+__(?:delegate_task|t3_thread_launch|create_threads))$")
-READ_ONLY_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch"}
+READ_ONLY_AGENTS = {"Explore", "Plan", "claude-code-guide", "web-fetch", "explore"}  # explore: OpenCode
 ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/issues/|\.scratch/[^\s]*issues/")
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text

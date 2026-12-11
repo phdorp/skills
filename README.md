@@ -20,7 +20,8 @@ Point OpenCode at the `skills/` directory in your `opencode.jsonc`:
 }
 ```
 
-Or link every skill into the global skills directory:
+Or link every skill into the global skills directory, and the hooks plugin into the global
+plugins directory:
 
 ```sh
 ./scripts/link-global.sh
@@ -29,11 +30,14 @@ Or link every skill into the global skills directory:
 OpenCode discovers each `skills/<id>/SKILL.md` as the skill with ID `<id>`. See
 [opencode.example.jsonc](opencode.example.jsonc).
 
-### Review gate (Claude Code)
+### Hooks (Claude Code and OpenCode)
 
-Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json`](hooks/hooks.json):
-a `PreToolUse` hook that holds `gh pr create` and `gh pr ready` until the branch's HEAD has a
-recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
+Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json`](hooks/hooks.json).
+In OpenCode, [`hooks/opencode.js`](hooks/opencode.js) runs the same Python hooks as a plugin;
+`link-global.sh` links it into `~/.config/opencode/plugins/`. Both need `python3`.
+
+The first hook, the review gate, holds `gh pr create` and `gh pr ready` until the branch's HEAD
+has a recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
 records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`, an untracked
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.
@@ -46,7 +50,11 @@ agents and plan-task briefs pass unchanged.
 
 A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
-to load that skill first. Other harnesses rely on the skills alone.
+to load that skill first.
+
+In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook edits `task`
+calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
+synthetic part of your message. Other harnesses rely on the skills alone.
 
 ## The workflow
 

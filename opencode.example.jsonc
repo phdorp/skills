@@ -3,5 +3,8 @@
   // Add this repository as a skill source. Relative paths resolve from the
   // active OpenCode working directory, so an absolute path is more reliable
   // when the collection is shared across projects.
-  "skills": ["/absolute/path/to/skills/skills"]
+  "skills": ["/absolute/path/to/skills/skills"],
+  // Run the review gate and issue-routing hooks (hooks/*.py, needs python3). Use this entry
+  // or scripts/link-global.sh, which links it globally; using both loads it twice.
+  "plugin": ["file:///absolute/path/to/skills/hooks/opencode.js"]
 }
