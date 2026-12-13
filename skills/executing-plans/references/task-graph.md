@@ -14,7 +14,7 @@ A separate thread or delegated task counts as an implementer: its merge still go
 
 1. Read the spec and the tickets. Build the graph: each ticket's blocking edges, and therefore the starting frontier.
 2. Create the integration branch from the repository's main line, and an isolated worktree for it with `using-git-worktrees`. Record it in the ledger (`Progress: plan — <spec>`, `Branch: integration`, `Frontier: <ticket ids>`) so a resumed session rebuilds the frontier instead of the graph.
-3. Optionally dispatch an **exploration subagent** for the codebase or external reading the tickets demand. It must be able to write files, and it saves Markdown notes outside the repository, at a path every later subagent can read. Implementers then spend their turns implementing, not searching.
+3. Optionally dispatch an **exploration subagent** in the `researcher` role ([Roles](../SKILL.md#roles)) for the codebase or external reading the tickets demand. It must be able to write files, and it saves Markdown notes outside the repository, at a path every later subagent can read. Implementers then spend their turns implementing, not searching.
 4. If the tracker closes work through pull requests, or the human asks for one, open a draft PR after the first merge lands — a branch with no commits ahead of main cannot open one. Mark it as closing the spec and its tickets.
 
 ## The Frontier Loop
@@ -31,8 +31,8 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 
 ## Review and Finish
 
-1. When every ticket is merged, run the whole-branch review over the integration branch against the spec: dispatch it with the `code-review` skill on the most capable available model, pointed at a review package (`bash scripts/review-package SPEC_OR_PLAN_FILE MERGE_BASE HEAD`) and the spec.
-2. Fix every Critical and Important finding in a single implementer subagent — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
+1. When every ticket is merged, run the whole-branch review over the integration branch against the spec: dispatch it with the `code-review` skill in the `reviewer-final` role, pointed at a review package (`bash scripts/review-package SPEC_OR_PLAN_FILE MERGE_BASE HEAD`) and the spec.
+2. Fix every Critical and Important finding in a single subagent in the `implementer` role — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
 3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
 4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
 5. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), delete this run's workspace directory, and hand off to `finishing-a-development-branch` for the merge into the main line.

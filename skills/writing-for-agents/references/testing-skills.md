@@ -8,6 +8,8 @@ Testing a skill is TDD applied to process documentation. Run the scenario withou
 
 Use `test-driven-development` for the cycle itself. This guide covers the document-specific test formats: pressure scenarios, micro-tests, rationalization tables, and the campaign record.
 
+Run every test subagent, for a pressure scenario or a micro-test sample, in the role the guidance targets ([Roles](../../executing-plans/SKILL.md#roles)), and pass a `model`, the one the guidance will run on, when no role fits.
+
 ## When to test what
 
 | Skill type | Test | Success |

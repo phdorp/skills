@@ -130,7 +130,7 @@ A document is a claim about agent behaviour; test the claim. The cycle is TDD's,
 
 | TDD | Document |
 |---|---|
-| Test case | Scenario with a subagent, one fresh context per rep |
+| Test case | Scenario with a subagent ([which one](references/testing-skills.md#core-principle)), one fresh context per rep |
 | Failing test (RED) | Baseline run without the document; failure recorded verbatim |
 | Minimal code (GREEN) | Smallest guidance addressing those specific failures |
 | Passing test | Same scenario with the document: the agent now complies |

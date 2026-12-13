@@ -76,7 +76,7 @@ The dispatch carries the no-subagents contract from the template: the implemente
 
 Record the implementer's agent identity from the dispatch result; fix-loop rounds 1-3 resume this agent. Never dispatch multiple implementation subagents in parallel in this mode — they conflict.
 
-Template: [../implementer-prompt.md](../implementer-prompt.md). Choose the model per SKILL.md's Model Selection and always state it.
+Template: [../implementer-prompt.md](../implementer-prompt.md). Choose the role per SKILL.md's Roles and always name it.
 
 ### 2. Handle the report
 

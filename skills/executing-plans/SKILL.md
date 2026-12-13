@@ -113,19 +113,20 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 4. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
 5. Hand off to `finishing-a-development-branch`.
 
-## Model Selection
+## Roles
 
-Cheapest sufficient tier, specified explicitly on every dispatch. An omitted model silently inherits your session's model — often the most capable and most expensive — which defeats the whole section.
+Dispatch a role as the agent type of that name the harness lists, with whatever prefix it shows; where none is listed, a general-purpose agent on the role's tier. Name the role on every dispatch: an omitted role silently inherits your session's model — often the most capable and most expensive — which defeats the whole section.
 
-- **Transcription tasks** (the plan text contains the complete code to write): cheapest tier. Implementation is transcription plus testing.
-- **Mechanical tasks** (1-2 files, complete spec): cheap tier.
-- **Integration and judgment** (multi-file coordination, pattern matching, debugging): standard tier.
-- **Architecture and design**, and the final whole-branch review: most capable available.
-- **Issue implementers** ([issue-sets.md](references/issue-sets.md)): most capable available. Each one plans, reviews and finishes its issue.
-- **Reviews**: scale to the diff's size, complexity, and risk. Scoped re-reviews of small fix diffs take cheap-to-mid.
-- **Fix-loop escalation**: at least one tier above the implementer that got stuck.
+| Role | Tier | Use |
+|------|------|-----|
+| `implementer-light` | cheapest | transcription tasks (the plan text contains the complete code to write); mechanical tasks (1-2 files, complete spec); the merger |
+| `implementer` | standard | integration and judgment (multi-file coordination, pattern matching, debugging); the final review's fix subagent; issue implementers ([issue-sets.md](references/issue-sets.md)), at high effort where the launch takes an effort setting, since each one plans, reviews and finishes its issue |
+| `implementer-hard` | most capable | fix-loop escalation |
+| `reviewer` | standard | task reviews and scoped re-reviews; the design builder check |
+| `reviewer-final` | most capable | the whole-branch review; optionally a high-risk task review |
+| `researcher` | standard | the `research` skill's background agent; wayfinder research tickets; the task-graph exploration subagent |
 
-**Turn count beats token price.** Wall-clock and context cost scale with turns, and the cheapest models routinely take 2-3× the turns on multi-step work. Mid-tier is the floor for reviewers and for implementers working from prose.
+**Turn count beats token price.** Wall-clock and context cost scale with turns, and the cheapest models routinely take 2-3× the turns on multi-step work. Standard is the floor for reviewers and for implementers working from prose.
 
 ## Common Rationalizations
 

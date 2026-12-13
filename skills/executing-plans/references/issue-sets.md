@@ -14,7 +14,7 @@ Done when every open issue is either listed or set aside with its reason.
 
 ## 2. Group
 
-Issues that share a spec, blocking edges or files form one group. A group with blocking edges or one spec runs as mode 3 ([task-graph.md](task-graph.md)) on one integration branch. Every other group gets its own implementer on its own branch: a thread, a delegated task or a subagent, whichever the platform and the human's request give you.
+Issues that share a spec, blocking edges or files form one group. A group with blocking edges or one spec runs as mode 3 ([task-graph.md](task-graph.md)) on one integration branch. Every other group gets its own implementer on its own branch: a thread, a delegated task or a subagent, whichever the platform and the human's request give you. Each implementer takes the `implementer` role.
 
 Done when every listed issue is in exactly one group.
 
