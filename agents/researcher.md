@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Use when dispatching the background agent of the research skill.
+description: Use when dispatching a subagent to research or explore, reading docs, APIs or a codebase to surface the facts other work depends on.
 model: sonnet
 effort: medium
 ---

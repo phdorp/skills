@@ -103,14 +103,14 @@ The skills dispatch subagents by role. Each role is an agent in [`agents/`](agen
 model and effort, so a subagent does not inherit the session's model. [Install](#install) covers
 how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill picks each one.
 
-| Role | Model | Effort | Used for |
-|---|---|---|---|
-| `implementer` | `sonnet` | medium | The default implementer; issue implementers |
-| `implementer-light` | `haiku` | medium | Transcription tasks; the merger |
-| `implementer-hard` | `opus` | high | Fix-loop escalation |
-| `reviewer` | `sonnet` | high | Task reviews, scoped re-reviews, the design builder check |
-| `reviewer-final` | `opus` | high | The whole-branch review; optionally a high-risk task review |
-| `researcher` | `sonnet` | medium | The `research` background agent |
+| Role | Model | Effort |
+|---|---|---|
+| `implementer` | `sonnet` | medium |
+| `implementer-light` | `haiku` | medium |
+| `implementer-hard` | `opus` | high |
+| `reviewer` | `sonnet` | high |
+| `reviewer-final` | `opus` | high |
+| `researcher` | `sonnet` | medium |
 
 The reviewer roles have no `Edit`, `Write` or `NotebookEdit` tool: a review reports, and the agent
 that dispatched it fixes.

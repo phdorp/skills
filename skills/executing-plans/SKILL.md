@@ -124,7 +124,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | `implementer-hard` | most capable | fix-loop escalation |
 | `reviewer` | standard | task reviews and scoped re-reviews; the design builder check |
 | `reviewer-final` | most capable | the whole-branch review; optionally a high-risk task review |
-| `researcher` | standard | the `research` skill's background agent |
+| `researcher` | standard | the `research` skill's background agent; wayfinder research tickets; the task-graph exploration subagent |
 
 **Turn count beats token price.** Wall-clock and context cost scale with turns, and the cheapest models routinely take 2-3× the turns on multi-step work. Standard is the floor for reviewers and for implementers working from prose.
 
