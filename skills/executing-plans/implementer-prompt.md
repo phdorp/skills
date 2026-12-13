@@ -3,10 +3,9 @@
 Use this template when dispatching an implementer subagent in subagent-driven mode or for a task-graph ticket.
 
 ```
-Subagent (general-purpose):
+Subagent:
   description: "Implement Task N: [task name]"
-  model: [MODEL — REQUIRED: choose per SKILL.md Model Selection; an omitted
-         model silently inherits the session's most expensive one]
+  role: implementer or implementer-light (per SKILL.md Roles)
   prompt: |
     You are implementing Task N: [task name]
 
@@ -184,7 +183,6 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: per SKILL.md Model Selection
 - `[BRIEF_FILE]` — REQUIRED: the path `bash scripts/task-brief PLAN_FILE N` printed
 - `[REPORT_FILE]` — REQUIRED: the absolute path `<workspace>/task-<N>-report.md`. In task-graph mode the workspace sits in the integration worktree, outside the implementer's checkout, so the report never lands in a commit
 - `[directory]` — the worktree or ticket worktree the implementer works in

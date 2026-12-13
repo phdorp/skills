@@ -5,10 +5,9 @@ Use this template when dispatching a task reviewer subagent. The reviewer reads 
 **Purpose:** verify one task's implementation matches its requirements (nothing more, nothing less) and is well built (clean, tested, maintainable).
 
 ```
-Subagent (general-purpose):
+Subagent:
   description: "Review Task N (spec + quality)"
-  model: [MODEL — REQUIRED: choose per SKILL.md Model Selection; an omitted
-         model silently inherits the session's most expensive one]
+  role: reviewer
   prompt: |
     You are reviewing one task's implementation: first whether it matches its
     requirements, then whether it is well built. This is a task-scoped gate,
@@ -193,7 +192,6 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: reviewer model per SKILL.md Model Selection
 - `[BRIEF_FILE]` — REQUIRED: the task brief (`bash scripts/task-brief PLAN_FILE N` prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from the plan's Global Constraints section or the spec: exact values, formats, and stated relationships between components (not process rules — those are already in this template)
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed report to

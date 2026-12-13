@@ -3,10 +3,9 @@
 Use this template in task-graph mode when an implementer reports DONE. One merger per merge, and only one merge into the integration branch at a time.
 
 ```
-Subagent (general-purpose):
+Subagent:
   description: "Merge ticket N into integration"
-  model: [MODEL — REQUIRED: choose per SKILL.md Model Selection; a clean
-         merge needs only a cheap model]
+  role: implementer-light
   prompt: |
     You are merging ticket N ([ticket title]) into the integration branch.
 
@@ -57,7 +56,6 @@ Subagent (general-purpose):
 ```
 
 **Placeholders:**
-- `[MODEL]` — REQUIRED: per SKILL.md Model Selection
 - `[TICKET_TESTS]` — the test files or `-k` expression the ticket added or changed
 - `[CHECK_COMMANDS]` — the repo's full check list (test suites, type checker, linters), each as its own command; take it from the repo's steering file or CI workflow
 - Paths — absolute: the merger works across two worktrees
