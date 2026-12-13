@@ -133,6 +133,13 @@ class ValidateSkills(unittest.TestCase):
         reference.write_text("Run it on sonnet.\n", encoding="utf-8")
         self.assert_fails(run(root), "skills/demo/references/notes.md: names a model")
 
+    def test_model_name_in_non_markdown_file_fails(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER})
+        scripts = root / "skills" / "demo" / "scripts"
+        scripts.mkdir()
+        (scripts / "dispatch").write_bytes(b"#!/bin/sh\n\xff\nrun --model opus\n")
+        self.assert_fails(run(root), "skills/demo/scripts/dispatch: names a model ('opus')")
+
     def test_claude_code_words_pass(self):
         agents = {"reviewer": GOOD_REVIEWER}
         self.assert_passes(run(tree(self.tmp, agents, "In Claude Code, edit CLAUDE.md.\n")))

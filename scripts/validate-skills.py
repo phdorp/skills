@@ -13,7 +13,7 @@ Checks:
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
   - every `role:` line and `Subagent (role: ...)` in a skill names a role agent
-  - no skill names a model; skills name roles
+  - no file under skills/ names a model; skills name roles
 
 Usage: validate-skills.py [ROOT], where ROOT defaults to this repository.
 Exit code 1 on any error.
@@ -137,8 +137,8 @@ def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
 
 
 def check_model_names(root: Path, errors: list[str]) -> None:
-    for path in sorted((root / "skills").rglob("*.md")):
-        for m in MODEL_NAME.finditer(path.read_text(encoding="utf-8")):
+    for path in sorted(p for p in (root / "skills").rglob("*") if p.is_file()):
+        for m in MODEL_NAME.finditer(path.read_text(encoding="utf-8", errors="replace")):
             errors.append(
                 f"{path.relative_to(root)}: names a model ({m.group()!r}); name a role instead"
             )
