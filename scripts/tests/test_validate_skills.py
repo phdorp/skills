@@ -90,6 +90,32 @@ class ValidateSkills(unittest.TestCase):
         self.assert_fails(run(tree(self.tmp, agents, "role: implementer or implementor\n")),
                           "unknown role 'implementor'")
 
+    def test_bad_role_line_fails_as_a_whole(self):
+        cases = {
+            "role: reviewer_final": ["reviewer_final"],
+            "role: reviewerFinal": ["reviewerFinal"],
+            "role: reviewer:final": ["reviewer:final"],
+            "role: implementer / implementor": ["implementer / implementor"],
+            "role: implementer, or implementor": ["implementer,", "implementor"],
+            "role: Reviewr": ["Reviewr"],
+            "role: `reviewer`": ["`reviewer`"],
+            "role: reviewer (a) and reviewr (b)": ["reviewer (a) and reviewr"],
+            'Subagent (role: implementor): "Fix it"': ["implementor"],
+        }
+        agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
+        for number, (line, unknown) in enumerate(cases.items()):
+            with self.subTest(line=line):
+                root = tree(Path(self.tmp) / str(number), agents, line + "\n")
+                self.assert_fails(run(root), *[f"unknown role {name!r}" for name in unknown])
+
+    def test_role_notes_and_prose_pass(self):
+        agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
+        skill_text = ("  role: implementer or reviewer (per SKILL.md Roles)\n"
+                      "role: reviewer (per [Roles](SKILL.md#roles))\n"
+                      'Subagent (role: implementer): "Fix it (all of it)"\n'
+                      "Pick the role that fits. Every role: one agent file.\n")
+        self.assert_passes(run(tree(self.tmp, agents, skill_text)))
+
     def test_model_name_in_skill_fails(self):
         agents = {"reviewer": GOOD_REVIEWER}
         self.assert_fails(run(tree(self.tmp, agents, "Dispatch on Opus.\n")),

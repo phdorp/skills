@@ -12,7 +12,7 @@ Checks:
   - no references to retired upstream skill IDs or harness prefixes survive
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
-  - every `role:` line in a skill names a role agent
+  - every `role:` line and `Subagent (role: ...)` in a skill names a role agent
   - no skill names a model; skills name roles
 
 Usage: validate-skills.py [ROOT], where ROOT defaults to this repository.
@@ -33,7 +33,9 @@ except ImportError:  # PyYAML is optional; the strict parse is skipped without i
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ("haiku", "sonnet", "opus")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
-ROLE_LINE = re.compile(r"^\s*role:\s*([a-z0-9-]+(?:\s+or\s+[a-z0-9-]+)*)")
+# The whole value after `role:`, less one trailing parenthesised note.
+ROLE_LINE = re.compile(r"^\s*role:\s*(.*?)\s*(?:\((?:[^()]|\([^()]*\))*\))?\s*$")
+INLINE_ROLE = re.compile(r"\bSubagent \(role:\s*([^)]*)")
 MODEL_NAME = re.compile(r"(?i)\b(?:haiku|sonnet|opus|fable)\b|\bclaude-[a-z]+-\d")
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -128,12 +130,10 @@ def check_agents(root: Path, errors: list[str]) -> set[str]:
 def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
     for path in sorted((root / "skills").rglob("*.md")):
         for line in path.read_text(encoding="utf-8").splitlines():
-            m = ROLE_LINE.match(line)
-            if not m:
-                continue
-            for name in re.split(r"\s+or\s+", m.group(1)):
-                if name not in roles:
-                    errors.append(f"{path.relative_to(root)}: unknown role {name!r}")
+            for value in ROLE_LINE.findall(line) + INLINE_ROLE.findall(line):
+                for name in re.split(r"\s+or\s+", value.strip()):
+                    if name not in roles:
+                        errors.append(f"{path.relative_to(root)}: unknown role {name!r}")
 
 
 def check_model_names(root: Path, errors: list[str]) -> None:
