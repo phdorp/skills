@@ -149,6 +149,9 @@ class LaunchGate(unittest.TestCase):
     def test_allows_bare_role(self):
         self.assertEqual(agent(subagent_type="reviewer"), (0, None))
 
+    def test_allows_prefixed_role(self):
+        self.assertEqual(agent(subagent_type="phdorp-skills:roles:reviewer"), (0, None))
+
     def test_allows_explicit_model(self):
         self.assertEqual(agent(subagent_type="general-purpose", model="sonnet"), (0, None))
 

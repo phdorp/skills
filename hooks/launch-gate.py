@@ -77,7 +77,7 @@ def names_no_role(tool_name, unit, roles):
     if tool_name != "Agent" or unit.get("model"):
         return False
     agent = str(unit.get("subagent_type", ""))
-    return agent not in ROLE_EXEMPT and agent not in roles
+    return agent not in ROLE_EXEMPT and agent.rsplit(":", 1)[-1] not in roles
 
 
 def decide(event):
