@@ -59,35 +59,12 @@ fresh clone needs `git submodule update --init`; until then OpenCode skips the m
 the session runs without hooks.
 
 Claude Code reads [`hooks/hooks.json`](hooks/hooks.json) only from a plugin install, so a
-submodule project registers the hooks in its `.claude/settings.json` instead. Each command runs
-the submodule's script through `$CLAUDE_PROJECT_DIR` and skips it when the submodule is missing,
-so a clone without `git submodule update --init` is not blocked; the prompt hook says so instead:
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [{"type": "command", "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/skills-src/hooks/review-gate.py\"; [ ! -f \"$f\" ] || python3 \"$f\""}]
-      },
-      {
-        "matcher": "Agent|Task|mcp__.*__(delegate_task|t3_thread_launch|create_threads)",
-        "hooks": [{"type": "command", "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/skills-src/hooks/launch-gate.py\"; [ ! -f \"$f\" ] || python3 \"$f\""}]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [{"type": "command", "command": "f=\"$CLAUDE_PROJECT_DIR/.claude/skills-src/hooks/prompt-route.py\"; if [ -f \"$f\" ]; then python3 \"$f\"; else echo '{\"systemMessage\": \"The skills submodule (.claude/skills-src) is not checked out, so the skill hooks and role agents are off, including the review gate. Run: git submodule update --init\"}'; fi"}]
-      }
-    ]
-  }
-}
-```
-
-These entries repeat `hooks/hooks.json` by hand: when a bump changes its events, matchers or
-scripts, make the same change here. A test in the project that compares the two catches a miss. Commit
-`.claude/settings.json` with the submodule and the links.
+submodule project registers the hooks in its own `.claude/settings.json`: copy the `hooks` block
+of [`hooks/claude-settings.json`](hooks/claude-settings.json) into it and commit it with the
+submodule and the links. Each command runs the submodule's script through `$CLAUDE_PROJECT_DIR`
+and skips it while the submodule is missing, so a clone without `git submodule update --init` is
+not blocked; the prompt hook tells the user instead. When a bump changes that file, copy it
+again. A project test that compares its settings with the file catches a missed copy.
 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
 [`hooks/hooks.json`](hooks/hooks.json), and loads the role agents in [`agents/`](agents/) itself.
