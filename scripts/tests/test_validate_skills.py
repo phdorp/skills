@@ -50,7 +50,8 @@ class ValidateSkills(unittest.TestCase):
 
     def test_good_tree_passes(self):
         agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
-        self.assert_passes(run(tree(self.tmp, agents)))
+        skill_text = "role: reviewer\n  role: implementer or reviewer\n"
+        self.assert_passes(run(tree(self.tmp, agents, skill_text)))
 
     def test_missing_agents_fails(self):
         self.assert_fails(run(tree(self.tmp, {})), "agents/: no role agents found")
@@ -78,6 +79,16 @@ class ValidateSkills(unittest.TestCase):
     def test_notebook_edit_does_not_stand_in_for_edit(self):
         bad = GOOD_REVIEWER.replace("Edit, Write, NotebookEdit", "Write, NotebookEdit")
         self.assert_fails(run(tree(self.tmp, {"reviewer": bad})), "disallowedTools")
+
+    def test_unknown_role_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        self.assert_fails(run(tree(self.tmp, agents, "  role: reviewer-precise\n")),
+                          "skills/demo/SKILL.md: unknown role 'reviewer-precise'")
+
+    def test_unknown_second_role_fails(self):
+        agents = {"implementer": GOOD_IMPL}
+        self.assert_fails(run(tree(self.tmp, agents, "role: implementer or implementor\n")),
+                          "unknown role 'implementor'")
 
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))

@@ -12,6 +12,7 @@ Checks:
   - no references to retired upstream skill IDs or harness prefixes survive
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
+  - every `role:` line in a skill names a role agent
 
 Usage: validate-skills.py [ROOT], where ROOT defaults to this repository.
 Exit code 1 on any error.
@@ -31,6 +32,7 @@ except ImportError:  # PyYAML is optional; the strict parse is skipped without i
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = ("haiku", "sonnet", "opus")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
+ROLE_LINE = re.compile(r"^\s*role:\s*([a-z0-9-]+(?:\s+or\s+[a-z0-9-]+)*)")
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -121,6 +123,17 @@ def check_agents(root: Path, errors: list[str]) -> set[str]:
     return {path.stem for path in files}
 
 
+def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
+    for path in sorted((root / "skills").rglob("*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = ROLE_LINE.match(line)
+            if not m:
+                continue
+            for name in re.split(r"\s+or\s+", m.group(1)):
+                if name not in roles:
+                    errors.append(f"{path.relative_to(root)}: unknown role {name!r}")
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     root = Path(argv[0]).resolve() if argv else ROOT
@@ -184,7 +197,8 @@ def main(argv: list[str] | None = None) -> int:
         for md in skill_dir.rglob("*.md"):
             check_links(root, md, errors)
 
-    check_agents(root, errors)
+    roles = check_agents(root, errors)
+    check_roles(root, roles, errors)
 
     # Root documents too.
     for md in [root / "README.md", root / "AGENTS.md", root / "ATTRIBUTION.md"]:
