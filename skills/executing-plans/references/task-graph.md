@@ -14,7 +14,7 @@ A separate thread or delegated task counts as an implementer: its merge still go
 
 1. Read the spec and the tickets. Build the graph: each ticket's blocking edges, and therefore the starting frontier.
 2. Create the integration branch from the repository's main line, and an isolated worktree for it with `using-git-worktrees`. Record it in the ledger (`Progress: plan — <spec>`, `Branch: integration`, `Frontier: <ticket ids>`) so a resumed session rebuilds the frontier instead of the graph.
-3. Optionally dispatch an **exploration subagent** for the codebase or external reading the tickets demand. It must be able to write files, and it saves Markdown notes outside the repository, at a path every later subagent can read. Implementers then spend their turns implementing, not searching.
+3. Optionally dispatch an **exploration subagent** in the `researcher` role ([Roles](../SKILL.md#roles)) for the codebase or external reading the tickets demand. It must be able to write files, and it saves Markdown notes outside the repository, at a path every later subagent can read. Implementers then spend their turns implementing, not searching.
 4. If the tracker closes work through pull requests, or the human asks for one, open a draft PR after the first merge lands — a branch with no commits ahead of main cannot open one. Mark it as closing the spec and its tickets.
 
 ## The Frontier Loop
