@@ -10,7 +10,10 @@ Checks:
   - skill IDs are unique
   - relative Markdown links resolve to files or directories
   - no references to retired upstream skill IDs or harness prefixes survive
+  - agents/ holds role agents whose frontmatter names the file stem, a
+    description, a model alias and an effort; reviewer roles disallow edits
 
+Usage: validate-skills.py [ROOT], where ROOT defaults to this repository.
 Exit code 1 on any error.
 """
 
@@ -26,7 +29,8 @@ except ImportError:  # PyYAML is optional; the strict parse is skipped without i
     yaml = None
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "skills"
+MODELS = ("haiku", "sonnet", "opus")
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -75,7 +79,7 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     return data
 
 
-def check_links(path: Path, errors: list[str]) -> None:
+def check_links(root: Path, path: Path, errors: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     for raw in LINK_RE.findall(text):
         target = raw.strip()
@@ -86,12 +90,43 @@ def check_links(path: Path, errors: list[str]) -> None:
             continue
         resolved = (path.parent / target).resolve()
         if not resolved.exists():
-            errors.append(f"{path.relative_to(ROOT)}: broken link -> {raw}")
+            errors.append(f"{path.relative_to(root)}: broken link -> {raw}")
 
 
-def main() -> int:
+def check_agents(root: Path, errors: list[str]) -> set[str]:
+    """Validate the role agents and return their names (the file stems)."""
+    files = sorted((root / "agents").glob("*.md"))
+    if not files:
+        errors.append("agents/: no role agents found")
+
+    for path in files:
+        where = path.relative_to(root)
+        fm = parse_frontmatter(path.read_text(encoding="utf-8"))
+        if fm is None:
+            errors.append(f"{where}: missing or malformed frontmatter")
+            continue
+        if fm.get("name") != path.stem:
+            errors.append(f"{where}: frontmatter name must be {path.stem!r}")
+        if not fm.get("description"):
+            errors.append(f"{where}: frontmatter missing description")
+        if fm.get("model") not in MODELS:
+            errors.append(f"{where}: model must be one of {', '.join(MODELS)}")
+        if fm.get("effort") not in EFFORTS:
+            errors.append(f"{where}: effort must be one of {', '.join(EFFORTS)}")
+        if path.stem.startswith("reviewer"):
+            disallowed = re.findall(r"\w+", fm.get("disallowedTools", ""))
+            if not {"Edit", "Write"} <= set(disallowed):
+                errors.append(f"{where}: disallowedTools must include Edit and Write")
+
+    return {path.stem for path in files}
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    root = Path(argv[0]).resolve() if argv else ROOT
+    skills = root / "skills"
     errors: list[str] = []
-    skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir()) if SKILLS.exists() else []
+    skill_dirs = sorted(p for p in skills.iterdir() if p.is_dir()) if skills.exists() else []
 
     if not skill_dirs:
         errors.append("skills/: no skill directories found")
@@ -147,12 +182,14 @@ def main() -> int:
                 errors.append(f"{where}: stale cross-skill invocation")
 
         for md in skill_dir.rglob("*.md"):
-            check_links(md, errors)
+            check_links(root, md, errors)
+
+    check_agents(root, errors)
 
     # Root documents too.
-    for md in [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "ATTRIBUTION.md"]:
+    for md in [root / "README.md", root / "AGENTS.md", root / "ATTRIBUTION.md"]:
         if md.exists():
-            check_links(md, errors)
+            check_links(root, md, errors)
 
     if errors:
         print("Validation failed:\n")

@@ -1,0 +1,87 @@
+"""Tests of the collection validator. Run: python3 -I -m unittest discover -s scripts/tests"""
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+VALIDATOR = REPO_ROOT / "scripts" / "validate-skills.py"
+
+GOOD_REVIEWER = ("---\nname: reviewer\ndescription: Reviews.\nmodel: sonnet\neffort: high\n"
+                 "disallowedTools: Edit, Write, NotebookEdit\n---\nReport; never edit.\n")
+GOOD_IMPL = ("---\nname: implementer\ndescription: Implements.\nmodel: sonnet\neffort: medium\n"
+             "---\nStay in scope.\n")
+
+
+def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
+    root = Path(tmp)
+    skill = root / "skills" / "demo" / "SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("---\nname: demo\ndescription: Use when testing.\n---\n" + skill_text,
+                     encoding="utf-8")
+    for stem, text in agents.items():
+        (root / "agents").mkdir(exist_ok=True)
+        (root / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
+    return root
+
+
+def run(root: Path) -> tuple[int, str]:
+    out = subprocess.run([sys.executable, "-I", str(VALIDATOR), str(root)],
+                         capture_output=True, text=True)
+    return out.returncode, out.stdout
+
+
+class ValidateSkills(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
+
+    def assert_fails(self, result: tuple[int, str], *needles: str):
+        code, out = result
+        self.assertEqual(code, 1, out)
+        for needle in needles:
+            self.assertIn(needle, out)
+
+    def assert_passes(self, result: tuple[int, str]):
+        code, out = result
+        self.assertEqual(code, 0, out)
+
+    def test_good_tree_passes(self):
+        agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
+        self.assert_passes(run(tree(self.tmp, agents)))
+
+    def test_missing_agents_fails(self):
+        self.assert_fails(run(tree(self.tmp, {})), "agents/: no role agents found")
+
+    def test_agent_name_must_match_stem(self):
+        bad = GOOD_REVIEWER.replace("name: reviewer", "name: reviewr")
+        self.assert_fails(run(tree(self.tmp, {"reviewer": bad})), "agents/reviewer.md", "name")
+
+    def test_agent_description_required(self):
+        bad = GOOD_IMPL.replace("description: Implements.\n", "")
+        self.assert_fails(run(tree(self.tmp, {"implementer": bad})), "description")
+
+    def test_agent_model_must_be_alias(self):
+        bad = GOOD_IMPL.replace("model: sonnet", "model: claude-sonnet-5-5")
+        self.assert_fails(run(tree(self.tmp, {"implementer": bad})), "model")
+
+    def test_agent_effort_required(self):
+        bad = GOOD_IMPL.replace("effort: medium\n", "")
+        self.assert_fails(run(tree(self.tmp, {"implementer": bad})), "effort")
+
+    def test_reviewer_must_disallow_edits(self):
+        bad = GOOD_REVIEWER.replace("disallowedTools: Edit, Write, NotebookEdit\n", "")
+        self.assert_fails(run(tree(self.tmp, {"reviewer": bad})), "disallowedTools")
+
+    def test_notebook_edit_does_not_stand_in_for_edit(self):
+        bad = GOOD_REVIEWER.replace("Edit, Write, NotebookEdit", "Write, NotebookEdit")
+        self.assert_fails(run(tree(self.tmp, {"reviewer": bad})), "disallowedTools")
+
+    def test_repo_passes(self):
+        self.assert_passes(run(REPO_ROOT))
+
+
+if __name__ == "__main__":
+    unittest.main()
