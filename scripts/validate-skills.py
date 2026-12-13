@@ -13,6 +13,7 @@ Checks:
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
   - every `role:` line in a skill names a role agent
+  - no skill names a model; skills name roles
 
 Usage: validate-skills.py [ROOT], where ROOT defaults to this repository.
 Exit code 1 on any error.
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ("haiku", "sonnet", "opus")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 ROLE_LINE = re.compile(r"^\s*role:\s*([a-z0-9-]+(?:\s+or\s+[a-z0-9-]+)*)")
+MODEL_NAME = re.compile(r"(?i)\b(?:haiku|sonnet|opus|fable)\b|\bclaude-[a-z]+-\d")
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -134,6 +136,14 @@ def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
                     errors.append(f"{path.relative_to(root)}: unknown role {name!r}")
 
 
+def check_model_names(root: Path, errors: list[str]) -> None:
+    for path in sorted((root / "skills").rglob("*.md")):
+        for m in MODEL_NAME.finditer(path.read_text(encoding="utf-8")):
+            errors.append(
+                f"{path.relative_to(root)}: names a model ({m.group()!r}); name a role instead"
+            )
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     root = Path(argv[0]).resolve() if argv else ROOT
@@ -199,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
 
     roles = check_agents(root, errors)
     check_roles(root, roles, errors)
+    check_model_names(root, errors)
 
     # Root documents too.
     for md in [root / "README.md", root / "AGENTS.md", root / "ATTRIBUTION.md"]:

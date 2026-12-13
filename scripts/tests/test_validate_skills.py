@@ -90,6 +90,27 @@ class ValidateSkills(unittest.TestCase):
         self.assert_fails(run(tree(self.tmp, agents, "role: implementer or implementor\n")),
                           "unknown role 'implementor'")
 
+    def test_model_name_in_skill_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        self.assert_fails(run(tree(self.tmp, agents, "Dispatch on Opus.\n")),
+                          "skills/demo/SKILL.md: names a model ('Opus'); name a role instead")
+
+    def test_model_id_in_skill_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        self.assert_fails(run(tree(self.tmp, agents, "use claude-haiku-5-5\n")),
+                          "skills/demo/SKILL.md", "names a model ('claude-haiku-5')")
+
+    def test_model_name_in_reference_file_fails(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER})
+        reference = root / "skills" / "demo" / "references" / "notes.md"
+        reference.parent.mkdir()
+        reference.write_text("Run it on sonnet.\n", encoding="utf-8")
+        self.assert_fails(run(root), "skills/demo/references/notes.md: names a model")
+
+    def test_claude_code_words_pass(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        self.assert_passes(run(tree(self.tmp, agents, "In Claude Code, edit CLAUDE.md.\n")))
+
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))
 
