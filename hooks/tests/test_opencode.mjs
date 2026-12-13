@@ -1,10 +1,11 @@
 // Tests of the OpenCode adapter around the Python hooks. Run: node --test hooks/tests/test_opencode.mjs
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join, sep } from "node:path"
 import { test } from "node:test"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
 import { SkillsHooks } from "../opencode.js"
 
@@ -12,6 +13,20 @@ const PROCEDURAL =
   "You are implementing issue 01 in a Python repo. Read docs/issues/01-min-count.md. " +
   "Write tests first, run python3 -m unittest, commit on your branch."
 const LAUNCH_LINE = "Use the executing-plans skill."
+
+const HOOKS = dirname(dirname(fileURLToPath(import.meta.url)))
+
+/** Copies the hooks into <dir>/.claude/skills-src/hooks, as a submodule would, and loads that copy. */
+async function projectCopy(dir, edit = {}) {
+  const hooks = join(dir, ".claude", "skills-src", "hooks")
+  const tests = join(HOOKS, "tests")
+  cpSync(HOOKS, hooks, { recursive: true, filter: (path) => path !== tests && !path.startsWith(tests + sep) })
+  for (const [script, [from, to]] of Object.entries(edit)) {
+    const path = join(hooks, script)
+    writeFileSync(path, readFileSync(path, "utf8").replace(from, to))
+  }
+  return (await import(pathToFileURL(join(hooks, "opencode.js")).href)).SkillsHooks
+}
 
 function repo() {
   const dir = mkdtempSync(join(tmpdir(), "skills-opencode-"))
@@ -27,12 +42,13 @@ async function before(hooks, tool, args) {
   return args
 }
 
-async function message(hooks, text) {
+/** Sends one user message through the hooks of each loaded copy, in order, and returns its parts. */
+async function message(copies, text) {
   const output = {
     message: { id: "msg_1", sessionID: "ses_1", role: "user" },
     parts: [{ id: "prt_1", sessionID: "ses_1", messageID: "msg_1", type: "text", text }],
   }
-  await hooks["chat.message"]({ sessionID: "ses_1" }, output)
+  for (const hooks of [copies].flat()) await hooks["chat.message"]({ sessionID: "ses_1" }, output)
   return output.parts
 }
 
@@ -126,4 +142,45 @@ test("hooks fail open when python3 cannot start", async () => {
   } finally {
     process.env.PATH = path
   }
+})
+
+// Two install modes can each load a copy of this plugin into one OpenCode process (see README).
+test("two loaded copies add the prompt route's part once", async () => {
+  const { SkillsHooks: SecondCopy } = await import("../opencode.js?copy=2")
+  const first = await SkillsHooks({ directory: "/" })
+  const second = await SecondCopy({ directory: "/" })
+  assert.equal((await message([first, second], "implement #22")).length, 2)
+})
+
+test("the project's own copy answers when another copy loaded first", async () => {
+  const { dir } = repo()
+  const ProjectCopy = await projectCopy(dir, { "prompt-route.py": ["before anything else", "PROJECT COPY"] })
+  const global = await SkillsHooks({ directory: dir })
+  const project = await ProjectCopy({ directory: dir })
+  const parts = await message([global, project], "implement #22")
+  assert.equal(parts.length, 2)
+  assert.match(parts[1].text, /PROJECT COPY/)
+})
+
+test("the project's own copy decides tool calls in a session opened below the project root", async () => {
+  const { dir } = repo()
+  mkdirSync(join(dir, "sub"))
+  const ProjectCopy = await projectCopy(dir, { "review-gate.py": ["No review is recorded", "PROJECT COPY"] })
+  const global = await SkillsHooks({ directory: join(dir, "sub"), worktree: dir })
+  const project = await ProjectCopy({ directory: join(dir, "sub"), worktree: dir })
+  const bash = async () => {
+    for (const hooks of [global, project]) await before(hooks, "bash", { command: "gh pr create --fill" })
+  }
+  await assert.rejects(bash(), /PROJECT COPY/)
+})
+
+// OpenCode reports the worktree as "/" outside a git repository.
+test("the project's own copy answers outside git, where the worktree is /", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "skills-opencode-"))
+  const ProjectCopy = await projectCopy(dir, { "prompt-route.py": ["before anything else", "PROJECT COPY"] })
+  const global = await SkillsHooks({ directory: dir, worktree: "/" })
+  const project = await ProjectCopy({ directory: dir, worktree: "/" })
+  const parts = await message([global, project], "implement #22")
+  assert.equal(parts.length, 2)
+  assert.match(parts[1].text, /PROJECT COPY/)
 })
