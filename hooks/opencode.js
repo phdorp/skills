@@ -10,7 +10,7 @@
 // Every adapter fails open: when python3 or a script fails, the call goes through unchanged.
 import { spawn } from "node:child_process"
 import { realpathSync } from "node:fs"
-import { dirname, join, resolve } from "node:path"
+import { dirname, join, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
 // Resolve symlinks: link-global.sh links this file into the OpenCode plugins directory.
@@ -20,6 +20,22 @@ const HOOKS = dirname(realpathSync(fileURLToPath(import.meta.url)))
 const LAUNCH_MCP = /^(.+)_(delegate_task|t3_thread_launch|create_threads)$/
 // Claude Code stops a hook after 60 s by default; a hung python3 must not hold the call longer.
 const TIMEOUT_MS = 60_000
+// Two install modes can load two copies of this file into one process; only one copy may answer.
+// The project's own copy wins (a submodule pins it); otherwise the copy OpenCode loaded first.
+const COPIES = (globalThis[Symbol.for("phdorp-skills.hooks")] ??= new Map()) // root -> copies
+const COPY = { hooks: HOOKS }
+
+/** Records this copy for the project at root and returns a test for whether it is the one that runs. */
+function claim(root) {
+  let real = root
+  try {
+    real = realpathSync(root)
+  } catch {}
+  if (!COPIES.has(real)) COPIES.set(real, [])
+  const copies = COPIES.get(real)
+  if (!copies.includes(COPY)) copies.push(COPY)
+  return () => (copies.find((copy) => copy.hooks.startsWith(real + sep)) ?? copies[0]) === COPY
+}
 
 function runHook(script, event) {
   return new Promise((resolve) => {
@@ -65,7 +81,9 @@ async function isSubagent(client, sessionID) {
   }
 }
 
-export const SkillsHooks = async ({ directory, client }) => {
+export const SkillsHooks = async ({ directory, worktree, client }) => {
+  // OpenCode sets worktree to "/" outside a git repository.
+  const runs = claim(worktree && worktree !== "/" ? worktree : directory)
   const commandSessions = new Set() // sessions whose next message is an expanded slash command
   return {
     "command.execute.before": async (input) => {
@@ -73,6 +91,7 @@ export const SkillsHooks = async ({ directory, client }) => {
     },
 
     "tool.execute.before": async (input, output) => {
+      if (!runs()) return
       const args = output.args ?? {}
       if (input.tool === "bash") {
         const answer = await runHook("review-gate.py", {
@@ -97,7 +116,7 @@ export const SkillsHooks = async ({ directory, client }) => {
     },
 
     "chat.message": async (input, output) => {
-      if (commandSessions.delete(input.sessionID)) return
+      if (commandSessions.delete(input.sessionID) || !runs()) return
       if (client && (await isSubagent(client, input.sessionID))) return
       const prompt = output.parts
         .filter((part) => part.type === "text" && !part.synthetic)

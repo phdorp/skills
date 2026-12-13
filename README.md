@@ -11,30 +11,57 @@ single skills named for their purpose. See [ATTRIBUTION.md](ATTRIBUTION.md) for 
 
 ## Install
 
-Point OpenCode at the `skills/` directory in your `opencode.jsonc`:
+Pick one way to load the collection. In OpenCode each way loads the skills and the hooks
+plugin, [`hooks/opencode.js`](hooks/opencode.js); the hooks need `python3`. OpenCode discovers
+each `skills/<id>/SKILL.md` as the skill with ID `<id>`.
 
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "skills": ["/absolute/path/to/skills/skills"]
-}
-```
-
-Or link every skill into the global skills directory, and the hooks plugin into the global
-plugins directory:
+**Global link (OpenCode, every project).** Link every skill into `~/.config/opencode/skills/` and
+the plugin into `~/.config/opencode/plugins/`:
 
 ```sh
 ./scripts/link-global.sh
 ```
 
-OpenCode discovers each `skills/<id>/SKILL.md` as the skill with ID `<id>`. See
-[opencode.example.jsonc](opencode.example.jsonc).
+**Config paths (OpenCode).** Name both in your `opencode.jsonc`, as in
+[opencode.example.jsonc](opencode.example.jsonc):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["/absolute/path/to/skills/skills"],
+  "plugin": ["file:///absolute/path/to/skills/hooks/opencode.js"]
+}
+```
+
+**Project submodule (OpenCode and Claude Code skills).** Pin the collection inside the project,
+link its skills where both harnesses find them, and load the plugin from the project's
+`opencode.jsonc`; OpenCode resolves the relative path from that file:
+
+```sh
+git submodule add https://github.com/phdorp/skills .claude/skills-src
+ln -s skills-src/skills .claude/skills
+```
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["./.claude/skills-src/hooks/opencode.js"]
+}
+```
+
+Commit all three. A fresh clone needs `git submodule update --init`; until then OpenCode skips the
+missing plugin and the session runs without hooks.
+
+**Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
+[`hooks/hooks.json`](hooks/hooks.json).
+
+`opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
+overlap, say the global link and a project submodule, OpenCode loads both copies and one of
+them answers: the project's own copy, otherwise the copy that loaded first. So a project's
+submodule pin decides its hooks. A project without its own copy runs the global link's scripts, from the
+checkout `link-global.sh` linked, whatever version the project pins.
 
 ### Hooks (Claude Code and OpenCode)
-
-Loaded as a Claude Code plugin, the collection also registers [`hooks/hooks.json`](hooks/hooks.json).
-In OpenCode, [`hooks/opencode.js`](hooks/opencode.js) runs the same Python hooks as a plugin;
-`link-global.sh` links it into `~/.config/opencode/plugins/`. Both need `python3`.
 
 The first hook, the review gate, holds `gh pr create` and `gh pr ready` until the branch's HEAD
 has a recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
