@@ -157,6 +157,21 @@ class LaunchGate(unittest.TestCase):
     def test_allows_explicit_model(self):
         self.assertEqual(agent(subagent_type="general-purpose", model="sonnet"), (0, None))
 
+    def test_allows_read_only_and_fork(self):
+        for name in ("Explore", "Plan", "claude-code-guide", "web-fetch", "fork"):
+            with self.subTest(name):
+                self.assertEqual(agent(subagent_type=name), (0, None))
+
+    def test_task_tool_is_not_checked(self):
+        self.assertEqual(gate("Task", {"description": "Fix tests", "prompt": "Fix the parser tests."}),
+                         (0, None))
+
+    def test_launch_tools_are_not_checked(self):
+        for tool, field in (("delegate_task", "task"), ("t3_thread_launch", "message")):
+            with self.subTest(tool):
+                self.assertEqual(gate("mcp__t3-code__" + tool, {field: "Fix the parser tests."}),
+                                 (0, None))
+
     def test_no_agents_dir_denies_nothing(self):
         for agents_dir_exists in (False, True):
             with self.subTest(agents_dir_exists=agents_dir_exists), tempfile.TemporaryDirectory() as tmp:
