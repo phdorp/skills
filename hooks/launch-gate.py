@@ -9,8 +9,8 @@ permission decision, so the user's permission rules still apply to the call. It 
 reviews, read-only agents, plan-task briefs, and prompts that name no issue: the skill line would
 send a reviewer or a plan-task implementer down the wrong workflow.
 
-It also denies an Agent dispatch that names no role agent from agents/: such a subagent runs on
-the session's model, whatever the work needs. Read-only agents and forks pass.
+It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
+a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
 """
 import json
 import re
@@ -73,8 +73,8 @@ def role_names(agents_dir):
 
 
 def names_no_role(tool_name, unit, roles):
-    """True when an Agent call would run on the session's model because it names no role."""
-    if tool_name != "Agent":
+    """True when an Agent call would run on the session's model: no role and no model."""
+    if tool_name != "Agent" or unit.get("model"):
         return False
     agent = str(unit.get("subagent_type", ""))
     return agent not in ROLE_EXEMPT and agent not in roles
