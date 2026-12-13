@@ -33,7 +33,7 @@ the plugin into `~/.config/opencode/plugins/`:
 }
 ```
 
-**Project submodule (OpenCode, and Claude Code skills and roles).** Pin the collection inside the
+**Project submodule (OpenCode and Claude Code).** Pin the collection inside the
 project, link its skills where both harnesses find them, and load the plugin from the project's
 `opencode.jsonc`; OpenCode resolves the relative path from that file:
 
@@ -57,6 +57,14 @@ already has a `.claude/agents` directory, link the files into it instead:
 Commit the submodule, the `.claude/skills` and `.claude/agents` links and `opencode.jsonc`. A
 fresh clone needs `git submodule update --init`; until then OpenCode skips the missing plugin and
 the session runs without hooks.
+
+Claude Code reads [`hooks/hooks.json`](hooks/hooks.json) only from a plugin install, so a
+submodule project registers the hooks in its own `.claude/settings.json`: copy the `hooks` block
+of [`hooks/claude-settings.json`](hooks/claude-settings.json) into it and commit it with the
+submodule and the links. Each command runs the submodule's script through `$CLAUDE_PROJECT_DIR`
+and skips it while the submodule is missing, so a clone without `git submodule update --init` is
+not blocked; the prompt hook tells the user instead. When a bump changes that file, copy it
+again. A project test that compares its settings with the file catches a missed copy.
 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
 [`hooks/hooks.json`](hooks/hooks.json), and loads the role agents in [`agents/`](agents/) itself.
