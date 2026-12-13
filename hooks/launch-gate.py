@@ -74,7 +74,7 @@ def role_names(agents_dir):
 
 def names_no_role(tool_name, unit, roles):
     """True when an Agent call would run on the session's model: no role and no model."""
-    if tool_name != "Agent" or unit.get("model"):
+    if tool_name != "Agent" or unit.get("model") or not roles:  # no roles: nothing to enforce
         return False
     agent = str(unit.get("subagent_type", ""))
     return agent not in ROLE_EXEMPT and agent.rsplit(":", 1)[-1] not in roles

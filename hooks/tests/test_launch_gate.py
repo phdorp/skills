@@ -1,7 +1,9 @@
 """Tests of the PreToolUse launch gate. Run: python3 -I -m unittest discover -s hooks/tests"""
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -18,10 +20,10 @@ ROLES = ["implementer", "implementer-hard", "implementer-light", "researcher", "
          "reviewer-final"]
 
 
-def gate(tool, tool_input):
+def gate(tool, tool_input, script=GATE):
     event = {"hook_event_name": "PreToolUse", "tool_name": tool, "cwd": "/",
              "tool_input": tool_input}
-    out = subprocess.run([sys.executable, "-I", str(GATE)], input=json.dumps(event),
+    out = subprocess.run([sys.executable, "-I", str(script)], input=json.dumps(event),
                          capture_output=True, text=True)
     return out.returncode, (json.loads(out.stdout) if out.stdout.strip() else None)
 
@@ -154,6 +156,16 @@ class LaunchGate(unittest.TestCase):
 
     def test_allows_explicit_model(self):
         self.assertEqual(agent(subagent_type="general-purpose", model="sonnet"), (0, None))
+
+    def test_no_agents_dir_denies_nothing(self):
+        for agents_dir_exists in (False, True):
+            with self.subTest(agents_dir_exists=agents_dir_exists), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "hooks").mkdir()
+                copy = shutil.copy(GATE, Path(tmp) / "hooks")
+                if agents_dir_exists:
+                    (Path(tmp) / "agents").mkdir()
+                self.assertEqual(gate("Agent", {"prompt": "Fix the parser tests."}, script=copy),
+                                 (0, None))
 
     def test_allows_other_tools(self):
         self.assertEqual(gate("Bash", {"command": "echo implement issue 01"}), (0, None))
