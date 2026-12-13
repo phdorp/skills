@@ -33,14 +33,19 @@ the plugin into `~/.config/opencode/plugins/`:
 }
 ```
 
-**Project submodule (OpenCode and Claude Code skills).** Pin the collection inside the project,
-link its skills where both harnesses find them, and load the plugin from the project's
+**Project submodule (OpenCode, and Claude Code skills and roles).** Pin the collection inside the
+project, link its skills where both harnesses find them, and load the plugin from the project's
 `opencode.jsonc`; OpenCode resolves the relative path from that file:
 
 ```sh
 git submodule add https://github.com/phdorp/skills .claude/skills-src
 ln -s skills-src/skills .claude/skills
+ln -s skills-src/agents .claude/agents
 ```
+
+The second link gives Claude Code the [role agents](#models-per-role-claude-code). If the project
+already has a `.claude/agents` directory, link the files into it instead:
+`(cd .claude/agents && ln -s ../skills-src/agents/*.md .)`.
 
 ```jsonc
 {
@@ -49,12 +54,12 @@ ln -s skills-src/skills .claude/skills
 }
 ```
 
-Commit the submodule, the `.claude/skills` link and `opencode.jsonc`. A fresh clone needs
-`git submodule update --init`; until then OpenCode skips the missing plugin and the session runs
-without hooks.
+Commit the submodule, the `.claude/skills` and `.claude/agents` links and `opencode.jsonc`. A
+fresh clone needs `git submodule update --init`; until then OpenCode skips the missing plugin and
+the session runs without hooks.
 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
-[`hooks/hooks.json`](hooks/hooks.json).
+[`hooks/hooks.json`](hooks/hooks.json), and loads the role agents in [`agents/`](agents/) itself.
 
 `opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
 overlap, say the global link and a project submodule, OpenCode loads both copies and one of
@@ -75,8 +80,14 @@ did yourself, write that file with your verdict line.
 A second hook edits a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
 an implementer without naming `executing-plans`: it adds the skill line from
 [issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
-plans and reviews. Your permission rules still decide whether the call runs. Reviews, read-only
-agents and plan-task briefs pass unchanged.
+plans and reviews. The edit leaves it to your permission rules whether the call runs. Reviews,
+read-only agents and plan-task briefs get no line.
+
+The same hook denies a Claude Code `Agent` call that names neither a
+[role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role
+counts by its bare name or behind a plugin prefix; any other agent type needs a `model`.
+Read-only agents and forks pass, and `Task` calls and thread or task launches are not checked. A
+denied issue hand-out gets the skill line when it is retried with a role or model.
 
 A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
@@ -85,6 +96,49 @@ to load that skill first.
 In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook edits `task`
 calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
 synthetic part of your message. Other harnesses rely on the skills alone.
+
+## Models per role (Claude Code)
+
+The skills dispatch subagents by role. Each role is an agent in [`agents/`](agents/) with a fixed
+model and effort, so a subagent does not inherit the session's model. [Install](#install) covers
+how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill picks each one.
+
+| Role | Model | Effort | Used for |
+|---|---|---|---|
+| `implementer` | `sonnet` | medium | The default implementer; issue implementers |
+| `implementer-light` | `haiku` | medium | Transcription tasks; the merger |
+| `implementer-hard` | `opus` | high | Fix-loop escalation |
+| `reviewer` | `sonnet` | high | Task reviews, scoped re-reviews, the design builder check |
+| `reviewer-final` | `opus` | high | The whole-branch review; optionally a high-risk task review |
+| `researcher` | `sonnet` | medium | The `research` background agent |
+
+The reviewer roles have no `Edit`, `Write` or `NotebookEdit` tool: a review reports, and the agent
+that dispatched it fixes.
+
+### Why these models (2026-12-13)
+
+Per token, Opus 5.5 costs about twice as much as Sonnet 5.5, and Sonnet 5.5 about 20 times as
+much as Haiku 5.5. Sonnet 5.5 is within a few benchmark points of Opus 5.5 on most tasks. How a
+Pro plan weighs each model is not published; `/usage` is the ground truth.
+
+- Most implementation and task reviews run on Sonnet, so the bulk of a session costs about half
+  of what it costs on Opus. An issue implementer is among them: a `ready-for-agent` issue already
+  has a clear brief.
+- Transcription tasks, where the plan holds the full code, run on Haiku, the cheapest of the
+  three, so mechanical work spares your 5-hour window.
+- The whole-branch review and fix-loop escalation stay on Opus, because a missed defect costs more
+  turns than a cheaper model saves.
+
+`haiku`, `sonnet` and `opus` are aliases, so each role follows its family's newest model without
+an edit. Leave `CLAUDE_CODE_SUBAGENT_MODEL` unset: it overrides every role's model.
+
+### Orchestrator
+
+No role covers the session you start, so choose its model where you start it:
+
+- **Opus** while no plan exists and the spec is diffuse: `design-dialogue`, `wayfinder`,
+  `spec-and-plan`.
+- **Sonnet** to run a laid-out plan.
 
 ## The workflow
 
