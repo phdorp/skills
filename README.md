@@ -49,8 +49,9 @@ ln -s skills-src/skills .claude/skills
 }
 ```
 
-Commit all three. A fresh clone needs `git submodule update --init`; until then OpenCode skips the
-missing plugin and the session runs without hooks.
+Commit the submodule, the `.claude/skills` link and `opencode.jsonc`. A fresh clone needs
+`git submodule update --init`; until then OpenCode skips the missing plugin and the session runs
+without hooks.
 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
 [`hooks/hooks.json`](hooks/hooks.json).
@@ -58,8 +59,10 @@ missing plugin and the session runs without hooks.
 `opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
 overlap, say the global link and a project submodule, OpenCode loads both copies and one of
 them answers: the project's own copy, otherwise the copy that loaded first. So a project's
-submodule pin decides its hooks. A project without its own copy runs the global link's scripts, from the
-checkout `link-global.sh` linked, whatever version the project pins.
+submodule pin decides its hooks. A project that pins the skills but loads no plugin of its own
+runs the global link's scripts, from the checkout `link-global.sh` linked. A copy older than
+this rule answers beside the newer one, so pull the global checkout and bump the submodule
+together.
 
 ### Hooks (Claude Code and OpenCode)
 

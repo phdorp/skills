@@ -8,6 +8,7 @@
 // OpenCode also sends subagent prompts and expanded slash commands through chat.message; Claude
 // Code's UserPromptSubmit sees neither, so the prompt route skips both.
 // Every adapter fails open: when python3 or a script fails, the call goes through unchanged.
+// When two install modes load two copies of this file, one copy answers; see claim() below.
 import { spawn } from "node:child_process"
 import { realpathSync } from "node:fs"
 import { dirname, join, resolve, sep } from "node:path"
