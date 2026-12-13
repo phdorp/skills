@@ -1,6 +1,6 @@
 # Builder Check Prompt
 
-Dispatch a fresh subagent with this prompt once the written design exists. Fill in the domain and the document path. The point is to read the document the way its next reader will: as a builder who cannot ask the author anything.
+Dispatch a fresh subagent in the `reviewer` role ([Roles](../../executing-plans/SKILL.md#roles)) with this prompt once the written design exists. Fill in the domain and the document path. The point is to read the document the way its next reader will: as a builder who cannot ask the author anything.
 
 ```
 You are a talented [DOMAIN, e.g. "software engineer", "event planner",

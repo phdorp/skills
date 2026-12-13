@@ -97,7 +97,7 @@ Write a plain document a talented builder in the domain could plan from without 
 
 For a project, run the **builder check** before handing it over. Tell the user a reviewer will read it first and you may come back once with a few questions.
 
-1. Dispatch a fresh subagent with [references/builder-check-prompt.md](references/builder-check-prompt.md), filling in the domain and the document path.
+1. Dispatch a fresh subagent in the `reviewer` role ([Roles](../executing-plans/SKILL.md#roles)) with [references/builder-check-prompt.md](references/builder-check-prompt.md), filling in the domain and the document path.
 2. Sort every question into three piles:
    - **Answered already** by the conversation or the project: put the answer in the document.
    - **Minor:** a sensible builder could settle it without changing what gets built. Settle it and mark it as your call.

@@ -68,13 +68,15 @@ Each agent gets:
 Issue all three subagent dispatches in the same response — they run in parallel:
 
 ```text
-Subagent (general-purpose): "Fix agent-tool-abort.test.ts failures"
-Subagent (general-purpose): "Fix batch-completion-behavior.test.ts failures"
-Subagent (general-purpose): "Fix tool-approval-race-conditions.test.ts failures"
+Subagent (role: implementer): "Fix agent-tool-abort.test.ts failures"
+Subagent (role: implementer): "Fix batch-completion-behavior.test.ts failures"
+Subagent (role: implementer): "Fix tool-approval-race-conditions.test.ts failures"
 # All three run concurrently.
 ```
 
 Multiple dispatch calls in one response = parallel execution. One per response = sequential.
+
+How to dispatch a role: [executing-plans' Roles](../executing-plans/SKILL.md#roles).
 
 ### 4. Review and Integrate
 
