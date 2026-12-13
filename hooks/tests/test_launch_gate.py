@@ -13,6 +13,9 @@ SHAPED = ("Implement issue 01 of this repository. Read docs/issues/01-min-count.
           "Use the executing-plans skill.\nStart review subagents as these skills direct.\n"
           "Base branch: main. One PR against main with \"Closes #01\".\n"
           "Don't merge; don't change issue labels.")
+ROLE = {"subagent_type": "implementer"}  # an Agent call that names a role is only checked for the line
+ROLES = ["implementer", "implementer-hard", "implementer-light", "researcher", "reviewer",
+         "reviewer-final"]
 
 
 def gate(tool, tool_input):
@@ -35,16 +38,31 @@ def edited(result):
     return None if "permissionDecision" in hso else hso.get("updatedInput")
 
 
+def denied(result):
+    """The reason, when the gate denies the call without also editing it."""
+    code, out = result
+    if code != 0 or out is None:
+        return None
+    hso = out["hookSpecificOutput"]
+    if hso.get("hookEventName") != "PreToolUse" or "updatedInput" in hso:
+        return None
+    return hso.get("permissionDecisionReason") if hso.get("permissionDecision") == "deny" else None
+
+
+def agent(**fields):
+    return gate("Agent", dict({"description": "Fix tests", "prompt": "Fix the parser tests."},
+                              **fields))
+
+
 class LaunchGate(unittest.TestCase):
     def test_adds_launch_line_to_procedural_agent_prompt(self):
-        tool_input = {"description": "Implement issue 01", "prompt": PROCEDURAL,
-                      "subagent_type": "general-purpose"}
+        tool_input = {"description": "Implement issue 01", "prompt": PROCEDURAL, **ROLE}
         self.assertEqual(edited(gate("Agent", tool_input)),
                          dict(tool_input, prompt=PROCEDURAL + "\n\n" + LAUNCH_LINE))
 
     def test_allows_shaped_prompt(self):
-        self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED}),
-                         (0, None))
+        self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED,
+                                        **ROLE}), (0, None))
 
     def test_adds_launch_line_to_thread_launch_message(self):
         message = "Implement GitHub issue #22. Use the test-driven-development skill."
@@ -65,12 +83,14 @@ class LaunchGate(unittest.TestCase):
 
     def test_allows_review_dispatch(self):
         self.assertEqual(gate("Agent", {"description": "Review issue 01's branch",
-                                        "prompt": "Review the fix for issue 01 with code-review."}),
+                                        "prompt": "Review the fix for issue 01 with code-review.",
+                                        **ROLE}),
                          (0, None))
 
     def test_allows_axis_review_described_at_the_end(self):
         self.assertEqual(gate("Agent", {"description": "Standards axis review",
-                                        "prompt": "Review the diff for issue 01; list what to fix."}),
+                                        "prompt": "Review the diff for issue 01; list what to fix.",
+                                        **ROLE}),
                          (0, None))
 
     def test_allows_review_thread_named_in_its_title(self):
@@ -90,18 +110,44 @@ class LaunchGate(unittest.TestCase):
 
     def test_allows_plan_task_brief(self):
         brief = "You are implementing Task 2: Tags. Read your task brief first: .dispatch/b.md"
-        self.assertEqual(gate("Agent", {"description": "Implement Task 2", "prompt": brief}),
+        self.assertEqual(gate("Agent", {"description": "Implement Task 2", "prompt": brief, **ROLE}),
                          (0, None))
 
     def test_allows_prompt_without_an_issue(self):
         self.assertEqual(gate("Agent", {"description": "Research", "prompt": "Implement a "
-                                        "throwaway sketch of the parser to compare two designs."}),
+                                        "throwaway sketch of the parser to compare two designs.",
+                                        **ROLE}),
                          (0, None))
 
     def test_allows_word_that_only_starts_with_a_verb(self):
         self.assertEqual(gate("Agent", {"description": "Survey",
-                                        "prompt": "Read issue 3 and the fixture; list what users asked for."}),
+                                        "prompt": "Read issue 3 and the fixture; list what users asked for.",
+                                        **ROLE}),
                          (0, None))
+
+    def test_denies_agent_without_role_or_model(self):
+        reason = denied(agent())
+        self.assertEqual(reason, "Name a role agent as subagent_type (" + ", ".join(ROLES) + "), "
+                         "with any prefix your agent list shows, or pass model. Without either, "
+                         "the subagent runs on this session's model.")
+
+    def test_denies_general_purpose_without_model(self):
+        self.assertIsNotNone(denied(agent(subagent_type="general-purpose")))
+
+    def test_denies_empty_model(self):
+        self.assertIsNotNone(denied(agent(model="")))
+
+    def test_denies_unknown_prefixed_agent(self):
+        self.assertIsNotNone(denied(agent(subagent_type="x:foo")))
+
+    def test_denies_role_lookalike(self):
+        self.assertIsNotNone(denied(agent(subagent_type="reviewer-finalx")))
+
+    def test_denies_issue_hand_out_without_role(self):
+        self.assertIsNotNone(denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose")))
+
+    def test_allows_bare_role(self):
+        self.assertEqual(agent(subagent_type="reviewer"), (0, None))
 
     def test_allows_other_tools(self):
         self.assertEqual(gate("Bash", {"command": "echo implement issue 01"}), (0, None))

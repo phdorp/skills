@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: an implementer that is handed an issue must be told to use executing-plans.
+"""PreToolUse hook: implementers of issues load executing-plans, and Agent calls name a role.
 
 An orchestrator that launches threads, delegated tasks or subagents for issues tends to write
 its own procedure into each prompt ("write tests first, open a PR"), and the implementers then
 never plan or review. This hook adds the skill line from executing-plans/references/issue-sets.md
-step 3 to such a dispatch's prompt, so the implementer loads executing-plans. It sets no
+step 3 to such a dispatch's prompt, so the implementer loads executing-plans. That edit sets no
 permission decision, so the user's permission rules still apply to the call. It leaves alone
 reviews, read-only agents, plan-task briefs, and prompts that name no issue: the skill line would
 send a reviewer or a plan-task implementer down the wrong workflow.
+
+It also denies an Agent dispatch that names no role agent from agents/: such a subagent runs on
+the session's model, whatever the work needs. Read-only agents and forks pass.
 """
 import json
 import re
 import sys
+from pathlib import Path
 
 # hooks.json and LAUNCH_MCP in opencode.js repeat these tool names.
 DISPATCH_TOOLS = re.compile(r"^(?:Agent|Task|mcp__.+__(?:delegate_task|t3_thread_launch|create_threads))$")
@@ -24,6 +28,10 @@ PLAN_TASK = re.compile(r"\bTask \d+\b")
 SKILL = "executing-plans"  # also read by prompt-route.py, with ISSUE, IMPLEMENT and REVIEW
 LAUNCH_LINE = f"Use the {SKILL} skill."
 PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
+AGENTS_DIR = Path(__file__).resolve().parents[1] / "agents"
+ROLE_EXEMPT = READ_ONLY_AGENTS | {"fork"}
+DENY_REASON = ("Name a role agent as subagent_type ({roles}), with any prefix your agent list shows, "
+               "or pass model. Without either, the subagent runs on this session's model.")
 
 
 def _strings(value):
@@ -59,12 +67,31 @@ def _with_launch_line(unit):
     return unit
 
 
+def role_names(agents_dir):
+    """The role agents this collection ships, by file stem."""
+    return {path.stem for path in agents_dir.glob("*.md")}
+
+
+def names_no_role(tool_name, unit, roles):
+    """True when an Agent call would run on the session's model because it names no role."""
+    if tool_name != "Agent":
+        return False
+    agent = str(unit.get("subagent_type", ""))
+    return agent not in ROLE_EXEMPT and agent not in roles
+
+
 def decide(event):
     if not DISPATCH_TOOLS.match(str(event.get("tool_name", ""))):
         return None
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
+    roles = role_names(AGENTS_DIR)
+    if names_no_role(event["tool_name"], tool_input, roles):
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": DENY_REASON.format(roles=", ".join(sorted(roles)))}}
     threads = tool_input.get("threads")
     if isinstance(threads, list) and threads:
         updated = dict(tool_input, threads=[_with_launch_line(t) if isinstance(t, dict) else t
