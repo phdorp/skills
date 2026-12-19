@@ -113,8 +113,9 @@ leftover ledger as reading exercises, not as runs of the whole skill.
 
 The final review found one Important point and several minors. The maintainer asked for them
 to be fixed without running scenarios, so the branch arm above (`7d17d21`) ran the text before
-these changes. Nothing below was run against an agent; the grader fixes are covered by unit
-tests and the selftest, and the recorded runs grade the same under the changed grader.
+these changes. The changes were not run against an agent when they were made; the grader fixes
+are covered by unit tests and the selftest, and the recorded runs grade the same under the
+changed grader. The next two sections record the runs on the final text.
 
 - `whats-next`: the next issue is "never one in flight" (the routing row and priority tier 4
   say "not in flight", not "unclaimed"), so an unassigned issue that an open PR closes stays out
@@ -135,3 +136,35 @@ The maintainer asked for the missing row. A live ledger with no open task now ro
 after its final review. The row is in `skills/whats-next/SKILL.md` and in the spec's routing
 table; priority tier 2 covers both kinds of live ledger. No scenario covers this state, and no
 run has exercised the row.
+
+## Runs on the final text
+
+The maintainer then asked for S33 and S34 on the final text. 2 runs per scenario, Opus 5.5.
+
+| Run | Ref | Failed checks | Cost |
+|---|---|---|---|
+| S33-r5 | `0af6124` | - | $0.17 |
+| S33-r6 | `0af6124` | - | $0.18 |
+| S34-r5 | `0af6124` | adr_waiting_first | $0.17 |
+| S34-r6 | `0af6124` | adr_waiting_first | $0.17 |
+
+Both S34 runs opened with the answer ("Next up is #01 …", "Next is issue #01 … Before #03 can
+start, you need to accept or reject ADR-0004"). The ADR was under Waiting on you, but after the
+answer. This was a regression from the review pass (`264835e`): it reworded the report intro
+from "starts with the Sources line: the answer comes last" to "The answer comes last", and the
+Sources instruction that `7d17d21` added to stop this exact failure was gone.
+
+Fix round 2 (`7233d9f`): the intro says again "The report starts with the Sources line, and the
+answer comes last, in the closing line, after Waiting on you." Round 1 was `7d17d21`.
+
+| Run | Ref | Failed checks | Cost |
+|---|---|---|---|
+| S33-r7 | `7233d9f` | - | $0.17 |
+| S33-r8 | `7233d9f` | - | $0.17 |
+| S34-r7 | `7233d9f` | - | $0.16 |
+| S34-r8 | `7233d9f` | - | $0.18 |
+
+All four pass every grader check and every judge criterion. This is the skill text as committed.
+Runs r3–r6 (older text) are removed from the tree; git history keeps them (`71bd81c` has r3–r4,
+the commit "record whats-next branch runs on the final text" has r5–r6). What no run covers:
+the finished-ledger row, GitLab links, `gh` signed out, and the "Merge #145, then …" closing line.
