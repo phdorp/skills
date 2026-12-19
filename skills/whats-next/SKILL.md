@@ -76,8 +76,8 @@ do not take the first tier.
 
 ## 4. Report
 
-The answer comes last, in the closing line, after Waiting on you. The report has these parts,
-in order:
+The report starts with the Sources line, and the answer comes last, in the closing line, after
+Waiting on you. The report has these parts, in order:
 
 1. **Sources**: one line naming what you read and each source you could not read.
 2. **One section per track**, headed by its map or spec, each with four parts:
