@@ -199,11 +199,8 @@ you use another provider.
 
 The access rules use the `permissions:` list of OpenCode 2; `opencode debug agents` shows
 each role's rules and its `variant`. OpenCode 1.x reads neither: it leaves edit, write and task
-enabled and fails on a `#variant` model. Two rules collide with the skills: the `researcher` of
-[`research`](skills/research/SKILL.md) commits its note on a branch, which its edit and shell
-rules forbid, and an issue implementer starts review subagents
-([issue-sets.md](skills/executing-plans/references/issue-sets.md)), which its subagent rule
-forbids.
+enabled and fails on a `#variant` model. The skills ask each role only for what the Access column
+of [Roles](skills/executing-plans/SKILL.md#roles) allows.
 
 ## Models per role (Claude Code)
 
