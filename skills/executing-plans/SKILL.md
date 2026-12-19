@@ -117,14 +117,16 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 Dispatch a role as the agent type of that name the harness lists, with whatever prefix it shows; where none is listed, a general-purpose agent on the role's tier. Name the role on every dispatch: an omitted role silently inherits your session's model — often the most capable and most expensive — which defeats the whole section.
 
-| Role | Tier | Use |
-|------|------|-----|
-| `implementer-light` | cheapest | transcription tasks (the plan text contains the complete code to write); mechanical tasks (1-2 files, complete spec); the merger |
-| `implementer` | standard | integration and judgment (multi-file coordination, pattern matching, debugging); the final review's fix subagent; issue implementers ([issue-sets.md](references/issue-sets.md)), at high effort where the launch takes an effort setting, since each one plans, reviews and finishes its issue |
-| `implementer-hard` | most capable | fix-loop escalation |
-| `reviewer` | standard | task reviews and scoped re-reviews; the design builder check |
-| `reviewer-final` | most capable | the whole-branch review; optionally a high-risk task review |
-| `researcher` | standard | the `research` skill's background agent; wayfinder research tickets; the task-graph exploration subagent |
+| Role | Tier | Access | Use |
+|------|------|--------|-----|
+| `implementer-light` | cheapest | edits: yes; subagents: no; shell: any | transcription tasks (the plan text contains the complete code to write); mechanical tasks (1-2 files, complete spec); the merger |
+| `implementer` | standard | edits: yes; subagents: no; shell: any | integration and judgment (multi-file coordination, pattern matching, debugging); the final review's fix subagent; issue implementers ([issue-sets.md](references/issue-sets.md)), at high effort where the launch takes an effort setting, since each one plans, reviews and finishes its issue |
+| `implementer-hard` | most capable | edits: yes; subagents: no; shell: any | fix-loop escalation |
+| `reviewer` | standard | edits: no; subagents: no; shell: git read commands | task reviews and scoped re-reviews; the design builder check |
+| `reviewer-final` | most capable | edits: no; subagents: no; shell: git read commands | the whole-branch review; optionally a high-risk task review |
+| `researcher` | standard | edits: no; subagents: no; shell: read commands and web | the `research` skill's background agent; wayfinder research tickets; the task-graph exploration subagent |
+
+**Access** is what each role may do, the same in every harness that can enforce it. Check it before you ask a role for anything: what a role may not do (write a file, commit, start a subagent) stays with the session that dispatched it.
 
 **Turn count beats token price.** Wall-clock and context cost scale with turns, and the cheapest models routinely take 2-3× the turns on multi-step work. Standard is the floor for reviewers and for implementers working from prose.
 

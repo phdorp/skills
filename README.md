@@ -200,8 +200,9 @@ how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill p
 | `reviewer-final` | `opus` | high |
 | `researcher` | `sonnet` | medium |
 
-The reviewer roles have no `Edit`, `Write` or `NotebookEdit` tool: a review reports, and the agent
-that dispatched it fixes.
+No role has the `Agent` tool, and the reviewers and the researcher also lack `Edit`, `Write` and
+`NotebookEdit`: a role reports, and the session that dispatched it fixes, writes and commits. The
+Access column of [Roles](skills/executing-plans/SKILL.md#roles) is the source for these limits.
 
 ### Why these models (2026-12-13)
 

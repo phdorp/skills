@@ -21,6 +21,23 @@ OC_IMPL = ("---\ndescription: Implements.\nmode: subagent\nmodel: opencode-go/gl
            "---\nStay in scope.\n")
 
 
+NO_EDIT = "edits: no; subagents: no; shell: git read commands"
+EDIT = "edits: yes; subagents: no; shell: any"
+CC_REVIEWER = GOOD_REVIEWER.replace("NotebookEdit\n", "NotebookEdit, Agent\n")
+CC_IMPL = GOOD_IMPL.replace("effort: medium\n", "effort: medium\ndisallowedTools: Agent\n")
+OC_DENY_SUBAGENT = '  - action: subagent\n    resource: "*"\n    effect: deny\n'
+OC_REVIEWER_FULL = OC_REVIEWER.replace(OC_DENY_EDIT, OC_DENY_EDIT + OC_DENY_SUBAGENT)
+OC_IMPL_FULL = OC_IMPL.replace("#high\n", "#high\npermissions:\n" + OC_DENY_SUBAGENT)
+
+
+def roles_table(rows: dict[str, str]) -> str:
+    """skills/executing-plans/SKILL.md with a Roles table giving each role its Access cell."""
+    lines = ["---", "name: executing-plans", "description: Use when testing.", "---", "",
+             "## Roles", "", "| Role | Tier | Access | Use |", "|---|---|---|---|"]
+    lines += [f"| `{role}` | standard | {access} | work |" for role, access in rows.items()]
+    return "\n".join(lines) + "\n\n## Next\n"
+
+
 def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
     root = Path(tmp)
     skill = root / "skills" / "demo" / "SKILL.md"
@@ -301,6 +318,74 @@ class ValidateSkills(unittest.TestCase):
         self.tmp = str(Path(self.tmp) / "b")
         self.assert_fails(run(tree(self.tmp, agents, text + "[c](#nested)\n")),
                           "broken anchor -> #nested")
+
+    def access_tree(self, rows=None, claude=None, opencode=None) -> Path:
+        """A tree whose executing-plans Roles table, agents/ and opencode/agents/ agree."""
+        rows = {"reviewer": NO_EDIT, "implementer": EDIT} if rows is None else rows
+        claude = dict({"reviewer": CC_REVIEWER, "implementer": CC_IMPL}, **(claude or {}))
+        opencode = dict({"reviewer": OC_REVIEWER_FULL, "implementer": OC_IMPL_FULL},
+                        **(opencode or {}))
+        root = tree(self.tmp, claude)
+        skill = root / "skills" / "executing-plans" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(roles_table(rows), encoding="utf-8")
+        (root / "opencode" / "agents").mkdir(parents=True)
+        for stem, text in opencode.items():
+            (root / "opencode" / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
+        return root
+
+    def test_access_matches_role_files_passes(self):
+        self.assert_passes(run(self.access_tree()))
+
+    def test_access_rows_may_list_several_roles(self):
+        root = self.access_tree()
+        skill = root / "skills" / "executing-plans" / "SKILL.md"
+        skill.write_text(roles_table({"reviewer`, `implementer": EDIT}).replace(
+            EDIT, NO_EDIT), encoding="utf-8")
+        self.assert_fails(run(root), "agents/implementer.md")
+
+    def test_access_missing_row_fails(self):
+        self.assert_fails(run(self.access_tree(rows={"reviewer": NO_EDIT})),
+                          "skills/executing-plans/SKILL.md", "implementer", "Access")
+
+    def test_access_bad_cell_fails(self):
+        rows = {"reviewer": NO_EDIT.replace("edits: no", "edits: maybe"), "implementer": EDIT}
+        self.assert_fails(run(self.access_tree(rows=rows)), "skills/executing-plans/SKILL.md",
+                          "reviewer")
+
+    def test_claude_no_edits_needs_edit_tools(self):
+        bad = CC_REVIEWER.replace("NotebookEdit, ", "")
+        self.assert_fails(run(self.access_tree(claude={"reviewer": bad})),
+                          "agents/reviewer.md", "NotebookEdit")
+
+    def test_claude_no_subagents_needs_agent(self):
+        bad = CC_IMPL.replace("disallowedTools: Agent\n", "")
+        self.assert_fails(run(self.access_tree(claude={"implementer": bad})),
+                          "agents/implementer.md", "Agent")
+
+    def test_claude_edits_yes_disallows_no_edit_tool(self):
+        bad = CC_IMPL.replace("disallowedTools: Agent", "disallowedTools: Edit, Agent")
+        self.assert_fails(run(self.access_tree(claude={"implementer": bad})),
+                          "agents/implementer.md", "Edit")
+
+    def test_opencode_no_subagents_needs_deny(self):
+        self.assert_fails(run(self.access_tree(opencode={"implementer": OC_IMPL})),
+                          "opencode/agents/implementer.md", "subagent")
+
+    def test_opencode_subagent_deny_then_allow_fails(self):
+        bad = OC_IMPL_FULL.replace(OC_DENY_SUBAGENT, OC_DENY_SUBAGENT + OC_DENY_SUBAGENT.replace(
+            "deny", "allow"))
+        self.assert_fails(run(self.access_tree(opencode={"implementer": bad})),
+                          "opencode/agents/implementer.md", "subagent")
+
+    def test_opencode_edits_yes_must_not_deny_edit(self):
+        bad = OC_IMPL_FULL.replace("permissions:\n", "permissions:\n" + OC_DENY_EDIT)
+        self.assert_fails(run(self.access_tree(opencode={"implementer": bad})),
+                          "opencode/agents/implementer.md", "edit")
+
+    def test_no_executing_plans_skips_access(self):
+        agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
+        self.assert_passes(run(tree(self.tmp, agents)))
 
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))
