@@ -77,7 +77,7 @@ runs the global link's scripts, from the checkout `link-global.sh` linked. A cop
 this rule answers beside the newer one, so pull the global checkout and bump the submodule
 together.
 
-### Hooks (Claude Code and OpenCode)
+### Hooks (Claude Code, OpenCode, and Codex)
 
 The first hook, the review gate, holds `gh pr create` and `gh pr ready` until the branch's HEAD
 has a recorded review. [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md)
@@ -103,7 +103,15 @@ to load that skill first.
 
 In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook edits `task`
 calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
-synthetic part of your message. Other harnesses rely on the skills alone.
+synthetic part of your message.
+
+For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-settings.json)
+into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses
+the `.claude/skills-src` submodule path above; adjust the commands if installed elsewhere.
+Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. For an
+issue dispatch, Codex blocks the call and asks for the skill line on retry, preserving the normal
+permission flow. Hook coverage depends on the Codex client and tool paths; see the
+[Codex hooks documentation](https://developers.openai.com/codex/hooks).
 
 ## Models per role (Codex)
 

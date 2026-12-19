@@ -18,7 +18,7 @@ gate = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gate)
 
 ISSUE_SET = re.compile(r"(?i)\bready(?:-for-agent)? issues\b|\b(?:thread|agent|branch) (?:per|for each) issue\b")
-CONTEXT = (f"If this prompt asks you to implement an issue, call the Skill tool with {gate.SKILL} "
+CONTEXT = (f"If this prompt asks you to implement an issue, load the {gate.SKILL} skill "
            "before anything else: it routes each issue through a plan and a review.")
 
 
