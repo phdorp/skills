@@ -1,0 +1,7 @@
+{
+  "name": "phdorp-skills-hooks",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "OpenCode 2 plugin that runs the collection's hooks; see ../opencode.js."
+}

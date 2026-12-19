@@ -12,11 +12,14 @@ single skills named for their purpose. See [ATTRIBUTION.md](ATTRIBUTION.md) for 
 ## Install
 
 Pick one way to load the collection. In OpenCode each way loads the skills and the hooks
-plugin, [`hooks/opencode.js`](hooks/opencode.js); the hooks need `python3`. OpenCode discovers
+plugin: OpenCode 2 loads the directory [`hooks/opencode2/`](hooks/opencode2/), OpenCode 1 the file
+[`hooks/opencode.js`](hooks/opencode.js), which holds the adapter both use. The hooks need
+`python3`. OpenCode discovers
 each `skills/<id>/SKILL.md` as the skill with ID `<id>`.
 
 **Global link (OpenCode, every project).** Link every skill into `~/.config/opencode/skills/` and
-the plugin into `~/.config/opencode/plugins/`:
+the plugin into `~/.config/opencode/plugins/`, as `phdorp-skills/` for OpenCode 2 and
+`phdorp-skills.js` for OpenCode 1:
 
 ```sh
 ./scripts/link-global.sh
@@ -29,9 +32,12 @@ the plugin into `~/.config/opencode/plugins/`:
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": ["/absolute/path/to/skills/skills"],
-  "plugin": ["file:///absolute/path/to/skills/hooks/opencode.js"]
+  "plugin": ["/absolute/path/to/skills/hooks/opencode2"]
 }
 ```
+
+OpenCode 2 needs the plugin's directory and warns "configured plugin path must be a directory" for
+a file. On OpenCode 1, name the file instead: `"file:///absolute/path/to/skills/hooks/opencode.js"`.
 
 **Project submodule (OpenCode and Claude Code).** Pin the collection inside the
 project, link its skills where both harnesses find them, and load the plugin from the project's
@@ -50,9 +56,11 @@ already has a `.claude/agents` directory, link the files into it instead:
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["./.claude/skills-src/hooks/opencode.js"]
+  "plugin": ["./.claude/skills-src/hooks/opencode2"]
 }
 ```
+
+On OpenCode 1, use `"./.claude/skills-src/hooks/opencode.js"`.
 
 Commit the submodule, the `.claude/skills` and `.claude/agents` links and `opencode.jsonc`. A
 fresh clone needs `git submodule update --init`; until then OpenCode skips the missing plugin and
@@ -119,10 +127,11 @@ A third hook covers threads you start by hand: when your prompt asks for issue w
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
 to load that skill first.
 
-In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook fails a
-`task` or `subagent` call that hands out an issue and edits `<server>_delegate_task`-style MCP
-calls, and the prompt hook adds its line as a
-synthetic part of your message.
+In OpenCode the review gate fails the `bash` call (OpenCode 2: `shell`) with its reason, the
+dispatch hook fails a `task` or `subagent` call that hands out an issue and edits
+`<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a synthetic part of
+your message (OpenCode 2: to the session's system context, also for an expanded slash command,
+which OpenCode 2 does not mark).
 
 For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-settings.json)
 into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses

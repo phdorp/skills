@@ -37,7 +37,7 @@ jobs:
           python3 -I -m unittest discover -s hooks/tests
 
       - name: Hook tests (OpenCode adapter)
-        run: node --test hooks/tests/test_opencode.mjs
+        run: node --test hooks/tests/test_opencode.mjs hooks/tests/test_opencode2.mjs
 
       - name: Software-architecture grader tests
         working-directory: evals/software-architecture/grader
