@@ -124,7 +124,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | `implementer-hard` | most capable | edits: yes; subagents: no; shell: any | fix-loop escalation |
 | `reviewer` | standard | edits: no; subagents: no; shell: git read commands | task reviews and scoped re-reviews; the design builder check |
 | `reviewer-final` | most capable | edits: no; subagents: no; shell: git read commands | the whole-branch review; optionally a high-risk task review |
-| `researcher` | standard | edits: no; subagents: no; shell: read commands and web | the `research` skill's background agent; wayfinder research tickets; the task-graph exploration subagent |
+| `researcher` | standard | edits: no; subagents: no; shell: read commands and web | returns a brief: the `research` skill's background agent, wayfinder research tickets, the task-graph exploration subagent |
 
 **Access** is what each role may do, the same in every harness that can enforce it. Check it before you ask a role for anything: what a role may not do (write a file, commit, start a subagent) stays with the session that dispatched it.
 

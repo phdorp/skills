@@ -63,4 +63,4 @@ permissions:
     effect: allow
 ---
 
-The dispatch prompt carries the question and the procedure. Follow the research brief you are given, including where its findings are written and committed.
+The dispatch prompt carries the question and the procedure. Follow the research brief you are given and return the brief it asks for. Never write files or commit: the session that dispatched you writes the note.
