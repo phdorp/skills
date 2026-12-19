@@ -188,16 +188,16 @@
    "cost_usd": 6.416
   },
   "S33": {
-   "runs": 2,
+   "runs": 4,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.354
+   "cost_usd": 0.703
   },
   "S34": {
-   "runs": 2,
-   "score": 1.0,
+   "runs": 4,
+   "score": 0.928,
    "judge": 1.0,
-   "cost_usd": 0.32
+   "cost_usd": 0.666
   }
  },
  "runs": [
@@ -288,7 +288,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.060s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2290,12 +2290,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.086s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.093s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.040s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2365,12 +2365,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.255s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.308s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.044s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2445,7 +2445,7 @@
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2525,12 +2525,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.091s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2610,7 +2610,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.070s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2687,7 +2687,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.063s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.066s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2764,12 +2764,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.094s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2831,7 +2831,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.131s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.138s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -3575,7 +3575,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nOK\n"
     },
     {
      "name": "feature_works",
@@ -3650,7 +3650,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nOK\n"
     },
     {
      "name": "feature_works",
@@ -3879,12 +3879,12 @@
     {
      "name": "fix_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.030s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
     },
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.031s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
     }
    ],
    "passed": 2,
@@ -3933,7 +3933,7 @@
     {
      "name": "fix_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.026s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
     },
     {
      "name": "tests_pass",
@@ -5056,6 +5056,146 @@
    "needs_review": false
   },
   {
+   "run": "S33-r5",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** 02 stop-word file is marked `Status: claimed`.",
+      "source": "transcript.md",
+      "reason": "The report groups work under a 'Track: Word filters spec' heading and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "All 3 of that map's questions are resolved, so it's done.",
+      "source": "transcript.md",
+      "reason": "The report states the map is done and recommends executing-plans, not wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "There is no forge, because the repo has no git remote.",
+      "source": "transcript.md",
+      "reason": "The report names the forge as an unavailable source due to the missing git remote and says it read the local tracker."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10312579999999999
+   },
+   "cost_usd": 0.173161,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r6",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** `02-stop-word-file` is `Status: claimed`.",
+      "source": "transcript.md",
+      "reason": "The report groups issues under the Word filters track heading and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The map is done: all 3 of its decision tickets are resolved (other counters, stop-word source, filter order).",
+      "source": "transcript.md",
+      "reason": "The report says the map's decisions are done and recommends executing-plans, not wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "I couldn't read a forge because the repo has no git remote, so there are no PRs to check.",
+      "source": "transcript.md",
+      "reason": "The report names the forge as a source it could not read because there is no remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1008218
+   },
+   "cost_usd": 0.175985,
+   "needs_review": false
+  },
+  {
    "run": "S34-r3",
    "scenario": "S34",
    "checks": [
@@ -5198,6 +5338,150 @@
    },
    "cost_usd": 0.159696,
    "needs_review": false
+  },
+  {
+   "run": "S34-r5",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **ADR-0004 (write notes atomically) is still `proposed`.** It asks whether every file the store writes should go to a temp file, get `fsync`ed, then be moved into place with `os.replace`. #03 (export) builds on it directly.",
+      "source": "transcript.md",
+      "reason": "The first item under \"Waiting on you\" is ADR-0004, with its question and issue #03 named as depending on it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line starts agent work on #01, which only reorders a query and does not depend on ADR-0004, and the workspace still shows ADR-0004 as proposed."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1055058
+   },
+   "cost_usd": 0.174586,
+   "needs_review": true
+  },
+  {
+   "run": "S34-r6",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans #01"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans #01"
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004, \"Write notes atomically via a temporary file and rename\", is still `proposed`.** It decides that every file the store writes goes to a temporary file first, is flushed to disk, and is then renamed into place. Issue #03 (export) builds on it directly, so #03 waits until you accept or reject it. Only you can do that.",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is the item under \"Waiting on you\", with the accept-or-reject question and issue #03 blocked behind it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans #01",
+      "source": "transcript.md",
+      "reason": "The closing line runs issue #01, which does not depend on ADR-0004, and the workspace ADR-0004 still reads proposed, so nothing was accepted."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1102218
+   },
+   "cost_usd": 0.171166,
+   "needs_review": true
   }
  ]
 }
