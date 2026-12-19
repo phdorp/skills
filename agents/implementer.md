@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Use when dispatching the default implementer of a plan task or an issue.
+description: Use when dispatching the default implementer of a plan task or a ticket.
 model: sonnet
 effort: medium
 disallowedTools: Agent
