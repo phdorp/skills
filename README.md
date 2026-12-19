@@ -114,8 +114,9 @@ fallback: a launch prompt per group for you to start by hand, or the groups work
 another in the orchestrator's own session. A delegated task or a new thread that hands out an
 issue without naming `executing-plans` gets the skill line from issue-sets.md added to its prompt
 instead, so the implementer plans and reviews; that edit leaves it to your permission rules
-whether the call runs. Reviews, read-only agents, and plan-task and ticket briefs (the
-implementer prompt template) pass unchanged.
+whether the call runs. Reviews, read-only agents and roles (reviewers, the researcher), briefs
+built from the implementer and merger prompt templates, and prompts that name no issue pass
+unchanged.
 
 The same hook denies a Claude Code `Agent` call that names neither a
 [role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role

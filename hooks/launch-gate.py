@@ -11,8 +11,9 @@ tends to write its own procedure into each prompt ("write tests first, open a PR
 implementers then never plan or review. For those launches the hook adds the skill line from
 issue-sets.md step 3 to the prompt, so the implementer loads executing-plans. That edit sets no
 permission decision, so the user's permission rules still apply to the call. It leaves alone
-reviews, read-only agents, plan-task and ticket briefs, and prompts that name no issue: the skill
-line would send a reviewer or a plan-task implementer down the wrong workflow.
+reviews, read-only agents and roles, plan-task and ticket briefs, ticket merges, and prompts
+that name no issue: the skill line would send a reviewer or a plan-task implementer down the
+wrong workflow.
 
 It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
 a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
@@ -31,6 +32,7 @@ REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-r
 LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 BRIEF_TEMPLATE = "Read your task brief first:"  # executing-plans/implementer-prompt.md, plan tasks and tickets
+MERGER_TEMPLATE = "You are merging ticket"  # executing-plans/merger-prompt.md
 SUBAGENT_TOOLS = {"Agent", "Task"}
 SKILL = "executing-plans"  # also read by prompt-route.py, with ISSUE, IMPLEMENT and REVIEW
 LAUNCH_LINE = f"Use the {SKILL} skill."
@@ -64,14 +66,25 @@ def agent_type(unit):
     return str(unit.get("subagent_type") or unit.get("agent") or "")
 
 
+def read_only_roles(agents_dir):
+    """The role agents in agents/ that may not edit: reviewers and the researcher."""
+    roles = set()
+    for path in agents_dir.glob("*.md"):
+        match = re.search(r"(?m)^disallowedTools:(.*)$", path.read_text(encoding="utf-8"))
+        if match and "Edit" in re.findall(r"\w+", match.group(1)):
+            roles.add(path.stem)
+    return roles
+
+
 def assigns_issue(unit):
     """True when this dispatch assigns an issue to implement, whether or not it names the skill."""
-    if agent_type(unit) in READ_ONLY_AGENTS:
+    agent = agent_type(unit)
+    if agent in READ_ONLY_AGENTS or agent.rsplit(":", 1)[-1] in read_only_roles(AGENTS_DIR):
         return False
     text = "\n".join(_strings(unit))
     label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
     if ("code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text)
-            or BRIEF_TEMPLATE in text):
+            or BRIEF_TEMPLATE in text or MERGER_TEMPLATE in text):
         return False
     return bool(ISSUE.search(text) and IMPLEMENT.search(text))
 
