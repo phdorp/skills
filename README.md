@@ -200,6 +200,8 @@ Not every change needs every step. A one-line change skips step 2. An idea too b
 one session starts with [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_, which maps
 its open decisions before step 2.
 
+Coming back to a project: ask what's next ([`whats-next`](skills/whats-next/SKILL.md)).
+
 ## Working with an architecture
 
 A project is **set up** when it has `docs/architecture/arc42.md`. That file is the one switch:
@@ -226,6 +228,8 @@ to the next, and you answer its questions and rule on what it proposes.
 A loose idea that needs decisions before it can be stated as requirements starts with
 [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map hands the new
 requirements its tickets surfaced to step 2.
+
+Coming back to a project: ask what's next ([`whats-next`](skills/whats-next/SKILL.md)).
 
 In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
 
@@ -327,6 +331,8 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
   body, and closing footers.
 - **[squash-merge-message](skills/squash-merge-message/SKILL.md)** - Write the squash commit of a
   pull request so its changelog parts serve users and its body serves developers.
+- **[whats-next](skills/whats-next/SKILL.md)** - Report what is done, what waits on you, and the next step
+  with the skill that runs it, when you come back to a project.
 - **[handoff](skills/handoff/SKILL.md)** _(user-invoked)_ - Compact a session into a handoff document or a fresh
   background agent.
 - **[retro](skills/retro/SKILL.md)** _(user-invoked)_ - Turn a session's friction into environment improvements.

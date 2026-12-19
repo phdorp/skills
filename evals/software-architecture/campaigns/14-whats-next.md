@@ -97,7 +97,7 @@ and put ADR-0004 under Waiting on you after it, so `adr_waiting_first` failed (t
 it, which `summarize.py` lists for review). Reading the run confirmed the grader was right: the
 spec wants ADR-0004 before any Next item. `7d17d21` makes the report start with the Sources
 line and puts the answer last. r3–r4 ran that text; all four runs of round 2 pass every check
-and every judge criterion. The round 1 runs r1–r2 are kept as evidence for the first text.
+and every judge criterion. The round 1 runs r1–r2 are removed from `runs/branch/` (the skills they ran changed); commit `71bd81c` keeps them.
 
 **Reading.** GREEN by the pass rule on the final text: both `branch` runs of S33 and S34 at
 `7d17d21` pass every check. S33 reproduces what the baseline lacked: the report names the
