@@ -92,7 +92,9 @@ The report is, in order:
 The closing line is the one line the user sends to continue. Write it in the explicit-invocation
 form of the harness you run in, the way the user would type it (`/executing-plans #134` where
 skills are typed with a slash). A user-invoked skill such as `wayfinder` or `triage` loads only
-in that form. Build it from the first-priority agent step:
+in that form. Build it from the next step the routing table gives the first-priority state,
+such as `/wayfinder <map>` for an open frontier or `executing-plans` on the plan of a live ledger.
+Some states need more than the table says:
 
 - **An issue**: the first one in frontier order, named as the tracker doc names issues (a
   number, or a file path for a local tracker).
