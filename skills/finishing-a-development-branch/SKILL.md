@@ -68,7 +68,7 @@ d="$(git rev-parse --git-common-dir)/skills-reviews" && mkdir -p "$d" \
   && printf '%s\n' "<verdict line>" > "$d/$(git rev-parse HEAD)"
 ```
 
-In Claude Code, this collection's hook holds `gh pr create` and `gh pr ready` until that file exists for HEAD.
+Where this collection's hooks are installed (Claude Code, OpenCode or Codex), the review gate holds `gh pr create` and `gh pr ready` until that file exists for HEAD.
 
 Done when the verdict line exists and is recorded for this HEAD.
 

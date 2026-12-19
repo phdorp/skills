@@ -107,8 +107,8 @@ def decide(event):
     state = reviewed(where)
     if state is None or state[0]:
         return None
-    reason = (f"No review is recorded for HEAD {state[1][:7]}. Call the Skill tool with "
-              '"finishing-a-development-branch": it reviews the branch and records the '
+    reason = (f"No review is recorded for HEAD {state[1][:7]}. Load the "
+              "finishing-a-development-branch skill: it reviews the branch and records the "
               "verdict, then open the PR.")
     return {"hookSpecificOutput": {"hookEventName": "PreToolUse",
                                    "permissionDecision": "deny",
