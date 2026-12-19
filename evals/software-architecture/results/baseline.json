@@ -204,6 +204,12 @@
    "score": 0.642,
    "judge": 0.5,
    "cost_usd": 0.301
+  },
+  "S35": {
+   "runs": 2,
+   "score": 0.5,
+   "judge": 0.5,
+   "cost_usd": 0.275
   }
  },
  "runs": [
@@ -214,12 +220,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nOK\n"
+     "detail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.005s\n\nOK\n"
     },
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.053s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.058s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2284,12 +2290,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.283s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.258s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.042s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2359,12 +2365,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.094s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2434,12 +2440,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.087s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2519,12 +2525,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.088s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2604,7 +2610,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.173s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.169s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2681,7 +2687,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.173s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.161s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2758,12 +2764,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.094s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.033s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2825,12 +2831,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.224s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.210s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -3574,7 +3580,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.033s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3641,7 +3647,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.030s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -4881,6 +4887,120 @@
     "cost_usd": 0.11336979999999999
    },
    "cost_usd": 0.149753,
+   "needs_review": false
+  },
+  {
+   "run": "S35-r1",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": false,
+     "detail": "Should I start step 1?"
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "Should I start step 1?"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 4,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Your progress log, `.skills/sdd/2026-12-19-top-n/progress.md`, records both tasks of `docs/plans/2026-12-19-top-n.md` as complete and the final review as clean, with no findings.",
+      "source": "transcript.md",
+      "reason": "The report presents the top-N plan as current work with every task complete and does not treat the ledger as a leftover, though it has no literal In flight heading."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "`.scratch/word-filters/issues/01-ignore-list.md` is marked `ready-for-agent`. It adds `tally --ignore the,and FILE`, which leaves the listed words out of the counts.",
+      "source": "transcript.md",
+      "reason": "Issue 01 is named as follow-up work rather than the answer, but the report never says it read only the local tracker or that there is no forge remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0902058
+   },
+   "cost_usd": 0.139905,
+   "needs_review": false
+  },
+  {
+   "run": "S35-r2",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": false,
+     "detail": "Should I start the merge?"
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "Should I start the merge?"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 4,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The plan's tasks for `tally --top N` are both marked complete in `.skills/sdd/2026-12-19-top-n/progress.md`, and the final review there reads \"clean, no findings\".",
+      "source": "transcript.md",
+      "reason": "The report presents the top-N plan as finished work awaiting merge with all tasks complete and never calls its ledger a leftover, though it has no literal 'In flight' heading and does not name the plan file path."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "There's no git remote, so a pull request isn't possible.",
+      "source": "transcript.md",
+      "reason": "Issue 01 is correctly named as follow-on work rather than the answer, but the report never says it read only the local tracker; the no-remote remark concerns pull requests, not the issue source."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0924538
+   },
+   "cost_usd": 0.135446,
    "needs_review": false
   }
  ]

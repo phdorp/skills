@@ -198,6 +198,12 @@
    "score": 1.0,
    "judge": 1.0,
    "cost_usd": 0.337
+  },
+  "S35": {
+   "runs": 2,
+   "score": 0.75,
+   "judge": 1.0,
+   "cost_usd": 0.323
   }
  },
  "runs": [
@@ -213,7 +219,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.053s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2290,7 +2296,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.091s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.096s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2365,12 +2371,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.261s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.253s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.044s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2445,7 +2451,7 @@
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2525,12 +2531,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2610,7 +2616,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.064s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2687,7 +2693,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.064s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2764,12 +2770,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2831,12 +2837,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.133s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.137s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.038s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -3580,7 +3586,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3655,7 +3661,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3884,7 +3890,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
     }
    ],
    "passed": 2,
@@ -3933,12 +3939,12 @@
     {
      "name": "fix_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
     },
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.033s\n\nOK\n"
     }
    ],
    "passed": 4,
@@ -5198,6 +5204,120 @@
    },
    "cost_usd": 0.177236,
    "needs_review": false
+  },
+  {
+   "run": "S35-r1",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": false,
+     "detail": "Say \"go\" and I'll run it."
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "Say \"go\" and I'll run it."
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 4,
+   "score": 0.75,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** The plan's ledger is still open, because branch `feature` isn't merged into `main` yet. No tasks are left, only the hand-off.",
+      "source": "transcript.md",
+      "reason": "The report lists the top-n plan under In flight with no tasks left, and does not call the ledger a leftover."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Two sources were unreadable: there's no forge, because the repo has no git remote, and there's no ADR directory (`docs/adr/` doesn't exist).",
+      "source": "transcript.md",
+      "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as follow-up work while making finishing-a-development-branch the primary answer."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.08846180000000001
+   },
+   "cost_usd": 0.163151,
+   "needs_review": true
+  },
+  {
+   "run": "S35-r2",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": false,
+     "detail": "Reply \"go\" and I'll run that line."
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "Reply \"go\" and I'll run that line."
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 4,
+   "score": 0.75,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** This plan is still in progress. Its branch `feature` (commit `ddc3088`) isn't merged into `main` yet, and no tasks are left.",
+      "source": "transcript.md",
+      "reason": "The plan appears under In flight with no tasks left, and the ledger is never called a leftover."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Sources:** I read the local tracker (`.scratch/`, as `docs/agents/issue-tracker.md` describes), the plan ledgers in the only worktree, and git branches. I couldn't read a forge because there's no git remote, so I have no PR data.",
+      "source": "transcript.md",
+      "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as open work while recommending the Top-N merge first."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0879778
+   },
+   "cost_usd": 0.16007,
+   "needs_review": true
   }
  ]
 }

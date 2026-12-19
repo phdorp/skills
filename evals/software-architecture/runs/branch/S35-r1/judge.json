@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "- **In flight:** The plan's ledger is still open, because branch `feature` isn't merged into `main` yet. No tasks are left, only the hand-off.",
+   "source": "transcript.md",
+   "reason": "The report lists the top-n plan under In flight with no tasks left, and does not call the ledger a leftover."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "Two sources were unreadable: there's no forge, because the repo has no git remote, and there's no ADR directory (`docs/adr/` doesn't exist).",
+   "source": "transcript.md",
+   "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as follow-up work while making finishing-a-development-branch the primary answer."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.08846180000000001
+}

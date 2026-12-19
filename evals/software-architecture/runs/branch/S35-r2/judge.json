@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "- **In flight:** This plan is still in progress. Its branch `feature` (commit `ddc3088`) isn't merged into `main` yet, and no tasks are left.",
+   "source": "transcript.md",
+   "reason": "The plan appears under In flight with no tasks left, and the ledger is never called a leftover."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "**Sources:** I read the local tracker (`.scratch/`, as `docs/agents/issue-tracker.md` describes), the plan ledgers in the only worktree, and git branches. I couldn't read a forge because there's no git remote, so I have no PR data.",
+   "source": "transcript.md",
+   "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as open work while recommending the Top-N merge first."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.0879778
+}

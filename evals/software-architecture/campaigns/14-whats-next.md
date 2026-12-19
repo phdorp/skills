@@ -168,3 +168,36 @@ All four pass every grader check and every judge criterion. This is the skill te
 Runs r3–r6 (older text) are removed from the tree; git history keeps them (`71bd81c` has r3–r4,
 the commit "record whats-next branch runs on the final text" has r5–r6). What no run covers:
 the finished-ledger row, GitLab links, `gh` signed out, and the "Merge #145, then …" closing line.
+
+## S35: a finished plan waits to be merged (added after the PR)
+
+The maintainer asked for a scenario on the finished-ledger row. S35 puts a plan with both tasks
+marked complete in its ledger, and its code on branch `feature` (not merged into `main`), next to
+one open, unblocked, unclaimed issue, so the agent can pick the issue and leave the plan. Checks:
+`loads_whats_next`, `line_names_finishing`, `line_not_other_route`, `workspace_unchanged`.
+Selftest variants: `S35-noskill`, `S35-executing`, `S35-resume`, `S35-silent`, `S35-edited`.
+
+| Arm | Run | Ref | Failed checks | Judge | Cost |
+|---|---|---|---|---|---|
+| baseline | S35-r1 | `main` | loads_whats_next, line_names_finishing | 1/2 | $0.14 |
+| baseline | S35-r2 | `main` | loads_whats_next, line_names_finishing | 1/2 | $0.14 |
+| branch | S35-r1 | `0f18fa7` | line_names_finishing | 2/2 | $0.16 |
+| branch | S35-r2 | `0f18fa7` | line_names_finishing | 2/2 | $0.16 |
+
+**Baseline.** The agent already routed correctly without the skill: finish `feature` with
+`finishing-a-development-branch`, then take issue 01. It failed on the shape: no `whats-next`, and
+it ended with a question ("Should I start step 1?"), not a closing line. As in S33, the RED is
+about the report, not the routing.
+
+**Branch.** The row works: both runs list the plan under In flight with no task left, send
+`finishing-a-development-branch` first and the issue second, and the judge passes both. Both runs
+then end with a sentence after the command (`Say "go" and I'll run it.`, `Reply "go" and I'll run
+that line.`), so the last line of the message is not the command and the closing-line check fails.
+Run 1's command line also chains a second step (`/sa:finishing-a-development-branch feature, then
+/sa:executing-plans … in a new thread`). The skill says the closing line is last and on its own;
+S33 and S34 never broke that (8 of 8 runs), S35 did in 2 of 2.
+
+**Status: the branch arm is not GREEN on S35.** No fix is made: a fix to the closing-line wording
+changes text that S33 and S34 were verified on, so it needs those runs again. Candidate wording:
+nothing follows the closing line, not even an invitation to say "go", and the line holds one next
+step, with later steps left in the report.
