@@ -97,32 +97,40 @@ records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.
 
-A second hook edits a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
-an implementer without naming `executing-plans`: it adds the skill line from
-[issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
-plans and reviews. The edit leaves it to your permission rules whether the call runs. Reviews,
-read-only agents and plan-task briefs get no line.
+A second hook guards issue hand-outs. An issue implementer runs as its own session, because it
+starts review subagents and no subagent may
+([issue-sets.md](skills/executing-plans/references/issue-sets.md)). So the hook denies a dispatch
+through a subagent tool (`Agent`, `Task`, OpenCode `task` and `subagent`, Codex `spawn_agent`)
+that hands an issue to an implementer, whatever role or model it names. The reason offers the
+fallback: a launch prompt per group for you to start by hand, or the groups worked one after
+another in the orchestrator's own session. A delegated task or a new thread that hands out an
+issue without naming `executing-plans` gets the skill line from issue-sets.md added to its prompt
+instead, so the implementer plans and reviews; that edit leaves it to your permission rules
+whether the call runs. Reviews, read-only agents, and plan-task and ticket briefs (the
+implementer prompt template) pass unchanged.
 
 The same hook denies a Claude Code `Agent` call that names neither a
 [role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role
 counts by its bare name or behind a plugin prefix; any other agent type needs a `model`.
-Read-only agents and forks pass, and `Task` calls and thread or task launches are not checked. A
-denied issue hand-out gets the skill line when it is retried with a role or model.
+Read-only agents and forks pass, and `Task` calls and thread or task launches are not checked for
+a role.
 
 A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
 to load that skill first.
 
-In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook edits `task`
-calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
+In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook fails a
+`task` or `subagent` call that hands out an issue and edits `<server>_delegate_task`-style MCP
+calls, and the prompt hook adds its line as a
 synthetic part of your message.
 
 For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-settings.json)
 into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses
 the `.claude/skills-src` submodule path above; adjust the commands if installed elsewhere.
-Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. For an
-issue dispatch, Codex blocks the call and asks for the skill line on retry, preserving the normal
-permission flow. Hook coverage depends on the Codex client and tool paths; see the
+Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. Codex blocks a
+`spawn_agent` call that hands out an issue, with the same session fallback, and blocks an issue
+thread or delegated-task launch that lacks the skill line, asking for it on retry, preserving the
+normal permission flow. Hook coverage depends on the Codex client and tool paths; see the
 [Codex hooks documentation](https://developers.openai.com/codex/hooks).
 
 ## Models per role (Codex)

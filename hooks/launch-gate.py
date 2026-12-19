@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: implementers of issues load executing-plans, and Agent calls name a role.
+"""PreToolUse hook: issue implementers run as sessions that load executing-plans, and Agent calls
+name a role.
 
-An orchestrator that launches threads, delegated tasks or subagents for issues tends to write
-its own procedure into each prompt ("write tests first, open a PR"), and the implementers then
-never plan or review. This hook adds the skill line from executing-plans/references/issue-sets.md
-step 3 to such a dispatch's prompt, so the implementer loads executing-plans. That edit sets no
+An issue implementer plans, executes, reviews and finishes its issues, so it must be able to start
+review subagents, which no role subagent may do (executing-plans/references/issue-sets.md). This
+hook denies every issue hand-out through a subagent tool (Agent, Task: also Codex spawn_agent and
+OpenCode task/subagent, which the adapters pass as Task), whatever role or model it names, and the
+reason gives the fallback. An orchestrator that launches threads or delegated tasks for issues
+tends to write its own procedure into each prompt ("write tests first, open a PR"), and the
+implementers then never plan or review. For those launches the hook adds the skill line from
+issue-sets.md step 3 to the prompt, so the implementer loads executing-plans. That edit sets no
 permission decision, so the user's permission rules still apply to the call. It leaves alone
-reviews, read-only agents, plan-task briefs, and prompts that name no issue: the skill line would
-send a reviewer or a plan-task implementer down the wrong workflow.
+reviews, read-only agents, plan-task and ticket briefs, and prompts that name no issue: the skill
+line would send a reviewer or a plan-task implementer down the wrong workflow.
 
 It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
 a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
@@ -25,11 +30,19 @@ IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|atio
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text
 LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
 PLAN_TASK = re.compile(r"\bTask \d+\b")
+BRIEF_TEMPLATE = "Read your task brief first:"  # executing-plans/implementer-prompt.md, plan tasks and tickets
+SUBAGENT_TOOLS = {"Agent", "Task"}
 SKILL = "executing-plans"  # also read by prompt-route.py, with ISSUE, IMPLEMENT and REVIEW
 LAUNCH_LINE = f"Use the {SKILL} skill."
 PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
 AGENTS_DIR = Path(__file__).resolve().parents[1] / "agents"
 ROLE_EXEMPT = READ_ONLY_AGENTS | {"fork"}
+ISSUE_SUBAGENT_REASON = (
+    "Issue work runs in its own session, never a subagent: an issue implementer starts review "
+    "subagents, which no subagent may do (executing-plans/references/issue-sets.md). Launch a "
+    "thread or a delegated task with the issue-sets launch prompt. Without a tool for that, give "
+    "the maintainer one launch prompt per group to start by hand, or work the groups one after "
+    "another in this session, each as an ordinary executing-plans run.")
 DENY_REASON = ("Name a role agent as subagent_type ({roles}), with any prefix your agent list shows, "
                "or pass model. Without either, the subagent runs on this session's model.")
 
@@ -46,15 +59,26 @@ def _strings(value):
             yield from _strings(v)
 
 
-def hands_out_issue(unit):
-    """True when this dispatch assigns an issue to implement without naming executing-plans."""
-    if unit.get("subagent_type") in READ_ONLY_AGENTS:
+def agent_type(unit):
+    """The agent a dispatch names: subagent_type (Claude Code, OpenCode task) or agent (OpenCode 2)."""
+    return str(unit.get("subagent_type") or unit.get("agent") or "")
+
+
+def assigns_issue(unit):
+    """True when this dispatch assigns an issue to implement, whether or not it names the skill."""
+    if agent_type(unit) in READ_ONLY_AGENTS:
         return False
     text = "\n".join(_strings(unit))
     label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
-    if SKILL in text or "code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text):
+    if ("code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text)
+            or BRIEF_TEMPLATE in text):
         return False
     return bool(ISSUE.search(text) and IMPLEMENT.search(text))
+
+
+def hands_out_issue(unit):
+    """True when this dispatch assigns an issue to implement without naming executing-plans."""
+    return SKILL not in "\n".join(_strings(unit)) and assigns_issue(unit)
 
 
 def _with_launch_line(unit):
@@ -86,6 +110,11 @@ def decide(event):
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
+    if event["tool_name"] in SUBAGENT_TOOLS and assigns_issue(tool_input):
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason": ISSUE_SUBAGENT_REASON}}
     roles = role_names(AGENTS_DIR)
     if names_no_role(event["tool_name"], tool_input, roles):
         return {"hookSpecificOutput": {

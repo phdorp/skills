@@ -57,14 +57,39 @@ def agent(**fields):
 
 
 class LaunchGate(unittest.TestCase):
-    def test_adds_launch_line_to_procedural_agent_prompt(self):
-        tool_input = {"description": "Implement issue 01", "prompt": PROCEDURAL, **ROLE}
-        self.assertEqual(edited(gate("Agent", tool_input)),
-                         dict(tool_input, prompt=PROCEDURAL + "\n\n" + LAUNCH_LINE))
+    def assert_issue_denied(self, result):
+        reason = denied(result)
+        self.assertIsNotNone(reason, result)
+        for needle in ("session", "launch prompt", "one after another"):
+            self.assertIn(needle, reason)
 
-    def test_allows_shaped_prompt(self):
-        self.assertEqual(gate("Agent", {"description": "Implement issue 01", "prompt": SHAPED,
-                                        **ROLE}), (0, None))
+    def test_denies_issue_hand_out_to_role_subagent(self):
+        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+                                                "prompt": PROCEDURAL, **ROLE}))
+
+    def test_denies_shaped_issue_hand_out_to_subagent(self):
+        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+                                                "prompt": SHAPED, **ROLE}))
+
+    def test_denies_issue_hand_out_with_model(self):
+        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+                                                "prompt": PROCEDURAL, "model": "sonnet"}))
+
+    def test_denies_issue_hand_out_through_task(self):
+        self.assert_issue_denied(gate("Task", {"description": "Implement issue 01",
+                                               "prompt": SHAPED}))
+
+    def test_denies_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
+        self.assert_issue_denied(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
+
+    def test_allows_ticket_brief_from_template(self):
+        brief = ("You are implementing ticket 03: parser. "
+                 "Read your task brief first: /w/.skills/sdd/p/ticket-03-brief.md")
+        self.assertEqual(gate("Agent", {"description": "Implement ticket 03: parser",
+                                        "prompt": brief, **ROLE}), (0, None))
+
+    def test_allows_read_only_agent_named_in_agent_field(self):
+        self.assertEqual(gate("Task", {"agent": "explore", "prompt": PROCEDURAL}), (0, None))
 
     def test_adds_launch_line_to_thread_launch_message(self):
         message = "Implement GitHub issue #22. Use the test-driven-development skill."
@@ -146,7 +171,7 @@ class LaunchGate(unittest.TestCase):
         self.assertIsNotNone(denied(agent(subagent_type="reviewer-finalx")))
 
     def test_denies_issue_hand_out_without_role(self):
-        self.assertIsNotNone(denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose")))
+        self.assert_issue_denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose"))
 
     def test_allows_bare_role(self):
         self.assertEqual(agent(subagent_type="reviewer"), (0, None))

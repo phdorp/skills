@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Enforce issue routing in Codex without approving the pending tool call."""
+"""Enforce issue routing in Codex without approving the pending tool call.
+
+spawn_agent counts as Task, so launch-gate.py denies an issue hand-out to it; that deny passes
+through. A launch the gate would edit is denied instead, with the line to add.
+"""
 import importlib.util
 import json
 import sys
