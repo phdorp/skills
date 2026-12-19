@@ -108,3 +108,22 @@ Not covered by a scenario: GitLab links, `gh` signed out, a PR that gates the ne
 "Merge #145, then …" line), and a ledger mid-plan. The pressure tests above cover blocking
 through native dependencies, a mid-run "what's next?", a map frontier, an empty repo and a
 leftover ledger as reading exercises, not as runs of the whole skill.
+
+## After the final review (no runs)
+
+The final review found one Important point and several minors. The maintainer asked for them
+to be fixed without running scenarios, so the branch arm above (`7d17d21`) ran the text before
+these changes. Nothing below was run against an agent; the grader fixes are covered by unit
+tests and the selftest, and the recorded runs grade the same under the changed grader.
+
+- `whats-next`: the next issue is "never one in flight" (the routing row and priority tier 4
+  say "not in flight", not "unclaimed"), so an unassigned issue that an open PR closes stays out
+  of Next. In the pressure test of that case the old wording already held.
+- `whats-next`: a live ledger with no open task is listed under In flight and is not a next
+  step; the open-task rule points to `resuming.md`. A blocking ADR heads the first track's
+  Waiting on you with the blocked track named. The empty-repo report says so; the report intro
+  and two long lines are tightened.
+- Grader: `split_closing` takes the text before the closing line by position, not by `rfind`;
+  `line_not_wayfinder` fails on an empty closing line; new unit tests cover `closing_line`,
+  `_names`, `_waiting_first` and the split.
+- `TASKS.md`: S33 no longer cites story 14; its fixture has one unblocked issue.

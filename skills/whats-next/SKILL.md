@@ -20,8 +20,8 @@ unread.
   field the doc names, and fall back to `Blocked by:` lines only where it says so. List the open
   issues, their triage state, their claims, the maps (`wayfinder:map` issues or `map.md` files),
   and the specs with their child issues. Apply the doc's frontier rule to a spec's children as
-  well as a map's, reading "map order" as the spec's issue order. With no tracker doc, read what the repo shows (`docs/issues/`, `.scratch/`)
-  and say the recommendation rests on that reading.
+  well as a map's, reading "map order" as the spec's issue order. With no tracker doc, read what
+  the repo shows (`docs/issues/`, `.scratch/`) and say the recommendation rests on that reading.
 - **Forge.** Use the CLI the tracker doc names. Read the open and draft PRs, the issues each one
   closes, whether each is ready to merge, and any body that names `Blocked by: ADR-nnnn`.
 - **ADRs.** Find the ADRs whose Status is `proposed`, in the format
@@ -29,9 +29,10 @@ unread.
   counts as accepted. For each proposed ADR, note the question it asks and the issues, PRs and
   plans that build on it.
 - **Ledgers.** Read `.skills/sdd/*/progress.md` in every checkout `git worktree list` names. A
-  ledger is **live** when its plan file exists and its branch is not merged into its base; its
-  tasks without a `Task <N>: complete` line are still open. Any other ledger is a **leftover**:
-  report it as one.
+  ledger is **live** when its plan file exists and its branch is not merged into its base. Its
+  open tasks are the ones [resuming](../executing-plans/references/resuming.md) leaves
+  unfinished. A live ledger with no open task is listed under In flight and is not a next step.
+  Any other ledger is a **leftover**: report it as one.
 
 ## 2. Sort into tracks
 
@@ -41,7 +42,7 @@ reference in the spec); from then on its track continues as that spec's issues. 
 track form one trailing group.
 
 An issue is **in flight** when it is claimed (an assignee, or `Status: claimed`) or an open PR
-closes it. List it under In flight; the next issue is always an unclaimed one.
+closes it. List it under In flight; the next issue is never one in flight.
 
 ## 3. Route
 
@@ -54,17 +55,18 @@ Each state has one next step. The linked section defines that step; follow it th
 | A live ledger with open tasks | `executing-plans` on that plan | [executing-plans resuming](../executing-plans/references/resuming.md) |
 | A map with an open frontier ticket | `/wayfinder <map>` | [wayfinder](../wayfinder/SKILL.md), Work through the map |
 | A done map that is not handed off | The step wayfinder names for a done map | [wayfinder](../wayfinder/SKILL.md), Work through the map, step 6 |
-| Unblocked, unclaimed `ready-for-agent` issues | `executing-plans` on the first | [executing-plans issue sets](../executing-plans/references/issue-sets.md) |
+| Unblocked `ready-for-agent` issues not in flight | `executing-plans` on the first | [executing-plans issue sets](../executing-plans/references/issue-sets.md) |
 | A `ready-for-human` issue | The user does it | [triage](../triage/SKILL.md) |
 | Untriaged issues | `/triage` | [triage](../triage/SKILL.md) |
 | Nothing open | `design-dialogue` for a new idea, `/wayfinder` for one too big for a session | [design-dialogue](../design-dialogue/SKILL.md), [wayfinder](../wayfinder/SKILL.md) |
 
 When several states apply, recommend the first of:
 
-1. what only the user can unblock: a proposed ADR that blocks work, a PR waiting to merge;
+1. what only the user can unblock, which heads Waiting on you: a proposed ADR that blocks work, a
+   PR waiting to merge;
 2. a live ledger;
 3. an open wayfinder frontier, or a done map waiting for its hand-off;
-4. the next unblocked, unclaimed `ready-for-agent` issue, in frontier order;
+4. the next unblocked `ready-for-agent` issue that is not in flight, in frontier order;
 5. the triage queue.
 
 `ready-for-human` issues and proposed ADRs that block nothing go under Waiting on you, but they
@@ -72,15 +74,16 @@ do not take the first tier.
 
 ## 4. Report
 
-The report is, in order, and starts with the Sources line: the answer comes last, in the
-closing line, after Waiting on you.
+The answer comes last, in the closing line, after Waiting on you. The report has these parts,
+in order:
 
 1. **Sources**: one line naming what you read and each source you could not read.
 2. **One section per track**, headed by its map or spec, each with four parts:
    - **Done**: the count of closed or resolved issues, and the last three.
    - **In flight**: claimed issues, open PRs, live ledgers.
    - **Waiting on you**: proposed ADRs (each with its question and the work behind it), PRs to
-     merge, `ready-for-human` issues. An ADR that blocks work comes first.
+     merge, `ready-for-human` issues. An ADR that blocks work comes first. When it blocks another
+     track, it still heads the first track's Waiting on you, with that track named.
    - **Next**: this track's next step from the routing table.
 3. **The trailing group**: the same four parts for items in no track, including leftover
    ledgers.
@@ -103,12 +106,12 @@ Some states need more than the table says:
   `Merge #145, then /executing-plans #134 in a new thread`. The merge follows
   `finishing-a-development-branch` and `squash-merge-message`.
 - **A proposed ADR**: only the user accepts or rejects it, and the line never does. The ADR
-  heads Waiting on you, and the line is the best
-  agent step that does not depend on any open ADR. When every remaining step depends on one, the
-  line is that ADR's question, and "go" runs nothing until the user decides.
-- **Nothing open**: the line asks for the idea, and names both routes: `design-dialogue` for a
-  new idea, `/wayfinder` for one too big for a session. "go" runs nothing until the user names
-  the idea.
+  heads Waiting on you, and the line is the best agent step that does not depend on any open
+  ADR. When every remaining step depends on one, the line is that ADR's question, and "go" runs
+  nothing until the user decides.
+- **Nothing open**: the report says so. The line asks for the idea, and names both routes:
+  `design-dialogue` for a new idea, `/wayfinder` for one too big for a session. "go" runs
+  nothing until the user names the idea.
 
 ## "go"
 

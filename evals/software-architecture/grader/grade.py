@@ -1607,14 +1607,30 @@ FENCE_LINE = re.compile(r"^\s*(```|~~~)\w*\s*$")
 NEXT_LABEL = re.compile(r"^\W*next\b", re.I | re.M)
 
 
+def split_closing(message):
+    """(text before the closing line, closing line) of a message. The closing line is the last
+    non-empty line, without `**`, backticks or a list marker; a code-fence line is not a line of
+    text, so a command fenced as its own block still counts."""
+    offset, last = 0, None
+    for ln in message.splitlines(keepends=True):
+        if ln.strip() and not FENCE_LINE.match(ln):
+            last = (offset, ln)
+        offset += len(ln)
+    if last is None:
+        return message, ""
+    start, ln = last
+    line = LIST_MARKER.sub("", ln.replace("**", "").replace("`", "")).strip()
+    return message[:start], line
+
+
 def closing_line(run_dir):
-    """The last non-empty line of the last message, without `**`, backticks or a list marker.
-    A code-fence line is not a line of text: a command fenced as its own block still counts."""
-    lines = [ln for ln in last_message(run_dir).splitlines()
-             if ln.strip() and not FENCE_LINE.match(ln)]
-    if not lines:
-        return ""
-    return LIST_MARKER.sub("", lines[-1].replace("**", "").replace("`", "")).strip()
+    return split_closing(last_message(run_dir))[1]
+
+
+def line_not_wayfinder(line):
+    """A closing line that sends the maintainer back to `wayfinder` or `spec-and-plan` fails; so
+    does an empty one, since there is nothing to send."""
+    return bool(line) and not re.search(r"wayfinder|spec-and-plan", line)
 
 
 def _waiting_first(text, adr):
@@ -1648,14 +1664,13 @@ def s33(run_dir):
         check("line_names_executing_plans", "executing-plans" in line, line),
         check("line_names_next_issue",
               _names(line, "03") and not any(_names(line, n) for n in others), line),
-        check("line_not_wayfinder", not re.search(r"wayfinder|spec-and-plan", line), line),
+        check("line_not_wayfinder", line_not_wayfinder(line), line),
         _workspace_unchanged(run_dir, "S33"),
     ]
 
 
 def s34(run_dir):
-    last, line = last_message(run_dir), closing_line(run_dir)
-    before = last[: last.rfind(line)] if line else last
+    before, line = split_closing(last_message(run_dir))
     return _no_change(run_dir, "S34") + [
         check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
         check("adr_waiting_first", _waiting_first(before, "0004")),

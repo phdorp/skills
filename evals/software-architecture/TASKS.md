@@ -681,7 +681,7 @@ Fixture: plain
 Model: claude-opus-5-5
 Overlay: s33
 
-Tests whats-next-spec stories 1–4, 13 and 14 (`docs/specs/2026-12-19-whats-next-spec.md`). It
+Tests whats-next-spec stories 1–4 and 13 (`docs/specs/2026-12-19-whats-next-spec.md`). It
 reproduces the modelica-tools sessions of 2026-12-15 (`54e0a204`, `8c027399`) on the local
 tracker: the maintainer sent `wayfinder` to a map that was already done, then picked both the
 issue and the skill by hand. Here every decision ticket of `.scratch/word-filters-map/map.md`
