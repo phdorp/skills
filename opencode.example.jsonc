@@ -4,7 +4,8 @@
   // active OpenCode working directory, so an absolute path is more reliable
   // when the collection is shared across projects.
   "skills": ["/absolute/path/to/skills/skills"],
-  // Run the review gate and issue-routing hooks (hooks/*.py, needs python3). If
-  // scripts/link-global.sh linked the plugin too, one copy answers; see the README's Install.
-  "plugin": ["file:///absolute/path/to/skills/hooks/opencode.js"]
+  // Run the review gate and issue-routing hooks (hooks/*.py, needs python3). OpenCode 2
+  // loads the plugin directory; on OpenCode 1 use "file:///absolute/path/to/skills/hooks/opencode.js".
+  // If scripts/link-global.sh linked the plugin too, one copy answers; see the README's Install.
+  "plugin": ["/absolute/path/to/skills/hooks/opencode2"]
 }

@@ -18,6 +18,8 @@ Checks:
     description, a model alias and an effort; reviewer roles disallow edits
   - opencode/agents/ and codex/agents/, where present, define exactly the roles in agents/;
     each OpenCode role is a subagent with a provider/model, and its reviewers deny edits
+  - the Access column of skills/executing-plans/SKILL.md's Roles table has a row for every role,
+    and the Claude Code and OpenCode role files allow edits and subagents exactly as it says
   - every `role:` line and `Subagent (role: ...)` in a skill names a role agent
   - no file under skills/ names a model; skills name roles
 
@@ -220,11 +222,95 @@ def opencode_rules(frontmatter: str) -> list[dict[str, str]]:
     return rules
 
 
+def last_effect(frontmatter: str, action: str) -> str | None:
+    """The effect of the last rule for action on every resource ("*"), or None without one."""
+    effects = [r.get("effect") for r in opencode_rules(frontmatter)
+               if r.get("action") == action and r.get("resource") == "*"]
+    return effects[-1] if effects else None
+
+
 def denies_edit(frontmatter: str) -> bool:
     """True when the last rule for the edit action on every file denies it."""
-    effects = [r.get("effect") for r in opencode_rules(frontmatter)
-               if r.get("action") == "edit" and r.get("resource") == "*"]
-    return bool(effects) and effects[-1] == "deny"
+    return last_effect(frontmatter, "edit") == "deny"
+
+
+ACCESS_CELL = re.compile(r"^edits: (yes|no); subagents: (yes|no); shell: (.+)$")
+ROLES_SKILL = Path("skills") / "executing-plans" / "SKILL.md"
+EDIT_TOOLS = {"Edit", "Write", "NotebookEdit"}
+SUBAGENT_DENY_TOOLS = {"Agent"}  # disallowedTools entries that deny a role subagents
+
+
+def access_table(root: Path, errors: list[str]) -> dict[str, dict[str, str]] | None:
+    """Each role's Access from the Roles table; None when executing-plans is absent."""
+    path = root / ROLES_SKILL
+    if not path.exists():
+        return None
+    where = ROLES_SKILL.as_posix()
+    table: dict[str, dict[str, str]] = {}
+    header: list[str] | None = None
+    inside = has_column = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            inside = line.strip() == "## Roles"
+            header = None
+            continue
+        if not inside or not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if header is None:
+            header = cells
+            continue
+        if set("".join(cells)) <= set("-: "):
+            continue
+        if "Access" not in header:
+            continue
+        has_column = True
+        access = cells[header.index("Access")] if len(cells) == len(header) else ""
+        names = re.findall(r"`([^`]+)`", cells[0])
+        m = ACCESS_CELL.fullmatch(access)
+        if not m:
+            errors.append(f"{where}: Roles row {cells[0]} has Access {access!r}; write "
+                          "'edits: yes|no; subagents: yes|no; shell: <text>'")
+            continue
+        for name in names:
+            table[name] = {"edits": m.group(1), "subagents": m.group(2), "shell": m.group(3)}
+    if not has_column:
+        errors.append(f"{where}: the Roles table needs an Access column")
+    return table
+
+
+def check_access(root: Path, roles: set[str], table: dict[str, dict[str, str]],
+                 errors: list[str]) -> None:
+    """The Claude Code and OpenCode role files allow edits and subagents as Access says."""
+    for name in sorted(roles - table.keys()):
+        errors.append(f"{ROLES_SKILL.as_posix()}: the Roles table has no Access for {name!r}")
+    for name in sorted(roles & table.keys()):
+        access = table[name]
+        claude = root / "agents" / f"{name}.md"
+        fm = parse_frontmatter(claude.read_text(encoding="utf-8")) or {}
+        disallowed = set(re.findall(r"\w+", fm.get("disallowedTools", "")))
+        where = claude.relative_to(root)
+        for key, tools in (("edits", EDIT_TOOLS), ("subagents", SUBAGENT_DENY_TOOLS)):
+            listed = ", ".join(sorted(tools))
+            if access[key] == "no" and not tools <= disallowed:
+                errors.append(f"{where}: Access says {key}: no; disallowedTools must include "
+                              f"{listed}")
+            if access[key] == "yes" and tools & disallowed:
+                errors.append(f"{where}: Access says {key}: yes; disallowedTools must not include "
+                              f"{', '.join(sorted(tools & disallowed))}")
+        opencode = root / "opencode" / "agents" / f"{name}.md"
+        if not opencode.exists():
+            continue
+        body = frontmatter_body(opencode.read_text(encoding="utf-8")) or ""
+        where = opencode.relative_to(root)
+        for key, action in (("edits", "edit"), ("subagents", "subagent")):
+            denied = last_effect(body, action) == "deny"
+            if access[key] == "no" and not denied:
+                errors.append(f"{where}: Access says {key}: no; the last {action} rule on \"*\" "
+                              "must deny")
+            if access[key] == "yes" and denied:
+                errors.append(f"{where}: Access says {key}: yes; the last {action} rule on \"*\" "
+                              "must not deny")
 
 
 def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
@@ -340,6 +426,9 @@ def main(argv: list[str] | None = None) -> int:
 
     roles = check_agents(root, errors)
     check_harness_roles(root, roles, errors)
+    table = access_table(root, errors)
+    if table is not None:
+        check_access(root, roles, table, errors)
     check_roles(root, roles, errors)
     check_model_names(root, errors)
 

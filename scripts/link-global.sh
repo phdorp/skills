@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Link every skill in this repository into the global OpenCode skills directory, and the
-# hooks plugin (hooks/opencode.js) into the global OpenCode plugins directory.
+# hooks plugin into the global OpenCode plugins directory: hooks/opencode2/ as phdorp-skills
+# (OpenCode 2 loads directories) and hooks/opencode.js as phdorp-skills.js (OpenCode 1).
 # Existing links are replaced; real directories are never touched.
 set -euo pipefail
 
@@ -28,14 +29,18 @@ done
 
 # Link the hooks plugin, which runs hooks/*.py under OpenCode.
 plugin_dir="${OPENCODE_PLUGINS_DIR:-$HOME/.config/opencode/plugins}"
-plugin="$plugin_dir/phdorp-skills.js"
 mkdir -p "$plugin_dir"
-if [ -L "$plugin" ]; then
-  rm "$plugin"
-fi
-if [ -e "$plugin" ]; then
-  echo "skip hooks plugin: $plugin exists and is not a symlink" >&2
-else
-  ln -s "$repo_root/hooks/opencode.js" "$plugin"
-  echo "linked hooks plugin -> $plugin"
-fi
+link_plugin() {  # link_plugin <source> <link name>
+  local plugin="$plugin_dir/$2"
+  if [ -L "$plugin" ]; then
+    rm "$plugin"
+  fi
+  if [ -e "$plugin" ]; then
+    echo "skip hooks plugin: $plugin exists and is not a symlink" >&2
+  else
+    ln -s "$1" "$plugin"
+    echo "linked hooks plugin -> $plugin"
+  fi
+}
+link_plugin "$repo_root/hooks/opencode2" phdorp-skills
+link_plugin "$repo_root/hooks/opencode.js" phdorp-skills.js

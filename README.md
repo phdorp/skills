@@ -12,11 +12,14 @@ single skills named for their purpose. See [ATTRIBUTION.md](ATTRIBUTION.md) for 
 ## Install
 
 Pick one way to load the collection. In OpenCode each way loads the skills and the hooks
-plugin, [`hooks/opencode.js`](hooks/opencode.js); the hooks need `python3`. OpenCode discovers
+plugin: OpenCode 2 loads the directory [`hooks/opencode2/`](hooks/opencode2/), OpenCode 1 the file
+[`hooks/opencode.js`](hooks/opencode.js), which holds the adapter both use. The hooks need
+`python3`. OpenCode discovers
 each `skills/<id>/SKILL.md` as the skill with ID `<id>`.
 
 **Global link (OpenCode, every project).** Link every skill into `~/.config/opencode/skills/` and
-the plugin into `~/.config/opencode/plugins/`:
+the plugin into `~/.config/opencode/plugins/`, as `phdorp-skills/` for OpenCode 2 and
+`phdorp-skills.js` for OpenCode 1:
 
 ```sh
 ./scripts/link-global.sh
@@ -29,9 +32,12 @@ the plugin into `~/.config/opencode/plugins/`:
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": ["/absolute/path/to/skills/skills"],
-  "plugin": ["file:///absolute/path/to/skills/hooks/opencode.js"]
+  "plugin": ["/absolute/path/to/skills/hooks/opencode2"]
 }
 ```
+
+OpenCode 2 needs the plugin's directory and warns "configured plugin path must be a directory" for
+a file. On OpenCode 1, name the file instead: `"file:///absolute/path/to/skills/hooks/opencode.js"`.
 
 **Project submodule (OpenCode and Claude Code).** Pin the collection inside the
 project, link its skills where both harnesses find them, and load the plugin from the project's
@@ -50,9 +56,11 @@ already has a `.claude/agents` directory, link the files into it instead:
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["./.claude/skills-src/hooks/opencode.js"]
+  "plugin": ["./.claude/skills-src/hooks/opencode2"]
 }
 ```
+
+On OpenCode 1, use `"./.claude/skills-src/hooks/opencode.js"`.
 
 Commit the submodule, the `.claude/skills` and `.claude/agents` links and `opencode.jsonc`. A
 fresh clone needs `git submodule update --init`; until then OpenCode skips the missing plugin and
@@ -97,32 +105,42 @@ records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.
 
-A second hook edits a dispatch (a subagent, a delegated task, a new thread) that hands an issue to
-an implementer without naming `executing-plans`: it adds the skill line from
-[issue-sets.md](skills/executing-plans/references/issue-sets.md) to the prompt, so the implementer
-plans and reviews. The edit leaves it to your permission rules whether the call runs. Reviews,
-read-only agents and plan-task briefs get no line.
+A second hook guards issue hand-outs. An issue implementer runs as its own session, because it
+starts review subagents and no subagent may
+([issue-sets.md](skills/executing-plans/references/issue-sets.md)). So the hook denies a dispatch
+through a subagent tool (`Agent`, `Task`, OpenCode `task` and `subagent`, Codex `spawn_agent`)
+that hands an issue to an implementer, whatever role or model it names. The reason offers the
+fallback: a launch prompt per group for you to start by hand, or the groups worked one after
+another in the orchestrator's own session. A delegated task or a new thread that hands out an
+issue without naming `executing-plans` gets the skill line from issue-sets.md added to its prompt
+instead, so the implementer plans and reviews; that edit leaves it to your permission rules
+whether the call runs. Reviews, read-only agents and roles (reviewers, the researcher), briefs
+built from the implementer and merger prompt templates, and prompts that name no issue pass
+unchanged.
 
 The same hook denies a Claude Code `Agent` call that names neither a
 [role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role
 counts by its bare name or behind a plugin prefix; any other agent type needs a `model`.
-Read-only agents and forks pass, and `Task` calls and thread or task launches are not checked. A
-denied issue hand-out gets the skill line when it is retried with a role or model.
+Read-only agents and forks pass, and `Task` calls and thread or task launches are not checked for
+a role.
 
 A third hook covers threads you start by hand: when your prompt asks for issue work ("implement
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
 to load that skill first.
 
-In OpenCode the review gate fails the `bash` call with its reason, the dispatch hook edits `task`
-calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
-synthetic part of your message.
+In OpenCode the review gate fails the `bash` call (OpenCode 2: `shell`) with its reason, the
+dispatch hook fails a `task` or `subagent` call that hands out an issue and edits
+`<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a synthetic part of
+your message (OpenCode 2: to the session's system context, also for an expanded slash command,
+which OpenCode 2 does not mark).
 
 For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-settings.json)
 into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses
 the `.claude/skills-src` submodule path above; adjust the commands if installed elsewhere.
-Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. For an
-issue dispatch, Codex blocks the call and asks for the skill line on retry, preserving the normal
-permission flow. Hook coverage depends on the Codex client and tool paths; see the
+Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. Codex blocks a
+`spawn_agent` call that hands out an issue, with the same session fallback, and blocks an issue
+thread or delegated-task launch that lacks the skill line, asking for it on retry, preserving the
+normal permission flow. Hook coverage depends on the Codex client and tool paths; see the
 [Codex hooks documentation](https://developers.openai.com/codex/hooks).
 
 ## Models per role (Codex)
@@ -144,9 +162,11 @@ files are independent of OpenCode and Claude Code configuration.
 These are starting choices for routine, narrow, and demanding work, respectively;
 model availability depends on your plan and provider. Replace model IDs with ones
 available in your Codex model picker if needed. The orchestrator uses the model
-selected for its own session. Reviewer instructions request read-only behavior;
-Codex subagents inherit the parent's permissions rather than a separate read-only
-sandbox. Custom role configuration applies to Codex clients that support named
+selected for its own session. Codex subagents inherit the parent's permissions rather
+than a separate read-only sandbox: Codex 0.179 rejects `disabled_tools` in an agent file, and
+whether it applies `sandbox_mode` there is unverified. Each role therefore states its limits from
+the Access column of [Roles](skills/executing-plans/SKILL.md#roles) in its
+`developer_instructions`, and the validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
 
 ## Models per role (OpenCode)
@@ -179,11 +199,8 @@ you use another provider.
 
 The access rules use the `permissions:` list of OpenCode 2; `opencode debug agents` shows
 each role's rules and its `variant`. OpenCode 1.x reads neither: it leaves edit, write and task
-enabled and fails on a `#variant` model. Two rules collide with the skills: the `researcher` of
-[`research`](skills/research/SKILL.md) commits its note on a branch, which its edit and shell
-rules forbid, and an issue implementer starts review subagents
-([issue-sets.md](skills/executing-plans/references/issue-sets.md)), which its subagent rule
-forbids.
+enabled and fails on a `#variant` model. The skills ask each role only for what the Access column
+of [Roles](skills/executing-plans/SKILL.md#roles) allows.
 
 ## Models per role (Claude Code)
 
@@ -200,8 +217,9 @@ how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill p
 | `reviewer-final` | `opus` | high |
 | `researcher` | `sonnet` | medium |
 
-The reviewer roles have no `Edit`, `Write` or `NotebookEdit` tool: a review reports, and the agent
-that dispatched it fixes.
+Each role's `disallowedTools` enforces its row of the Access column in
+[Roles](skills/executing-plans/SKILL.md#roles): a role reports, and the session that dispatched it
+fixes, writes and commits.
 
 ### Why these models (2026-12-13)
 
@@ -210,8 +228,8 @@ much as Haiku 5.5. Sonnet 5.5 is within a few benchmark points of Opus 5.5 on mo
 Pro plan weighs each model is not published; `/usage` is the ground truth.
 
 - Most implementation and task reviews run on Sonnet, so the bulk of a session costs about half
-  of what it costs on Opus. An issue implementer is among them: a `ready-for-agent` issue already
-  has a clear brief.
+  of what it costs on Opus. An issue implementer session also runs on Sonnet, at high effort: a
+  `ready-for-agent` issue already has a clear brief.
 - Transcription tasks, where the plan holds the full code, run on Haiku, the cheapest of the
   three, so mechanical work spares your 5-hour window.
 - The whole-branch review and fix-loop escalation stay on Opus, because a missed defect costs more
@@ -265,7 +283,7 @@ to the next, and you answer its questions and rule on what it proposes.
 | 1 | You call it, once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Detects a fresh, documented or undocumented project, proposes requirements and quality goals, and writes down the ones you confirm | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
 | 2 | You call it with each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | Checks each requirement for duplicates and conflicts with the R-list, goals, constraints and ADRs, then proposes an outcome for you to confirm | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
 | 3 | You call it on new issues | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | Grills a vague issue into shape with `design-dialogue`; drafts a proposed ADR for a decision no accepted ADR settles | An agent brief and `ready-for-agent`, or a reason it waits; you choose each issue's state |
-| 4 | You say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | Groups the ready issues and launches one implementer (thread, task or subagent) per group, with a prompt that names `executing-plans` and asks for review subagents | One implementer per group; tickets with blocking edges on one integration branch |
+| 4 | You say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | Groups the ready issues and launches one implementer session (thread or delegated task, never a subagent) per group, with a prompt that names `executing-plans` and asks for review subagents | One implementer per group; tickets with blocking edges on one integration branch |
 | 5 | An implementer gets an issue without a plan | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Plans the issue against the current code, arc42 and the ADRs | A plan per issue: what it serves, keeps, builds on, and is blocked by |
 | 6 | The plan is committed | `executing-plans` | Builds each task test-first and reviews it; pauses only the tasks behind an open decision | Tasks done and reviewed; a task behind an open decision waits until you rule on it |
 | 7 | `finishing-a-development-branch` reviews the branch | [`code-review`](skills/code-review/SKILL.md) | Reviews the diff on three axes: Standards, Spec and Architecture | Findings fixed or ruled on; you read the Architecture section |

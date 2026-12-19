@@ -3,7 +3,8 @@
 // The Python scripts hold the rules; this file only translates. It hands each script the event
 // a Claude Code hook would receive and applies the answer the OpenCode way:
 //   review-gate.py   bash tool          deny     -> throw, so the call does not run
-//   launch-gate.py   task / MCP launch  edit     -> rewrite output.args in place
+//   launch-gate.py   task / subagent    deny     -> throw (an issue hand-out to a subagent)
+//                    MCP launch         edit     -> rewrite output.args in place
 //   prompt-route.py  user message       context  -> add a synthetic text part
 // OpenCode also sends subagent prompts and expanded slash commands through chat.message; Claude
 // Code's UserPromptSubmit sees neither, so the prompt route skips both.
@@ -67,7 +68,7 @@ function runHook(script, event) {
 
 /** The Claude Code tool name a launch-gate rule matches, or null for other tools. */
 function launchToolName(tool) {
-  if (tool === "task") return "Task"
+  if (tool === "task" || tool === "subagent") return "Task" // OpenCode 1 task, OpenCode 2 subagent
   const mcp = LAUNCH_MCP.exec(tool)
   return mcp ? `mcp__${mcp[1]}__${mcp[2]}` : null
 }
@@ -112,6 +113,7 @@ export const SkillsHooks = async ({ directory, worktree, client }) => {
         tool_input: args,
         cwd: directory,
       })
+      if (answer?.permissionDecision === "deny") throw new Error(answer.permissionDecisionReason)
       // OpenCode runs the tool with the args object it passed in, so edit that object in place.
       if (answer?.updatedInput) Object.assign(args, answer.updatedInput)
     },
