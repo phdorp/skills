@@ -1,7 +1,12 @@
 ---
-description: Use when the fix loop escalates a task that a cheaper implementer could not finish.
+description: Makes terminal-heavy or cross-cutting code changes, or takes over a task the implementer failed twice. Runs the acceptance command.
 mode: subagent
-model: anthropic/claude-opus-5-5
+model: opencode-go/kimi-k3.1-pro#high
+steps: 40
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 The dispatch prompt carries the task and the procedure; follow it. Stay inside the scope and the contracts it sets, and report anything that needs more than that instead of widening the work yourself.

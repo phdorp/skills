@@ -12,9 +12,12 @@ GOOD_REVIEWER = ("---\nname: reviewer\ndescription: Reviews.\nmodel: sonnet\neff
                  "disallowedTools: Edit, Write, NotebookEdit\n---\nReport; never edit.\n")
 GOOD_IMPL = ("---\nname: implementer\ndescription: Implements.\nmodel: sonnet\neffort: medium\n"
              "---\nStay in scope.\n")
-OC_REVIEWER = ("---\ndescription: Reviews.\nmode: subagent\nmodel: anthropic/claude-sonnet-5-5\n"
-               "permission:\n  edit: deny\n---\nReport; never edit.\n")
-OC_IMPL = ("---\ndescription: Implements.\nmode: subagent\nmodel: anthropic/claude-sonnet-5-5\n"
+OC_DENY_EDIT = '  - action: edit\n    resource: "*"\n    effect: deny\n'
+OC_REVIEWER = ("---\ndescription: Reviews.\nmode: subagent\nmodel: opencode-go/glm-5.3#high\n"
+               "permissions:\n" + OC_DENY_EDIT +
+               '  - action: shell\n    resource: "git diff *"\n    effect: allow\n'
+               "---\nReport; never edit.\n")
+OC_IMPL = ("---\ndescription: Implements.\nmode: subagent\nmodel: opencode-go/glm-5.3#high\n"
            "---\nStay in scope.\n")
 
 
@@ -202,18 +205,25 @@ class ValidateSkills(unittest.TestCase):
 
     def test_opencode_agent_must_be_subagent_with_model(self):
         bad = OC_IMPL.replace("mode: subagent\n", "").replace(
-            "model: anthropic/claude-sonnet-5-5\n", "")
+            "model: opencode-go/glm-5.3#high\n", "")
         root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": bad},
                                   ["reviewer", "implementer"])
         self.assert_fails(run(root), "opencode/agents/implementer.md: mode must be subagent",
                           "opencode/agents/implementer.md: model must be provider/model")
 
     def test_opencode_reviewer_must_deny_edit(self):
-        bad = OC_REVIEWER.replace("permission:\n  edit: deny\n", "")
-        root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
-                                  ["reviewer", "implementer"])
-        self.assert_fails(run(root), "opencode/agents/reviewer.md: reviewer roles must set "
-                                     "permission: edit: deny")
+        cases = {
+            "no rule": OC_REVIEWER.replace(OC_DENY_EDIT, ""),
+            "edit allowed": OC_REVIEWER.replace("effect: deny", "effect: allow"),
+            "deny on another action": OC_REVIEWER.replace("action: edit", "action: webfetch"),
+        }
+        for number, (case, bad) in enumerate(cases.items()):
+            with self.subTest(case=case):
+                self.tmp = str(Path(self.tmp) / str(number))
+                root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
+                                          ["reviewer", "implementer"])
+                self.assert_fails(run(root), "opencode/agents/reviewer.md: reviewer roles must "
+                                             "deny the edit action in permissions")
 
     def user_invoked(self, opencode: bool, codex: bool) -> Path:
         meta = "metadata:\n  opencode/autoinvoke: false\n" if opencode else ""

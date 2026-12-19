@@ -1,9 +1,42 @@
 ---
-description: Use when dispatching the whole-branch review, or the review of a high-risk task.
+description: Reviews a finished diff or a whole branch, including high-risk changes, where false positives are costly; reports only findings it is confident in. Never edits.
 mode: subagent
-model: anthropic/claude-opus-5-5
-permission:
-  edit: deny
+model: opencode-go/kimi-k3.1-pro#high
+steps: 8
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
+  - action: shell
+    resource: "*--output=*"
+    effect: deny
+  - action: shell
+    resource: "*--output *"
+    effect: deny
+  - action: shell
+    resource: "*--ext-diff*"
+    effect: deny
+  - action: shell
+    resource: "*>*"
+    effect: deny
 ---
 
 The dispatch prompt carries the task and the procedure; follow it. Report your findings and never edit the work under review, because fixing it belongs to the agent that dispatched you.

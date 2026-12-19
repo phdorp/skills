@@ -162,13 +162,29 @@ If the project already has a `.opencode/agents` directory, link the files into i
 `(cd .opencode/agents && ln -s ../../.claude/skills-src/opencode/agents/*.md .)`. For every
 project, link the files into `~/.config/opencode/agents/` the same way.
 
-Each file names an Anthropic model, by the tiers of the
-[Claude Code table](#models-per-role-claude-code) below: `anthropic/claude-haiku-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-opus-5-5`.
-Replace them with `provider/model` IDs your OpenCode lists (`opencode models`) if you use another
-provider. The files set no effort, because OpenCode takes it from the model's variant in your
-provider configuration. Reviewer roles set `permission: edit: deny`, which also removes the
-write and patch tools; OpenCode 1.19.5 ignores the newer `permissions:` list form for this, so
-check `opencode debug agent reviewer` after an upgrade.
+The models, step limits and access rules come from the flight-physics project's role agents;
+the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
+
+| Role | Model | Steps | Access |
+|---|---|---|---|
+| `implementer` | `opencode-go/glm-5.3#high` | 40 | no subagents |
+| `implementer-light` | `opencode-go/deepseek-v4.1-flash#high` | 40 | no subagents |
+| `implementer-hard` | `opencode-go/kimi-k3.1-pro#high` | 40 | no subagents |
+| `reviewer` | `opencode-go/glm-5.3#high` | 8 | no edits, no subagents, git read commands only |
+| `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 8 | no edits, no subagents, git read commands only |
+| `researcher` | `opencode-go/glm-5.3#high` | 15 | no edits, no subagents, read commands only, web |
+
+Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
+you use another provider.
+
+The access rules use the `permissions:` list of OpenCode's current agent docs. OpenCode 1.19.5
+does not apply that list: `opencode debug agent reviewer` shows edit, write and task enabled. It
+also does not resolve a `#variant` in `model`. Check both with `opencode debug agent <role>`
+after an upgrade. Once the list applies, two rules collide with the skills: the `researcher` of
+[`research`](skills/research/SKILL.md) commits its note on a branch, which its edit and shell
+rules forbid, and an issue implementer starts review subagents
+([issue-sets.md](skills/executing-plans/references/issue-sets.md)), which its subagent rule
+forbids.
 
 ## Models per role (Claude Code)
 

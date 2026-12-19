@@ -189,8 +189,32 @@ def check_agents(root: Path, errors: list[str]) -> set[str]:
     return {path.stem for path in files}
 
 
-OPENCODE_EDIT_DENY = re.compile(r"^permission:\s*\n(?:[ \t]+.*\n)*?[ \t]+edit:\s*deny\s*$",
-                                re.MULTILINE)
+OPENCODE_MODEL = re.compile(r"[\w.-]+/[\w./:-]+(?:#[\w-]+)?")  # provider/model#variant
+
+
+def opencode_rules(frontmatter: str) -> list[dict[str, str]]:
+    """The `permissions:` list of an OpenCode agent, as {action, resource, effect} dicts."""
+    rules: list[dict[str, str]] = []
+    inside = False
+    for line in frontmatter.splitlines():
+        if not line.startswith((" ", "\t", "-")):
+            inside = line.rstrip() == "permissions:"
+            continue
+        m = re.match(r"^\s*(-\s+)?(\w+):\s*(.*?)\s*$", line)
+        if not inside or not m:
+            continue
+        if m.group(1):
+            rules.append({})
+        if rules:
+            rules[-1][m.group(2)] = m.group(3).strip('"').strip("'")
+    return rules
+
+
+def denies_edit(frontmatter: str) -> bool:
+    """True when the last rule for the edit action on every file denies it."""
+    effects = [r.get("effect") for r in opencode_rules(frontmatter)
+               if r.get("action") == "edit" and r.get("resource") == "*"]
+    return bool(effects) and effects[-1] == "deny"
 
 
 def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
@@ -216,11 +240,10 @@ def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
                 errors.append(f"{where}: frontmatter missing description")
             if fm.get("mode") != "subagent":
                 errors.append(f"{where}: mode must be subagent")
-            if not re.fullmatch(r"[\w.-]+/[\w./:-]+", fm.get("model", "")):
+            if not OPENCODE_MODEL.fullmatch(fm.get("model", "")):
                 errors.append(f"{where}: model must be provider/model")
-            if stem.startswith("reviewer") and not OPENCODE_EDIT_DENY.search(
-                    frontmatter_body(text) + "\n"):
-                errors.append(f"{where}: reviewer roles must set permission: edit: deny")
+            if stem.startswith("reviewer") and not denies_edit(frontmatter_body(text) or ""):
+                errors.append(f"{where}: reviewer roles must deny the edit action in permissions")
 
 
 def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
