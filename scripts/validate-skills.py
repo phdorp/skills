@@ -194,13 +194,23 @@ OPENCODE_MODEL = re.compile(r"[\w.-]+/[\w./:-]+(?:#[\w-]+)?")  # provider/model#
 
 def opencode_rules(frontmatter: str) -> list[dict[str, str]]:
     """The `permissions:` list of an OpenCode agent, as {action, resource, effect} dicts."""
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(frontmatter) or {}
+        except yaml.YAMLError:
+            return []
+        rules = data.get("permissions") if isinstance(data, dict) else None
+        return [{k: str(v) for k, v in r.items()} for r in rules or [] if isinstance(r, dict)]
+    # Without PyYAML: block-style rules only, skipping blank lines and comments.
     rules: list[dict[str, str]] = []
     inside = False
     for line in frontmatter.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
         if not line.startswith((" ", "\t", "-")):
             inside = line.rstrip() == "permissions:"
             continue
-        m = re.match(r"^\s*(-\s+)?(\w+):\s*(.*?)\s*$", line)
+        m = re.match(r"""^\s*(-\s+)?(\w+):\s*("[^"]*"|'[^']*'|[^#]*?)\s*(?:#.*)?$""", line)
         if not inside or not m:
             continue
         if m.group(1):

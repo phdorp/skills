@@ -33,6 +33,12 @@ def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
     return root
 
 
+def validator_has_yaml() -> bool:
+    """Whether the interpreter the validator runs under can import PyYAML."""
+    out = subprocess.run([sys.executable, "-I", "-c", "import yaml"], capture_output=True)
+    return out.returncode == 0
+
+
 def run(root: Path) -> tuple[int, str]:
     out = subprocess.run([sys.executable, "-I", str(VALIDATOR), str(root)],
                          capture_output=True, text=True)
@@ -251,6 +257,30 @@ class ValidateSkills(unittest.TestCase):
         self.assert_fails(run(self.user_invoked(opencode=False, codex=True)),
                           "demo: agents/openai.yaml disallows implicit invocation; set "
                           "metadata: opencode/autoinvoke: false too")
+
+    def test_opencode_rule_forms_that_deny_edit_pass(self):
+        allow_then_deny = OC_DENY_EDIT.replace("deny", "allow") + OC_DENY_EDIT
+        cases = {
+            "blank line and comment": OC_REVIEWER.replace(
+                "permissions:\n", "permissions:\n# read-only role\n\n"),
+            "trailing comment": OC_REVIEWER.replace("effect: deny", "effect: deny  # no edits"),
+            "last rule wins": OC_REVIEWER.replace(OC_DENY_EDIT, allow_then_deny),
+        }
+        if validator_has_yaml():
+            cases["flow style"] = OC_REVIEWER.replace(
+                OC_DENY_EDIT, '  - {action: edit, resource: "*", effect: deny}\n')
+        for number, (case, good) in enumerate(cases.items()):
+            with self.subTest(case=case):
+                self.tmp = str(Path(self.tmp) / str(number))
+                root = self.harness_roles({"reviewer": good, "implementer": OC_IMPL},
+                                          ["reviewer", "implementer"])
+                self.assert_passes(run(root))
+
+    def test_opencode_deny_then_allow_fails(self):
+        bad = OC_REVIEWER.replace(OC_DENY_EDIT, OC_DENY_EDIT + OC_DENY_EDIT.replace("deny", "allow"))
+        root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer"])
+        self.assert_fails(run(root), "reviewer roles must deny the edit action")
 
     def test_disable_model_invocation_counts_as_user_invoked(self):
         root = self.user_invoked(opencode=False, codex=True)
