@@ -100,8 +100,9 @@ form of the harness you run in, the way the user would type it (`/executing-plan
 skills are typed with a slash). A user-invoked skill such as `wayfinder` or `triage` loads only
 in that form. Build it from the next step the routing table gives the first-priority state,
 such as `/wayfinder <map>` for an open frontier, `executing-plans` on the plan of a live ledger
-or `finishing-a-development-branch` on a finished one. The line holds one next step, with the steps
-after it left in the report, except the merge-first form below. Nothing follows the line, not even an invitation to say "go".
+or `finishing-a-development-branch` on a finished one. The line holds one next step, with the
+steps after it left in the report, except the merge-first form below. Nothing follows the line,
+not even an invitation to say "go".
 Some states need more than the table says:
 
 - **An issue**: the first one in frontier order, named as the tracker doc names issues (a
