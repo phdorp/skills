@@ -3,7 +3,7 @@ name: research
 description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
 ---
 
-Spin up a **background agent** in the `researcher` role ([Roles](../executing-plans/SKILL.md#roles)) to do the research, so you keep working while it reads. Its Access column says what it may do: read files, run read commands, fetch the web. It does not write files or commit, so the note is yours to write when its brief comes back.
+Spin up a **background agent** in the `researcher` role ([Roles](../executing-plans/SKILL.md#roles)) to do the research, so you keep working while it reads. The note is yours to write when its brief comes back.
 
 ## The researcher's brief
 
@@ -15,7 +15,7 @@ Ask the researcher to investigate the question against **primary sources** (offi
 
 ## Writing the note
 
-You, the session that dispatched the researcher, write the note. A role never does this step.
+You, the session that dispatched the researcher, write and commit the note.
 
 1. For each unchecked claim, run its command in your own `mktemp -d` directory outside the repo, and record the command and its output next to the claim. A claim whose command fails or disagrees stays in the note, marked with what happened.
 2. Write the findings to a single Markdown file at the brief's note path, copying the brief's claims and sources rather than re-researching them, and marking every claim that is still unchecked.

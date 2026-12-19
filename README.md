@@ -166,8 +166,7 @@ selected for its own session. Codex subagents inherit the parent's permissions r
 than a separate read-only sandbox: Codex 0.179 rejects `disabled_tools` in an agent file, and
 whether it applies `sandbox_mode` there is unverified. Each role therefore states its limits from
 the Access column of [Roles](skills/executing-plans/SKILL.md#roles) in its
-`developer_instructions` (no subagents; no edits for reviewers and the researcher), and the
-validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
+`developer_instructions`, and the validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
 
 ## Models per role (OpenCode)
@@ -218,9 +217,9 @@ how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill p
 | `reviewer-final` | `opus` | high |
 | `researcher` | `sonnet` | medium |
 
-No role has the `Agent` tool, and the reviewers and the researcher also lack `Edit`, `Write` and
-`NotebookEdit`: a role reports, and the session that dispatched it fixes, writes and commits. The
-Access column of [Roles](skills/executing-plans/SKILL.md#roles) is the source for these limits.
+Each role's `disallowedTools` enforces its row of the Access column in
+[Roles](skills/executing-plans/SKILL.md#roles): a role reports, and the session that dispatched it
+fixes, writes and commits.
 
 ### Why these models (2026-12-13)
 
@@ -229,8 +228,8 @@ much as Haiku 5.5. Sonnet 5.5 is within a few benchmark points of Opus 5.5 on mo
 Pro plan weighs each model is not published; `/usage` is the ground truth.
 
 - Most implementation and task reviews run on Sonnet, so the bulk of a session costs about half
-  of what it costs on Opus. An issue implementer is among them: a `ready-for-agent` issue already
-  has a clear brief.
+  of what it costs on Opus. An issue implementer session also runs on Sonnet, at high effort: a
+  `ready-for-agent` issue already has a clear brief.
 - Transcription tasks, where the plan holds the full code, run on Haiku, the cheapest of the
   three, so mechanical work spares your 5-hour window.
 - The whole-branch review and fix-loop escalation stay on Opus, because a missed defect costs more

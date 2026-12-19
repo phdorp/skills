@@ -33,7 +33,7 @@ LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, no
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 BRIEF_TEMPLATE = "Read your task brief first:"  # executing-plans/implementer-prompt.md, plan tasks and tickets
 MERGER_TEMPLATE = "You are merging ticket"  # executing-plans/merger-prompt.md
-SUBAGENT_TOOLS = {"Agent", "Task"}
+SUBAGENT_DISPATCH_TOOLS = {"Agent", "Task"}  # tools whose call starts a subagent
 SKILL = "executing-plans"  # also read by prompt-route.py, with ISSUE, IMPLEMENT and REVIEW
 LAUNCH_LINE = f"Use the {SKILL} skill."
 PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
@@ -123,7 +123,7 @@ def decide(event):
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
-    if event["tool_name"] in SUBAGENT_TOOLS and assigns_issue(tool_input):
+    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input):
         return {"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",

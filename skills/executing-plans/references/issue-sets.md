@@ -14,7 +14,7 @@ Done when every open issue is either listed or set aside with its reason.
 
 ## 2. Group
 
-Issues that share a spec, blocking edges or files form one group. A group with blocking edges or one spec runs as mode 3 ([task-graph.md](task-graph.md)) on one integration branch. Every other group gets its own implementer **session** on its own branch: a thread, or a delegated task that starts a session, whichever the platform and the human's request give you. Never a subagent: the implementer starts review subagents, which no role may do (the Access column of [Roles](../SKILL.md#roles)). It is a controller for its issues, not a role. Where the launch tool takes a model, launch it on the `implementer` role's model at high effort.
+Issues that share a spec, blocking edges or files form one group. A group with blocking edges or one spec runs as mode 3 ([task-graph.md](task-graph.md)) on one integration branch. Every other group gets its own implementer **session** on its own branch: a thread, or a delegated task that starts a session, whichever the platform and the human's request give you. A session, because the implementer starts review subagents, which no role may do (the Access column of [Roles](../SKILL.md#roles)): it is a controller for its issues, not a role. Where the launch tool takes a model, launch it on the `implementer` role's model at high effort.
 
 Done when every listed issue is in exactly one group.
 

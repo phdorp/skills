@@ -237,7 +237,7 @@ def denies_edit(frontmatter: str) -> bool:
 ACCESS_CELL = re.compile(r"^edits: (yes|no); subagents: (yes|no); shell: (.+)$")
 ROLES_SKILL = Path("skills") / "executing-plans" / "SKILL.md"
 EDIT_TOOLS = {"Edit", "Write", "NotebookEdit"}
-SUBAGENT_TOOLS = {"Agent"}
+SUBAGENT_DENY_TOOLS = {"Agent"}  # disallowedTools entries that deny a role subagents
 
 
 def access_table(root: Path, errors: list[str]) -> dict[str, dict[str, str]] | None:
@@ -290,7 +290,7 @@ def check_access(root: Path, roles: set[str], table: dict[str, dict[str, str]],
         fm = parse_frontmatter(claude.read_text(encoding="utf-8")) or {}
         disallowed = set(re.findall(r"\w+", fm.get("disallowedTools", "")))
         where = claude.relative_to(root)
-        for key, tools in (("edits", EDIT_TOOLS), ("subagents", SUBAGENT_TOOLS)):
+        for key, tools in (("edits", EDIT_TOOLS), ("subagents", SUBAGENT_DENY_TOOLS)):
             listed = ", ".join(sorted(tools))
             if access[key] == "no" and not tools <= disallowed:
                 errors.append(f"{where}: Access says {key}: no; disallowedTools must include "

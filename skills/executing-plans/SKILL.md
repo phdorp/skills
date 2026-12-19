@@ -120,7 +120,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | Role | Tier | Access | Use |
 |------|------|--------|-----|
 | `implementer-light` | cheapest | edits: yes; subagents: no; shell: any | transcription tasks (the plan text contains the complete code to write); mechanical tasks (1-2 files, complete spec); the merger |
-| `implementer` | standard | edits: yes; subagents: no; shell: any | integration and judgment (multi-file coordination, pattern matching, debugging); the final review's fix subagent; task-graph ticket implementers. An issue implementer is a session, not this role ([issue-sets.md](references/issue-sets.md)) |
+| `implementer` | standard | edits: yes; subagents: no; shell: any | integration and judgment (multi-file coordination, pattern matching, debugging); the final review's fix subagent; task-graph ticket implementers; issue implementers run as sessions on this model ([issue-sets.md](references/issue-sets.md)) |
 | `implementer-hard` | most capable | edits: yes; subagents: no; shell: any | fix-loop escalation |
 | `reviewer` | standard | edits: no; subagents: no; shell: git read commands | task reviews and scoped re-reviews; the design builder check |
 | `reviewer-final` | most capable | edits: no; subagents: no; shell: git read commands | the whole-branch review; optionally a high-risk task review |
