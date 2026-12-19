@@ -72,7 +72,8 @@ do not take the first tier.
 
 ## 4. Report
 
-The report is, in order:
+The report is, in order, and starts with the Sources line: the answer comes last, in the
+closing line, after Waiting on you.
 
 1. **Sources**: one line naming what you read and each source you could not read.
 2. **One section per track**, headed by its map or spec, each with four parts:
