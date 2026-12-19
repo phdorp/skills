@@ -105,6 +105,9 @@ Some states need more than the table says:
   heads Waiting on you, and the line is the best
   agent step that does not depend on any open ADR. When every remaining step depends on one, the
   line is that ADR's question, and "go" runs nothing until the user decides.
+- **Nothing open**: the line asks for the idea, and names both routes: `design-dialogue` for a
+  new idea, `/wayfinder` for one too big for a session. "go" runs nothing until the user names
+  the idea.
 
 ## "go"
 
