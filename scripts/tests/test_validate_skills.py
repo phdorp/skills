@@ -12,6 +12,10 @@ GOOD_REVIEWER = ("---\nname: reviewer\ndescription: Reviews.\nmodel: sonnet\neff
                  "disallowedTools: Edit, Write, NotebookEdit\n---\nReport; never edit.\n")
 GOOD_IMPL = ("---\nname: implementer\ndescription: Implements.\nmodel: sonnet\neffort: medium\n"
              "---\nStay in scope.\n")
+OC_REVIEWER = ("---\ndescription: Reviews.\nmode: subagent\nmodel: anthropic/claude-sonnet-5-5\n"
+               "permission:\n  edit: deny\n---\nReport; never edit.\n")
+OC_IMPL = ("---\ndescription: Implements.\nmode: subagent\nmodel: anthropic/claude-sonnet-5-5\n"
+           "---\nStay in scope.\n")
 
 
 def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
@@ -110,7 +114,8 @@ class ValidateSkills(unittest.TestCase):
 
     def test_role_notes_and_prose_pass(self):
         agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
-        skill_text = ("  role: implementer or reviewer (per SKILL.md Roles)\n"
+        skill_text = ("## Roles\n\n"
+                      "  role: implementer or reviewer (per SKILL.md Roles)\n"
                       "role: reviewer (per [Roles](SKILL.md#roles))\n"
                       'Subagent (role: implementer): "Fix it (all of it)"\n'
                       "Pick the role that fits. Every role: one agent file.\n")
@@ -143,6 +148,99 @@ class ValidateSkills(unittest.TestCase):
     def test_claude_code_words_pass(self):
         agents = {"reviewer": GOOD_REVIEWER}
         self.assert_passes(run(tree(self.tmp, agents, "In Claude Code, edit CLAUDE.md.\n")))
+
+    def test_broken_same_file_anchor_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = "## Real heading\n\nSee [it](#missing-heading).\n"
+        self.assert_fails(run(tree(self.tmp, agents, text)),
+                          "skills/demo/SKILL.md: broken anchor -> #missing-heading")
+
+    def test_broken_cross_file_anchor_fails(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER}, "See [roles](other.md#roles).\n")
+        (root / "skills" / "demo" / "other.md").write_text("## Rolls\n", encoding="utf-8")
+        self.assert_fails(run(root), "broken anchor -> other.md#roles")
+
+    def test_github_style_anchors_pass(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER},
+                    "## Hooks (Claude Code, OpenCode, and Codex)\n\n## Step 1: Verify\n\n"
+                    "## Dup\n\n## Dup\n\n```md\n## Not a heading\n```\n\n"
+                    "[a](#hooks-claude-code-opencode-and-codex) [b](#step-1-verify) "
+                    "[c](#dup-1) [d](other.md#roles) [e](other.md#user-invoked-skills)\n")
+        (root / "skills" / "demo" / "other.md").write_text(
+            "## Roles\n\n### `User`-invoked skills\n", encoding="utf-8")
+        self.assert_passes(run(root))
+
+    def test_anchor_to_heading_inside_code_fence_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = "```md\n## Fenced\n```\n\n[x](#fenced)\n"
+        self.assert_fails(run(tree(self.tmp, agents, text)), "broken anchor -> #fenced")
+
+    def harness_roles(self, opencode: dict[str, str], codex: list[str]) -> Path:
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL})
+        (root / "opencode" / "agents").mkdir(parents=True)
+        for stem, text in opencode.items():
+            (root / "opencode" / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
+        (root / "codex" / "agents").mkdir(parents=True)
+        for stem in codex:
+            (root / "codex" / "agents" / f"{stem}.toml").write_text(
+                f'name = "{stem}"\n', encoding="utf-8")
+        return root
+
+    def test_harness_roles_in_sync_pass(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer"])
+        self.assert_passes(run(root))
+
+    def test_missing_opencode_role_fails(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER}, ["reviewer", "implementer"])
+        self.assert_fails(run(root), "opencode/agents/: missing role 'implementer'")
+
+    def test_extra_codex_role_fails(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer", "reviewr"])
+        self.assert_fails(run(root), "codex/agents/: unknown role 'reviewr'")
+
+    def test_opencode_agent_must_be_subagent_with_model(self):
+        bad = OC_IMPL.replace("mode: subagent\n", "").replace(
+            "model: anthropic/claude-sonnet-5-5\n", "")
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": bad},
+                                  ["reviewer", "implementer"])
+        self.assert_fails(run(root), "opencode/agents/implementer.md: mode must be subagent",
+                          "opencode/agents/implementer.md: model must be provider/model")
+
+    def test_opencode_reviewer_must_deny_edit(self):
+        bad = OC_REVIEWER.replace("permission:\n  edit: deny\n", "")
+        root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer"])
+        self.assert_fails(run(root), "opencode/agents/reviewer.md: reviewer roles must set "
+                                     "permission: edit: deny")
+
+    def user_invoked(self, opencode: bool, codex: bool) -> Path:
+        meta = "metadata:\n  opencode/autoinvoke: false\n" if opencode else ""
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER})
+        skill = root / "skills" / "demo" / "SKILL.md"
+        skill.write_text(f"---\nname: demo\ndescription: Use when testing.\n{meta}---\n",
+                         encoding="utf-8")
+        policy = "false" if codex else "true"
+        (skill.parent / "agents").mkdir()
+        (skill.parent / "agents" / "openai.yaml").write_text(
+            f"policy:\n  allow_implicit_invocation: {policy}\n", encoding="utf-8")
+        return root
+
+    def test_user_invoked_markers_agree_pass(self):
+        self.assert_passes(run(self.user_invoked(opencode=True, codex=True)))
+        self.tmp = str(Path(self.tmp) / "b")
+        self.assert_passes(run(self.user_invoked(opencode=False, codex=False)))
+
+    def test_user_invoked_without_codex_policy_fails(self):
+        self.assert_fails(run(self.user_invoked(opencode=True, codex=False)),
+                          "demo: opencode/autoinvoke: false needs agents/openai.yaml with "
+                          "policy: allow_implicit_invocation: false")
+
+    def test_codex_policy_without_opencode_marker_fails(self):
+        self.assert_fails(run(self.user_invoked(opencode=False, codex=True)),
+                          "demo: agents/openai.yaml disallows implicit invocation; set "
+                          "metadata: opencode/autoinvoke: false too")
 
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))

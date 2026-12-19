@@ -8,10 +8,15 @@ Checks:
   - the directory name is a valid lowercase kebab-case skill ID
   - the frontmatter name matches the directory name
   - skill IDs are unique
-  - relative Markdown links resolve to files or directories
+  - relative Markdown links resolve to files or directories, and a `#anchor` on a
+    link into a Markdown file names one of its headings (GitHub's slug rules)
   - no references to retired upstream skill IDs or harness prefixes survive
+  - a user-invoked skill says so to every harness: `opencode/autoinvoke: false` in its
+    frontmatter and `allow_implicit_invocation: false` in its agents/openai.yaml (Codex)
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
+  - opencode/agents/ and codex/agents/, where present, define exactly the roles in agents/;
+    each OpenCode role is a subagent with a provider/model, and its reviewers deny edits
   - every `role:` line and `Subagent (role: ...)` in a skill names a role agent
   - no file under skills/ names a model; skills name roles
 
@@ -85,18 +90,61 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     return data
 
 
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+
+
+def anchors(text: str) -> set[str]:
+    """The anchors GitHub gives a Markdown file's headings, outside code fences."""
+    counts: dict[str, int] = {}
+    found: set[str] = set()
+    fence = None
+    for line in text.splitlines():
+        m = FENCE_RE.match(line)
+        if m:
+            fence = None if fence == m.group(1) else (fence or m.group(1))
+            continue
+        h = None if fence else HEADING_RE.match(line)
+        if not h:
+            continue
+        title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h.group(1))  # link text only
+        slug = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+        n = counts.get(slug, 0)
+        counts[slug] = n + 1
+        found.add(f"{slug}-{n}" if n else slug)  # repeats get -1, -2, ...
+    return found
+
+
 def check_links(root: Path, path: Path, errors: list[str]) -> None:
     text = path.read_text(encoding="utf-8")
     for raw in LINK_RE.findall(text):
         target = raw.strip()
-        if target.startswith(("http://", "https://", "mailto:", "#")):
+        if target.startswith(("http://", "https://", "mailto:")):
             continue
-        target = target.split("#", 1)[0]
-        if not target:
-            continue
-        resolved = (path.parent / target).resolve()
+        target, _, anchor = target.partition("#")
+        resolved = (path.parent / target).resolve() if target else path
         if not resolved.exists():
             errors.append(f"{path.relative_to(root)}: broken link -> {raw}")
+        elif anchor and resolved.suffix == ".md" and resolved.is_file():
+            if anchor not in anchors(resolved.read_text(encoding="utf-8")):
+                errors.append(f"{path.relative_to(root)}: broken anchor -> {raw}")
+
+
+AUTOINVOKE_OFF = re.compile(r"^\s+opencode/autoinvoke:\s*false\s*$", re.MULTILINE)
+IMPLICIT_OFF = re.compile(r"^\s*allow_implicit_invocation:\s*false\s*$", re.MULTILINE)
+
+
+def check_user_invoked(skill_dir: Path, text: str, errors: list[str]) -> None:
+    """OpenCode reads the frontmatter marker, Codex reads agents/openai.yaml; both must agree."""
+    opencode_off = bool(AUTOINVOKE_OFF.search(frontmatter_body(text) or ""))
+    policy = skill_dir / "agents" / "openai.yaml"
+    codex_off = policy.is_file() and bool(IMPLICIT_OFF.search(policy.read_text(encoding="utf-8")))
+    if opencode_off and not codex_off:
+        errors.append(f"{skill_dir.name}: opencode/autoinvoke: false needs agents/openai.yaml "
+                      "with policy: allow_implicit_invocation: false")
+    elif codex_off and not opencode_off:
+        errors.append(f"{skill_dir.name}: agents/openai.yaml disallows implicit invocation; set "
+                      "metadata: opencode/autoinvoke: false too")
 
 
 def check_agents(root: Path, errors: list[str]) -> set[str]:
@@ -125,6 +173,40 @@ def check_agents(root: Path, errors: list[str]) -> set[str]:
                 errors.append(f"{where}: disallowedTools must include Edit and Write")
 
     return {path.stem for path in files}
+
+
+OPENCODE_EDIT_DENY = re.compile(r"^permission:\s*\n(?:[ \t]+.*\n)*?[ \t]+edit:\s*deny\s*$",
+                                re.MULTILINE)
+
+
+def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
+    """Each other harness's role directory defines the same roles as agents/."""
+    for directory, suffix in (("opencode/agents", ".md"), ("codex/agents", ".toml")):
+        found = {p.stem: p for p in (root / directory).glob(f"*{suffix}")}
+        if not found:
+            continue
+        for name in sorted(roles - found.keys()):
+            errors.append(f"{directory}/: missing role {name!r}")
+        for name in sorted(found.keys() - roles):
+            errors.append(f"{directory}/: unknown role {name!r}")
+        if suffix != ".md":
+            continue
+        for stem, path in sorted(found.items()):
+            where = path.relative_to(root)
+            text = path.read_text(encoding="utf-8")
+            fm = parse_frontmatter(text)
+            if fm is None:
+                errors.append(f"{where}: missing or malformed frontmatter")
+                continue
+            if not fm.get("description"):
+                errors.append(f"{where}: frontmatter missing description")
+            if fm.get("mode") != "subagent":
+                errors.append(f"{where}: mode must be subagent")
+            if not re.fullmatch(r"[\w.-]+/[\w./:-]+", fm.get("model", "")):
+                errors.append(f"{where}: model must be provider/model")
+            if stem.startswith("reviewer") and not OPENCODE_EDIT_DENY.search(
+                    frontmatter_body(text) + "\n"):
+                errors.append(f"{where}: reviewer roles must set permission: edit: deny")
 
 
 def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
@@ -192,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
                         detail = str(exc).splitlines()[0]
                         errors.append(f"{skill_id}: frontmatter is not valid YAML ({detail})")
 
+        check_user_invoked(skill_dir, text, errors)
+
         for md in sorted(skill_dir.rglob("*.md")):
             where = skill_id if md == skill_file else f"{skill_id}/{md.relative_to(skill_dir)}"
             md_text = md.read_text(encoding="utf-8")
@@ -208,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
             check_links(root, md, errors)
 
     roles = check_agents(root, errors)
+    check_harness_roles(root, roles, errors)
     check_roles(root, roles, errors)
     check_model_names(root, errors)
 

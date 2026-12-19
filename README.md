@@ -69,6 +69,18 @@ again. A project test that compares its settings with the file catches a missed 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
 [`hooks/hooks.json`](hooks/hooks.json), and loads the role agents in [`agents/`](agents/) itself.
 
+**Codex.** Codex reads skills from `.agents/skills`, searched from the working directory up to
+the repository root, and from `~/.agents/skills` for every project; it follows symlinks. In a
+submodule project, link the skills there too and commit the link:
+
+```sh
+mkdir -p .agents && ln -s ../.claude/skills-src/skills .agents/skills
+```
+
+For every project, link the checkout instead: `ln -s /absolute/path/to/skills/skills
+~/.agents/skills`. The [hooks](#hooks-claude-code-opencode-and-codex) and the
+[role agents](#models-per-role-codex) install separately.
+
 `opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
 overlap, say the global link and a project submodule, OpenCode loads both copies and one of
 them answers: the project's own copy, otherwise the copy that loaded first. So a project's
@@ -136,6 +148,21 @@ selected for its own session. Reviewer instructions request read-only behavior;
 Codex subagents inherit the parent's permissions rather than a separate read-only
 sandbox. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
+
+## Models per role (OpenCode)
+
+The same six roles are subagents in [`opencode/agents/`](opencode/agents/). Link the directory
+into a project as `.opencode/agents` (in a submodule project:
+`ln -s ../.claude/skills-src/opencode/agents .opencode/agents`), or link the files into
+`~/.config/opencode/agents/` for every project. Keep existing agent files when installing.
+
+Each file names an Anthropic model, by the tiers of the [Claude Code table](#models-per-role-claude-code)
+below: `anthropic/claude-haiku-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-opus-5-5`.
+Replace them with `provider/model` IDs your OpenCode lists (`opencode models`) if you use another
+provider. The files set no effort, because OpenCode takes it from the model's variant in your
+provider configuration. Reviewer roles set `permission: edit: deny`, which also removes the
+write and patch tools; OpenCode 1.19.5 ignores the newer `permissions:` list form for this, so
+check `opencode debug agent reviewer` after an upgrade.
 
 ## Models per role (Claude Code)
 
@@ -227,7 +254,7 @@ A loose idea that needs decisions before it can be stated as requirements starts
 [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_ instead. A finished map hands the new
 requirements its tickets surfaced to step 2.
 
-In Claude Code, three hooks back the chain up when an agent loads no skill: see [Review gate](#review-gate-claude-code).
+In Claude Code, OpenCode and Codex, three hooks back the chain up when an agent loads no skill: see [Hooks](#hooks-claude-code-opencode-and-codex).
 
 **Subagents need your request.** Claude Code starts a subagent only when the user asks. An orchestrator's launch prompt counts as that request for the thread it starts. For every thread, add this line to your own `~/.claude/CLAUDE.md`:
 
@@ -362,8 +389,10 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 
 Twelve skills are meant to be called by you, not fired autonomously by the model. Each sets
 `metadata: opencode/autoinvoke: false` in its frontmatter, so OpenCode keeps its description out
-of the agent's context and only your explicit invocation loads it. They still work by typing the
-skill's name; they just cannot be reached by the agent. Reach for one when:
+of the agent's context and only your explicit invocation loads it. Each also carries
+`agents/openai.yaml` with `allow_implicit_invocation: false`, which does the same in Codex
+(`$<skill>` names it there); the validator requires both markers to agree. They still work by
+typing the skill's name; they just cannot be reached by the agent. Reach for one when:
 
 | Skill | Purpose |
 |---|---|
