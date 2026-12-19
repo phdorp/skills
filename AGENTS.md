@@ -47,8 +47,9 @@ directory, which is the ID every other harness uses.
 Use `disable-model-invocation: true` only when portability with other harnesses matters; it is
 equivalent to `opencode/autoinvoke: false` in OpenCode.
 
-A user-invoked skill also needs `agents/openai.yaml` with `policy: allow_implicit_invocation:
-false`, which is how Codex reads the same intent. The validator fails when the two disagree.
+A user-invoked skill also needs `agents/openai.yaml` whose `policy` sets
+`allow_implicit_invocation: false`, which is how Codex reads the same intent. The validator fails
+when the frontmatter and that file disagree.
 
 ## Validate
 

@@ -242,6 +242,26 @@ class ValidateSkills(unittest.TestCase):
                           "demo: agents/openai.yaml disallows implicit invocation; set "
                           "metadata: opencode/autoinvoke: false too")
 
+    def test_disable_model_invocation_counts_as_user_invoked(self):
+        root = self.user_invoked(opencode=False, codex=True)
+        skill = root / "skills" / "demo" / "SKILL.md"
+        skill.write_text("---\nname: demo\ndescription: Use when testing.\n"
+                         "disable-model-invocation: true\n---\n", encoding="utf-8")
+        self.assert_passes(run(root))
+        (skill.parent / "agents" / "openai.yaml").unlink()
+        self.assert_fails(run(root), "demo: disable-model-invocation: true needs "
+                                     "agents/openai.yaml")
+
+    def test_fence_closes_only_on_matching_bare_fence(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = ("## Fixes\n\n```bash\n```python\n## Inside\n```\n\n"
+                "````md\n```\n## Nested\n```\n````\n\n## After\n\n"
+                "[a](#after) [b](#fixes)\n")
+        self.assert_passes(run(tree(self.tmp, agents, text)))
+        self.tmp = str(Path(self.tmp) / "b")
+        self.assert_fails(run(tree(self.tmp, agents, text + "[c](#nested)\n")),
+                          "broken anchor -> #nested")
+
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))
 

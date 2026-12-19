@@ -69,6 +69,14 @@ again. A project test that compares its settings with the file catches a missed 
 **Claude Code plugin.** Loaded as a Claude Code plugin, the collection registers its skills and
 [`hooks/hooks.json`](hooks/hooks.json), and loads the role agents in [`agents/`](agents/) itself.
 
+`opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
+overlap, say the global link and a project submodule, OpenCode loads both copies and one of
+them answers: the project's own copy, otherwise the copy that loaded first. So a project's
+submodule pin decides its hooks. A project that pins the skills but loads no plugin of its own
+runs the global link's scripts, from the checkout `link-global.sh` linked. A copy older than
+this rule answers beside the newer one, so pull the global checkout and bump the submodule
+together.
+
 **Codex.** Codex reads skills from `.agents/skills`, searched from the working directory up to
 the repository root, and from `~/.agents/skills` for every project; it follows symlinks. In a
 submodule project, link the skills there too and commit the link:
@@ -80,14 +88,6 @@ mkdir -p .agents && ln -s ../.claude/skills-src/skills .agents/skills
 For every project, link the checkout instead: `ln -s /absolute/path/to/skills/skills
 ~/.agents/skills`. The [hooks](#hooks-claude-code-opencode-and-codex) and the
 [role agents](#models-per-role-codex) install separately.
-
-`opencode debug config` lists the plugins a session loads, under `plugin_origins`. When two ways
-overlap, say the global link and a project submodule, OpenCode loads both copies and one of
-them answers: the project's own copy, otherwise the copy that loaded first. So a project's
-submodule pin decides its hooks. A project that pins the skills but loads no plugin of its own
-runs the global link's scripts, from the checkout `link-global.sh` linked. A copy older than
-this rule answers beside the newer one, so pull the global checkout and bump the submodule
-together.
 
 ### Hooks (Claude Code, OpenCode, and Codex)
 
@@ -151,13 +151,19 @@ agents; other orchestration tools may use different configuration.
 
 ## Models per role (OpenCode)
 
-The same six roles are subagents in [`opencode/agents/`](opencode/agents/). Link the directory
-into a project as `.opencode/agents` (in a submodule project:
-`ln -s ../.claude/skills-src/opencode/agents .opencode/agents`), or link the files into
-`~/.config/opencode/agents/` for every project. Keep existing agent files when installing.
+The same six roles are subagents in [`opencode/agents/`](opencode/agents/). In a submodule
+project, link the directory as `.opencode/agents`:
 
-Each file names an Anthropic model, by the tiers of the [Claude Code table](#models-per-role-claude-code)
-below: `anthropic/claude-haiku-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-opus-5-5`.
+```sh
+mkdir -p .opencode && ln -s ../.claude/skills-src/opencode/agents .opencode/agents
+```
+
+If the project already has a `.opencode/agents` directory, link the files into it instead:
+`(cd .opencode/agents && ln -s ../../.claude/skills-src/opencode/agents/*.md .)`. For every
+project, link the files into `~/.config/opencode/agents/` the same way.
+
+Each file names an Anthropic model, by the tiers of the
+[Claude Code table](#models-per-role-claude-code) below: `anthropic/claude-haiku-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-opus-5-5`.
 Replace them with `provider/model` IDs your OpenCode lists (`opencode models`) if you use another
 provider. The files set no effort, because OpenCode takes it from the model's variant in your
 provider configuration. Reviewer roles set `permission: edit: deny`, which also removes the

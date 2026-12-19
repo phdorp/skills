@@ -50,6 +50,12 @@ metadata:
 ```
 
 `disable-model-invocation: true` is the portable spelling of the same flag; use one or the other.
+Codex reads neither: it takes the same intent from `agents/openai.yaml` in the skill directory.
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
 
 ## Invocation
 

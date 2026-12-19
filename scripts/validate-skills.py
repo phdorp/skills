@@ -11,8 +11,9 @@ Checks:
   - relative Markdown links resolve to files or directories, and a `#anchor` on a
     link into a Markdown file names one of its headings (GitHub's slug rules)
   - no references to retired upstream skill IDs or harness prefixes survive
-  - a user-invoked skill says so to every harness: `opencode/autoinvoke: false` in its
-    frontmatter and `allow_implicit_invocation: false` in its agents/openai.yaml (Codex)
+  - a user-invoked skill says so to every harness: `opencode/autoinvoke: false` (or
+    `disable-model-invocation: true`) in its frontmatter and `allow_implicit_invocation:
+    false` in its agents/openai.yaml (Codex)
   - agents/ holds role agents whose frontmatter names the file stem, a
     description, a model alias and an effort; reviewer roles disallow edits
   - opencode/agents/ and codex/agents/, where present, define exactly the roles in agents/;
@@ -90,7 +91,8 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     return data
 
 
-FENCE_RE = re.compile(r"^\s*(```|~~~)")
+FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+FENCE_CLOSE = re.compile(r"^ {0,3}(`{3,}|~{3,})\s*$")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 
 
@@ -98,13 +100,20 @@ def anchors(text: str) -> set[str]:
     """The anchors GitHub gives a Markdown file's headings, outside code fences."""
     counts: dict[str, int] = {}
     found: set[str] = set()
-    fence = None
+    fence = ""  # the open fence's run of backticks or tildes, "" outside a fence
     for line in text.splitlines():
-        m = FENCE_RE.match(line)
-        if m:
-            fence = None if fence == m.group(1) else (fence or m.group(1))
+        if not fence:
+            m = FENCE_OPEN.match(line)
+            if m:
+                fence = m.group(1)
+                continue
+        else:
+            # CommonMark: a bare run of the same character, at least as long, closes it.
+            m = FENCE_CLOSE.match(line)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = ""
             continue
-        h = None if fence else HEADING_RE.match(line)
+        h = HEADING_RE.match(line)
         if not h:
             continue
         title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h.group(1))  # link text only
@@ -131,18 +140,23 @@ def check_links(root: Path, path: Path, errors: list[str]) -> None:
 
 
 AUTOINVOKE_OFF = re.compile(r"^\s+opencode/autoinvoke:\s*false\s*$", re.MULTILINE)
+MODEL_INVOCATION_OFF = re.compile(r"^disable-model-invocation:\s*true\s*$", re.MULTILINE)
 IMPLICIT_OFF = re.compile(r"^\s*allow_implicit_invocation:\s*false\s*$", re.MULTILINE)
 
 
 def check_user_invoked(skill_dir: Path, text: str, errors: list[str]) -> None:
-    """OpenCode reads the frontmatter marker, Codex reads agents/openai.yaml; both must agree."""
-    opencode_off = bool(AUTOINVOKE_OFF.search(frontmatter_body(text) or ""))
+    """The frontmatter marks a user-invoked skill for Claude Code and OpenCode, and
+    agents/openai.yaml marks it for Codex; both must agree."""
+    body = frontmatter_body(text) or ""
+    marker = ("opencode/autoinvoke: false" if AUTOINVOKE_OFF.search(body)
+              else "disable-model-invocation: true" if MODEL_INVOCATION_OFF.search(body)
+              else None)
     policy = skill_dir / "agents" / "openai.yaml"
     codex_off = policy.is_file() and bool(IMPLICIT_OFF.search(policy.read_text(encoding="utf-8")))
-    if opencode_off and not codex_off:
-        errors.append(f"{skill_dir.name}: opencode/autoinvoke: false needs agents/openai.yaml "
+    if marker and not codex_off:
+        errors.append(f"{skill_dir.name}: {marker} needs agents/openai.yaml "
                       "with policy: allow_implicit_invocation: false")
-    elif codex_off and not opencode_off:
+    elif codex_off and not marker:
         errors.append(f"{skill_dir.name}: agents/openai.yaml disallows implicit invocation; set "
                       "metadata: opencode/autoinvoke: false too")
 

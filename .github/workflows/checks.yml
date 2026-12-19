@@ -1,11 +1,10 @@
 name: checks
 
-# The checks AGENTS.md asks for before every commit, run on every push and pull request so a
-# missed local run cannot land: the collection validator, the hook tests, and the
-# software-architecture grader's own tests. The OpenModelica job lives in openmodelica.yml.
+# The validator AGENTS.md asks for before every commit, plus the hook tests and the
+# software-architecture grader's own tests, on every push and pull request, so a missed local
+# run cannot land. The OpenModelica job lives in openmodelica.yml.
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
