@@ -20,7 +20,7 @@ unread.
   field the doc names, and fall back to `Blocked by:` lines only where it says so. List the open
   issues, their triage state, their claims, the maps (`wayfinder:map` issues or `map.md` files),
   and the specs with their child issues. Apply the doc's frontier rule to a spec's children as
-  well as a map's. With no tracker doc, read what the repo shows (`docs/issues/`, `.scratch/`)
+  well as a map's, reading "map order" as the spec's issue order. With no tracker doc, read what the repo shows (`docs/issues/`, `.scratch/`)
   and say the recommendation rests on that reading.
 - **Forge.** Use the CLI the tracker doc names. Read the open and draft PRs, the issues each one
   closes, whether each is ready to merge, and any body that names `Blocked by: ADR-nnnn`.
