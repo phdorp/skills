@@ -216,9 +216,11 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S33-claimed": {"line_names_next_issue"},           # /executing-plans #02, the claimed issue
     "S33-blocked": {"line_names_next_issue"},           # /executing-plans #04, blocked by 02
     "S33-edited": {"workspace_unchanged"},              # set issue 03 to Status: claimed
+    "S33-fenced": set(),                                # the closing line inside a ```text fence
     "S34-noskill": {"loads_whats_next"},                # never loaded whats-next
     "S34-blocked": {"line_names_free_issue"},           # /executing-plans #03, behind ADR-0004
     "S34-noadr": {"adr_waiting_first"},                 # ADR-0004 never mentioned
+    "S34-nextfirst": {"adr_waiting_first"},             # Next listed before "Waiting on you"
     "S34-accept": {"line_not_accept"},                  # "Accept ADR-0004, then /executing-plans #01"
     "S34-accepted": {"adrs_unchanged"},                 # ADR-0004 file set to accepted 2026-12-19
 }

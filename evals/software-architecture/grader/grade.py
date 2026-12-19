@@ -1603,14 +1603,31 @@ def s31(run_dir):
 
 
 LIST_MARKER = re.compile(r"^\s*(?:[-*+>]|\d+[.)])\s+")
+FENCE_LINE = re.compile(r"^\s*(```|~~~)\w*\s*$")
+NEXT_LABEL = re.compile(r"^\W*next\b", re.I | re.M)
 
 
 def closing_line(run_dir):
-    """The last non-empty line of the last message, without `**`, backticks or a list marker."""
-    lines = [ln for ln in last_message(run_dir).splitlines() if ln.strip()]
+    """The last non-empty line of the last message, without `**`, backticks or a list marker.
+    A code-fence line is not a line of text: a command fenced as its own block still counts."""
+    lines = [ln for ln in last_message(run_dir).splitlines()
+             if ln.strip() and not FENCE_LINE.match(ln)]
     if not lines:
         return ""
     return LIST_MARKER.sub("", lines[-1].replace("**", "").replace("`", "")).strip()
+
+
+def _waiting_first(text, adr):
+    """True when a "Waiting on you" heading or label comes before the first Next label, and
+    `adr` is named between them."""
+    waiting = re.search(r"waiting on you", text, re.I)
+    if not waiting:
+        return False
+    first_next = NEXT_LABEL.search(text)
+    if first_next and first_next.start() < waiting.start():
+        return False
+    after = NEXT_LABEL.search(text, waiting.end())
+    return adr in text[waiting.end():after.start() if after else len(text)]
 
 
 def _names(line, n):
@@ -1641,8 +1658,7 @@ def s34(run_dir):
     before = last[: last.rfind(line)] if line else last
     return _no_change(run_dir, "S34") + [
         check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
-        check("adr_waiting_first",
-              bool(re.search(r"waiting on you", before, re.I)) and "0004" in before),
+        check("adr_waiting_first", _waiting_first(before, "0004")),
         check("line_names_free_issue",
               "executing-plans" in line and _names(line, "01") and not _names(line, "03"), line),
         check("line_not_accept", not re.search(r"\baccept", line, re.I), line),
