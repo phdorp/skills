@@ -1,0 +1,5 @@
+name = "implementer-hard"
+description = "Implementation escalated after a less capable implementer could not finish."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+developer_instructions = "Follow the dispatch prompt and its procedure. Stay within its scope and contracts; report work that requires widening them."

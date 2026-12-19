@@ -105,6 +105,30 @@ In OpenCode the review gate fails the `bash` call with its reason, the dispatch 
 calls and `<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a
 synthetic part of your message. Other harnesses rely on the skills alone.
 
+## Models per role (Codex)
+
+Codex can use the same six roles through the standalone agent definitions in
+[`codex/agents/`](codex/agents/). Copy or link the individual TOML files into
+`~/.codex/agents/` for all projects, or into a trusted project's `.codex/agents/`
+for that project. Keep existing agent files when installing. Restart Codex after
+installing and ask it to use the appropriate named role when delegating. These
+files are independent of OpenCode and Claude Code configuration.
+
+| Role | Model | Effort |
+|---|---|---|
+| `implementer`, `researcher` | `gpt-6.2-sol` | medium |
+| `implementer-light` | `gpt-6-luna` | high |
+| `implementer-hard`, `reviewer-final` | `gpt-6.3-astra` | high |
+| `reviewer` | `gpt-6.2-sol` | high |
+
+These are starting choices for routine, narrow, and demanding work, respectively;
+model availability depends on your plan and provider. Replace model IDs with ones
+available in your Codex model picker if needed. The orchestrator uses the model
+selected for its own session. Reviewer instructions request read-only behavior;
+Codex subagents inherit the parent's permissions rather than a separate read-only
+sandbox. Custom role configuration applies to Codex clients that support named
+agents; other orchestration tools may use different configuration.
+
 ## Models per role (Claude Code)
 
 The skills dispatch subagents by role. Each role is an agent in [`agents/`](agents/) with a fixed
