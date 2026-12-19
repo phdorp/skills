@@ -31,7 +31,8 @@ unread.
 - **Ledgers.** Read `.skills/sdd/*/progress.md` in every checkout `git worktree list` names. A
   ledger is **live** when its plan file exists and its branch is not merged into its base. Its
   open tasks are the ones [resuming](../executing-plans/references/resuming.md) leaves
-  unfinished. A live ledger with no open task is listed under In flight and is not a next step.
+  unfinished. A live ledger with no open task is listed under In flight; its next step is the
+  hand-off in the routing table.
   Any other ledger is a **leftover**: report it as one.
 
 ## 2. Sort into tracks
@@ -53,6 +54,7 @@ Each state has one next step. The linked section defines that step; follow it th
 | A `proposed` ADR | The user accepts or rejects it | [domain-modeling](../domain-modeling/SKILL.md), Status belongs to the architect |
 | A PR ready to merge, or a draft PR blocked by an ADR | Merge it, or settle the ADR first | [finishing-a-development-branch](../finishing-a-development-branch/SKILL.md) |
 | A live ledger with open tasks | `executing-plans` on that plan | [executing-plans resuming](../executing-plans/references/resuming.md) |
+| A live ledger with no open task | `finishing-a-development-branch` on that plan's branch | [executing-plans](../executing-plans/SKILL.md), hand-off after the final review |
 | A map with an open frontier ticket | `/wayfinder <map>` | [wayfinder](../wayfinder/SKILL.md), Work through the map |
 | A done map that is not handed off | The step wayfinder names for a done map | [wayfinder](../wayfinder/SKILL.md), Work through the map, step 6 |
 | Unblocked `ready-for-agent` issues not in flight | `executing-plans` on the first | [executing-plans issue sets](../executing-plans/references/issue-sets.md) |
@@ -64,7 +66,7 @@ When several states apply, recommend the first of:
 
 1. what only the user can unblock, which heads Waiting on you: a proposed ADR that blocks work, a
    PR waiting to merge;
-2. a live ledger;
+2. a live ledger, whether it has open tasks or only the hand-off left;
 3. an open wayfinder frontier, or a done map waiting for its hand-off;
 4. the next unblocked `ready-for-agent` issue that is not in flight, in frontier order;
 5. the triage queue.

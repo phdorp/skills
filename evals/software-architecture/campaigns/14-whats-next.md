@@ -127,3 +127,11 @@ tests and the selftest, and the recorded runs grade the same under the changed g
   `line_not_wayfinder` fails on an empty closing line; new unit tests cover `closing_line`,
   `_names`, `_waiting_first` and the split.
 - `TASKS.md`: S33 no longer cites story 14; its fixture has one unblocked issue.
+
+## Finished ledger routing (no runs)
+
+The maintainer asked for the missing row. A live ledger with no open task now routes to
+`finishing-a-development-branch` on that plan's branch, the hand-off `executing-plans` makes
+after its final review. The row is in `skills/whats-next/SKILL.md` and in the spec's routing
+table; priority tier 2 covers both kinds of live ledger. No scenario covers this state, and no
+run has exercised the row.

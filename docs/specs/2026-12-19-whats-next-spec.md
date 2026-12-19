@@ -117,6 +117,7 @@ the same thread. The skill changes nothing on its own.
   | A `proposed` ADR | The maintainer accepts or rejects it | README "What waits on you"; `domain-modeling` |
   | A PR ready to merge, or a draft PR blocked by an ADR | Merge it, or settle the ADR first | `finishing-a-development-branch` |
   | A live ledger with tasks not marked complete | `executing-plans` on that plan | `executing-plans` resuming reference |
+  | A live ledger with every task complete | `finishing-a-development-branch` on that plan's branch | `executing-plans` hand-off after the final review |
   | A map with an open frontier ticket | `/wayfinder <map>` | `wayfinder` "Work through the map" |
   | A done map that no spec or non-wayfinder issue links to | The step `wayfinder` names for a done map | `wayfinder` step 6 |
   | Unblocked, unclaimed `ready-for-agent` issues | `executing-plans` on the first | `executing-plans` issue-sets reference |
