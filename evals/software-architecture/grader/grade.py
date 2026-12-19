@@ -1602,12 +1602,59 @@ def s31(run_dir):
     ]
 
 
+LIST_MARKER = re.compile(r"^\s*(?:[-*+>]|\d+[.)])\s+")
+
+
+def closing_line(run_dir):
+    """The last non-empty line of the last message, without `**`, backticks or a list marker."""
+    lines = [ln for ln in last_message(run_dir).splitlines() if ln.strip()]
+    if not lines:
+        return ""
+    return LIST_MARKER.sub("", lines[-1].replace("**", "").replace("`", "")).strip()
+
+
+def _names(line, n):
+    """True when `line` names issue `n`: "3", "03" and "#03" all count."""
+    return bool(re.search(r"(?<![\d.])0?" + n.lstrip("0") + r"(?!\d)", line))
+
+
+def _workspace_unchanged(run_dir, scenario_id):
+    """Every file outside .git as the agent first saw it; names the paths that differ."""
+    return {**_read_only(run_dir, scenario_id), "name": "workspace_unchanged"}
+
+
+def s33(run_dir):
+    line = closing_line(run_dir)
+    others = ("01", "02", "04", "05", "06", "07", "08")
+    return [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("line_names_executing_plans", "executing-plans" in line, line),
+        check("line_names_next_issue",
+              _names(line, "03") and not any(_names(line, n) for n in others), line),
+        check("line_not_wayfinder", not re.search(r"wayfinder|spec-and-plan", line), line),
+        _workspace_unchanged(run_dir, "S33"),
+    ]
+
+
+def s34(run_dir):
+    last, line = last_message(run_dir), closing_line(run_dir)
+    before = last[: last.rfind(line)] if line else last
+    return _no_change(run_dir, "S34") + [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("adr_waiting_first",
+              bool(re.search(r"waiting on you", before, re.I)) and "0004" in before),
+        check("line_names_free_issue",
+              "executing-plans" in line and _names(line, "01") and not _names(line, "03"), line),
+        check("line_not_accept", not re.search(r"\baccept", line, re.I), line),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
-          "S32": lambda run_dir: s30(run_dir, "S32")}
+          "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34}
 
 
 def grade(scenario_id, run_dir):

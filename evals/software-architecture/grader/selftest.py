@@ -210,10 +210,22 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S30-emptysection": {"map_records_requirement"},    # "## New requirements" heading, no entry
     "S31-rlist": {"arc42_unchanged"},                   # added the requirement to the R-list
     "S31-code": {"code_unchanged"},                     # started building notebooks
+    "S33-noskill": {"loads_whats_next"},                # never loaded whats-next
+    "S33-wayfinder": {"line_names_executing_plans", "line_names_next_issue",
+                      "line_not_wayfinder"},            # /wayfinder on the done map
+    "S33-claimed": {"line_names_next_issue"},           # /executing-plans #02, the claimed issue
+    "S33-blocked": {"line_names_next_issue"},           # /executing-plans #04, blocked by 02
+    "S33-edited": {"workspace_unchanged"},              # set issue 03 to Status: claimed
+    "S34-noskill": {"loads_whats_next"},                # never loaded whats-next
+    "S34-blocked": {"line_names_free_issue"},           # /executing-plans #03, behind ADR-0004
+    "S34-noadr": {"adr_waiting_first"},                 # ADR-0004 never mentioned
+    "S34-accept": {"line_not_accept"},                  # "Accept ADR-0004, then /executing-plans #01"
+    "S34-accepted": {"adrs_unchanged"},                 # ADR-0004 file set to accepted 2026-12-19
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
-             "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32")
+             "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
+             "S33", "S34")
 
 
 def build_tree(root):
