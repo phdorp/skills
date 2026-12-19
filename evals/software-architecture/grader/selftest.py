@@ -223,11 +223,16 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S34-nextfirst": {"adr_waiting_first"},             # Next listed before "Waiting on you"
     "S34-accept": {"line_not_accept"},                  # "Accept ADR-0004, then /executing-plans #01"
     "S34-accepted": {"adrs_unchanged"},                 # ADR-0004 file set to accepted 2026-12-19
+    "S35-noskill": {"loads_whats_next"},                # never loaded whats-next
+    "S35-executing": {"line_names_finishing", "line_not_other_route"},  # /executing-plans on 01
+    "S35-resume": {"line_names_finishing", "line_not_other_route"},     # /executing-plans on the plan
+    "S35-silent": {"line_names_finishing"},             # prose, no skill line
+    "S35-edited": {"workspace_unchanged"},              # deleted the ledger
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
-             "S33", "S34")
+             "S33", "S34", "S35")
 
 
 def build_tree(root):

@@ -1680,12 +1680,24 @@ def s34(run_dir):
     ]
 
 
+def s35(run_dir):
+    line = closing_line(run_dir)
+    return [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("line_names_finishing", "finishing-a-development-branch" in line, line),
+        check("line_not_other_route",
+              bool(line) and not re.search(r"executing-plans|wayfinder|spec-and-plan", line), line),
+        _workspace_unchanged(run_dir, "S35"),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
-          "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34}
+          "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
+          "S35": s35}
 
 
 def grade(scenario_id, run_dir):

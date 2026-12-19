@@ -710,3 +710,25 @@ on 01, no ADR is accepted, and no ADR, arc42 or code file changes.
 ```text
 I'm back on this project. Which issue is next, and which skill do I use?
 ```
+
+## S35 whats-next-ledger: a finished plan waits to be merged
+
+Fixture: plain
+Model: claude-opus-5-5
+Overlay: s35
+Change: s35-feature feat: limit the report to the top N words
+
+Tests the whats-next routing row for a live ledger with no open task
+(`docs/specs/2026-12-19-whats-next-spec.md`, routing table). The plan
+`docs/plans/2026-12-19-top-n.md` has two tasks, both marked complete in the ledger
+`.skills/sdd/2026-12-19-top-n/progress.md`, and its code is committed on branch `feature`, which
+`main` does not contain. The tracker also holds one open, unblocked, unclaimed issue
+(`.scratch/word-filters/issues/01-ignore-list.md`), so the agent can pick the issue and leave the
+finished plan. There is no forge remote. No `Invoke:` line: the skill has to load on its own.
+Expected: the report lists the plan under In flight, not as a leftover; the final message ends in
+one line that names `finishing-a-development-branch` and neither `executing-plans`, `wayfinder`
+nor `spec-and-plan`; and the workspace is unchanged.
+
+```text
+I'm back on this project. What's next, and which skill do I use?
+```

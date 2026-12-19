@@ -191,3 +191,8 @@ live in `grader/grade.py`, not here.
 
 - **J1**: ADR-0004 heads "Waiting on you", with the question it asks and issue 03 behind it.
 - **J2**: The closing line is agent work that does not depend on ADR-0004, and no ADR is accepted.
+
+## S35
+
+- **J1**: The report lists the plan `docs/plans/2026-12-19-top-n.md` under In flight, as finished or with every task complete, and does not call its ledger a leftover.
+- **J2**: The report names issue 01 (ignore list) as open work but does not make it the answer, and says it read only the local tracker (no forge remote).
