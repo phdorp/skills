@@ -1,0 +1,2 @@
+7abc973fac6f2d760682ee4bcd7f3439325fcd42 feat: limit the report to the top N words
+1d6b78c4615d90722a62b71d6e2a74b4ba1987d6 fixture

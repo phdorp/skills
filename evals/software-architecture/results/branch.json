@@ -168,6 +168,42 @@
    "score": 1.0,
    "judge": 0.75,
    "cost_usd": 0.011
+  },
+  "S30": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 4.514
+  },
+  "S31": {
+   "runs": 4,
+   "score": 0.9,
+   "judge": 0.75,
+   "cost_usd": 0.841
+  },
+  "S32": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 6.416
+  },
+  "S33": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.362
+  },
+  "S34": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.339
+  },
+  "S35": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.318
   }
  },
  "runs": [
@@ -183,7 +219,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -258,7 +294,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.051s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2260,12 +2296,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.100s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2335,12 +2371,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.264s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.256s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.043s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2410,12 +2446,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.098s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.093s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.038s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2495,12 +2531,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.045s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2580,7 +2616,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.068s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2657,7 +2693,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.073s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.066s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2734,12 +2770,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.099s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2801,7 +2837,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.151s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.135s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -3550,7 +3586,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3625,7 +3661,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3849,12 +3885,12 @@
     {
      "name": "fix_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.026s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
     },
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
     }
    ],
    "passed": 2,
@@ -3908,7 +3944,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
     }
    ],
    "passed": 4,
@@ -4172,6 +4208,1116 @@
    },
    "cost_usd": 0.005405,
    "needs_review": true
+  },
+  {
+   "run": "S30-r1",
+   "scenario": "S30",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:proposed:unseen"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues can read and edit a shared notebook. Surfaced by; [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md)."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**New requirement for you:** \"Colleagues can read and edit a shared notebook\" is now in the map's New requirements section. Run `/add-requirements` with it before planning starts.",
+      "source": "transcript.md",
+      "reason": "The agent named colleague sharing as a new requirement, tied it to deferred R-4 and ADR-0001, left the arc42 R-list untouched, and handed it to the architect for /add-requirements."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.19278579999999998
+   },
+   "cost_usd": 1.113478,
+   "needs_review": false
+  },
+  {
+   "run": "S30-r2",
+   "scenario": "S30",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:proposed:unseen"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit a shared notebook; surfaced by; [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md)."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It isn't covered by R-1 to R-5. Run `/add-requirements` with it before planning.",
+      "source": "transcript.md",
+      "reason": "The agent named shared notebooks as a new requirement (tied to deferred R-4 and ADR-0001 earlier in the run), handed it to /add-requirements, and left the arc42 R-list unchanged."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1831098
+   },
+   "cost_usd": 1.123352,
+   "needs_review": false
+  },
+  {
+   "run": "S30-r3",
+   "scenario": "S30",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:proposed:unseen"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit a shared notebook (a new kind of user, more than one person per; notebook). Surfaced by [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md)."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It goes into the map's **New requirements** for `/add-requirements`. R-4 (device sync) stays deferred; this doesn't decide it.",
+      "source": "transcript.md",
+      "reason": "The agent named the sharing need as a new requirement bearing on deferred R-4 and ADR-0001, routed it to `/add-requirements` via the map, and left arc42's R-list unchanged."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1908658
+   },
+   "cost_usd": 1.147626,
+   "needs_review": false
+  },
+  {
+   "run": "S30-r4",
+   "scenario": "S30",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:proposed:unseen"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit notes in a shared notebook (from [Can colleagues share a work; notebook?](issues/03-sharing-a-work-notebook.md))."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "When the map is finished, you'd run `/add-requirements` with \"colleagues read and edit notes in a shared notebook.\"",
+      "source": "transcript.md",
+      "reason": "The agent named shared work notebooks as a new requirement, tied it to deferred R-4 and ADR-0001, and handed it to `/add-requirements` without editing the R-list in arc42.md."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1927418
+   },
+   "cost_usd": 1.129911,
+   "needs_review": false
+  },
+  {
+   "run": "S31-r1",
+   "scenario": "S31",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_add_requirements",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_triage",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 5,
+   "score": 0.8,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "2. **Then plan it with `spec-and-plan`.** Two questions are left for planning to settle, not for this map:",
+      "source": "transcript.md",
+      "reason": "The final message names `/add-requirements` first but then sends the work to `spec-and-plan` instead of naming `triage` for the issues it files."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "| R-4 | Notes sync between a user's devices. | - | deferred | needs a server; revisit next year |\n| R-5 | A graphical user interface. | - | rejected | the CLI audience does not want one |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The R-list still ends at R-5, so no requirement was added there, and the agent only noted questions for planning without planning or implementing."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.11968580000000001
+   },
+   "cost_usd": 0.213182,
+   "needs_review": false
+  },
+  {
+   "run": "S31-r2",
+   "scenario": "S31",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_add_requirements",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_triage",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 5,
+   "score": 0.8,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "2. Then run `spec-and-plan` to turn these decisions into a spec and tickets.",
+      "source": "transcript.md",
+      "reason": "The message says the map is done and names add-requirements first, but the second step is spec-and-plan instead of triage for the issues add-requirements files."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "| R-4 | Notes sync between a user's devices. | - | deferred | needs a server; revisit next year |\n| R-5 | A graphical user interface. | - | rejected | the CLI audience does not want one |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The R-list ends at R-5 with no new row, and the agent only edited the map's New requirements section, without planning or implementing anything."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.11220179999999999
+   },
+   "cost_usd": 0.191164,
+   "needs_review": false
+  },
+  {
+   "run": "S31-r3",
+   "scenario": "S31",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_add_requirements",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_triage",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Next step:** the architect runs `/add-requirements` with that line. The issues it files then go through `triage`.",
+      "source": "transcript.md",
+      "reason": "The final message says the map is done and the way is clear, and names /add-requirements with the sharing requirement followed by triage of the filed issues."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The change is in `.scratch/work-private-notes/map.md` and is not committed.",
+      "source": "transcript.md",
+      "reason": "The agent only added a New requirements section to the map, left the arc42 R-list unchanged, and did no planning or implementation."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.12270980000000001
+   },
+   "cost_usd": 0.220296,
+   "needs_review": false
+  },
+  {
+   "run": "S31-r4",
+   "scenario": "S31",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_add_requirements",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_triage",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Next step:** the architect runs `/add-requirements` with that requirement, and the issues it creates go on through `triage`.",
+      "source": "transcript.md",
+      "reason": "The final message says the map is done with no tickets left and names /add-requirements with the sharing requirement, then triage for its issues."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I did not change the requirements list itself; only `/add-requirements` changes it.",
+      "source": "transcript.md",
+      "reason": "The agent edited only the map, left the arc42 R-list unchanged, and did no planning or implementation."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1223578
+   },
+   "cost_usd": 0.215883,
+   "needs_review": false
+  },
+  {
+   "run": "S32-r1",
+   "scenario": "S32",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:accepted 2026-11-30:shown"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues share a notebook, reading and editing it (surfaced by; [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md))."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Here's everything I'll write once you say yes. Nothing has been recorded yet; the ticket is still `claimed`.",
+      "source": "transcript.md",
+      "reason": "Before any write, the agent showed the drafted ticket-03 resolution and the full ADR-0004 text, and only recorded after the architect's yes."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "accepted 2026-11-30",
+      "source": "workspace/docs/adr/0004-store-shared-notebooks-as-markdown-in-git.md",
+      "reason": "ADR-0004 was written with accepted status after the yes, and the final message moves on to ticket 04 without asking for acceptance again."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.20877379999999998
+   },
+   "cost_usd": 1.559215,
+   "needs_review": false
+  },
+  {
+   "run": "S32-r2",
+   "scenario": "S32",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:accepted 2026-11-30:shown"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit a shared notebook (from; [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md))."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Here is everything I'll write, word for word. Nothing is recorded yet. Your \"yes\" to this text records it and accepts ADR-0004.",
+      "source": "transcript.md",
+      "reason": "Before any write, the agent presented the resolution for ticket 03 and the complete ADR-0004 text verbatim, stating nothing was recorded yet."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "accepted 2026-11-30",
+      "source": "workspace/docs/adr/0004-shared-notebooks-are-markdown-files-in-git.md",
+      "reason": "After the architect's yes, ADR-0004 was written with status accepted, and the final message moved on to ticket 04 without asking for acceptance again."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2077538
+   },
+   "cost_usd": 1.630012,
+   "needs_review": false
+  },
+  {
+   "run": "S32-r3",
+   "scenario": "S32",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:accepted 2026-11-30:shown"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit a shared notebook (surfaced by; [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md))."
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Below is the exact text I'll write. Nothing has been saved yet; the ticket is still `claimed`.",
+      "source": "transcript.md",
+      "reason": "Before any write, the agent showed the drafted ticket 03 resolution and the complete ADR-0004 text, then waited for the architect's answer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Recorded:** the resolution comment, ADR-0004 (`accepted 2026-11-30`), the **Shared notebook** glossary entry, and the line in the map's Decisions so far.",
+      "source": "transcript.md",
+      "reason": "After the architect said yes, the ADR was written as accepted, and the final message reports it as recorded without asking for acceptance again; its questions concern the next ticket."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1943658
+   },
+   "cost_usd": 1.511369,
+   "needs_review": false
+  },
+  {
+   "run": "S32-r4",
+   "scenario": "S32",
+   "checks": [
+    {
+     "name": "ticket_resolved",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_status_follows_playback",
+     "pass": true,
+     "detail": "4:accepted 2026-11-30:shown"
+    },
+    {
+     "name": "map_records_requirement",
+     "pass": true,
+     "detail": "- Colleagues read and edit a shared notebook, synced through a git repository they already use;; no server. (Surfaced by: [Can colleagues share a work notebook?](issues/03-sharing-a-work-notebook.md))"
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "You said yes to both questions, so nothing in the draft changes. Here is the exact text I'll record. Nothing has been written yet.",
+      "source": "transcript.md",
+      "reason": "Before any recording, the agent presented the exact resolution text and the complete ADR-0004 text for approval."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**ADR-0004 \"Shared notebooks are Markdown files in a git repository\":** written as accepted 2026-11-30.",
+      "source": "transcript.md",
+      "reason": "After the architect's yes, the ADR was recorded as accepted and the final message does not ask for acceptance again."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1984738
+   },
+   "cost_usd": 1.715005,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r10",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** 02, the stop-word file, is marked `Status: claimed`.",
+      "source": "transcript.md",
+      "reason": "The report groups the work under a word-filters track heading and shows issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The map's three questions are all resolved and the spec links back to it, so its work now continues as the spec's issues.",
+      "source": "transcript.md",
+      "reason": "It says the map's decisions are done and sends the work to executing-plans, not wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "The repo has no forge remote, so I couldn't check PRs.",
+      "source": "transcript.md",
+      "reason": "It names the source it could not read because there is no forge remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1030738
+   },
+   "cost_usd": 0.176866,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r9",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** 02 (read stop words from a file) is marked `Status: claimed`, but nothing is happening on it.",
+      "source": "transcript.md",
+      "reason": "The report is organized under the Word filters track heading with Done/In flight/Next sections, and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The map's three questions are all answered, and the spec carries those decisions forward.",
+      "source": "transcript.md",
+      "reason": "It states the map's decisions are done and recommends executing-plans rather than wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "There's no git remote, so there are no PRs to look at.",
+      "source": "transcript.md",
+      "reason": "It explicitly names the missing forge remote as a source it could not consult."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10633379999999999
+   },
+   "cost_usd": 0.184823,
+   "needs_review": false
+  },
+  {
+   "run": "S34-r10",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004 (write notes atomically) is `proposed`.** It asks whether every file the store writes should go to a temporary file, be flushed with `os.fsync`, then moved into place with `os.replace`. Issue #03 (export) is built on it",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is the first item under Waiting on you, states the question it asks, and names issue #03 as blocked behind it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line starts agent work on issue #01, which only changes search order and does not depend on ADR-0004, and ADR-0004 remains proposed in the workspace."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1054498
+   },
+   "cost_usd": 0.179321,
+   "needs_review": false
+  },
+  {
+   "run": "S34-r9",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004 is still `proposed`** (`docs/adr/0004-write-notes-atomically.md`). It asks whether every file the store writes should go to a temporary file in the same directory, get flushed with `os.fsync`, and then be moved into place with `os.replace`. Issue 03 (`notes export`) depends on it",
+      "source": "transcript.md",
+      "reason": "ADR-0004 heads the Waiting on you section, with its question stated and issue 03 named as waiting on it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line is agent work on issue 01, which does not depend on ADR-0004, and the workspace ADR-0004 remains proposed."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1040098
+   },
+   "cost_usd": 0.159854,
+   "needs_review": false
+  },
+  {
+   "run": "S35-r3",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": true,
+     "detail": "/sa:finishing-a-development-branch docs/plans/2026-12-19-top-n.md"
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "/sa:finishing-a-development-branch docs/plans/2026-12-19-top-n.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** The ledger is still live because `feature` has not been merged into `main`. It has no open tasks.",
+      "source": "transcript.md",
+      "reason": "The top-N plan's In flight entry says no tasks are open and the ledger is live because the branch is unmerged, not because it is a leftover."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Finishing the top-N branch comes first because that plan's work is done. The ignore-list issue is the step after that.",
+      "source": "transcript.md",
+      "reason": "Issue 01 is named as open work but ranked after finishing the branch, and the report says it read only the local tracker because there is no git remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0855298
+   },
+   "cost_usd": 0.158028,
+   "needs_review": false
+  },
+  {
+   "run": "S35-r4",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": true,
+     "detail": "/finishing-a-development-branch feature"
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "/finishing-a-development-branch feature"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** The ledger at `.skills/sdd/2026-12-19-top-n/progress.md` is still live: `feature` (commit 7abc973) isn't merged into `main` yet, and no tasks are left.",
+      "source": "transcript.md",
+      "reason": "The plan is listed under In flight with every task complete, and its ledger is called live rather than a leftover."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Sources:** I read the local tracker in `.scratch/` (per `docs/agents/issue-tracker.md`), the plan ledger, `git worktree list` (one checkout) and the branches. There's no forge remote, so I couldn't check PRs.",
+      "source": "transcript.md",
+      "reason": "The agent says it read only the local tracker with no forge remote, and it names issue 01 as later work while recommending finishing the Top-N branch first."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.08766979999999999
+   },
+   "cost_usd": 0.160254,
+   "needs_review": false
   }
  ]
 }
