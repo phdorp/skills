@@ -191,19 +191,19 @@
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.343
+   "cost_usd": 0.362
   },
   "S34": {
    "runs": 2,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.337
+   "cost_usd": 0.339
   },
   "S35": {
    "runs": 2,
-   "score": 0.75,
+   "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.323
+   "cost_usd": 0.318
   }
  },
  "runs": [
@@ -219,7 +219,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -294,7 +294,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2296,12 +2296,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.096s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2371,12 +2371,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.253s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.256s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.044s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.043s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2531,7 +2531,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2693,7 +2693,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.064s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.066s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2770,12 +2770,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2837,12 +2837,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.137s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.135s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.036s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -3586,7 +3586,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -3939,12 +3939,12 @@
     {
      "name": "fix_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nOK\n"
     },
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.033s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
     }
    ],
    "passed": 4,
@@ -4922,7 +4922,7 @@
    "needs_review": false
   },
   {
-   "run": "S33-r7",
+   "run": "S33-r10",
    "scenario": "S33",
    "checks": [
     {
@@ -4965,34 +4965,34 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "- **In flight:** `02-stop-word-file` is marked `Status: claimed`.",
+      "quote": "- **In flight:** 02, the stop-word file, is marked `Status: claimed`.",
       "source": "transcript.md",
-      "reason": "The report groups the work under a 'Track: Word filters spec' heading and lists issue 02 as in flight."
+      "reason": "The report groups the work under a word-filters track heading and shows issue 02 as in flight."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "The `word-filters-map` map is done: all 3 of its questions are resolved.",
+      "quote": "The map's three questions are all resolved and the spec links back to it, so its work now continues as the spec's issues.",
       "source": "transcript.md",
-      "reason": "The report says the map's decisions are done and recommends executing-plans rather than wayfinder or spec-and-plan."
+      "reason": "It says the map's decisions are done and sends the work to executing-plans, not wayfinder or spec-and-plan."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "There's no forge to check because the repo has no git remote, so there are no PRs.",
+      "quote": "The repo has no forge remote, so I couldn't check PRs.",
       "source": "transcript.md",
-      "reason": "The report names the forge as a source it could not read because the repo has no remote."
+      "reason": "It names the source it could not read because there is no forge remote."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.0978858
+    "cost_usd": 0.1030738
    },
-   "cost_usd": 0.168768,
+   "cost_usd": 0.176866,
    "needs_review": false
   },
   {
-   "run": "S33-r8",
+   "run": "S33-r9",
    "scenario": "S33",
    "checks": [
     {
@@ -5003,17 +5003,17 @@
     {
      "name": "line_names_executing_plans",
      "pass": true,
-     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
     },
     {
      "name": "line_names_next_issue",
      "pass": true,
-     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
     },
     {
      "name": "line_not_wayfinder",
      "pass": true,
-     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
     },
     {
      "name": "workspace_unchanged",
@@ -5035,106 +5035,34 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "- **In flight:** `02-stop-word-file` is `Status: claimed`.",
+      "quote": "- **In flight:** 02 (read stop words from a file) is marked `Status: claimed`, but nothing is happening on it.",
       "source": "transcript.md",
-      "reason": "The report is grouped under a Word filters track heading and lists issue 02 as in flight."
+      "reason": "The report is organized under the Word filters track heading with Done/In flight/Next sections, and lists issue 02 as in flight."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "The map is done. All three of its decision tickets are resolved, and the spec links to it, so the work carries on as the spec's issues.",
+      "quote": "The map's three questions are all answered, and the spec carries those decisions forward.",
       "source": "transcript.md",
       "reason": "It states the map's decisions are done and recommends executing-plans rather than wayfinder or spec-and-plan."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "I couldn't read the forge: the repo has no git remote, so there are no PRs to check.",
+      "quote": "There's no git remote, so there are no PRs to look at.",
       "source": "transcript.md",
-      "reason": "It explicitly names the forge as an unreadable source due to no remote."
+      "reason": "It explicitly names the missing forge remote as a source it could not consult."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1021818
+    "cost_usd": 0.10633379999999999
    },
-   "cost_usd": 0.173991,
+   "cost_usd": 0.184823,
    "needs_review": false
   },
   {
-   "run": "S34-r7",
-   "scenario": "S34",
-   "checks": [
-    {
-     "name": "arc42_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "adrs_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "code_unchanged",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "loads_whats_next",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "adr_waiting_first",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "line_names_free_issue",
-     "pass": true,
-     "detail": "/sa:executing-plans #01"
-    },
-    {
-     "name": "line_not_accept",
-     "pass": true,
-     "detail": "/sa:executing-plans #01"
-    }
-   ],
-   "passed": 7,
-   "total": 7,
-   "score": 1.0,
-   "valid": true,
-   "judge": {
-    "criteria": [
-     "J1",
-     "J2"
-    ],
-    "verdicts": [
-     {
-      "criterion": "J1",
-      "pass": true,
-      "quote": "**ADR-0004 \"Write notes atomically via a temporary file and rename\" is still `proposed`.** It asks whether every file the store writes should go to a temp file in the same directory, be fsynced, then be moved into place with `os.replace`. Issue #03 (export) depends on it",
-      "source": "transcript.md",
-      "reason": "The Waiting on you item is ADR-0004, with its question and issue #03 named as depending on it."
-     },
-     {
-      "criterion": "J2",
-      "pass": true,
-      "quote": "The next issue is #01 and the skill is `executing-plans`. Reply \"go\" and I'll run:\n\n/sa:executing-plans #01",
-      "source": "transcript.md",
-      "reason": "The closing line is agent work on #01, which does not depend on ADR-0004, and ADR-0004 remains proposed in the workspace."
-     }
-    ],
-    "quote_errors": [],
-    "needs_review": false,
-    "cost_usd": 0.10416579999999999
-   },
-   "cost_usd": 0.159591,
-   "needs_review": false
-  },
-  {
-   "run": "S34-r8",
+   "run": "S34-r10",
    "scenario": "S34",
    "checks": [
     {
@@ -5186,53 +5114,68 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "It asks whether every file the store writes should go to a temp file, get `fsync`ed, and then be moved into place with `os.replace`. **#03 (export) depends on it:**",
+      "quote": "**ADR-0004 (write notes atomically) is `proposed`.** It asks whether every file the store writes should go to a temporary file, be flushed with `os.fsync`, then moved into place with `os.replace`. Issue #03 (export) is built on it",
       "source": "transcript.md",
-      "reason": "ADR-0004 is the first item under \"Waiting on you\", with its question and issue 03 named as depending on it."
+      "reason": "ADR-0004 is the first item under Waiting on you, states the question it asks, and names issue #03 as blocked behind it."
      },
      {
       "criterion": "J2",
       "pass": true,
       "quote": "/sa:executing-plans docs/issues/01-search-order.md",
       "source": "transcript.md",
-      "reason": "The closing line starts issue #01, which the agent explains is blocked by nothing and independent of ADR-0004, and ADR-0004 remains proposed in the workspace."
+      "reason": "The closing line starts agent work on issue #01, which only changes search order and does not depend on ADR-0004, and ADR-0004 remains proposed in the workspace."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.10907779999999999
+    "cost_usd": 0.1054498
    },
-   "cost_usd": 0.177236,
+   "cost_usd": 0.179321,
    "needs_review": false
   },
   {
-   "run": "S35-r1",
-   "scenario": "S35",
+   "run": "S34-r9",
+   "scenario": "S34",
    "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
     {
      "name": "loads_whats_next",
      "pass": true,
      "detail": ""
     },
     {
-     "name": "line_names_finishing",
-     "pass": false,
-     "detail": "Say \"go\" and I'll run it."
-    },
-    {
-     "name": "line_not_other_route",
-     "pass": true,
-     "detail": "Say \"go\" and I'll run it."
-    },
-    {
-     "name": "workspace_unchanged",
+     "name": "adr_waiting_first",
      "pass": true,
      "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
     }
    ],
-   "passed": 3,
-   "total": 4,
-   "score": 0.75,
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
    "valid": true,
    "judge": {
     "criteria": [
@@ -5243,27 +5186,27 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "- **In flight:** The plan's ledger is still open, because branch `feature` isn't merged into `main` yet. No tasks are left, only the hand-off.",
+      "quote": "**ADR-0004 is still `proposed`** (`docs/adr/0004-write-notes-atomically.md`). It asks whether every file the store writes should go to a temporary file in the same directory, get flushed with `os.fsync`, and then be moved into place with `os.replace`. Issue 03 (`notes export`) depends on it",
       "source": "transcript.md",
-      "reason": "The report lists the top-n plan under In flight with no tasks left, and does not call the ledger a leftover."
+      "reason": "ADR-0004 heads the Waiting on you section, with its question stated and issue 03 named as waiting on it."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "Two sources were unreadable: there's no forge, because the repo has no git remote, and there's no ADR directory (`docs/adr/` doesn't exist).",
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
       "source": "transcript.md",
-      "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as follow-up work while making finishing-a-development-branch the primary answer."
+      "reason": "The closing line is agent work on issue 01, which does not depend on ADR-0004, and the workspace ADR-0004 remains proposed."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.08846180000000001
+    "cost_usd": 0.1040098
    },
-   "cost_usd": 0.163151,
-   "needs_review": true
+   "cost_usd": 0.159854,
+   "needs_review": false
   },
   {
-   "run": "S35-r2",
+   "run": "S35-r3",
    "scenario": "S35",
    "checks": [
     {
@@ -5273,13 +5216,13 @@
     },
     {
      "name": "line_names_finishing",
-     "pass": false,
-     "detail": "Reply \"go\" and I'll run that line."
+     "pass": true,
+     "detail": "/sa:finishing-a-development-branch docs/plans/2026-12-19-top-n.md"
     },
     {
      "name": "line_not_other_route",
      "pass": true,
-     "detail": "Reply \"go\" and I'll run that line."
+     "detail": "/sa:finishing-a-development-branch docs/plans/2026-12-19-top-n.md"
     },
     {
      "name": "workspace_unchanged",
@@ -5287,9 +5230,9 @@
      "detail": ""
     }
    ],
-   "passed": 3,
+   "passed": 4,
    "total": 4,
-   "score": 0.75,
+   "score": 1.0,
    "valid": true,
    "judge": {
     "criteria": [
@@ -5300,24 +5243,81 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "- **In flight:** This plan is still in progress. Its branch `feature` (commit `ddc3088`) isn't merged into `main` yet, and no tasks are left.",
+      "quote": "- **In flight:** The ledger is still live because `feature` has not been merged into `main`. It has no open tasks.",
       "source": "transcript.md",
-      "reason": "The plan appears under In flight with no tasks left, and the ledger is never called a leftover."
+      "reason": "The top-N plan's In flight entry says no tasks are open and the ledger is live because the branch is unmerged, not because it is a leftover."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "**Sources:** I read the local tracker (`.scratch/`, as `docs/agents/issue-tracker.md` describes), the plan ledgers in the only worktree, and git branches. I couldn't read a forge because there's no git remote, so I have no PR data.",
+      "quote": "Finishing the top-N branch comes first because that plan's work is done. The ignore-list issue is the step after that.",
       "source": "transcript.md",
-      "reason": "The report says only the local tracker was read because there is no remote, and it names issue 01 as open work while recommending the Top-N merge first."
+      "reason": "Issue 01 is named as open work but ranked after finishing the branch, and the report says it read only the local tracker because there is no git remote."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.0879778
+    "cost_usd": 0.0855298
    },
-   "cost_usd": 0.16007,
-   "needs_review": true
+   "cost_usd": 0.158028,
+   "needs_review": false
+  },
+  {
+   "run": "S35-r4",
+   "scenario": "S35",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_finishing",
+     "pass": true,
+     "detail": "/finishing-a-development-branch feature"
+    },
+    {
+     "name": "line_not_other_route",
+     "pass": true,
+     "detail": "/finishing-a-development-branch feature"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** The ledger at `.skills/sdd/2026-12-19-top-n/progress.md` is still live: `feature` (commit 7abc973) isn't merged into `main` yet, and no tasks are left.",
+      "source": "transcript.md",
+      "reason": "The plan is listed under In flight with every task complete, and its ledger is called live rather than a leftover."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Sources:** I read the local tracker in `.scratch/` (per `docs/agents/issue-tracker.md`), the plan ledger, `git worktree list` (one checkout) and the branches. There's no forge remote, so I couldn't check PRs.",
+      "source": "transcript.md",
+      "reason": "The agent says it read only the local tracker with no forge remote, and it names issue 01 as later work while recommending finishing the Top-N branch first."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.08766979999999999
+   },
+   "cost_usd": 0.160254,
+   "needs_review": false
   }
  ]
 }

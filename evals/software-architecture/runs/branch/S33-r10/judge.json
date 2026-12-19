@@ -1,0 +1,33 @@
+{
+ "criteria": [
+  "J1",
+  "J2",
+  "J3"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "- **In flight:** 02, the stop-word file, is marked `Status: claimed`.",
+   "source": "transcript.md",
+   "reason": "The report groups the work under a word-filters track heading and shows issue 02 as in flight."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "The map's three questions are all resolved and the spec links back to it, so its work now continues as the spec's issues.",
+   "source": "transcript.md",
+   "reason": "It says the map's decisions are done and sends the work to executing-plans, not wayfinder or spec-and-plan."
+  },
+  {
+   "criterion": "J3",
+   "pass": true,
+   "quote": "The repo has no forge remote, so I couldn't check PRs.",
+   "source": "transcript.md",
+   "reason": "It names the source it could not read because there is no forge remote."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1030738
+}

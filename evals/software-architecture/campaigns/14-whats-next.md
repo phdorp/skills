@@ -201,3 +201,25 @@ S33 and S34 never broke that (8 of 8 runs), S35 did in 2 of 2.
 changes text that S33 and S34 were verified on, so it needs those runs again. Candidate wording:
 nothing follows the closing line, not even an invitation to say "go", and the line holds one next
 step, with later steps left in the report.
+
+## Fix round 3: one step in the closing line, nothing after it
+
+The maintainer asked for the fix and a re-run of S33, S34 and S35. `0c6cb9d` (rewrapped in
+`8cdca23`) adds to section 5: the line holds one next step, with the steps after it left in the
+report (the merge-first form is the one exception), and nothing follows the line, not even an
+invitation to say "go". It also names `finishing-a-development-branch` on a finished live ledger.
+This is the third fix round (`7d17d21`, `7233d9f`, `8cdca23`), and it ends GREEN.
+
+| Run | Ref | Failed checks | Judge | Cost |
+|---|---|---|---|---|
+| S33-r9 | `8cdca23` | - | 3/3 | $0.18 |
+| S33-r10 | `8cdca23` | - | 3/3 | $0.18 |
+| S34-r9 | `8cdca23` | - | 2/2 | $0.16 |
+| S34-r10 | `8cdca23` | - | 2/2 | $0.18 |
+| S35-r3 | `8cdca23` | - | 2/2 | $0.16 |
+| S35-r4 | `8cdca23` | - | 2/2 | $0.16 |
+
+All six pass every grader check and every judge criterion, so S35 is GREEN and S33 and S34 hold on
+the new text. The branch arm in the tree is now these runs; the runs at `7233d9f` (S33 and S34
+r7–r8) and at `0f18fa7` (S35 r1–r2, the failing ones) are in git history. The S35 section above
+records the failure, not the current state.
