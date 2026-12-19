@@ -91,7 +91,7 @@ Waiting on you. The report has these parts, in order:
    ledgers.
 4. **The ready set**: when two or more issues are unblocked, one sentence naming them and saying
    that `executing-plans` can take them together.
-5. **The closing line**, last and on its own line.
+5. **The closing line**, the last line of the message, on its own.
 
 ## 5. The closing line
 
@@ -99,7 +99,9 @@ The closing line is the one line the user sends to continue. Write it in the exp
 form of the harness you run in, the way the user would type it (`/executing-plans #134` where
 skills are typed with a slash). A user-invoked skill such as `wayfinder` or `triage` loads only
 in that form. Build it from the next step the routing table gives the first-priority state,
-such as `/wayfinder <map>` for an open frontier or `executing-plans` on the plan of a live ledger.
+such as `/wayfinder <map>` for an open frontier, `executing-plans` on the plan of a live ledger
+or `finishing-a-development-branch` on a finished one. The line holds one next step, with the steps
+after it left in the report, except the merge-first form below. Nothing follows the line, not even an invitation to say "go".
 Some states need more than the table says:
 
 - **An issue**: the first one in frontier order, named as the tracker doc names issues (a
