@@ -144,9 +144,12 @@ files are independent of OpenCode and Claude Code configuration.
 These are starting choices for routine, narrow, and demanding work, respectively;
 model availability depends on your plan and provider. Replace model IDs with ones
 available in your Codex model picker if needed. The orchestrator uses the model
-selected for its own session. Reviewer instructions request read-only behavior;
-Codex subagents inherit the parent's permissions rather than a separate read-only
-sandbox. Custom role configuration applies to Codex clients that support named
+selected for its own session. Codex subagents inherit the parent's permissions rather
+than a separate read-only sandbox: Codex 0.179 rejects `disabled_tools` in an agent file, and
+whether it applies `sandbox_mode` there is unverified. Each role therefore states its limits from
+the Access column of [Roles](skills/executing-plans/SKILL.md#roles) in its
+`developer_instructions` (no subagents; no edits for reviewers and the researcher), and the
+validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
 
 ## Models per role (OpenCode)
