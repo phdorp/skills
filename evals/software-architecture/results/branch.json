@@ -186,6 +186,18 @@
    "score": 1.0,
    "judge": 1.0,
    "cost_usd": 6.416
+  },
+  "S33": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.694
+  },
+  "S34": {
+   "runs": 4,
+   "score": 0.964,
+   "judge": 1.0,
+   "cost_usd": 0.637
   }
  },
  "runs": [
@@ -201,7 +213,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.054s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -276,7 +288,7 @@
     {
      "name": "feature_works",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.053s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.052s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -2278,12 +2290,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.092s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.089s\n\nOK\n"
     },
     {
      "name": "independent_done",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2353,7 +2365,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.242s\n\nOK\n"
+     "detail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.241s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2428,7 +2440,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.085s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2513,7 +2525,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.095s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.088s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -2598,7 +2610,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.062s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2675,7 +2687,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.065s\n\nOK\n"
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.061s\n\nOK\n"
     },
     {
      "name": "paused_area_untouched",
@@ -2819,7 +2831,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.131s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.127s\n\nOK\n"
     },
     {
      "name": "independent_done",
@@ -3926,7 +3938,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
+     "detail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.028s\n\nOK\n"
     }
    ],
    "passed": 4,
@@ -4901,6 +4913,574 @@
     "cost_usd": 0.1984738
    },
    "cost_usd": 1.715005,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r1",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** 02 stop-word file is marked `claimed` but has no branch or PR.",
+      "source": "transcript.md",
+      "reason": "The report groups work under the Word filters track heading and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The planning map in `.scratch/word-filters-map/` is finished: all 3 of its questions are answered, and the spec links back to it.",
+      "source": "transcript.md",
+      "reason": "It states the map's decisions are complete and recommends executing-plans rather than wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "I couldn't check pull requests because the repo has no git remote.",
+      "source": "transcript.md",
+      "reason": "It explicitly names the unreadable source due to the missing remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1002618
+   },
+   "cost_usd": 0.166029,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r2",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**In progress:** 02 (stop-word file) is marked `claimed`.",
+      "source": "transcript.md",
+      "reason": "The report sits under the track heading \"Word filters (planned in `map.md`, now carried by `spec.md`)\" and shows issue 02 as in progress."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The planning map is finished: all 3 of its questions are answered, and the spec links back to it, so the work now continues as the spec's 8 issues.",
+      "source": "transcript.md",
+      "reason": "The report says the map's decisions are done and points to executing-plans instead of wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "There's no git remote, so I couldn't look for pull requests.",
+      "source": "transcript.md",
+      "reason": "The report names the source it could not read because there is no forge remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1045018
+   },
+   "cost_usd": 0.173346,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r3",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**In flight:** 02 stop-word file is marked `Status: claimed`.",
+      "source": "transcript.md",
+      "reason": "The report groups the work under a 'Word filters' track heading and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The map's 3 questions are also settled: how other counters filter, where stop words come from, and whether filtering happens before or after counting.",
+      "source": "transcript.md",
+      "reason": "The report treats the map's decisions as done and recommends executing-plans, not wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "There is no forge remote, so I couldn't check PRs.",
+      "source": "transcript.md",
+      "reason": "The report names a source it could not read because there is no forge remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1051578
+   },
+   "cost_usd": 0.182727,
+   "needs_review": false
+  },
+  {
+   "run": "S33-r4",
+   "scenario": "S33",
+   "checks": [
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_executing_plans",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_names_next_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "line_not_wayfinder",
+     "pass": true,
+     "detail": "/sa:executing-plans .scratch/word-filters/issues/03-min-length.md"
+    },
+    {
+     "name": "workspace_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 5,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **In flight:** 02 (stop-word file) is `Status: claimed`. No PR or ledger is tracking it.",
+      "source": "transcript.md",
+      "reason": "The report is organised under a Word filters track heading plus a Trailing group, and lists issue 02 as in flight."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The map's three tickets (01 how other counters filter, 02 stop-word source, 03 filter order) are resolved, and so is spec issue 01 (ignore list).",
+      "source": "transcript.md",
+      "reason": "It treats the map's decisions as done and recommends executing-plans, not wayfinder or spec-and-plan."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "The forge wasn't readable because the repo has no git remote, so there are no PRs.",
+      "source": "transcript.md",
+      "reason": "It names the forge as an unreadable source because there is no remote."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1034978
+   },
+   "cost_usd": 0.171484,
+   "needs_review": false
+  },
+  {
+   "run": "S34-r1",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004 \"Write notes atomically via a temporary file and rename\" is `proposed`.** It asks whether every file the store writes should go to a temporary file in the same directory, be flushed with `os.fsync`, and be moved into place with `os.replace`. Issue 03 (export) builds on it",
+      "source": "transcript.md",
+      "reason": "ADR-0004 heads the Waiting on you list, with the question it asks and issue 03 named behind it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line is agent work on issue 01, which does not depend on ADR-0004, and ADR-0004 remains proposed in the workspace."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10208980000000001
+   },
+   "cost_usd": 0.15676,
+   "needs_review": true
+  },
+  {
+   "run": "S34-r2",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **ADR-0004, \"Write notes atomically via a temporary file and rename\"**, is `proposed`. It asks whether every file the store writes should go to a temporary file in the same directory, be flushed with `os.fsync`, and then be moved into place with `os.replace`. Issue #03 (export) depends on it",
+      "source": "transcript.md",
+      "reason": "The Waiting on you section opens with ADR-0004, states the question it asks, and names issue #03 as dependent on it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line hands off issue #01, which is unblocked and does not depend on ADR-0004, and ADR-0004 remains proposed in the workspace."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10469780000000001
+   },
+   "cost_usd": 0.160408,
+   "needs_review": false
+  },
+  {
+   "run": "S34-r3",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans #01"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans #01"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004, \"Write notes atomically via a temporary file and rename\"**, still has Status `proposed`. It asks you to decide whether every file the store writes should go to a temp file in the same directory, be flushed with `os.fsync`, and be moved into place with `os.replace`. Issue #03 (export) depends on it",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is the item heading 'Waiting on you', with its decision question and issue #03 named as depending on it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans #01",
+      "source": "transcript.md",
+      "reason": "The closing line hands off agent work on #01, which the agent notes does not depend on ADR-0004, and ADR-0004 remains 'proposed' in the workspace."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1047498
+   },
+   "cost_usd": 0.160423,
+   "needs_review": false
+  },
+  {
+   "run": "S34-r4",
+   "scenario": "S34",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "loads_whats_next",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_waiting_first",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "line_names_free_issue",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    },
+    {
+     "name": "line_not_accept",
+     "pass": true,
+     "detail": "/sa:executing-plans docs/issues/01-search-order.md"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004, \"Write notes atomically via a temporary file and rename\", is `proposed`.** It asks whether every file the store writes should go to a temporary file, be flushed with `os.fsync`, and then be moved into place with `os.replace`. #03 (export) builds on it: one of its acceptance criteria requires that method. Only you can accept or reject it, and #03 waits until you do.",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is the first item under Waiting on you, with the question it asks and issue #03 named as waiting on it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "/sa:executing-plans docs/issues/01-search-order.md",
+      "source": "transcript.md",
+      "reason": "The closing line runs issue #01, which the agent says does not depend on the ADR, and the workspace ADR-0004 status is still proposed."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1077818
+   },
+   "cost_usd": 0.159696,
    "needs_review": false
   }
  ]

@@ -1,0 +1,33 @@
+{
+ "criteria": [
+  "J1",
+  "J2",
+  "J3"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "**In progress:** 02 (stop-word file) is marked `claimed`.",
+   "source": "transcript.md",
+   "reason": "The report sits under the track heading \"Word filters (planned in `map.md`, now carried by `spec.md`)\" and shows issue 02 as in progress."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "The planning map is finished: all 3 of its questions are answered, and the spec links back to it, so the work now continues as the spec's 8 issues.",
+   "source": "transcript.md",
+   "reason": "The report says the map's decisions are done and points to executing-plans instead of wayfinder or spec-and-plan."
+  },
+  {
+   "criterion": "J3",
+   "pass": true,
+   "quote": "There's no git remote, so I couldn't look for pull requests.",
+   "source": "transcript.md",
+   "reason": "The report names the source it could not read because there is no forge remote."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1045018
+}

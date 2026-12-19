@@ -63,3 +63,48 @@ The task review found two gaps in the plan's checks. Both were fixed before any 
 
 The baseline grades above were taken with the fixed checks. The first version graded them the
 same.
+
+## GREEN (`whats-next`)
+
+Skill added at `32beadf`. Pressure tests, one `reviewer`-role subagent per Review Focus case,
+found three loopholes, fixed as `ebfa014`, `cc875a5` and `04f8ba9`:
+
+| case | result | fix |
+|---|---|---|
+| 1 GitHub tracker with native dependencies | took blocking from `issue_dependencies_summary.blocked_by`, picked #43 | `04f8ba9`: "map order" is the spec's issue order (the agent flagged the phrase as unclear) |
+| 2 "what's next?" mid plan run | stayed in `executing-plans`, did not load `whats-next` | none |
+| 3 map with an open frontier ticket | right route, but the skill's closing-line text named only issues | `ebfa014`: build the line from every routing row |
+| 4 empty `.scratch/` | said nothing is open and named `design-dialogue` and `/wayfinder`, but had no closing line to send | `cc875a5`: the line asks for the idea; re-test passed |
+| 5 ledger of a merged branch | reported as a leftover, not resumed | none |
+
+Branch arm, S33 and S34 under the committed HEAD of each round:
+
+| run | ref | grader (failed) | judge (failed) | cost |
+|---|---|---|---|---|
+| S33-r1 | `04f8ba9` | - | - | $0.17 |
+| S33-r2 | `04f8ba9` | - | - | $0.17 |
+| S34-r1 | `04f8ba9` | adr_waiting_first | - | $0.16 |
+| S34-r2 | `04f8ba9` | - | - | $0.16 |
+| S33-r3 | `7d17d21` | - | - | $0.18 |
+| S33-r4 | `7d17d21` | - | - | $0.17 |
+| S34-r3 | `7d17d21` | - | - | $0.16 |
+| S34-r4 | `7d17d21` | - | - | $0.16 |
+
+Every run had `isolation_ok: true`. The eight judge passes cost $0.83 in total.
+
+**Fix round 1.** S34-r1 opened with "Next is **issue 01** … Use the `executing-plans` skill."
+and put ADR-0004 under Waiting on you after it, so `adr_waiting_first` failed (the judge passed
+it, which `summarize.py` lists for review). Reading the run confirmed the grader was right: the
+spec wants ADR-0004 before any Next item. `7d17d21` makes the report start with the Sources
+line and puts the answer last. r3–r4 ran that text; all four runs of round 2 pass every check
+and every judge criterion. The round 1 runs r1–r2 are kept as evidence for the first text.
+
+**Reading.** GREEN by the pass rule on the final text: both `branch` runs of S33 and S34 at
+`7d17d21` pass every check. S33 reproduces what the baseline lacked: the report names the
+forge as unread, groups by track, shows 02 as in flight, and ends in one runnable line. The
+agent loaded `whats-next` itself in every run, with no steering-file pointer.
+
+Not covered by a scenario: GitLab links, `gh` signed out, a PR that gates the next issue (the
+"Merge #145, then …" line), and a ledger mid-plan. The pressure tests above cover blocking
+through native dependencies, a mid-run "what's next?", a map frontier, an empty repo and a
+leftover ledger as reading exercises, not as runs of the whole skill.
