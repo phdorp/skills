@@ -177,10 +177,9 @@ the prompt bodies are the collection's own, so the dispatch prompt carries the p
 Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
 you use another provider.
 
-The access rules use the `permissions:` list of OpenCode's current agent docs. OpenCode 1.19.5
-does not apply that list: `opencode debug agent reviewer` shows edit, write and task enabled. It
-also does not resolve a `#variant` in `model`. Check both with `opencode debug agent <role>`
-after an upgrade. Once the list applies, two rules collide with the skills: the `researcher` of
+The access rules use the `permissions:` list of OpenCode 2; `opencode debug agents` shows
+each role's rules and its `variant`. OpenCode 1.x reads neither: it leaves edit, write and task
+enabled and fails on a `#variant` model. Two rules collide with the skills: the `researcher` of
 [`research`](skills/research/SKILL.md) commits its note on a branch, which its edit and shell
 rules forbid, and an issue implementer starts review subagents
 ([issue-sets.md](skills/executing-plans/references/issue-sets.md)), which its subagent rule
