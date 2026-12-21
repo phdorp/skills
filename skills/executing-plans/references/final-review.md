@@ -12,11 +12,11 @@ When final-review delegation is unavailable or prohibited, use [inline.md](inlin
 
 If the review returns findings and fix and re-review dispatches are permitted, dispatch ONE fix subagent in the `implementer` role with the complete findings list — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined. Each fix is verified by TDD: the failing test first, then the fix, then the suite.
 
-Then run exactly one scoped re-review of the fix wave: `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` over the fix range, with [../re-review-prompt.md](../re-review-prompt.md).
+After that delegated fix wave, run exactly one scoped re-review: `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` over the fix range, with [../re-review-prompt.md](../re-review-prompt.md).
 
-Adjudicate any residual finding as the fix loop's breaker does ([fix-loop.md](fix-loop.md)): park it with a ruling, or rule on the load-bearing ones and ledger what you decided. Only the stops in SKILL.md's Continuous Execution stop you here. There is no second fix wave — residual load-bearing findings surface to your human partner when `finishing-a-development-branch` presents the options.
+After that re-review, adjudicate any residual finding as the fix loop's breaker does ([fix-loop.md](fix-loop.md)): park it with a ruling, or rule on the load-bearing ones and ledger what you decided. Only the stops in SKILL.md's Continuous Execution stop you here. There is no second fix wave — residual load-bearing findings surface to your human partner when `finishing-a-development-branch` presents the options.
 
-If either fix or re-review delegation is unavailable or prohibited, use the fix pass in [inline.md](inline.md#the-one-fix-pass) instead.
+If findings need fixes and either fix or re-review delegation is unavailable or prohibited, use the fix pass in [inline.md](inline.md#the-one-fix-pass) instead, then proceed to Finish. With no findings, proceed directly to Finish.
 
 ## Finish
 
