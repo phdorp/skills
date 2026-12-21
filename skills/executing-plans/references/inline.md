@@ -48,6 +48,10 @@ digraph inline {
 }
 ```
 
+## Multiple Tickets
+
+When mode 1 receives several issues or a ticket graph, apply [issue-sets.md](issue-sets.md) step 1 to set issues aside. Write ONE plan covering every remaining ticket, its tasks grouped by ticket in dependency order, and run it on one branch. One plan means one workspace, one ledger, one final review and one finish, exactly as below. Close each ticket the way the tracker closes work, then end with the report in issue-sets.md step 4.
+
 ## Setup
 
 Ensure the work happens in an isolated workspace: use `using-git-worktrees` to create one or verify the existing one. Never start implementation on a main/master branch without explicit consent.
@@ -108,7 +112,7 @@ A failing run records nothing. When it records, mark the todo complete and take 
 
 Generate the package with `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` (MERGE_BASE = the commit the branch started from, e.g. `git merge-base main HEAD`) and review from the file it prints.
 
-**When review delegation is available and permitted:** dispatch the reviewer in the `reviewer-final` role — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests do not exercise), and the ledger's `Ruling:` lines so it can weigh the calls you made. This skill explicitly requests that dispatch; check whether the harness accepts an applicable skill request as authorization. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
+**When review delegation is available and permitted:** dispatch the reviewer in the `reviewer-final` role — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests do not exercise), and the ledger's `Ruling:` lines so it can weigh the calls you made. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
 
 **When review delegation is unavailable or prohibited:** call the Skill tool with "code-review" all the same and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 

@@ -6,7 +6,7 @@ Give the review a package: `bash scripts/review-package PLAN_FILE MERGE_BASE HEA
 
 When final-review delegation is available and permitted, dispatch the `reviewer-final` role, using the `code-review` skill's review method: standards plus spec compliance. Give it the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one, and the ledger's deferred-minor, parked, and `Ruling:` lines so it can triage what must be fixed before merge.
 
-When final-review delegation is unavailable or prohibited, use [inline.md](inline.md#final-review) through its fix pass for the review, fix pass, and disclosure instead, reusing the package above. Then skip One Fix Wave and go to [Finish](#finish).
+When final-review delegation is unavailable or prohibited, use [inline.md](inline.md#final-review) through its fix pass for the review, fix pass, and disclosure instead, reusing the package above. Then skip One Fix Wave and go to [Finish](#finish) — in mode 3, return to [task-graph.md's Review and Finish](task-graph.md#review-and-finish) instead.
 
 ## One Fix Wave
 

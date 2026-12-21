@@ -53,7 +53,7 @@ Done when the base is confirmed and every accepted ADR the branch implements car
 
 Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
 
-Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis; this skill explicitly requests them, so a harness rule that permits skill-requested subagents permits them. When you have no subagent tool, or the harness's authorization rules do not permit this dispatch, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
+Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis; this skill explicitly requests them, so a harness rule that permits skill-requested subagents permits them, unless a higher-priority instruction forbids it. When you have no subagent tool, or the harness's authorization rules do not permit this dispatch, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
 
 Fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings go into your report. Keep the verdict line for the PR body:
 

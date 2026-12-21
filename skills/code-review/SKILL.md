@@ -62,7 +62,7 @@ Search the repo for every file that documents how code should be written. `CODIN
 
 ### 4. Run the axes in parallel
 
-This skill explicitly requests these dispatches, so a harness rule that permits skill-requested subagents permits them. When you may start subagents here, issue one call per axis together, in the foreground, and aggregate what they return. Each axis reviewer takes the `reviewer-final` role for a whole-branch review and `reviewer` otherwise, dispatched per [executing-plans' Roles](../executing-plans/SKILL.md#roles). When you have no subagent tool, or the harness's authorization rules do not permit this dispatch, do one separate pass per axis and keep the notes apart.
+This skill explicitly requests these dispatches, so a harness rule that permits skill-requested subagents permits them, unless a higher-priority instruction forbids it. When you may start subagents here, issue one call per axis together, in the foreground, and aggregate what they return. Each axis reviewer takes the `reviewer-final` role for a whole-branch review and `reviewer` otherwise, dispatched per [executing-plans' Roles](../executing-plans/SKILL.md#roles). When you have no subagent tool, or the harness's authorization rules do not permit this dispatch, do one separate pass per axis and keep the notes apart.
 
 Give each reviewer the filled prompt from [references/reviewer-prompt.md](references/reviewer-prompt.md) with:
 
