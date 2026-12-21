@@ -4,7 +4,9 @@ Part of [executing-plans](../SKILL.md). Every task is complete. This is the whol
 
 Give the review a package: `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` (MERGE_BASE = the commit the branch started from, e.g. `git merge-base main HEAD`). Include the printed path in the dispatch so the reviewer reads one file instead of re-deriving the branch diff with git commands.
 
-Dispatch the `reviewer-final` role, using the `code-review` skill's review method: standards plus spec compliance. Give it the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one, and the ledger's deferred-minor, parked, and `Ruling:` lines so it can triage what must be fixed before merge.
+When final-review delegation is available and permitted, dispatch the `reviewer-final` role, using the `code-review` skill's review method: standards plus spec compliance. Give it the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one, and the ledger's deferred-minor, parked, and `Ruling:` lines so it can triage what must be fixed before merge.
+
+When final-review delegation is unavailable or prohibited, use [inline.md](inline.md#final-review) for the review, fix pass, and disclosure instead, then finish below.
 
 ## One Fix Wave
 

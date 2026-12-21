@@ -35,10 +35,12 @@ digraph modes {
 
 Pick in this order:
 
-1. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
-2. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
-3. **Inline requested, delegation unavailable or prohibited** — use mode 1; see [references/inline.md](references/inline.md).
+1. **Inline requested, delegation unavailable or prohibited** — use mode 1; see [references/inline.md](references/inline.md). For multiple issues or a ticket graph, work ready tickets sequentially in dependency order, planning each ticket and recording blockers and progress.
+2. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
+3. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
 4. **Otherwise** — use mode 2, including for a single short issue. See [references/subagent.md](references/subagent.md).
+
+Modes 2 and 3 require their task-review and merger dispatches to be permitted as well as implementation dispatches. If those required roles cannot be delegated, use mode 1.
 
 Apply the harness authorization rules as written, including any exception for an applicable skill that explicitly requests subagents. This skill requests the implementation and review dispatches described by the chosen mode; higher-priority instructions still govern whether each dispatch is permitted. Choose final-review delegation separately from implementation mode.
 
