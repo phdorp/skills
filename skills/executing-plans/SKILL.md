@@ -14,16 +14,20 @@ Turn an approved plan into committed, verified work. One skill, three modes: inl
 ```dot
 digraph modes {
     rankdir=TB;
+    "Inline requested or required dispatches unavailable or prohibited?" [shape=diamond];
+    "Issues to hand out?" [shape=diamond];
     "Work published as tickets with blocking edges?" [shape=diamond];
+    "Issue sets" [shape=box];
     "Task graph (mode 3)" [shape=box];
-    "Subagent delegation available and permitted?" [shape=diamond];
     "Subagent-driven (mode 2)" [shape=box];
     "Inline (mode 1)" [shape=box];
 
+    "Inline requested or required dispatches unavailable or prohibited?" -> "Inline (mode 1)" [label="yes"];
+    "Inline requested or required dispatches unavailable or prohibited?" -> "Issues to hand out?" [label="no"];
+    "Issues to hand out?" -> "Issue sets" [label="yes"];
+    "Issues to hand out?" -> "Work published as tickets with blocking edges?" [label="no"];
     "Work published as tickets with blocking edges?" -> "Task graph (mode 3)" [label="yes"];
-    "Work published as tickets with blocking edges?" -> "Subagent delegation available and permitted?" [label="no"];
-    "Subagent delegation available and permitted?" -> "Subagent-driven (mode 2)" [label="yes"];
-    "Subagent delegation available and permitted?" -> "Inline (mode 1)" [label="no"];
+    "Work published as tickets with blocking edges?" -> "Subagent-driven (mode 2)" [label="no"];
 }
 ```
 
