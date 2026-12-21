@@ -50,7 +50,7 @@ digraph inline {
 
 ## Multiple Tickets
 
-When mode 1 receives several issues or a ticket graph, apply [issue-sets.md](issue-sets.md) step 1 to set issues aside. Group the rest as issue-sets.md step 2 does. Each group gets ONE plan covering its tickets, its tasks grouped by ticket in dependency order, on its own branch: one workspace, one ledger, one final review and one finish, exactly as below. Run the groups one after another. Close each ticket the way the tracker closes work, then end with the report in issue-sets.md step 4.
+When mode 1 receives several issues or a ticket graph, apply [issue-sets.md](issue-sets.md) step 1 to set issues aside. Group the rest as issue-sets.md step 2 does. Each group gets ONE plan covering its tickets, its tasks grouped by ticket in dependency order, on its own branch: one workspace, one ledger, one final review and one finish, exactly as below. Before the first group, write the group list and every set-aside reason to `<repo-root>/.skills/sdd/inline-run.md`: it belongs to this run and outlives each group's workspace. Run the groups one after another, closing each ticket the way the tracker closes work. Each group's finish presents its menu and waits; after the answer, mark the group done in the note and start the next one from it. After the last group, write the issue-sets.md step 4 report from the note, then delete it.
 
 ## Setup
 
