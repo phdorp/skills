@@ -16,14 +16,14 @@ digraph modes {
     rankdir=TB;
     "Work published as tickets with blocking edges?" [shape=diamond];
     "Task graph (mode 3)" [shape=box];
-    "Subagent tool available and per-task review wanted?" [shape=diamond];
+    "Subagent delegation available and permitted?" [shape=diamond];
     "Subagent-driven (mode 2)" [shape=box];
     "Inline (mode 1)" [shape=box];
 
     "Work published as tickets with blocking edges?" -> "Task graph (mode 3)" [label="yes"];
-    "Work published as tickets with blocking edges?" -> "Subagent tool available and per-task review wanted?" [label="no"];
-    "Subagent tool available and per-task review wanted?" -> "Subagent-driven (mode 2)" [label="yes"];
-    "Subagent tool available and per-task review wanted?" -> "Inline (mode 1)" [label="no"];
+    "Work published as tickets with blocking edges?" -> "Subagent delegation available and permitted?" [label="no"];
+    "Subagent delegation available and permitted?" -> "Subagent-driven (mode 2)" [label="yes"];
+    "Subagent delegation available and permitted?" -> "Inline (mode 1)" [label="no"];
 }
 ```
 
@@ -37,8 +37,10 @@ Pick in this order:
 
 1. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
 2. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
-3. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
-4. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
+3. **Inline requested, delegation unavailable or prohibited** — use mode 1; see [references/inline.md](references/inline.md).
+4. **Otherwise** — use mode 2, including for a single short issue. See [references/subagent.md](references/subagent.md).
+
+Apply the harness authorization rules as written, including any exception for an applicable skill that explicitly requests subagents. This skill requests the implementation and review dispatches described by the chosen mode; higher-priority instructions still govern whether each dispatch is permitted. Choose final-review delegation separately from implementation mode.
 
 All three modes share the setup, the ledger, the task loop, the stops, and the rulings below. Only the dispatch and review mechanics differ.
 
@@ -47,7 +49,7 @@ All three modes share the setup, the ledger, the task loop, the stops, and the r
 1. **Isolated workspace.** Use `using-git-worktrees` to create a worktree or verify the existing one. Never implement on a main/master branch without explicit consent.
 2. **Plan.** Work that arrives as an issue or ticket without a plan gets one before Task 1: call the Skill tool with "spec-and-plan", write one plan per ticket against the current code with the issue's brief as its spec, and commit it. Its tasks are the ones you execute. A small issue gets a short plan, often a single task; size changes the plan's length, not whether it exists. A one-line change is the one exception: it skips this skill, as spec-and-plan's "When to skip" says, and goes test-first straight to `finishing-a-development-branch`, which reviews it. In a project with `docs/architecture/arc42.md`, commit the plan even when an open architectural decision blocks every task: the resumed run executes it.
 3. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
-4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
+4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else. Record the chosen implementation mode and final-review mode, and the authorization or restriction behind each, before Task 1.
 5. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional. If `docs/architecture/arc42.md` exists, read [references/architecture-decisions.md](references/architecture-decisions.md) before Task 1: it adds a stop that pauses only the tasks behind it.
 6. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
 7. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
@@ -143,7 +145,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Otherwise you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run nobody asked for. Ledger them; your human partner decides. |
 | "One more round will converge" | Past the cap, rounds do not converge — the failure is structural. Adjudicate and route. |
-| "The change is small, I'll review the branch myself" | Your own read of the diff is the implementer's seat. Dispatch the fresh reviewer, or run `code-review`'s passes where subagents need a request: a small diff makes the review cheap, not optional. |
+| "The change is small, I'll review the branch myself" | Your own read of the diff is the implementer's seat. Dispatch the fresh reviewer, or run `code-review`'s passes when delegation is unavailable or prohibited: a small diff makes the review cheap, not optional. |
 | "The task implementer spawned its own reviewer — free extra assurance" | In modes 2 and 3 the task review is the gate, so a reviewer the task implementer spawns is a duplicate seat and a defect to flag. An implementer launched for a whole issue runs this skill itself, review included. |
 | "Ledger bookkeeping is overhead" | The ledger is what survives compaction. Controllers without one have re-dispatched entire completed task sequences. |
 
