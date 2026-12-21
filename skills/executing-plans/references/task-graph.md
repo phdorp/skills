@@ -32,11 +32,9 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 ## Review and Finish
 
 1. When every ticket is merged, run the whole-branch review over the integration branch against the spec using the review and fix-pass sections of [final-review.md](final-review.md), including its fallback when final-review delegation is unavailable or prohibited. Keep the ledger and workspace until the cleanup steps below.
-2. Follow the selected review path for the fix pass; when a fix subagent is unavailable or prohibited, apply the inline fix pass in [inline.md](inline.md#the-one-fix-pass).
-3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
-4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
-5. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), delete this run's workspace directory, and hand off to `finishing-a-development-branch` for the merge into the main line.
-6. Your final message carries every ruling and every deferred minor, as in SKILL.md's Completion section.
+2. Collect every ruling and deferred minor from the ledger for the final message, as in SKILL.md's Completion section.
+3. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
+4. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), delete this run's workspace directory, and hand off to `finishing-a-development-branch` for the merge into the main line.
 
 ## Failure Modes to Watch
 
