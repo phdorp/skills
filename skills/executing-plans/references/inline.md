@@ -56,7 +56,7 @@ Conversation memory does not survive compaction. An inline executor that loses i
 
 - Each plan owns a workspace: run `bash scripts/sdd-workspace PLAN_FILE` from this skill's directory. It prints the plan's git-ignored directory under `<repo-root>/.skills/sdd/`.
 - Check `<workspace>/progress.md`. If it exists, read [resuming.md](resuming.md): tasks with a `Task <N>: complete` line are DONE; resume at the first task without one. Their commits exist in git even when your context no longer remembers making them: after compaction, trust the ledger and `git log` over your own recollection.
-- Create the ledger with its identity as the first line: `# SDD ledger — plan: <plan file path>`.
+- Create the ledger with its identity as the first line, `# SDD ledger — plan: <plan file path>`, and the mode and reason as the second, e.g. `Mode: 1 — harness forbids subagents`.
 - `git clean -fdx` destroys the workspace (it is git-ignored scratch); if that happens, recover from `git log`.
 
 Read the plan once, note its context and Global Constraints, create a todo per task, and read the spec it names. Run the preflight scan in [preflight.md](preflight.md).
