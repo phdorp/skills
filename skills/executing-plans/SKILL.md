@@ -16,14 +16,14 @@ digraph modes {
     rankdir=TB;
     "Work published as tickets with blocking edges?" [shape=diamond];
     "Task graph (mode 3)" [shape=box];
-    "Subagent tool available and per-task review wanted?" [shape=diamond];
+    "No subagent tool, inline chosen, or subagents forbidden?" [shape=diamond];
     "Subagent-driven (mode 2)" [shape=box];
     "Inline (mode 1)" [shape=box];
 
     "Work published as tickets with blocking edges?" -> "Task graph (mode 3)" [label="yes"];
-    "Work published as tickets with blocking edges?" -> "Subagent tool available and per-task review wanted?" [label="no"];
-    "Subagent tool available and per-task review wanted?" -> "Subagent-driven (mode 2)" [label="yes"];
-    "Subagent tool available and per-task review wanted?" -> "Inline (mode 1)" [label="no"];
+    "Work published as tickets with blocking edges?" -> "No subagent tool, inline chosen, or subagents forbidden?" [label="no"];
+    "No subagent tool, inline chosen, or subagents forbidden?" -> "Inline (mode 1)" [label="yes"];
+    "No subagent tool, inline chosen, or subagents forbidden?" -> "Subagent-driven (mode 2)" [label="no"];
 }
 ```
 
@@ -37,8 +37,8 @@ Pick in this order:
 
 1. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
 2. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
-3. **No subagent tool, or the human chose inline** — use mode 1; see [references/inline.md](references/inline.md).
-4. **Otherwise** — use mode 2 when the human wants a review gate on every task, or when the plan is long enough that later tasks would run on your compacted context. See [references/subagent.md](references/subagent.md).
+3. **No subagent tool, the human chose inline, or a higher-priority instruction forbids these subagents** — use mode 1; see [references/inline.md](references/inline.md).
+4. **Otherwise** — use mode 2, a single short issue included. This skill directs you to start its implementer and reviewer subagents, so a harness rule that allows subagents a skill directs allows them. See [references/subagent.md](references/subagent.md).
 
 All three modes share the setup, the ledger, the task loop, the stops, and the rulings below. Only the dispatch and review mechanics differ.
 
@@ -47,7 +47,7 @@ All three modes share the setup, the ledger, the task loop, the stops, and the r
 1. **Isolated workspace.** Use `using-git-worktrees` to create a worktree or verify the existing one. Never implement on a main/master branch without explicit consent.
 2. **Plan.** Work that arrives as an issue or ticket without a plan gets one before Task 1: call the Skill tool with "spec-and-plan", write one plan per ticket against the current code with the issue's brief as its spec, and commit it. Its tasks are the ones you execute. A small issue gets a short plan, often a single task; size changes the plan's length, not whether it exists. A one-line change is the one exception: it skips this skill, as spec-and-plan's "When to skip" says, and goes test-first straight to `finishing-a-development-branch`, which reviews it. In a project with `docs/architecture/arc42.md`, commit the plan even when an open architectural decision blocks every task: the resumed run executes it.
 3. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
-4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
+4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. Its second line records the mode and the reason, e.g. `Mode: 2 — subagent tool available, harness allows skill-directed subagents`. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
 5. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional. If `docs/architecture/arc42.md` exists, read [references/architecture-decisions.md](references/architecture-decisions.md) before Task 1: it adds a stop that pauses only the tasks behind it.
 6. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
 7. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
