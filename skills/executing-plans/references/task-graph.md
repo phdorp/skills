@@ -31,7 +31,7 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 
 ## Review and Finish
 
-1. When every ticket is merged, run the whole-branch review over the integration branch against the spec using [final-review.md](final-review.md), including its fallback when final-review delegation is unavailable or prohibited.
+1. When every ticket is merged, run the whole-branch review over the integration branch against the spec using the review and fix-pass sections of [final-review.md](final-review.md), including its fallback when final-review delegation is unavailable or prohibited. Keep the ledger and workspace until the cleanup steps below.
 2. Follow the selected review path for the fix pass; when a fix subagent is unavailable or prohibited, apply the inline fix pass in [inline.md](inline.md#the-one-fix-pass).
 3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
 4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
