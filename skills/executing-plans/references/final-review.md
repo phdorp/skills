@@ -6,7 +6,7 @@ Give the review a package: `bash scripts/review-package PLAN_FILE MERGE_BASE HEA
 
 When final-review delegation is available and permitted, dispatch the `reviewer-final` role, using the `code-review` skill's review method: standards plus spec compliance. Give it the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one, and the ledger's deferred-minor, parked, and `Ruling:` lines so it can triage what must be fixed before merge.
 
-When final-review delegation is unavailable or prohibited, use [inline.md](inline.md#final-review) through its fix pass for the review, fix pass, and disclosure instead, reusing the package above. Then skip One Fix Wave and go to [Finish](#finish) — in mode 3, return to [task-graph.md's Review and Finish](task-graph.md#review-and-finish) instead.
+When final-review delegation is unavailable or prohibited, use [inline.md](inline.md#final-review) through its fix pass for the review, fix pass, and disclosure instead, reusing the package above. Then skip One Fix Wave and go to [Finish](#finish) — in mode 3, continue at step 2 of [task-graph.md's Review and Finish](task-graph.md#review-and-finish) instead.
 
 ## One Fix Wave
 
@@ -16,7 +16,7 @@ After that delegated fix wave, run exactly one scoped re-review: `bash scripts/r
 
 After that re-review, adjudicate any residual finding as the fix loop's breaker does ([fix-loop.md](fix-loop.md)): park it with a ruling, or rule on the load-bearing ones and ledger what you decided. Only the stops in SKILL.md's Continuous Execution stop you here. There is no second fix wave — residual load-bearing findings surface to your human partner when `finishing-a-development-branch` presents the options.
 
-If findings need fixes and either fix or re-review delegation is unavailable or prohibited, use the fix pass in [inline.md](inline.md#the-one-fix-pass) instead, then proceed to Finish. With no findings, proceed directly to Finish.
+If findings need fixes and either fix or re-review delegation is unavailable or prohibited, use the fix pass in [inline.md](inline.md#the-one-fix-pass) instead, then proceed to Finish. With no findings, proceed directly to Finish. In mode 3, either way, continue at step 2 of [task-graph.md's Review and Finish](task-graph.md#review-and-finish) instead of Finish.
 
 ## Finish
 

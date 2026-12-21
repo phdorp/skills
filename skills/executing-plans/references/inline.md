@@ -50,7 +50,7 @@ digraph inline {
 
 ## Multiple Tickets
 
-When mode 1 receives several issues or a ticket graph, apply [issue-sets.md](issue-sets.md) step 1 to set issues aside. Write ONE plan covering every remaining ticket, its tasks grouped by ticket in dependency order, and run it on one branch. One plan means one workspace, one ledger, one final review and one finish, exactly as below. Close each ticket the way the tracker closes work, then end with the report in issue-sets.md step 4.
+When mode 1 receives several issues or a ticket graph, apply [issue-sets.md](issue-sets.md) step 1 to set issues aside. Group the rest as issue-sets.md step 2 does. Each group gets ONE plan covering its tickets, its tasks grouped by ticket in dependency order, on its own branch: one workspace, one ledger, one final review and one finish, exactly as below. Run the groups one after another. Close each ticket the way the tracker closes work, then end with the report in issue-sets.md step 4.
 
 ## Setup
 
