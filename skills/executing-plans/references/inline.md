@@ -59,7 +59,7 @@ Conversation memory does not survive compaction. An inline executor that loses i
 - Create the ledger with its identity as the first line: `# SDD ledger — plan: <plan file path>`.
 - `git clean -fdx` destroys the workspace (it is git-ignored scratch); if that happens, recover from `git log`.
 
-Read the plan once, note its context and Global Constraints, create a todo per task, and read the spec it names. Run the preflight scan in [preflight.md](preflight.md).
+Record the implementation and final-review modes and the reason for each in the ledger ([SKILL.md](../SKILL.md#shared-setup) Shared Setup step 4). Read the plan once, note its context and Global Constraints, create a todo per task, and read the spec it names. Run the preflight scan in [preflight.md](preflight.md).
 
 Load `test-driven-development` before Task 1.
 

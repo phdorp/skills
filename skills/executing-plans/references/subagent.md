@@ -48,7 +48,7 @@ digraph subagent {
 
 ## Setup
 
-Use `using-git-worktrees`, create the workspace with `bash scripts/sdd-workspace PLAN_FILE`, check the ledger against [resuming.md](resuming.md), read the plan and spec, then run the preflight scan in [preflight.md](preflight.md) before dispatching Task 1.
+Use `using-git-worktrees`, create the workspace with `bash scripts/sdd-workspace PLAN_FILE`, check the ledger against [resuming.md](resuming.md), record the implementation and final-review modes and the reason for each ([SKILL.md](../SKILL.md#shared-setup) Shared Setup step 4), read the plan and spec, then run the preflight scan in [preflight.md](preflight.md) before dispatching Task 1.
 
 Load `test-driven-development` so you can judge the implementer's TDD evidence.
 

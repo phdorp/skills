@@ -39,7 +39,7 @@ digraph modes {
 
 Pick in this order:
 
-1. **Inline requested, delegation unavailable or prohibited** — use mode 1; see [references/inline.md](references/inline.md). For multiple issues or a ticket graph, work ready tickets sequentially in dependency order, planning each ticket and recording blockers and progress.
+1. **Inline requested, or required delegation unavailable or prohibited** — use mode 1; see [references/inline.md](references/inline.md). For multiple issues or a ticket graph, first apply [issue-sets.md](references/issue-sets.md) step 1 to set issues aside. Put dependent tickets on one branch, the integration branch for a graph, and run one plan per ticket through the task loop in dependency order. Hold the final review and `finishing-a-development-branch` until the last ticket: one whole-branch review, with rulings collected from every ticket's ledger, then the report in issue-sets.md step 4.
 2. **Issues to hand out** — the ready set, "work the ready issues", "open a thread per issue": you orchestrate, one implementer per group; see [references/issue-sets.md](references/issue-sets.md). An issue you implement yourself is not this case: Shared Setup step 2 plans it.
 3. **Tickets with blocking edges** — the work arrives as a ticket graph with dependencies between tickets. Use mode 3; see [references/task-graph.md](references/task-graph.md).
 4. **Otherwise** — use mode 2, including for a single short issue. See [references/subagent.md](references/subagent.md).
