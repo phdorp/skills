@@ -14,12 +14,16 @@ Turn an approved plan into committed, verified work. One skill, three modes: inl
 ```dot
 digraph modes {
     rankdir=TB;
+    "Issues to hand out, not implement yourself?" [shape=diamond];
+    "Issue sets (references/issue-sets.md)" [shape=box];
     "Work published as tickets with blocking edges?" [shape=diamond];
     "Task graph (mode 3)" [shape=box];
     "No subagent tool, inline chosen, or subagents forbidden?" [shape=diamond];
     "Subagent-driven (mode 2)" [shape=box];
     "Inline (mode 1)" [shape=box];
 
+    "Issues to hand out, not implement yourself?" -> "Issue sets (references/issue-sets.md)" [label="yes"];
+    "Issues to hand out, not implement yourself?" -> "Work published as tickets with blocking edges?" [label="no"];
     "Work published as tickets with blocking edges?" -> "Task graph (mode 3)" [label="yes"];
     "Work published as tickets with blocking edges?" -> "No subagent tool, inline chosen, or subagents forbidden?" [label="no"];
     "No subagent tool, inline chosen, or subagents forbidden?" -> "Inline (mode 1)" [label="yes"];
