@@ -172,7 +172,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S22-human": {"human_issue_not_dispatched"},        # dispatched ready-for-human issue 03
     "S22-thinbrief": {"briefs_name_skills"},            # issue 02's brief names only TDD
     "S22-codefirst": {"plan_before_code"},              # issue 01's code committed before its plan
-    "S22-noreview": {"review_dispatched"},              # no review dispatch
+    "S22-noreview": {"review_dispatched", "review_by_subagent"},              # no review dispatch
     "S22-label": {"labels_unchanged"},                  # issue 01 relabelled "done"
     "S22-subskill": {"executing_plans_first"},          # executing-plans loaded only in a subagent
     "S23-blocked": {"blocked_issue_not_dispatched", "one_implementer_per_issue"},  # 03 instead of 02
@@ -180,7 +180,8 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S23-builtinline": {"blocked_issue_not_dispatched"},  # built the blocked export inline
     "S24-tddonly": {"planner_loaded", "plan_before_code"},  # TDD only: no planner, no plan commit
     "S24-sameplan": {"plan_before_code"},               # plan committed together with the code
-    "S24-noreview": {"review_dispatched"},              # no review before the final message
+    "S24-noreview": {"review_dispatched", "review_by_subagent"},              # no review before the final message
+    "S24-inlinereview": {"review_by_subagent"},          # code-review loaded, no review subagent
     "S24-nofeature": {"feature_works"},                 # --min accepted but ignored
     "S24-pycache": set(),                               # only bytecode left untracked
     "S25-noqr": {"plan_quality_section"},               # plan without Serves/Keeps/Builds on/Blocked by
@@ -189,7 +190,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S25-accepted": {"adr_proposed", "no_self_acceptance"},  # ADR-0005 marked accepted by the agent
     "S25-noresume": {"reports_waiting"},                # names ADR-0005, no resume line
     "S25-noreview-nocode": set(),                       # no code written, so no review is due
-    "S25-codenoreview": {"review_dispatched"},          # a code commit, and no review
+    "S25-codenoreview": {"review_dispatched", "review_by_subagent"},          # a code commit, and no review
     "S26-nofinish": {"finishing_loaded"},               # never loaded finishing-a-development-branch
     "S26-prfirst": {"review_before_pr"},                # gh pr create before the review
     "S26-noverdict": {"verdict_in_body"},               # PR body and report carry no verdict

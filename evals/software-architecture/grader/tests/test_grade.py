@@ -369,6 +369,12 @@ class Routing(unittest.TestCase):
         d = self._run_dir("### user\n\nGo.\n\n"
                           + _tool_block("Agent", {"description": "Review Task 1", "prompt": "Check the diff."}))
         self.assertTrue(grade.review_dispatched(d))
+        self.assertTrue(grade.review_by_subagent(d))
+
+    def test_inline_code_review_load_is_not_a_subagent_review(self):
+        d = self._run_dir("### user\n\nGo.\n\n" + _tool_block("Skill", {"skill": "sa:code-review"}))
+        self.assertTrue(grade.review_dispatched(d))
+        self.assertFalse(grade.review_by_subagent(d))
 
 
 if __name__ == "__main__":

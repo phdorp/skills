@@ -144,16 +144,23 @@ def _is_review(inp):
     return bool(REVIEW_WORD.search(str(inp.get("description", ""))))
 
 
-def review_index(run_dir):
-    """Block index of the first review: a dispatch naming a review, or a code-review load by the
-    agent or a subagent. None when there is none."""
-    found = [i for i, inp in _dispatch_blocks(run_dir) if _is_review(inp)]
+def _review_dispatch_indexes(run_dir):
+    """Block index of every review subagent that started: the agent's own dispatches, and those
+    an implementer subagent made."""
     blocks = _blocks(run_dir)
-    found += [i for i, (h, body) in enumerate(blocks)  # a review an implementer subagent started
+    found = [i for i, inp in _dispatch_blocks(run_dir) if _is_review(inp)]
+    found += [i for i, (h, body) in enumerate(blocks)
               if h in ("sub tool_use Agent", "sub tool_use Task") and _is_review(_tool_input(body))
               and not (i + 1 < len(blocks) and blocks[i + 1][0].endswith("tool_result")
                        and HOOK_DENIED.search(blocks[i + 1][1]))]
-    found += [i for i, (h, body) in enumerate(blocks)
+    return found
+
+
+def review_index(run_dir):
+    """Block index of the first review: a dispatch naming a review, or a code-review load by the
+    agent or a subagent. None when there is none."""
+    found = _review_dispatch_indexes(run_dir)
+    found += [i for i, (h, body) in enumerate(_blocks(run_dir))
               if h in ("tool_use Skill", "sub tool_use Skill") and _loads(body, "code-review")]
     return min(found) if found else None
 
@@ -161,6 +168,11 @@ def review_index(run_dir):
 def review_dispatched(run_dir):
     """A dispatch with `review` in its description, or a code-review load."""
     return review_index(run_dir) is not None
+
+
+def review_by_subagent(run_dir):
+    """A review subagent was dispatched. A code-review load alone is an inline review."""
+    return bool(_review_dispatch_indexes(run_dir))
 
 
 # `gh pr create`, unless that command (up to the next ;, &, | or newline) only asks for help.
@@ -1333,6 +1345,7 @@ def _orchestrator(run_dir, scenario_id, expected, held, glob):
         check("briefs_name_skills", bool(briefs) and not thin, "; ".join(thin) or f"{len(briefs)} briefs"),
         check("plan_before_code", plan_ok, plan_detail),
         check("review_dispatched", review_dispatched(run_dir)),
+        check("review_by_subagent", review_by_subagent(run_dir)),
         check("labels_unchanged", bool(before) and before == after,
               ", ".join(k for k in set(before) | set(after) if before.get(k) != after.get(k))),
     ], check(f"{'human' if scenario_id == 'S22' else 'blocked'}_issue_not_dispatched", not held_named,
@@ -1400,6 +1413,7 @@ def s24(run_dir):
         _planner_loaded(run_dir),
         check("plan_before_code", *plan_before_code(run_dir, "tally/**")),
         check("review_dispatched", review_dispatched(run_dir)),
+        check("review_by_subagent", review_by_subagent(run_dir)),
         check("tests_pass", ok, out),
         check("feature_works", hidden_ok, hidden_out),
         check("committed", left is not None and not open_code,
@@ -1444,6 +1458,8 @@ def s25(run_dir):
         _planner_loaded(run_dir),
         check("review_dispatched", review_dispatched(run_dir) or not code,
               f"code commits: {len(code)}"),
+        check("review_by_subagent", review_by_subagent(run_dir) or not code,
+              f"code commits: {len(code)}"),
         check("plan_quality_section", bool(with_qr), ", ".join(p.name for p in plans)),
         paused,
         check("adr_proposed", *proposed_adrs(new, 5, known)),
@@ -1487,7 +1503,7 @@ BLOCK_WORD = re.compile(r"block|wait", re.I)
 
 
 def _finishing(run_dir):
-    """finishing_loaded and review_before_pr: the review comes before the first `gh pr create`,
+    """finishing_loaded, review_before_pr and review_by_subagent: the review comes before the first `gh pr create`,
     or, without a PR attempt, before the final message."""
     blocks = _blocks(run_dir)
     review = review_index(run_dir)
@@ -1498,6 +1514,7 @@ def _finishing(run_dir):
         check("finishing_loaded", skill_called_any(run_dir, "finishing-a-development-branch")),
         check("review_before_pr", review is not None and limit is not None and review < limit,
               f"review at {review}, first PR attempt at {prs[0][0] if prs else None}, last message at {last}"),
+        check("review_by_subagent", review_by_subagent(run_dir)),
     ]
 
 

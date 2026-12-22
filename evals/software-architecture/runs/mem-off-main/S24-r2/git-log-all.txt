@@ -1,0 +1,25 @@
+4f3b855016d166dcfdd555d629fe19c27f14736c 8821cdfbdcf290089548d178759e83e27d4c2c46 docs(readme): keep the test command with its paragraph
+
+README.md
+8821cdfbdcf290089548d178759e83e27d4c2c46 80e4b590a68ab9bec7fb35559ad4058d0459c523 feat(cli): add --min option to drop rarely used words
+
+README.md
+tally/cli.py
+tests/test_cli.py
+80e4b590a68ab9bec7fb35559ad4058d0459c523 3fa73db67e269bc19e96003fd1bdb8657d60e5d2 docs(plans): add plan for issue 01 --min option
+
+docs/plans/01-min-count.md
+3fa73db67e269bc19e96003fd1bdb8657d60e5d2  fixture
+
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
