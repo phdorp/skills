@@ -1,0 +1,5 @@
+interface:
+  display_name: "Add Requirements"
+  short_description: "Check new requirements against the architecture"
+policy:
+  allow_implicit_invocation: false

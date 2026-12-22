@@ -1,0 +1,46 @@
+name: checks
+
+# The validator AGENTS.md asks for before every commit, plus the hook tests and the
+# software-architecture grader's own tests, on every push and pull request, so a missed local
+# run cannot land. The OpenModelica job lives in openmodelica.yml.
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install PyYAML for the strict frontmatter parse
+        run: python3 -m pip install pyyaml
+
+      - name: Validate the skills
+        run: python3 scripts/validate-skills.py
+
+      - name: Validator tests
+        run: python3 -I -m unittest discover -s scripts/tests
+
+      - name: Hook tests (Python)
+        run: |
+          git config --global user.email ci@example.invalid
+          git config --global user.name ci
+          python3 -I -m unittest discover -s hooks/tests
+
+      - name: Hook tests (OpenCode adapter)
+        run: node --test hooks/tests/test_opencode.mjs hooks/tests/test_opencode2.mjs
+
+      - name: Software-architecture grader tests
+        working-directory: evals/software-architecture/grader
+        run: |
+          python3 -I -m unittest discover -s tests
+          python3 -I selftest.py

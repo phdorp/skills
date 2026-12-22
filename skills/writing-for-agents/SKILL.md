@@ -106,7 +106,7 @@ description: Use when ...
 - The ID is the directory name: lowercase kebab-case, active or gerund (`writing-for-agents`, `test-driven-development`).
 - `name` is the human-readable title; `description` is the pointer the agent reads.
 - The description states _when_ to use the skill — trigger branches and symptoms — and never summarizes the workflow. An agent that reads a workflow summary follows the summary instead of the skill. Keyword and naming detail: [references/discovery.md](references/discovery.md).
-- A user-invoked skill sets `opencode/autoinvoke: false` under `metadata` (or `disable-model-invocation: true` where harness portability matters).
+- A user-invoked skill sets `opencode/autoinvoke: false` under `metadata` (or `disable-model-invocation: true` where harness portability matters), and Codex's `agents/openai.yaml` policy ([references/skill-mechanics.md](references/skill-mechanics.md)).
 
 **Invocation** trades the two loads:
 

@@ -1,0 +1,42 @@
+---
+description: Reviews a finished diff and reports findings by severity with file:line and the minimal fix. Never edits.
+mode: subagent
+model: opencode-go/glm-5.3#high
+steps: 8
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
+  - action: shell
+    resource: "*--output=*"
+    effect: deny
+  - action: shell
+    resource: "*--output *"
+    effect: deny
+  - action: shell
+    resource: "*--ext-diff*"
+    effect: deny
+  - action: shell
+    resource: "*>*"
+    effect: deny
+---
+
+The dispatch prompt carries the task and the procedure; follow it. Report your findings and never edit the work under review, because fixing it belongs to the agent that dispatched you.

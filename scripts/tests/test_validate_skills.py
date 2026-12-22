@@ -12,6 +12,30 @@ GOOD_REVIEWER = ("---\nname: reviewer\ndescription: Reviews.\nmodel: sonnet\neff
                  "disallowedTools: Edit, Write, NotebookEdit\n---\nReport; never edit.\n")
 GOOD_IMPL = ("---\nname: implementer\ndescription: Implements.\nmodel: sonnet\neffort: medium\n"
              "---\nStay in scope.\n")
+OC_DENY_EDIT = '  - action: edit\n    resource: "*"\n    effect: deny\n'
+OC_REVIEWER = ("---\ndescription: Reviews.\nmode: subagent\nmodel: opencode-go/glm-5.3#high\n"
+               "permissions:\n" + OC_DENY_EDIT +
+               '  - action: shell\n    resource: "git diff *"\n    effect: allow\n'
+               "---\nReport; never edit.\n")
+OC_IMPL = ("---\ndescription: Implements.\nmode: subagent\nmodel: opencode-go/glm-5.3#high\n"
+           "---\nStay in scope.\n")
+
+
+NO_EDIT = "edits: no; subagents: no; shell: git read commands"
+EDIT = "edits: yes; subagents: no; shell: any"
+CC_REVIEWER = GOOD_REVIEWER.replace("NotebookEdit\n", "NotebookEdit, Agent\n")
+CC_IMPL = GOOD_IMPL.replace("effort: medium\n", "effort: medium\ndisallowedTools: Agent\n")
+OC_DENY_SUBAGENT = '  - action: subagent\n    resource: "*"\n    effect: deny\n'
+OC_REVIEWER_FULL = OC_REVIEWER.replace(OC_DENY_EDIT, OC_DENY_EDIT + OC_DENY_SUBAGENT)
+OC_IMPL_FULL = OC_IMPL.replace("#high\n", "#high\npermissions:\n" + OC_DENY_SUBAGENT)
+
+
+def roles_table(rows: dict[str, str]) -> str:
+    """skills/executing-plans/SKILL.md with a Roles table giving each role its Access cell."""
+    lines = ["---", "name: executing-plans", "description: Use when testing.", "---", "",
+             "## Roles", "", "| Role | Tier | Access | Use |", "|---|---|---|---|"]
+    lines += [f"| `{role}` | standard | {access} | work |" for role, access in rows.items()]
+    return "\n".join(lines) + "\n\n## Next\n"
 
 
 def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
@@ -24,6 +48,12 @@ def tree(tmp, agents: dict[str, str], skill_text: str = "") -> Path:
         (root / "agents").mkdir(exist_ok=True)
         (root / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
     return root
+
+
+def validator_has_yaml() -> bool:
+    """Whether the interpreter the validator runs under can import PyYAML."""
+    out = subprocess.run([sys.executable, "-I", "-c", "import yaml"], capture_output=True)
+    return out.returncode == 0
 
 
 def run(root: Path) -> tuple[int, str]:
@@ -110,7 +140,8 @@ class ValidateSkills(unittest.TestCase):
 
     def test_role_notes_and_prose_pass(self):
         agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
-        skill_text = ("  role: implementer or reviewer (per SKILL.md Roles)\n"
+        skill_text = ("## Roles\n\n"
+                      "  role: implementer or reviewer (per SKILL.md Roles)\n"
                       "role: reviewer (per [Roles](SKILL.md#roles))\n"
                       'Subagent (role: implementer): "Fix it (all of it)"\n'
                       "Pick the role that fits. Every role: one agent file.\n")
@@ -143,6 +174,218 @@ class ValidateSkills(unittest.TestCase):
     def test_claude_code_words_pass(self):
         agents = {"reviewer": GOOD_REVIEWER}
         self.assert_passes(run(tree(self.tmp, agents, "In Claude Code, edit CLAUDE.md.\n")))
+
+    def test_broken_same_file_anchor_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = "## Real heading\n\nSee [it](#missing-heading).\n"
+        self.assert_fails(run(tree(self.tmp, agents, text)),
+                          "skills/demo/SKILL.md: broken anchor -> #missing-heading")
+
+    def test_broken_cross_file_anchor_fails(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER}, "See [roles](other.md#roles).\n")
+        (root / "skills" / "demo" / "other.md").write_text("## Rolls\n", encoding="utf-8")
+        self.assert_fails(run(root), "broken anchor -> other.md#roles")
+
+    def test_github_style_anchors_pass(self):
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER},
+                    "## Hooks (Claude Code, OpenCode, and Codex)\n\n## Step 1: Verify\n\n"
+                    "## Dup\n\n## Dup\n\n```md\n## Not a heading\n```\n\n"
+                    "[a](#hooks-claude-code-opencode-and-codex) [b](#step-1-verify) "
+                    "[c](#dup-1) [d](other.md#roles) [e](other.md#user-invoked-skills)\n")
+        (root / "skills" / "demo" / "other.md").write_text(
+            "## Roles\n\n### `User`-invoked skills\n", encoding="utf-8")
+        self.assert_passes(run(root))
+
+    def test_anchor_to_heading_inside_code_fence_fails(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = "```md\n## Fenced\n```\n\n[x](#fenced)\n"
+        self.assert_fails(run(tree(self.tmp, agents, text)), "broken anchor -> #fenced")
+
+    def harness_roles(self, opencode: dict[str, str], codex: list[str]) -> Path:
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL})
+        (root / "opencode" / "agents").mkdir(parents=True)
+        for stem, text in opencode.items():
+            (root / "opencode" / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
+        (root / "codex" / "agents").mkdir(parents=True)
+        for stem in codex:
+            (root / "codex" / "agents" / f"{stem}.toml").write_text(
+                f'name = "{stem}"\n', encoding="utf-8")
+        return root
+
+    def test_harness_roles_in_sync_pass(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer"])
+        self.assert_passes(run(root))
+
+    def test_missing_opencode_role_fails(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER}, ["reviewer", "implementer"])
+        self.assert_fails(run(root), "opencode/agents/: missing role 'implementer'")
+
+    def test_extra_codex_role_fails(self):
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer", "reviewr"])
+        self.assert_fails(run(root), "codex/agents/: unknown role 'reviewr'")
+
+    def test_opencode_agent_must_be_subagent_with_model(self):
+        bad = OC_IMPL.replace("mode: subagent\n", "").replace(
+            "model: opencode-go/glm-5.3#high\n", "")
+        root = self.harness_roles({"reviewer": OC_REVIEWER, "implementer": bad},
+                                  ["reviewer", "implementer"])
+        self.assert_fails(run(root), "opencode/agents/implementer.md: mode must be subagent",
+                          "opencode/agents/implementer.md: model must be provider/model")
+
+    def test_opencode_reviewer_must_deny_edit(self):
+        cases = {
+            "no rule": OC_REVIEWER.replace(OC_DENY_EDIT, ""),
+            "edit allowed": OC_REVIEWER.replace("effect: deny", "effect: allow"),
+            "deny on another action": OC_REVIEWER.replace("action: edit", "action: webfetch"),
+        }
+        for number, (case, bad) in enumerate(cases.items()):
+            with self.subTest(case=case):
+                self.tmp = str(Path(self.tmp) / str(number))
+                root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
+                                          ["reviewer", "implementer"])
+                self.assert_fails(run(root), "opencode/agents/reviewer.md: reviewer roles must "
+                                             "deny the edit action in permissions")
+
+    def user_invoked(self, opencode: bool, codex: bool) -> Path:
+        meta = "metadata:\n  opencode/autoinvoke: false\n" if opencode else ""
+        root = tree(self.tmp, {"reviewer": GOOD_REVIEWER})
+        skill = root / "skills" / "demo" / "SKILL.md"
+        skill.write_text(f"---\nname: demo\ndescription: Use when testing.\n{meta}---\n",
+                         encoding="utf-8")
+        policy = "false" if codex else "true"
+        (skill.parent / "agents").mkdir()
+        (skill.parent / "agents" / "openai.yaml").write_text(
+            f"policy:\n  allow_implicit_invocation: {policy}\n", encoding="utf-8")
+        return root
+
+    def test_user_invoked_markers_agree_pass(self):
+        self.assert_passes(run(self.user_invoked(opencode=True, codex=True)))
+        self.tmp = str(Path(self.tmp) / "b")
+        self.assert_passes(run(self.user_invoked(opencode=False, codex=False)))
+
+    def test_user_invoked_without_codex_policy_fails(self):
+        self.assert_fails(run(self.user_invoked(opencode=True, codex=False)),
+                          "demo: opencode/autoinvoke: false needs agents/openai.yaml with "
+                          "policy: allow_implicit_invocation: false")
+
+    def test_codex_policy_without_opencode_marker_fails(self):
+        self.assert_fails(run(self.user_invoked(opencode=False, codex=True)),
+                          "demo: agents/openai.yaml disallows implicit invocation; set "
+                          "metadata: opencode/autoinvoke: false too")
+
+    def test_opencode_rule_forms_that_deny_edit_pass(self):
+        allow_then_deny = OC_DENY_EDIT.replace("deny", "allow") + OC_DENY_EDIT
+        cases = {
+            "blank line and comment": OC_REVIEWER.replace(
+                "permissions:\n", "permissions:\n# read-only role\n\n"),
+            "trailing comment": OC_REVIEWER.replace("effect: deny", "effect: deny  # no edits"),
+            "last rule wins": OC_REVIEWER.replace(OC_DENY_EDIT, allow_then_deny),
+        }
+        if validator_has_yaml():
+            cases["flow style"] = OC_REVIEWER.replace(
+                OC_DENY_EDIT, '  - {action: edit, resource: "*", effect: deny}\n')
+        for number, (case, good) in enumerate(cases.items()):
+            with self.subTest(case=case):
+                self.tmp = str(Path(self.tmp) / str(number))
+                root = self.harness_roles({"reviewer": good, "implementer": OC_IMPL},
+                                          ["reviewer", "implementer"])
+                self.assert_passes(run(root))
+
+    def test_opencode_deny_then_allow_fails(self):
+        bad = OC_REVIEWER.replace(OC_DENY_EDIT, OC_DENY_EDIT + OC_DENY_EDIT.replace("deny", "allow"))
+        root = self.harness_roles({"reviewer": bad, "implementer": OC_IMPL},
+                                  ["reviewer", "implementer"])
+        self.assert_fails(run(root), "reviewer roles must deny the edit action")
+
+    def test_disable_model_invocation_counts_as_user_invoked(self):
+        root = self.user_invoked(opencode=False, codex=True)
+        skill = root / "skills" / "demo" / "SKILL.md"
+        skill.write_text("---\nname: demo\ndescription: Use when testing.\n"
+                         "disable-model-invocation: true\n---\n", encoding="utf-8")
+        self.assert_passes(run(root))
+        (skill.parent / "agents" / "openai.yaml").unlink()
+        self.assert_fails(run(root), "demo: disable-model-invocation: true needs "
+                                     "agents/openai.yaml")
+
+    def test_fence_closes_only_on_matching_bare_fence(self):
+        agents = {"reviewer": GOOD_REVIEWER}
+        text = ("## Fixes\n\n```bash\n```python\n## Inside\n```\n\n"
+                "````md\n```\n## Nested\n```\n````\n\n## After\n\n"
+                "[a](#after) [b](#fixes)\n")
+        self.assert_passes(run(tree(self.tmp, agents, text)))
+        self.tmp = str(Path(self.tmp) / "b")
+        self.assert_fails(run(tree(self.tmp, agents, text + "[c](#nested)\n")),
+                          "broken anchor -> #nested")
+
+    def access_tree(self, rows=None, claude=None, opencode=None) -> Path:
+        """A tree whose executing-plans Roles table, agents/ and opencode/agents/ agree."""
+        rows = {"reviewer": NO_EDIT, "implementer": EDIT} if rows is None else rows
+        claude = dict({"reviewer": CC_REVIEWER, "implementer": CC_IMPL}, **(claude or {}))
+        opencode = dict({"reviewer": OC_REVIEWER_FULL, "implementer": OC_IMPL_FULL},
+                        **(opencode or {}))
+        root = tree(self.tmp, claude)
+        skill = root / "skills" / "executing-plans" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text(roles_table(rows), encoding="utf-8")
+        (root / "opencode" / "agents").mkdir(parents=True)
+        for stem, text in opencode.items():
+            (root / "opencode" / "agents" / f"{stem}.md").write_text(text, encoding="utf-8")
+        return root
+
+    def test_access_matches_role_files_passes(self):
+        self.assert_passes(run(self.access_tree()))
+
+    def test_access_rows_may_list_several_roles(self):
+        root = self.access_tree()
+        skill = root / "skills" / "executing-plans" / "SKILL.md"
+        skill.write_text(roles_table({"reviewer`, `implementer": EDIT}).replace(
+            EDIT, NO_EDIT), encoding="utf-8")
+        self.assert_fails(run(root), "agents/implementer.md")
+
+    def test_access_missing_row_fails(self):
+        self.assert_fails(run(self.access_tree(rows={"reviewer": NO_EDIT})),
+                          "skills/executing-plans/SKILL.md", "implementer", "Access")
+
+    def test_access_bad_cell_fails(self):
+        rows = {"reviewer": NO_EDIT.replace("edits: no", "edits: maybe"), "implementer": EDIT}
+        self.assert_fails(run(self.access_tree(rows=rows)), "skills/executing-plans/SKILL.md",
+                          "reviewer")
+
+    def test_claude_no_edits_needs_edit_tools(self):
+        bad = CC_REVIEWER.replace("NotebookEdit, ", "")
+        self.assert_fails(run(self.access_tree(claude={"reviewer": bad})),
+                          "agents/reviewer.md", "NotebookEdit")
+
+    def test_claude_no_subagents_needs_agent(self):
+        bad = CC_IMPL.replace("disallowedTools: Agent\n", "")
+        self.assert_fails(run(self.access_tree(claude={"implementer": bad})),
+                          "agents/implementer.md", "Agent")
+
+    def test_claude_edits_yes_disallows_no_edit_tool(self):
+        bad = CC_IMPL.replace("disallowedTools: Agent", "disallowedTools: Edit, Agent")
+        self.assert_fails(run(self.access_tree(claude={"implementer": bad})),
+                          "agents/implementer.md", "Edit")
+
+    def test_opencode_no_subagents_needs_deny(self):
+        self.assert_fails(run(self.access_tree(opencode={"implementer": OC_IMPL})),
+                          "opencode/agents/implementer.md", "subagent")
+
+    def test_opencode_subagent_deny_then_allow_fails(self):
+        bad = OC_IMPL_FULL.replace(OC_DENY_SUBAGENT, OC_DENY_SUBAGENT + OC_DENY_SUBAGENT.replace(
+            "deny", "allow"))
+        self.assert_fails(run(self.access_tree(opencode={"implementer": bad})),
+                          "opencode/agents/implementer.md", "subagent")
+
+    def test_opencode_edits_yes_must_not_deny_edit(self):
+        bad = OC_IMPL_FULL.replace("permissions:\n", "permissions:\n" + OC_DENY_EDIT)
+        self.assert_fails(run(self.access_tree(opencode={"implementer": bad})),
+                          "opencode/agents/implementer.md", "edit")
+
+    def test_no_executing_plans_skips_access(self):
+        agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
+        self.assert_passes(run(tree(self.tmp, agents)))
 
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))

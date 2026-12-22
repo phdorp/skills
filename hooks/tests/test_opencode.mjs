@@ -73,13 +73,15 @@ test("review gate ignores other commands", async () => {
   assert.deepEqual(await before(hooks, "bash", { command: "git status" }), { command: "git status" })
 })
 
-test("launch gate adds the skill line to a task prompt that hands out an issue", async () => {
-  const hooks = await SkillsHooks({ directory: "/" })
-  const args = await before(hooks, "task", {
-    description: "Implement issue 01", prompt: PROCEDURAL, subagent_type: "general",
+for (const tool of ["task", "subagent"]) {
+  test(`launch gate throws on a ${tool} call that hands out an issue`, async () => {
+    const hooks = await SkillsHooks({ directory: "/" })
+    await assert.rejects(
+      before(hooks, tool, { description: "Implement issue 01", prompt: PROCEDURAL, agent: "implementer" }),
+      /session/,
+    )
   })
-  assert.ok(args.prompt.endsWith("\n\n" + LAUNCH_LINE))
-})
+}
 
 test("launch gate edits an MCP delegate_task named the OpenCode way", async () => {
   const hooks = await SkillsHooks({ directory: "/" })

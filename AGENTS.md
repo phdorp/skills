@@ -47,14 +47,20 @@ directory, which is the ID every other harness uses.
 Use `disable-model-invocation: true` only when portability with other harnesses matters; it is
 equivalent to `opencode/autoinvoke: false` in OpenCode.
 
+A user-invoked skill also needs `agents/openai.yaml` whose `policy` sets
+`allow_implicit_invocation: false`, which is how Codex reads the same intent. The validator fails
+when the frontmatter and that file disagree.
+
 ## Validate
 
 ```sh
 python3 scripts/validate-skills.py
 ```
 
-The validator checks frontmatter, ID/directory agreement, relative links, and stale references.
-Run it before every commit.
+The validator checks frontmatter, ID/directory agreement, relative links and their anchors,
+stale references, and that the role agents in `agents/`, `opencode/agents/` and `codex/agents/`
+agree. Run it before every commit; CI (`.github/workflows/checks.yml`) runs it again with the
+hook tests on every push and pull request.
 
 ## Provenance
 

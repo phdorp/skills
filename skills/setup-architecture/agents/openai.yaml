@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Architecture"
+  short_description: "Set up arc42 requirements and quality goals"
+policy:
+  allow_implicit_invocation: false
