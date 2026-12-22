@@ -58,7 +58,7 @@ All three modes share the setup, the ledger, the task loop, the stops, and the r
 
 ## The Task Loop
 
-Same loop in every mode. Mode 1 runs it yourself; mode 2 hand it to a fresh implementer; mode 3 runs it per ticket.
+Same loop in every mode. Mode 1 runs it yourself; mode 2 hands it to a fresh implementer; mode 3 runs it per ticket.
 
 1. **Take the task.** Get its brief, record BASE (`git rev-parse HEAD`), and read the brief — every task, including ones you remember from setup. What you remember is a summary; the brief has the exact values, signatures, and test cases. Never make a subagent read the whole plan file.
 2. **Work the steps in order.** The plan's steps are already in RED-GREEN order. A test step's code is written first and run first; watching it fail is a step, not a formality. Every step that runs a command has an `Expected:` line: run it, read the output, compare.
