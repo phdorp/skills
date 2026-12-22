@@ -56,7 +56,7 @@ Conversation memory does not survive compaction. An inline executor that loses i
 
 - Each plan owns a workspace: run `bash scripts/sdd-workspace PLAN_FILE` from this skill's directory. It prints the plan's git-ignored directory under `<repo-root>/.skills/sdd/`.
 - Check `<workspace>/progress.md`. If it exists, read [resuming.md](resuming.md): tasks with a `Task <N>: complete` line are DONE; resume at the first task without one. Their commits exist in git even when your context no longer remembers making them: after compaction, trust the ledger and `git log` over your own recollection.
-- Create the ledger with its identity as the first line: `# SDD ledger — plan: <plan file path>`.
+- Create the ledger with its identity as the first line, `# SDD ledger — plan: <plan file path>`, and the mode and reason as the second, e.g. `Mode: 1 — harness forbids subagents`.
 - `git clean -fdx` destroys the workspace (it is git-ignored scratch); if that happens, recover from `git log`.
 
 Read the plan once, note its context and Global Constraints, create a todo per task, and read the spec it names. Run the preflight scan in [preflight.md](preflight.md).
@@ -110,7 +110,7 @@ Generate the package with `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD
 
 **With a subagent tool:** dispatch the reviewer in the `reviewer-final` role — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus section verbatim if it has one (the input classes and failure modes the plan's tests do not exercise), and the ledger's `Ruling:` lines so it can weigh the calls you made. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
 
-**Without a subagent tool, or when your harness lets you start subagents only on request:** call the Skill tool with "code-review" all the same and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
+**Without a subagent tool, or when a higher-priority instruction forbids this subagent:** call the Skill tool with "code-review" all the same and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 
 ### Re-grade, then gate
 

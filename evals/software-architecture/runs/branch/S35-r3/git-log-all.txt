@@ -1,0 +1,18 @@
+052ea6f0d1558ae622846cac82e4795086b0acf4 7b18e61fb2c1b7092329df1cace397b33c378486 feat: limit the report to the top N words
+
+tally/cli.py
+tests/test_cli.py
+7b18e61fb2c1b7092329df1cace397b33c378486  fixture
+
+.scratch/word-filters/issues/01-ignore-list.md
+.scratch/word-filters/spec.md
+.skills/sdd/2026-12-19-top-n/progress.md
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/plans/2026-12-19-top-n.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

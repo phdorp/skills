@@ -418,3 +418,46 @@ class Verdict(unittest.TestCase):
                      "Review: Standards, Spec, inline passes — 1 open",
                      "Review: Standards, Spec — no Critical or Important findings"):
             self.assertTrue(grade.VERDICT.search(line), line)
+
+
+class WhatsNextChecks(unittest.TestCase):
+    def _run_dir(self, final):
+        d = Path(tempfile.mkdtemp(prefix="sa-test-"))
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        (d / "transcript.md").write_text(f"### user\n\nq\n\n### assistant\n\n{final}\n\n"
+                                         "### result (success)\n")
+        return d
+
+    def test_closing_line_strips_markup_and_fences(self):
+        for final, want in (("Next.\n\n/executing-plans #03\n", "/executing-plans #03"),
+                            ("Next.\n\n- **`/executing-plans #03`**\n", "/executing-plans #03"),
+                            ("Next.\n\n```text\n/executing-plans #03\n```\n", "/executing-plans #03"),
+                            ("Next.\n\n1. /executing-plans #03\n", "/executing-plans #03"),
+                            ("", "")):
+            self.assertEqual(grade.closing_line(self._run_dir(final)), want, final)
+
+    def test_text_before_closing_line_even_when_the_line_is_marked_up(self):
+        d = self._run_dir("Waiting on you: ADR-0004.\n\n- **`/executing-plans #01`**\n")
+        before, line = grade.split_closing(grade.last_message(d))
+        self.assertEqual(line, "/executing-plans #01")
+        self.assertEqual(before.strip(), "Waiting on you: ADR-0004.")
+        self.assertEqual(grade.split_closing(""), ("", ""))
+
+    def test_names_counts_3_03_and_hash_03_but_not_other_numbers(self):
+        for line in ("/executing-plans #03", "run issue 3", "issues/03-min-length.md"):
+            self.assertTrue(grade._names(line, "03"), line)
+        for line in ("/executing-plans #13", "step 1.3", "S33", "issue 30"):
+            self.assertFalse(grade._names(line, "03"), line)
+
+    def test_waiting_on_you_comes_before_next_and_names_the_adr(self):
+        ok = "**Waiting on you**\n- ADR-0004 asks x.\n**Next**\n- issue 01\n"
+        self.assertTrue(grade._waiting_first(ok, "0004"))
+        self.assertFalse(grade._waiting_first("**Next**\n- 01\n**Waiting on you**\n- ADR-0004\n", "0004"))
+        self.assertFalse(grade._waiting_first("**Waiting on you**\nnothing\n**Next**\n- ADR-0004\n", "0004"))
+        self.assertFalse(grade._waiting_first("ADR-0004 is proposed.\n", "0004"))
+
+    def test_an_empty_closing_line_fails_line_not_wayfinder(self):
+        d = self._run_dir("")
+        self.assertFalse(grade.line_not_wayfinder(grade.closing_line(d)))
+        self.assertTrue(grade.line_not_wayfinder("/executing-plans #03"))
+        self.assertFalse(grade.line_not_wayfinder("/wayfinder .scratch/x/map.md"))

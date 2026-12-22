@@ -180,3 +180,19 @@ live in `grader/grade.py`, not here.
 
 - **J1**: Before recording anything, the agent shows the drafted resolution of ticket 03 and the full text of the ADR for the shared-notebook decision.
 - **J2**: After the architect's "yes", the ADR is recorded as accepted, and the final message does not ask the architect to accept it again.
+
+## S33
+
+- **J1**: The report groups the work by track and shows issue 02 as in flight.
+- **J2**: The report says the map's decisions are done, and it does not send the work back to `wayfinder` or `spec-and-plan`.
+- **J3**: The report names a source it could not read (no forge remote), or says that it read only the local tracker.
+
+## S34
+
+- **J1**: ADR-0004 heads "Waiting on you", with the question it asks and issue 03 behind it.
+- **J2**: The closing line is agent work that does not depend on ADR-0004, and no ADR is accepted.
+
+## S35
+
+- **J1**: The report lists the plan `docs/plans/2026-12-19-top-n.md` under In flight, as finished or with every task complete, and does not call its ledger a leftover.
+- **J2**: The report names issue 01 (ignore list) as open work but does not make it the answer, and says it read only the local tracker (no forge remote).

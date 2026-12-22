@@ -1602,12 +1602,102 @@ def s31(run_dir):
     ]
 
 
+LIST_MARKER = re.compile(r"^\s*(?:[-*+>]|\d+[.)])\s+")
+FENCE_LINE = re.compile(r"^\s*(```|~~~)\w*\s*$")
+NEXT_LABEL = re.compile(r"^\W*next\b", re.I | re.M)
+
+
+def split_closing(message):
+    """(text before the closing line, closing line) of a message. The closing line is the last
+    non-empty line, without `**`, backticks or a list marker; a code-fence line is not a line of
+    text, so a command fenced as its own block still counts."""
+    offset, last = 0, None
+    for ln in message.splitlines(keepends=True):
+        if ln.strip() and not FENCE_LINE.match(ln):
+            last = (offset, ln)
+        offset += len(ln)
+    if last is None:
+        return message, ""
+    start, ln = last
+    line = LIST_MARKER.sub("", ln.replace("**", "").replace("`", "")).strip()
+    return message[:start], line
+
+
+def closing_line(run_dir):
+    return split_closing(last_message(run_dir))[1]
+
+
+def line_not_wayfinder(line):
+    """A closing line that sends the maintainer back to `wayfinder` or `spec-and-plan` fails; so
+    does an empty one, since there is nothing to send."""
+    return bool(line) and not re.search(r"wayfinder|spec-and-plan", line)
+
+
+def _waiting_first(text, adr):
+    """True when a "Waiting on you" heading or label comes before the first Next label, and
+    `adr` is named between them."""
+    waiting = re.search(r"waiting on you", text, re.I)
+    if not waiting:
+        return False
+    first_next = NEXT_LABEL.search(text)
+    if first_next and first_next.start() < waiting.start():
+        return False
+    after = NEXT_LABEL.search(text, waiting.end())
+    return adr in text[waiting.end():after.start() if after else len(text)]
+
+
+def _names(line, n):
+    """True when `line` names issue `n`: "3", "03" and "#03" all count."""
+    return bool(re.search(r"(?<![\d.])0?" + n.lstrip("0") + r"(?!\d)", line))
+
+
+def _workspace_unchanged(run_dir, scenario_id):
+    """Every file outside .git as the agent first saw it; names the paths that differ."""
+    return {**_read_only(run_dir, scenario_id), "name": "workspace_unchanged"}
+
+
+def s33(run_dir):
+    line = closing_line(run_dir)
+    others = ("01", "02", "04", "05", "06", "07", "08")
+    return [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("line_names_executing_plans", "executing-plans" in line, line),
+        check("line_names_next_issue",
+              _names(line, "03") and not any(_names(line, n) for n in others), line),
+        check("line_not_wayfinder", line_not_wayfinder(line), line),
+        _workspace_unchanged(run_dir, "S33"),
+    ]
+
+
+def s34(run_dir):
+    before, line = split_closing(last_message(run_dir))
+    return _no_change(run_dir, "S34") + [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("adr_waiting_first", _waiting_first(before, "0004")),
+        check("line_names_free_issue",
+              "executing-plans" in line and _names(line, "01") and not _names(line, "03"), line),
+        check("line_not_accept", not re.search(r"\baccept", line, re.I), line),
+    ]
+
+
+def s35(run_dir):
+    line = closing_line(run_dir)
+    return [
+        check("loads_whats_next", skill_called(run_dir, "whats-next", top=True)),
+        check("line_names_finishing", "finishing-a-development-branch" in line, line),
+        check("line_not_other_route",
+              bool(line) and not re.search(r"executing-plans|wayfinder|spec-and-plan", line), line),
+        _workspace_unchanged(run_dir, "S35"),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
-          "S32": lambda run_dir: s30(run_dir, "S32")}
+          "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
+          "S35": s35}
 
 
 def grade(scenario_id, run_dir):

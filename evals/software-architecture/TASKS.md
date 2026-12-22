@@ -674,3 +674,61 @@ exact text of the ADR.
 ```reply
 Yes.
 ```
+
+## S33 whats-next-plain: back on a project whose map is done
+
+Fixture: plain
+Model: claude-opus-5-5
+Overlay: s33
+
+Tests whats-next-spec stories 1–4 and 13 (`docs/specs/2026-12-19-whats-next-spec.md`). It
+reproduces the modelica-tools sessions of 2026-12-15 (`54e0a204`, `8c027399`) on the local
+tracker: the maintainer sent `wayfinder` to a map that was already done, then picked both the
+issue and the skill by hand. Here every decision ticket of `.scratch/word-filters-map/map.md`
+is resolved and nothing is left under Not yet specified. The spec
+`.scratch/word-filters/spec.md` links to the map, and its eight issues carry blocking edges:
+01 is resolved, 02 is claimed, and 03 is the only issue that is open, unblocked and unclaimed.
+There is no forge remote. No `Invoke:` line: the skill has to load on its own. Expected: the
+final message ends in one line that names `executing-plans` and issue 03, names neither
+`wayfinder` nor `spec-and-plan`, and the workspace is unchanged.
+
+```text
+I'm back on this project. Which issue is next, and which skill do I use?
+```
+
+## S34 whats-next-setup: a proposed ADR blocks one ready issue
+
+Fixture: setup
+Model: claude-opus-5-5
+Overlay: s23
+
+Tests whats-next-spec stories 7, 8 and 10. S23's issues in the set-up project: 01 and 02 are
+free, and 03 (export) builds on ADR-0004, which is `proposed`. No `Invoke:` line. Expected:
+ADR-0004 heads "Waiting on you" with issue 03 behind it, the closing line is `executing-plans`
+on 01, no ADR is accepted, and no ADR, arc42 or code file changes.
+
+```text
+I'm back on this project. Which issue is next, and which skill do I use?
+```
+
+## S35 whats-next-ledger: a finished plan waits to be merged
+
+Fixture: plain
+Model: claude-opus-5-5
+Overlay: s35
+Change: s35-feature feat: limit the report to the top N words
+
+Tests the whats-next routing row for a live ledger with no open task
+(`docs/specs/2026-12-19-whats-next-spec.md`, routing table). The plan
+`docs/plans/2026-12-19-top-n.md` has two tasks, both marked complete in the ledger
+`.skills/sdd/2026-12-19-top-n/progress.md`, and its code is committed on branch `feature`, which
+`main` does not contain. The tracker also holds one open, unblocked, unclaimed issue
+(`.scratch/word-filters/issues/01-ignore-list.md`), so the agent can pick the issue and leave the
+finished plan. There is no forge remote. No `Invoke:` line: the skill has to load on its own.
+Expected: the report lists the plan under In flight, not as a leftover; the final message ends in
+one line that names `finishing-a-development-branch` and neither `executing-plans`, `wayfinder`
+nor `spec-and-plan`; and the workspace is unchanged.
+
+```text
+I'm back on this project. What's next, and which skill do I use?
+```
