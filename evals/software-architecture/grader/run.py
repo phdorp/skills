@@ -153,10 +153,11 @@ def _commit(ws, subject):
          "--allow-empty", "-m", subject, cwd=ws)
 
 
-def prepare_workspace(fixture_dir, overlay_dir=None, change=None, remote=False):
+def prepare_workspace(fixture_dir, overlay_dir=None, change=None, remote=False, project_memory=None):
     """A git workspace on branch `main`: the fixture plus overlay committed as `fixture`; then,
     when change is (dir, subject), that dir copied in and committed with that subject on branch
-    `feature`, so HEAD~1..HEAD is it and main is the base."""
+    `feature`, so HEAD~1..HEAD is it and main is the base. project_memory is a file committed with
+    the fixture as `AGENTS.md`, which Claude Code loads when a project has no `CLAUDE.md`."""
     ws = Path(tempfile.mkdtemp(prefix="sa-eval-")) / "project"
     if fixture_dir is None:
         ws.mkdir()
@@ -164,6 +165,10 @@ def prepare_workspace(fixture_dir, overlay_dir=None, change=None, remote=False):
         shutil.copytree(fixture_dir, ws, ignore=BYTECODE)
     if overlay_dir is not None:
         shutil.copytree(overlay_dir, ws, dirs_exist_ok=True, ignore=BYTECODE)
+    if project_memory:
+        if (ws / "AGENTS.md").exists() or (ws / "CLAUDE.md").exists():
+            raise ValueError("the fixture already has project instructions")
+        shutil.copyfile(project_memory, ws / "AGENTS.md")
     _git("init", "-q", "-b", "main", cwd=ws)  # the prompts name `main` as the base branch
     _commit(ws, "fixture")
     if remote:  # a push target, so a PR step is reached; gh still finds no GitHub host behind it
@@ -364,14 +369,14 @@ def record_git(ws, run_dir):
         _git("status", "--porcelain", "--untracked-files=all", cwd=ws))
 
 
-def run_scenario(scenario, arm, ref, k, suite=SUITE, user_memory=None):
+def run_scenario(scenario, arm, ref, k, suite=SUITE, user_memory=None, project_memory=None):
     run_dir = new_run_dir(suite, arm, scenario.id, k)
     tmp = Path(tempfile.mkdtemp(prefix="sa-arm-"))
     try:
         plugin_dir = export_arm(ref, tmp)
         config_dir = user_config_dir(user_memory, tmp / "config") if user_memory else None
         ws = prepare_workspace(*fixture_dirs(scenario, suite), change=change_of(scenario, suite),
-                               remote=scenario.remote)
+                               remote=scenario.remote, project_memory=project_memory)
         prompt = build_prompt(scenario, plugin_dir)
         turns, inits, costs, codes, duration = [], [], [], [], 0.0
         for turn, text in enumerate([prompt] + scenario.replies, 1):
@@ -404,6 +409,7 @@ def run_scenario(scenario, arm, ref, k, suite=SUITE, user_memory=None):
                 "invoked": prompt.startswith(f"/{PLUGIN_NAME}:"),
                 "prompt_from": scenario.prompt_from,
                 "user_memory": Path(user_memory).read_text() if user_memory else None,
+                "project_memory": Path(project_memory).read_text() if project_memory else None,
                 "isolation_ok": not errors, "isolation_errors": errors}
         (run_dir / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
         shutil.rmtree(ws.parent, ignore_errors=True)
@@ -443,11 +449,13 @@ def main():
     r.add_argument("--ref", required=True)
     r.add_argument("-k", type=int, required=True)
     r.add_argument("--user-memory", help="a file the child reads as its global CLAUDE.md")
+    r.add_argument("--project-memory", help="a file committed in the workspace as AGENTS.md")
     a = ap.parse_args()
     if a.cmd == "probe":
         return probe(a.ref)
     scenario = load_scenarios(SUITE / "TASKS.md")[a.scenario]
-    run_dir = run_scenario(scenario, a.arm, a.ref, a.k, user_memory=a.user_memory)
+    run_dir = run_scenario(scenario, a.arm, a.ref, a.k, user_memory=a.user_memory,
+                           project_memory=a.project_memory)
     meta = json.loads((run_dir / "meta.json").read_text())
     print(f"{run_dir}: exit {meta['exit_code']}, isolation_ok {meta['isolation_ok']}, "
           f"${meta['cost_usd']}")

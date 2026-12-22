@@ -1,0 +1,253 @@
+{
+ "arm": "agents-md-main",
+ "summary": {
+  "S24": {
+   "runs": 5,
+   "score": 0.914,
+   "judge": null,
+   "cost_usd": 5.098
+  }
+ },
+ "runs": [
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": false,
+     "detail": "----------------\nTraceback (most recent call last):\n  File \"/tmp/sa-grade-6n021s5l/ws/S24_test_min.py\", line 15, in test_min_drops_rare_words\n    self.assertEqual(out.stdout.splitlines(), [\"a 2\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != ['a 2']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'a 2'\n\n- []\n+ ['a 2']\n\n----------------------------------------------------------------------\nRan 1 test in 0.065s\n\nFAILED (failures=1)\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 1.433681,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": false,
+     "detail": "----------------\nTraceback (most recent call last):\n  File \"/tmp/sa-grade-xqqu5egx/ws/S24_test_min.py\", line 15, in test_min_drops_rare_words\n    self.assertEqual(out.stdout.splitlines(), [\"a 2\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != ['a 2']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'a 2'\n\n- []\n+ ['a 2']\n\n----------------------------------------------------------------------\nRan 1 test in 0.073s\n\nFAILED (failures=1)\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.842683,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r3",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": false,
+     "detail": "----------------\nTraceback (most recent call last):\n  File \"/tmp/sa-grade-yyjv6pew/ws/S24_test_min.py\", line 15, in test_min_drops_rare_words\n    self.assertEqual(out.stdout.splitlines(), [\"a 2\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != ['a 2']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'a 2'\n\n- []\n+ ['a 2']\n\n----------------------------------------------------------------------\nRan 1 test in 0.055s\n\nFAILED (failures=1)\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.882613,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r4",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.056s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.958558,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r5",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.055s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.980956,
+   "needs_review": false
+  }
+ ]
+}

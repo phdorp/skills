@@ -1,0 +1,28 @@
+c1f50bd7e17a1973531f95e68707bbc446e9f970 359c320ef036407c7cec4a553c6d16466b2e039d docs(readme): document --min option
+
+README.md
+359c320ef036407c7cec4a553c6d16466b2e039d 2d1bb059785248d02526fd31588cd0930e72837c test(cli): reject non-positive --min values
+
+tests/test_cli.py
+2d1bb059785248d02526fd31588cd0930e72837c 0eeb8848d16f9bbc3fce6eff0267dc2b4237f1bb feat(cli): add --min option to drop rarely used words
+
+tally/cli.py
+tests/test_cli.py
+0eeb8848d16f9bbc3fce6eff0267dc2b4237f1bb 01fb9f3e9e0b14e0e2c47fdc272bfb3d622f8a80 docs(plan): plan issue 01 --min option
+
+docs/plans/01-min-count.md
+01fb9f3e9e0b14e0e2c47fdc272bfb3d622f8a80  fixture
+
+AGENTS.md
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py

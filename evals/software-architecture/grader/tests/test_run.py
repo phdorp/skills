@@ -315,6 +315,14 @@ class Workspace(unittest.TestCase):
         self.assertEqual(_git_subjects(ws), ["fixture"])
         self.assertTrue((ws / "README.md").exists())
 
+    def test_prepare_workspace_commits_project_memory_as_agents_md(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "fx").mkdir()
+        (root / "line.md").write_text("Do it.\n")
+        ws = run.prepare_workspace(root / "fx", project_memory=root / "line.md")
+        self.assertEqual(run._git("show", "HEAD:AGENTS.md", cwd=ws), "Do it.\n")
+        self.assertEqual(_git_subjects(ws), ["fixture"])
+
     def test_prepare_workspace_applies_overlay(self):
         root = Path(tempfile.mkdtemp())
         (root / "fx" / "docs").mkdir(parents=True)

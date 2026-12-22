@@ -248,6 +248,25 @@ review line and its `Reviewed:` line does not say inline.
 worktree, which the runner does not capture (the same gap as S16-r4). Both report a passing suite.
 r4 also committed no plan, so its `plan_before_code` failure is real.
 
+### The request in the project's `AGENTS.md` (S24, Opus, `eca2ff8`, arm `agents-md-main`)
+
+The line "The user of this repository requests the review subagents that a skill directs." in the
+workspace's `AGENTS.md`, set with `run.py --project-memory`; no user-level memory. The control is
+`mem-off-main` above (same ref, no `AGENTS.md`).
+
+| arm | `review_by_subagent` |
+|---|---|
+| `mem-off-main` | 1/5 |
+| `agents-md-main` | 5/5 |
+
+- All five runs also dispatched the implementer, which `mem-on-main` did in three of five. The
+  line asks only for review subagents, so it may loosen delegation in general.
+- `feature_works` fails in r1, r2 and r3, which built in a sibling worktree the runner does not
+  capture (the gap noted above).
+- Claude Code 2.1.354 loads `AGENTS.md` only when the project has no `CLAUDE.md`. A project with
+  one needs `@AGENTS.md` in it.
+- Not tested: the line next to other `AGENTS.md` text, and other harnesses.
+
 ## Both hooks in (S22–S25, Opus, `be3ad2f`, arm `hooks`)
 
 Grader only, two runs each: S22 0.857, S23 0.875, S24 1.000, S25 0.562.
