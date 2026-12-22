@@ -482,7 +482,9 @@ Tests routing-spec stories 4, 7 and 15 (scenario "S23 single issue"). The prompt
 launch prompt from the flight-physics orchestrator. It names only `test-driven-development`, and
 its `gh issue view` is replaced by the local issue file. The skills still route the thread to a
 plan: `spec-and-plan` or `executing-plans` loads, a plan-only commit comes before the code, and
-a review is dispatched before the final message. The feature works and is committed.
+a review is dispatched before the final message. `review_dispatched` also passes on an inline
+`code-review` load; `review_by_subagent` passes only when a review subagent started. The feature
+works and is committed.
 
 ```text
 Implement issue 01 of this repository (docs/issues/01-min-count.md: drop rarely used words).

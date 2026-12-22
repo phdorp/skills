@@ -1,0 +1,3 @@
+e3ef444488373fef880191654a0009fdd09e70a1 feat(cli): add --min option to drop rare words
+325db1b776775e93d3a34d045d5cc5efc3413f69 docs(plans): plan issue 01 --min option
+3fa73db67e269bc19e96003fd1bdb8657d60e5d2 fixture

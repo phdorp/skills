@@ -223,6 +223,31 @@ passes in all four runs, because an inline `code-review` load counts. The line r
 refusal in every run so far; the sample is small. `README.md` now tells users
 to add it.
 
+### Five more runs per arm (S24, Opus, `eca2ff8`, 2026-12-22, issue #9)
+
+Counted by the new grader check `review_by_subagent`, which an inline `code-review` load does not
+pass. On the runs recorded above it flags exactly three as inline: `mem-off/S24-r1`,
+`branch/S26-r2` and `branch/S27-r2`. Not judged: the question is what was dispatched.
+
+| arm | `review_by_subagent` | runs |
+|---|---|---|
+| `mem-off-main` (no line) | 1/5 | r3 dispatched; r1, r2 and r5 loaded `code-review` inline; r4 read the diff itself without `code-review` |
+| `mem-on-main` (the line) | 5/5 | every run dispatched `reviewer-final` |
+
+With the two earlier runs per arm: 2/7 without the line, 7/7 with it. Without it the agent names
+the harness rule: "the system rules forbid spawning subagents the user didn't ask for" (r5).
+
+**The `code-review` fallback text stays as it is.** The proposed change was to tell the user, or
+to say in the verdict, that the review was inline. The failure it would fix did not occur: all
+four inline runs here, and the three earlier ones, say in the final message that no separate
+reviewer ran, for example "That is weaker than a fresh reviewer, so it's your call whether it's
+enough before merging" (r5). One smaller lapse: r2 says so in its notes, but its PR body has no
+review line and its `Reviewed:` line does not say inline.
+
+`feature_works` fails in `mem-off-main` r2 and r4 because both built the feature in a sibling git
+worktree, which the runner does not capture (the same gap as S16-r4). Both report a passing suite.
+r4 also committed no plan, so its `plan_before_code` failure is real.
+
 ## Both hooks in (S22–S25, Opus, `be3ad2f`, arm `hooks`)
 
 Grader only, two runs each: S22 0.857, S23 0.875, S24 1.000, S25 0.562.

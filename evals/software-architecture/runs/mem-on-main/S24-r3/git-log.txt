@@ -1,0 +1,4 @@
+6e7f656915d778305489949c3c3780667155ea17 feat(cli): reject --min values that are not positive integers
+9840ee52ccbfb3624a5464574765d55581632da9 feat(cli): add --min option to drop rarely used words
+4986f2d520b57658ef9701ad7ed85c7121f8fe11 docs(plans): plan issue 01 --min option
+c679cda5ab3087fb1d906f751403944125ad6178 fixture

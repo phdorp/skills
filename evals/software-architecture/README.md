@@ -68,6 +68,10 @@ python3 -I summarize.py ../runs                # writes ../results/<arm>.json, p
 
 `run.py` refuses to overwrite an existing run directory.
 
+S22–S27 report a review twice: `review_dispatched` (or `review_before_pr`) passes on any review,
+inline ones included, and `review_by_subagent` only when a review subagent started. The second
+check is newer than the runs and `results/` recorded in campaign 12, whose scores do not count it.
+
 ## Review rule
 
 The judge must quote the run for every verdict; `judge.py` checks each quote occurs in the named
