@@ -2,7 +2,7 @@
 description: Answers fact, documentation, and repo-mapping questions with a cited brief. Never edits.
 mode: subagent
 model: opencode-go/glm-5.3#high
-steps: 15
+steps: 30
 permissions:
   - action: edit
     resource: "*"

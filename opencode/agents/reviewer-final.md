@@ -2,7 +2,7 @@
 description: Reviews a finished diff or a whole branch, including high-risk changes, where false positives are costly; reports only findings it is confident in. Never edits.
 mode: subagent
 model: opencode-go/kimi-k3.1-pro#high
-steps: 8
+steps: 40
 permissions:
   - action: edit
     resource: "*"

@@ -2,7 +2,7 @@
 description: Reviews a finished diff and reports findings by severity with file:line and the minimal fix. Never edits.
 mode: subagent
 model: opencode-go/glm-5.3#high
-steps: 8
+steps: 40
 permissions:
   - action: edit
     resource: "*"

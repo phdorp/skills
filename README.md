@@ -187,12 +187,12 @@ the prompt bodies are the collection's own, so the dispatch prompt carries the p
 
 | Role | Model | Steps | Access |
 |---|---|---|---|
-| `implementer` | `opencode-go/glm-5.3#high` | 40 | no subagents |
-| `implementer-light` | `opencode-go/deepseek-v4.1-flash#high` | 40 | no subagents |
-| `implementer-hard` | `opencode-go/kimi-k3.1-pro#high` | 40 | no subagents |
-| `reviewer` | `opencode-go/glm-5.3#high` | 8 | no edits, no subagents, git read commands only |
-| `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 8 | no edits, no subagents, git read commands only |
-| `researcher` | `opencode-go/glm-5.3#high` | 15 | no edits, no subagents, read commands only, web |
+| `implementer` | `opencode-go/glm-5.3#high` | 100 | no subagents |
+| `implementer-light` | `opencode-go/deepseek-v4.1-flash#high` | 100 | no subagents |
+| `implementer-hard` | `opencode-go/kimi-k3.1-pro#high` | 100 | no subagents |
+| `reviewer` | `opencode-go/glm-5.3#high` | 40 | no edits, no subagents, git read commands only |
+| `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 40 | no edits, no subagents, git read commands only |
+| `researcher` | `opencode-go/glm-5.3#high` | 30 | no edits, no subagents, read commands only, web |
 
 Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
 you use another provider.

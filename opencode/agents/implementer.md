@@ -2,7 +2,7 @@
 description: Makes scoped code changes and runs the acceptance command. The default for most code changes.
 mode: subagent
 model: opencode-go/glm-5.3#high
-steps: 40
+steps: 100
 permissions:
   - action: subagent
     resource: "*"

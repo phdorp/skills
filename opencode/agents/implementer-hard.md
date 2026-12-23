@@ -2,7 +2,7 @@
 description: Makes terminal-heavy or cross-cutting code changes, or takes over a task the implementer failed twice. Runs the acceptance command.
 mode: subagent
 model: opencode-go/kimi-k3.1-pro#high
-steps: 40
+steps: 100
 permissions:
   - action: subagent
     resource: "*"
