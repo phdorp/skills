@@ -20,11 +20,14 @@ trajectory).
 - `extends A; extends B;` with A and B sharing no ancestor: works; models check and
   simulate.
 - A diamond - the same base reached through two extends paths - merges declarations (the
-  common base's variables appear once) but NOT equations: every equation of the common
-  base arrives once per path, even byte-identical ones. checkModel reports success and
-  counts the duplicates; a closed model fails only at build with "Too many equations,
-  over-determined system". A checkModel-only gate is blind to this; only a gate that
-  compiles catches it.
+  common base's variables appear once) but NOT `equation`, `algorithm` or `when`
+  sections: those written in the common base arrive once per path, even byte-identical
+  ones. checkModel reports success and counts the duplicates; a closed model fails only
+  at build with "Too many equations, over-determined system". A checkModel-only gate is
+  blind to this; only a gate that compiles catches it. Declaration bindings
+  (`Real a = 2.0;`) and `connect` equations merge, so a diamond over a base holding only
+  those simulates; a duplicated `initial equation` builds, with an "initial conditions
+  are over specified" warning.
 - A mixin - a partial class that re-declares the signals it consumes, identically, and
   carries the shared equations referencing them, combined by multiple extends with the
   class that provides those signals - works end-to-end: declarations merge, the mixin's
@@ -34,8 +37,12 @@ trajectory).
   `der(s) = 1.0`), the build fails over-determined.
 - Same-name members from two bases merge into one variable even when the declarations
   differ (start, description); which attributes win is not defined by these probes, so
-  do not rely on non-identical re-declarations. A modifier on a merged element through
-  one path survives (a path's `a(start = 5.0)` beat the base's `start = 1.0`).
+  do not rely on non-identical re-declarations.
+- Modify a merged element identically on every path. A `start` that differs between
+  paths is taken from the first `extends`, without a warning: `a(start = 5.0)` on one
+  path and the base's `start = 1.0` on the other give 5.0 or 1.0 by `extends` order. A
+  differing value (`k = 5.0` against `k = 1.0`) is an error already in checkModel:
+  "Duplicate elements (due to inherited elements) not identical".
 
 A mixin defers the model's meaning to the flattening: a reader must merge two bases to
 know its variables. Whether that trade is taken is the architect's decision; record it
