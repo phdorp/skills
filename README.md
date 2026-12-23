@@ -182,7 +182,7 @@ If the project already has a `.opencode/agents` directory, link the files into i
 `(cd .opencode/agents && ln -s ../../.claude/skills-src/opencode/agents/*.md .)`. For every
 project, link the files into `~/.config/opencode/agents/` the same way.
 
-The models, step limits and access rules come from the flight-physics project's role agents;
+The models and access rules come from the flight-physics project's role agents; the step limits are set here;
 the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
 
 | Role | Model | Steps | Access |
