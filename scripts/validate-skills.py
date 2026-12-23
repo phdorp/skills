@@ -34,6 +34,8 @@ from __future__ import annotations
 
 import re
 import sys
+import tomllib
+from itertools import groupby
 from pathlib import Path
 
 try:
@@ -346,23 +348,23 @@ def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
 
 
 BUDGET_TEXT = re.compile(r"\bbudget of (\d+) turns\b")
-CODEX_INSTRUCTIONS = re.compile(r"^developer_instructions\s*=(.*)$", re.MULTILINE)
 
 
 def readme_steps(path: Path) -> dict[str, str]:
     """Each role's cell in the Steps column of the README's role table."""
     steps: dict[str, str] = {}
-    column: int | None = None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            column = None
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for is_table, block in groupby(lines, key=lambda line: line.startswith("|")):
+        if not is_table:
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if column is None:
-            column = cells.index("Steps") if cells[0] == "Role" and "Steps" in cells else -1
-        elif 0 <= column < len(cells):
-            for name in re.findall(r"`([^`]+)`", cells[0]):
-                steps[name] = cells[column]
+        header, *rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in block]
+        if header[0] != "Role" or "Steps" not in header:
+            continue
+        column = header.index("Steps")
+        for cells in rows:
+            if column < len(cells):
+                for name in re.findall(r"`([^`]+)`", cells[0]):
+                    steps[name] = cells[column]
     return steps
 
 
@@ -384,7 +386,12 @@ def check_budgets(root: Path, roles: set[str], errors: list[str]) -> None:
             places[f"{directory}/{role}.md instructions"] = set(BUDGET_TEXT.findall(body))
         codex = root / "codex" / "agents" / f"{role}.toml"
         if codex.exists():
-            told = " ".join(CODEX_INSTRUCTIONS.findall(codex.read_text(encoding="utf-8")))
+            try:
+                config = tomllib.loads(codex.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError as error:
+                errors.append(f"codex/agents/{role}.toml: invalid TOML ({error})")
+                config = {}
+            told = str(config.get("developer_instructions", ""))
             places[f"codex/agents/{role}.toml instructions"] = set(BUDGET_TEXT.findall(told))
         if readme.exists():
             places["README.md Steps"] = {table[role]} if role in table else set()

@@ -431,10 +431,21 @@ class ValidateSkills(unittest.TestCase):
             "README differs": ("README.md", "| 100 |", "| 90 |"),
             "README row missing": ("README.md", "| `implementer` | `p/m` | 100 |\n", ""),
         }
+        base = Path(self.tmp)
         for number, (case, edit) in enumerate(cases.items()):
             with self.subTest(case=case):
-                self.tmp = str(Path(self.tmp) / str(number))
+                self.tmp = str(base / str(number))
                 self.assert_fails(run(self.budget_tree(edit)), "implementer", "turn budget")
+
+    def test_multi_line_codex_instructions_state_the_budget(self):
+        edit = ("codex/agents/implementer.toml", '"You have a budget of 100 turns."',
+                '"""\nFollow the prompt.\n\nYou have a budget of 100 turns.\n"""')
+        self.assert_passes(run(self.budget_tree(edit)))
+
+    def test_invalid_codex_toml_fails(self):
+        edit = ("codex/agents/implementer.toml", 'name = "implementer"', "name = ")
+        self.assert_fails(run(self.budget_tree(edit)),
+                          "codex/agents/implementer.toml: invalid TOML")
 
     def test_role_without_any_turn_budget_fails(self):
         edits = [("agents/implementer.md", "maxTurns: 100\n", ""),

@@ -186,8 +186,8 @@ If the project already has a `.opencode/agents` directory, link the files into i
 `(cd .opencode/agents && ln -s ../../.claude/skills-src/opencode/agents/*.md .)`. For every
 project, link the files into `~/.config/opencode/agents/` the same way.
 
-The models and access rules come from the flight-physics project's role agents; the step limits are set here;
-the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
+The models and access rules come from the flight-physics project's role agents; the step limits are
+set here; the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
 
 | Role | Model | Steps | Access |
 |---|---|---|---|
@@ -201,7 +201,8 @@ the prompt bodies are the collection's own, so the dispatch prompt carries the p
 Steps is each role's turn budget in all three harnesses, and each role's prompt states it. A turn
 is one model response, however many tool calls it holds. OpenCode enforces the budget through
 `steps` and Claude Code through `maxTurns`; in Codex it is advisory. The validator fails when a
-role's `steps`, `maxTurns`, prompt texts and this column disagree.
+role's `steps`, `maxTurns`, prompt texts and this column disagree. The general-purpose agent that
+[Roles](skills/executing-plans/SKILL.md#roles) falls back to has no budget.
 
 Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
 you use another provider.

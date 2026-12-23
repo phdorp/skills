@@ -82,13 +82,13 @@ Template: [../implementer-prompt.md](../implementer-prompt.md). Choose the role 
 
 **DONE:** generate the review package with `bash scripts/review-package PLAN_FILE BASE HEAD` and dispatch the task reviewer with the printed path. BASE is the commit you recorded before dispatching — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task.
 
-**DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED:** read [handling-reports.md](handling-reports.md) and follow it, every time.
+**DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED, and no status or partial output from any role:** read [handling-reports.md](handling-reports.md) and follow it, every time.
 
 If the implementer asks questions, before starting or mid-task, answer clearly and completely and give it the context it needs. Do not rush it into implementation.
 
 ### 3. Review the task
 
-Per-task review is a task-scoped gate; the broad review happens once, at the end. Never skip it, and never accept a report missing either verdict — spec compliance and task quality are both required. Implementer self-review never replaces it.
+Per-task review is a task-scoped gate; the broad review happens once, at the end. Never skip it, and never accept a report missing either verdict — spec compliance and task quality are both required. Implementer self-review never replaces it. A review that ran out of turns with areas unchecked is incomplete, not clean.
 
 - **Hand over the diff as a file.** Run `bash scripts/review-package PLAN_FILE BASE HEAD` and pass the printed path. The package never enters your context, and the reviewer sees commits, stat, and full diff with context in one read. Never dispatch a task reviewer without a diff file.
 - **Three paths plus constraints.** The reviewer gets the brief, the report, and the package, plus the global constraints that bind the task. That constraints block is its attention lens: copy binding requirements verbatim from the plan's Global Constraints or the spec — exact values, formats, stated relationships ("same layout as X").
