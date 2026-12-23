@@ -35,12 +35,10 @@ trajectory).
   mixin may only reference the re-declared signals it does not own; if both paths
   constrain the same merged variable (the owner's `s = 0.5 * time` and a mixin
   `der(s) = 1.0`), the build fails over-determined.
-- Same-name members from two bases merge into one variable even when the declarations
-  differ (start, description); which attributes win is not defined by these probes, so
-  do not rely on non-identical re-declarations.
-- Modify a merged element identically on every path. A `start` that differs between
-  paths is taken from the first `extends`, without a warning: `a(start = 5.0)` on one
-  path and the base's `start = 1.0` on the other give 5.0 or 1.0 by `extends` order. A
+- Same-name members from two bases merge into one variable even when `start` or the
+  description differ; in these probes the first `extends` won, without a warning. Do not
+  rely on it: declare or modify identically on every path. `a(start = 5.0)` on one path
+  and the base's `start = 1.0` on the other give 5.0 or 1.0 by `extends` order. A
   differing value (`k = 5.0` against `k = 1.0`) is an error already in checkModel:
   "Duplicate elements (due to inherited elements) not identical".
 
