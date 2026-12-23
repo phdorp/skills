@@ -169,6 +169,10 @@ the Access column of [Roles](skills/executing-plans/SKILL.md#roles) in its
 `developer_instructions`, and the validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
 
+Each role's `developer_instructions` also state its turn budget, the Steps column under
+[OpenCode](#models-per-role-opencode). Codex does not enforce it: the agent files have no key for
+it, and Codex rejects unknown keys and drops the role.
+
 ## Models per role (OpenCode)
 
 The same six roles are subagents in [`opencode/agents/`](opencode/agents/). In a submodule
@@ -193,6 +197,11 @@ the prompt bodies are the collection's own, so the dispatch prompt carries the p
 | `reviewer` | `opencode-go/glm-5.3#high` | 40 | no edits, no subagents, git read commands only |
 | `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 40 | no edits, no subagents, git read commands only |
 | `researcher` | `opencode-go/glm-5.3#high` | 30 | no edits, no subagents, read commands only, web |
+
+Steps is each role's turn budget in all three harnesses, and each role's prompt states it. A turn
+is one model response, however many tool calls it holds. OpenCode enforces the budget through
+`steps` and Claude Code through `maxTurns`; in Codex it is advisory. The validator fails when a
+role's `steps`, `maxTurns`, prompt texts and this column disagree.
 
 Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
 you use another provider.
@@ -220,6 +229,11 @@ how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill p
 Each role's `disallowedTools` enforces its row of the Access column in
 [Roles](skills/executing-plans/SKILL.md#roles): a role reports, and the session that dispatched it
 fixes, writes and commits.
+
+Each role's `maxTurns` is its turn budget, the Steps column under
+[OpenCode](#models-per-role-opencode). At the limit Claude Code cuts the agent off without a turn
+for a final report, and the dispatcher gets the partial last text, so each prompt tells the role to
+report before then.
 
 ### Why these models (2026-12-13)
 

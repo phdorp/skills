@@ -387,6 +387,64 @@ class ValidateSkills(unittest.TestCase):
         agents = {"reviewer": GOOD_REVIEWER, "implementer": GOOD_IMPL}
         self.assert_passes(run(tree(self.tmp, agents)))
 
+    def budget_tree(self, *edits: tuple[str, str, str]) -> Path:
+        """A tree whose turn budgets agree everywhere, then (file, old, new) edits applied."""
+        told = "You have a budget of {} turns."
+        budgets = {"reviewer": 40, "implementer": 100}
+        files = {"README.md": "| Role | Model | Steps |\n|---|---|---|\n" + "".join(
+            f"| `{role}` | `p/m` | {n} |\n" for role, n in budgets.items())}
+        bases = {"reviewer": (GOOD_REVIEWER, OC_REVIEWER),
+                 "implementer": (GOOD_IMPL, OC_IMPL)}
+        for role, n in budgets.items():
+            claude, opencode = bases[role]
+            files[f"agents/{role}.md"] = claude.replace(
+                "\n---\n", f"\nmaxTurns: {n}\n---\n") + told.format(n) + "\n"
+            files[f"opencode/agents/{role}.md"] = opencode.replace(
+                "mode: subagent\n", f"mode: subagent\nsteps: {n}\n") + told.format(n) + "\n"
+            files[f"codex/agents/{role}.toml"] = (
+                f'name = "{role}"\ndeveloper_instructions = "{told.format(n)}"\n')
+        for name, old, new in edits:
+            self.assertIn(old, files[name])
+            files[name] = files[name].replace(old, new)
+        root = tree(self.tmp, {})
+        for name, text in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding="utf-8")
+        return root
+
+    def test_agreeing_turn_budgets_pass(self):
+        self.assert_passes(run(self.budget_tree()))
+
+    def test_turn_budget_drift_fails(self):
+        oc, cc = "opencode/agents/implementer.md", "agents/implementer.md"
+        codex = "codex/agents/implementer.toml"
+        cases = {
+            "steps differ": (oc, "steps: 100", "steps: 90"),
+            "steps missing": (oc, "steps: 100\n", ""),
+            "maxTurns differs": (cc, "maxTurns: 100", "maxTurns: 90"),
+            "maxTurns missing": (cc, "maxTurns: 100\n", ""),
+            "Claude text differs": (cc, "of 100 turns", "of 90 turns"),
+            "OpenCode text missing": (oc, "You have a budget of 100 turns.", ""),
+            "Codex text differs": (codex, "of 100 turns", "of 90 turns"),
+            "Codex number only in a comment": (
+                codex, "developer_instructions = ", 'developer_instructions = "x"\n# '),
+            "README differs": ("README.md", "| 100 |", "| 90 |"),
+            "README row missing": ("README.md", "| `implementer` | `p/m` | 100 |\n", ""),
+        }
+        for number, (case, edit) in enumerate(cases.items()):
+            with self.subTest(case=case):
+                self.tmp = str(Path(self.tmp) / str(number))
+                self.assert_fails(run(self.budget_tree(edit)), "implementer", "turn budget")
+
+    def test_role_without_any_turn_budget_fails(self):
+        edits = [("agents/implementer.md", "maxTurns: 100\n", ""),
+                 ("agents/implementer.md", "You have a budget of 100 turns.", ""),
+                 ("opencode/agents/implementer.md", "steps: 100\n", ""),
+                 ("opencode/agents/implementer.md", "You have a budget of 100 turns.", ""),
+                 ("codex/agents/implementer.toml", "You have a budget of 100 turns.", ""),
+                 ("README.md", "| `implementer` | `p/m` | 100 |\n", "")]
+        self.assert_fails(run(self.budget_tree(*edits)), "implementer", "turn budget")
+
     def test_repo_passes(self):
         self.assert_passes(run(REPO_ROOT))
 
