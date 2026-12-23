@@ -169,6 +169,10 @@ the Access column of [Roles](skills/executing-plans/SKILL.md#roles) in its
 `developer_instructions`, and the validator does not check Codex for access. Custom role configuration applies to Codex clients that support named
 agents; other orchestration tools may use different configuration.
 
+Each role's `developer_instructions` also state its turn budget, the Steps column under
+[OpenCode](#models-per-role-opencode). Codex does not enforce it: the agent files have no key for
+it, and Codex rejects unknown keys and drops the role.
+
 ## Models per role (OpenCode)
 
 The same six roles are subagents in [`opencode/agents/`](opencode/agents/). In a submodule
@@ -182,17 +186,23 @@ If the project already has a `.opencode/agents` directory, link the files into i
 `(cd .opencode/agents && ln -s ../../.claude/skills-src/opencode/agents/*.md .)`. For every
 project, link the files into `~/.config/opencode/agents/` the same way.
 
-The models, step limits and access rules come from the flight-physics project's role agents;
-the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
+The models and access rules come from the flight-physics project's role agents; the step limits are
+set here; the prompt bodies are the collection's own, so the dispatch prompt carries the procedure.
 
 | Role | Model | Steps | Access |
 |---|---|---|---|
-| `implementer` | `opencode-go/glm-5.3#high` | 40 | no subagents |
-| `implementer-light` | `opencode-go/deepseek-v4.1-flash#high` | 40 | no subagents |
-| `implementer-hard` | `opencode-go/kimi-k3.1-pro#high` | 40 | no subagents |
-| `reviewer` | `opencode-go/glm-5.3#high` | 8 | no edits, no subagents, git read commands only |
-| `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 8 | no edits, no subagents, git read commands only |
-| `researcher` | `opencode-go/glm-5.3#high` | 15 | no edits, no subagents, read commands only, web |
+| `implementer` | `opencode-go/glm-5.3#high` | 100 | no subagents |
+| `implementer-light` | `opencode-go/deepseek-v4.1-flash#high` | 100 | no subagents |
+| `implementer-hard` | `opencode-go/kimi-k3.1-pro#high` | 100 | no subagents |
+| `reviewer` | `opencode-go/glm-5.3#high` | 40 | no edits, no subagents, git read commands only |
+| `reviewer-final` | `opencode-go/kimi-k3.1-pro#high` | 40 | no edits, no subagents, git read commands only |
+| `researcher` | `opencode-go/glm-5.3#high` | 30 | no edits, no subagents, read commands only, web |
+
+Steps is each role's turn budget in all three harnesses, and each role's prompt states it. A turn
+is one model response, however many tool calls it holds. OpenCode enforces the budget through
+`steps` and Claude Code through `maxTurns`; in Codex it is advisory. The validator fails when a
+role's `steps`, `maxTurns`, prompt texts and this column disagree. The general-purpose agent that
+[Roles](skills/executing-plans/SKILL.md#roles) falls back to has no budget.
 
 Replace the models with `provider/model#variant` IDs your OpenCode lists (`opencode models`) if
 you use another provider.
@@ -220,6 +230,11 @@ how they load, and [Roles](skills/executing-plans/SKILL.md#roles) when a skill p
 Each role's `disallowedTools` enforces its row of the Access column in
 [Roles](skills/executing-plans/SKILL.md#roles): a role reports, and the session that dispatched it
 fixes, writes and commits.
+
+Each role's `maxTurns` is its turn budget, the Steps column under
+[OpenCode](#models-per-role-opencode). At the limit Claude Code cuts the agent off without a turn
+for a final report, and the dispatcher gets the partial last text, so each prompt tells the role to
+report before then.
 
 ### Why these models (2026-12-13)
 

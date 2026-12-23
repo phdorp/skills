@@ -8,6 +8,8 @@ Part of [executing-plans](../SKILL.md). Applies to subagent-driven mode, and to 
 
 **NEEDS_DECISION:** The implementer met an architectural decision and wrote it as a proposed ADR. Apply [architecture-decisions.md](architecture-decisions.md) as the parent: pause the tasks behind it and take it to the architect, or commit and report it.
 
+**Out of turns or partial output:** The role hit its turn budget, or its report stops short, including a BLOCKED that only names pending work. Resume it, or dispatch the remainder again. A resume with a fresh budget is not an unchanged retry; after a second run-out on the same work, split it instead of resuming again. Never treat partial output as done.
+
 **BLOCKED:** The implementer cannot complete the task. Assess the blocker:
 
 1. If it is a context problem, provide more context and dispatch again in the same role.

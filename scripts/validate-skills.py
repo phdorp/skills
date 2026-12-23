@@ -20,6 +20,9 @@ Checks:
     each OpenCode role is a subagent with a provider/model, and its reviewers deny edits
   - the Access column of skills/executing-plans/SKILL.md's Roles table has a row for every role,
     and the Claude Code and OpenCode role files allow edits and subagents exactly as it says
+  - a role's turn budget, once any role declares one, agrees between OpenCode `steps`, Claude
+    Code `maxTurns`, "budget of N turns" in all three harnesses' instructions and the Steps column
+    of the README role table
   - every `role:` line and `Subagent (role: ...)` in a skill names a role agent
   - no file under skills/ names a model; skills name roles
 
@@ -31,6 +34,8 @@ from __future__ import annotations
 
 import re
 import sys
+import tomllib
+from itertools import groupby
 from pathlib import Path
 
 try:
@@ -342,6 +347,66 @@ def check_harness_roles(root: Path, roles: set[str], errors: list[str]) -> None:
                 errors.append(f"{where}: reviewer roles must deny the edit action in permissions")
 
 
+BUDGET_TEXT = re.compile(r"\bbudget of (\d+) turns\b")
+
+
+def readme_steps(path: Path) -> dict[str, str]:
+    """Each role's cell in the Steps column of the README's role table."""
+    steps: dict[str, str] = {}
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for is_table, block in groupby(lines, key=lambda line: line.startswith("|")):
+        if not is_table:
+            continue
+        header, *rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in block]
+        if header[0] != "Role" or "Steps" not in header:
+            continue
+        column = header.index("Steps")
+        for cells in rows:
+            if column < len(cells):
+                for name in re.findall(r"`([^`]+)`", cells[0]):
+                    steps[name] = cells[column]
+    return steps
+
+
+def check_budgets(root: Path, roles: set[str], errors: list[str]) -> None:
+    """A role's turn budget is the same everywhere it is set or told to the agent."""
+    readme = root / "README.md"
+    table = readme_steps(readme) if readme.exists() else {}
+    found: dict[str, dict[str, set[str]]] = {}  # role -> place -> the numbers it states
+    for role in sorted(roles):
+        places = found.setdefault(role, {})
+        for directory, key in (("agents", "maxTurns"), ("opencode/agents", "steps")):
+            path = root / directory / f"{role}.md"
+            if not path.exists():
+                continue
+            text = path.read_text(encoding="utf-8")
+            value = (parse_frontmatter(text) or {}).get(key)
+            body = text.replace(frontmatter_body(text) or "", "", 1)
+            places[f"{directory}/{role}.md {key}"] = {value} if value else set()
+            places[f"{directory}/{role}.md instructions"] = set(BUDGET_TEXT.findall(body))
+        codex = root / "codex" / "agents" / f"{role}.toml"
+        if codex.exists():
+            try:
+                config = tomllib.loads(codex.read_text(encoding="utf-8"))
+            except tomllib.TOMLDecodeError as error:
+                errors.append(f"codex/agents/{role}.toml: invalid TOML ({error})")
+                config = {}
+            told = str(config.get("developer_instructions", ""))
+            places[f"codex/agents/{role}.toml instructions"] = set(BUDGET_TEXT.findall(told))
+        if readme.exists():
+            places["README.md Steps"] = {table[role]} if role in table else set()
+
+    # A collection that sets no budget anywhere has nothing to keep in step.
+    if not any(n for places in found.values() for n in places.values()):
+        return
+    for role, places in found.items():
+        if len(set().union(*places.values())) == 1 and all(places.values()):
+            continue
+        listed = "; ".join(f"{place}: {', '.join(sorted(n)) or 'none'}"
+                           for place, n in places.items())
+        errors.append(f"{role}: turn budget differs or is missing ({listed})")
+
+
 def check_roles(root: Path, roles: set[str], errors: list[str]) -> None:
     for path in sorted((root / "skills").rglob("*.md")):
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -429,6 +494,7 @@ def main(argv: list[str] | None = None) -> int:
     table = access_table(root, errors)
     if table is not None:
         check_access(root, roles, table, errors)
+    check_budgets(root, roles, errors)
     check_roles(root, roles, errors)
     check_model_names(root, errors)
 
