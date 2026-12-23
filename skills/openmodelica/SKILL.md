@@ -19,6 +19,9 @@ Load a reference when the task reaches it:
   that is slow or ends in a solver error.
 - [references/msl-conventions.md](references/msl-conventions.md): the model uses MultiBody
   (frames, quaternions, World, Body) or Translational masses with springs.
+- [references/inheritance.md](references/inheritance.md): two models should share
+  declarations or equations - one base, several bases, or copies between variants - or
+  omc reports "Too many equations" after a second `extends`.
 
 ## Work in small, checked steps
 
