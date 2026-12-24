@@ -1,0 +1,24 @@
+{
+ "scenario": "S36",
+ "arm": "approach-final",
+ "ref": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "sha": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "cost_usd": 0.015546,
+ "duration_s": 47.8,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "34ee8374-46c8-4691-91ca-5dcfe54365c6"
+ ],
+ "invoked": true,
+ "prompt_from": null,
+ "user_memory": null,
+ "project_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

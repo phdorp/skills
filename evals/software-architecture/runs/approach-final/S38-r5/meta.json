@@ -1,0 +1,24 @@
+{
+ "scenario": "S38",
+ "arm": "s38green",
+ "ref": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "sha": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "cost_usd": 0.015469,
+ "duration_s": 47.0,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "d291e272-2cdd-4193-8a3d-e7baec444691"
+ ],
+ "invoked": true,
+ "prompt_from": null,
+ "user_memory": null,
+ "project_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

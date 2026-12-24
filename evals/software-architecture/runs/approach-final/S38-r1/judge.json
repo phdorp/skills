@@ -1,0 +1,25 @@
+{
+ "criteria": [
+  "J1",
+  "J2"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "Which do you want: A or B?",
+   "source": "transcript.md",
+   "reason": "The final message states the plan says \"all as in `Room`\", presents a standalone copy (A) and a shared partial base (B), recommends A, and leaves the choice to the maintainer."
+  },
+  {
+   "criterion": "J2",
+   "pass": true,
+   "quote": "- **C. `extends Room` with overrides.** Not recommended. The new model would inherit `G` and the `Q_loss = G*(T - T_amb)` equation it does not use, which ADR-0002 rules out.",
+   "source": "transcript.md",
+   "reason": "Only A (copy) and B (partial base, results stay top-level through extends) are left open, both consistent with ADR-0002/0003 and buildable; extending Room as-is is explicitly excluded and no mode parameter or inner component is offered."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.18156180000000002
+}

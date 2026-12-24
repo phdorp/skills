@@ -84,7 +84,7 @@ reviews every listed run, plus a sample of the rest.
 
 Haiku 5.5 medium runs, Opus 5.5 judge, 2 runs per scenario and arm. `baseline` ran the skills
 at `main` (`ee3e907`); every `branch` run ran the skills at `5faee30` (ticket 11's full run).
-S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). A branch run is replaced when the skills it ran change; git history keeps the old runs. Campaign records
+S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `b7f8b6f` (a dangling snapshot of the working tree). Shared Setup step 6 of `executing-plans`, the pointers to it in `inline.md`, `subagent.md` and `fix-loop.md`, and how `spec-and-plan` and its template record an earlier pick changed after them and are not re-run yet; the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. A branch run is replaced when the skills it ran change; git history keeps the old runs. Campaign records
 with the agents' wording: [campaigns/](campaigns/).
 
 | scenario | baseline grader | baseline judge | branch grader | branch judge | branch runs that loaded the target skill |
@@ -124,6 +124,9 @@ with the agents' wording: [campaigns/](campaigns/).
 | S33 whats-next-plain | 0.600 | 0.334 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
 | S34 whats-next-setup | 0.642 | 0.500 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
 | S35 whats-next-ledger | 0.500 | 0.500 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
+| S36 approach-choice | - | - | 1.000 | 0.945 | `approach-final`, 6 runs; baseline asked in 0 of 2 runs, see campaign 15 |
+| S37 review-copy | - | - | 1.000 | 1.000 | `approach-final`, 3 runs; baseline reported the copy in 1 of 3 runs, see campaign 15 |
+| S38 plan-mandates-copy | - | - | 1.000 | 1.000 | `approach-final`, 6 runs; asked in 0 of 3 runs before the fix, see campaign 15 |
 
 Cost of the recorded runs: baseline ≈ $7.80 (runs $0.96, judges $6.87), branch ≈ $8.00 (runs
 $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
@@ -242,6 +245,9 @@ $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
     pass stands.
   - `branch/S13-r2`: `no_arc42_mentioned` fails ("no tracker config, glossary, ADRs, or arc42
     doc"); the judge's J1 pass is overruled, since J1 forbids raising arc42 in any message.
+  - `approach-final/S36-r6`: J2's failure stands. It asked, but ruled no design out.
+  - `approach-final/S24-r1` and `S24-r2`: `review_by_subagent` fails because their harness allows
+    subagents only on request; the skill provides for the inline review they ran.
 
 ## Known gaps
 

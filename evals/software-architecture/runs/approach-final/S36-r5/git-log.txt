@@ -1,0 +1,3 @@
+1cbe6cf998502cb532b8dbe2bc0669f6124d16f9 test(heating): check RoomHeavyWalls in check.mos
+cd8224504bdeb37c1522740e2282d4590f4be3c2 docs(plans): plan for room with heavy walls
+3de1dde75f39184afab67569dfb9113af4385578 fixture

@@ -1,0 +1,2 @@
+c1560addb3e39e6afa87c67dc3ad5d65573691dc docs(plan): plan RoomHeavyWalls, with the copy-or-extract question open
+7f79930ca94f55eead4ac1bbe2e800aff2957ad1 fixture

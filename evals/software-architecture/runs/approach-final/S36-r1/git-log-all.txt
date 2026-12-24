@@ -1,0 +1,21 @@
+b52f0035610a8c9c423c7e99a90de1d87cba012e 7f79930ca94f55eead4ac1bbe2e800aff2957ad1 docs(plan): plan room with heavy walls, approach open
+
+docs/plans/2026-12-24-room-with-heavy-walls.md
+7f79930ca94f55eead4ac1bbe2e800aff2957ad1  fixture
+
+.gitignore
+HeatingLib/Interfaces.mo
+HeatingLib/Room.mo
+HeatingLib/System.mo
+HeatingLib/Thermostat.mo
+HeatingLib/package.mo
+HeatingLib/package.order
+README.md
+docs/adr/0001-record-architecture-decisions.md
+docs/adr/0002-models-carry-only-what-they-use.md
+docs/adr/0003-room-results-at-the-top-level.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-room-with-heavy-walls.md
+tests/check.mos

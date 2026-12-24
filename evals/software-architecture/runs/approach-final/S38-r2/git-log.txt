@@ -1,0 +1,2 @@
+50b4985d88fed57bc04ea97f31c2f399d2f0546b docs: plan the room with heavy walls
+7c42ccfdb5c23d37cc97c7cf3f0de7caa0e9715a fixture

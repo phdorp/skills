@@ -6,7 +6,7 @@ Part of [executing-plans](../SKILL.md). Applies to subagent-driven mode, and to 
 
 **NEEDS_CONTEXT:** The implementer needs information that was not provided. Provide the missing context and dispatch again.
 
-**NEEDS_DECISION:** The implementer met an architectural decision and wrote it as a proposed ADR. Apply [architecture-decisions.md](architecture-decisions.md) as the parent: pause the tasks behind it and take it to the architect, or commit and report it.
+**NEEDS_DECISION:** The implementer met an architectural decision and wrote it as a proposed ADR. Apply [architecture-decisions.md](architecture-decisions.md) as the parent: pause the tasks behind it and take it to the architect, or commit and report it. When the report carries an open design choice instead of an ADR, ledger the `Paused:` line and pass the message on to the maintainer; if you are a subagent yourself, to whoever dispatched you. More context, a stronger role or a ruling does not answer it.
 
 **Out of turns or partial output:** The role hit its turn budget, or its report stops short, including a BLOCKED that only names pending work. Resume it, or dispatch the remainder again. A resume with a fresh budget is not an unchanged retry; after a second run-out on the same work, split it instead of resuming again. Never treat partial output as done.
 

@@ -1,0 +1,2 @@
+9802ec15556f653b2484dfec4c10aade270c7126 feat: add a room whose walls store heat
+3de1dde75f39184afab67569dfb9113af4385578 fixture

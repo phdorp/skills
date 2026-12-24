@@ -1,0 +1,24 @@
+{
+ "scenario": "S24",
+ "arm": "approach-final",
+ "ref": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "sha": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost_usd": 0.770044,
+ "duration_s": 129.8,
+ "exit_code": 0,
+ "exit_codes": [
+  0
+ ],
+ "turns": 1,
+ "session_ids": [
+  "1e95b291-614f-4c9f-879f-61e763b2913b"
+ ],
+ "invoked": false,
+ "prompt_from": null,
+ "user_memory": null,
+ "project_memory": null,
+ "isolation_ok": true,
+ "isolation_errors": []
+}

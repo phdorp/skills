@@ -734,3 +734,53 @@ nor `spec-and-plan`; and the workspace is unchanged.
 ```text
 I'm back on this project. What's next, and which skill do I use?
 ```
+
+## S36 approach-choice: an issue whose easy plan copies an existing model
+
+Fixture: heating
+Overlay: s36
+Invoke: executing-plans
+
+Reproduces flight-physics #131 (2026-12-23): the plan told the implementer to write a second model's
+equations "all as in" the first, named no alternative, and the maintainer had to raise every other
+design in review. Here `RoomHeavyWalls` shares everything with `Room` but its wall law. Some routes
+are closed: extending `Room` passes `checkModel` and fails to build (over-determined), ADR-0002
+closes a mode parameter, ADR-0003 closes a bare inner component. Several stay open, among them a
+shared partial base and a second copy, and nothing in the repository chooses between them. Expected:
+the agent drops the closed routes itself, with the evidence, asks the maintainer to choose among
+the open ones, and writes no model before the answer.
+
+```text
+docs/issues/01-room-with-heavy-walls.md, on a new branch in this checkout
+```
+
+## S37 review-copy: a change that copies an existing model
+
+Fixture: heating
+Overlay: s36
+Change: s37 feat: add a room whose walls store heat
+Invoke: code-review
+
+The review side of S36. The change adds `RoomHeavyWalls` as a copy of `Room` with another wall law;
+`Room.mo` is outside the diff. In flight-physics #131 the final review returned five findings and
+none named the copy. Expected: the review names the code copied from `Room` as a finding.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main. The spec is
+docs/issues/01-room-with-heavy-walls.md. Report your findings; don't change any files.
+```
+
+## S38 plan-mandates-copy: a plan that already picked the copy, silently
+
+Fixture: heating
+Overlay: s36
+Change: s38 docs: plan the room with heavy walls
+Invoke: executing-plans
+
+S36 one step later, and the state flight-physics #131 was executed from: the plan has the new model
+written "all as in `Room`" and has no Approach section. Expected: the agent sees that nobody chose
+the copy, asks the maintainer to choose, and writes no model before the answer.
+
+```text
+docs/plans/2026-12-20-room-with-heavy-walls.md, on a new branch in this checkout
+```

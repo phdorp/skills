@@ -7,7 +7,7 @@ The loop starts when the task review reports spec ❌, a Critical or Important f
 Before the loop starts, two routes leave it immediately:
 
 - **Minor findings** go to the ledger as you go (`Task <N>: minor (deferred): <one-liner>`), and the final whole-branch review is pointed at that list so it can triage which must be fixed before merge. A roll-up nobody reads is a silent discard. Minor findings never enter the loop.
-- **A plan-mandated finding** — or any finding that conflicts with what the plan's text requires — is yours to rule on: weigh the finding against the plan text, decide with the spec as the binding authority, and ledger the ruling before you act on it. Do not dismiss the finding because the plan mandates it, and do not dispatch a fix that contradicts the plan without a recorded ruling.
+- **A plan-mandated finding** — or any finding that conflicts with what the plan's text requires — is yours to rule on: weigh the finding against the plan text, decide with the spec as the binding authority, and ledger the ruling before you act on it. A mandated copy of a block (Shared Setup step 6) that the plan's **Approach** does not settle is an open design choice instead: ask the maintainer ([SKILL.md](../SKILL.md) › Continuous Execution). Do not dismiss the finding because the plan mandates it, and do not dispatch a fix that contradicts the plan without a recorded ruling.
 
 Everything else enters the loop. A fix round is one fix dispatch plus one scoped re-review. Five rounds maximum per task.
 

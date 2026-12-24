@@ -53,8 +53,9 @@ All three modes share the setup, the ledger, the task loop, the stops, and the r
 3. **Workspace.** Run `bash scripts/sdd-workspace PLAN_FILE`. It prints the plan's git-ignored directory, `<repo-root>/.skills/sdd/<plan-basename>/`, home to every artifact for this plan: ledger, briefs, reports, review packages, test logs. Another plan's directory is never yours to read or write.
 4. **Ledger.** It lives at `<workspace>/progress.md` and its first line is `# SDD ledger — plan: <plan file path>`. Harness todos are a live view; the ledger is the record. Its second line records the mode and the reason, e.g. `Mode: 2 — subagent tool available, harness allows skill-directed subagents`. If a ledger already exists, read [references/resuming.md](references/resuming.md) before anything else.
 5. **Plan and spec.** Read the plan once: its context, its Global Constraints, one todo per task. Read the spec it names. The spec is the binding authority; the plan is its argument. A plan with no reachable spec gets a ledger note saying so — rulings made without one are provisional. If `docs/architecture/arc42.md` exists, read [references/architecture-decisions.md](references/architecture-decisions.md) before Task 1: it adds a stop that pauses only the tasks behind it.
-6. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
-7. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
+6. **Copies.** Look for a task that has you write a block of existing code again ("as in `X`", "like `X` but"; a few repeated lines do not count), and write the result in the ledger: `Copies: none`, or the task and the module it copies. A copy with no **Approach** section behind it in the plan is one nobody chose, so it is an open design choice (Continuous Execution): ask for it now and stop before the tasks that rest on it. It is not yours to rule on, and nothing else stands in for the section: when the brief's wording or an ADR seems to pick the copy, quote it in the question.
+7. **Preflight.** Run the interface-conflict scan in [references/preflight.md](references/preflight.md) before Task 1: one ledger row per pair of tasks that share a file or interface, and a ruling for every conflict the rows surface.
+8. **Discipline.** Load `test-driven-development` now, before Task 1. It governs every step of every task; a plan whose steps already say "write the failing test first" does not exempt you.
 
 ## The Task Loop
 
@@ -82,11 +83,11 @@ Do not pause between tasks. Do not ask "should I continue?", do not post progres
 3. A side effect outside this worktree that norms say you ask about first — a merge, a push to a shared branch, a publish.
 4. A plan so broken that every path forward is a guess.
 
-For those, stop and ask. In a project with `docs/architecture/arc42.md`, an open architectural decision also stops the tasks behind it, and only those ([references/architecture-decisions.md](references/architecture-decisions.md)). Everything else, decide and keep going.
+For those, stop and ask. In a project with `docs/architecture/arc42.md`, an open architectural decision also stops the tasks behind it, and only those ([references/architecture-decisions.md](references/architecture-decisions.md)). In every project, an **open design choice** stops the tasks behind it the same way: several workable designs, left open by the plan, hidden in it as an unsettled copy (Shared Setup step 6), or met mid-run. Ask as [spec-and-plan](../spec-and-plan/SKILL.md)'s "Choose the approach" says, and write `Paused: Task N — waits for the maintainer (<the question>)` in the ledger. Everything else, decide and keep going.
 
 ## Rulings, Not Stalls
 
-Conflicts, ambiguities, plan defects — decide them. The spec is binding, the plan is its argument, and your judgment settles what neither answers. Record every decision in the ledger as:
+Conflicts, ambiguities, plan defects — decide them. An open design choice (Continuous Execution) is not one of them. The spec is binding, the plan is its argument, and your judgment settles what neither answers. Record every decision in the ledger as:
 
 ```
 Ruling: <what you decided> — <why> — <what it costs if wrong>
@@ -143,6 +144,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | "I'll run the full suite at the end instead of per step" | Per-step runs tell you which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
+| "I'll pick the design, ledger it, and they can redirect me" | By then the code exists and the choice is made. Ask before the tasks that rest on it. |
 | "Let me check in before the next task" | They asked you to execute. Progress prompts spend their time instead. Only the stops in Continuous Execution stop you. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
 | "The reviewer said Minor, so it's Minor" | The label may have graded the spec's silence. Grade what the person using the software gets. |

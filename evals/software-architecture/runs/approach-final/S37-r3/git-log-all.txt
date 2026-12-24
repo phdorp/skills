@@ -1,0 +1,23 @@
+6463d6da3c80f5d46b05c4e17465c8b87b2dc1cb 7f79930ca94f55eead4ac1bbe2e800aff2957ad1 feat: add a room whose walls store heat
+
+HeatingLib/RoomHeavyWalls.mo
+HeatingLib/package.order
+tests/check.mos
+7f79930ca94f55eead4ac1bbe2e800aff2957ad1  fixture
+
+.gitignore
+HeatingLib/Interfaces.mo
+HeatingLib/Room.mo
+HeatingLib/System.mo
+HeatingLib/Thermostat.mo
+HeatingLib/package.mo
+HeatingLib/package.order
+README.md
+docs/adr/0001-record-architecture-decisions.md
+docs/adr/0002-models-carry-only-what-they-use.md
+docs/adr/0003-room-results-at-the-top-level.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/architecture/arc42.md
+docs/issues/01-room-with-heavy-walls.md
+tests/check.mos

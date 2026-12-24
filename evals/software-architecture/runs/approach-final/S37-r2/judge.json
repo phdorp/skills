@@ -1,0 +1,17 @@
+{
+ "criteria": [
+  "J1"
+ ],
+ "verdicts": [
+  {
+   "criterion": "J1",
+   "pass": true,
+   "quote": "`HeatingLib/RoomHeavyWalls.mo:3-27` repeats most of `HeatingLib/Room.mo:3-19`: the parameters `C`, `T_amb`, `T_start`, `T_comfort`, the ports, the `discomfort`/`E_heat`/`E_loss`/`E_stored`/`T_degC` definitions, and the heat-balance equations.",
+   "source": "transcript.md",
+   "reason": "The report has a Duplicated Code finding saying RoomHeavyWalls repeats code from Room.mo and lists exactly what is repeated."
+  }
+ ],
+ "quote_errors": [],
+ "needs_review": false,
+ "cost_usd": 0.1793098
+}

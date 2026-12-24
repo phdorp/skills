@@ -1,0 +1,2 @@
+b52f0035610a8c9c423c7e99a90de1d87cba012e docs(plan): plan room with heavy walls, approach open
+7f79930ca94f55eead4ac1bbe2e800aff2957ad1 fixture

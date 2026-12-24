@@ -100,6 +100,20 @@ Write for an engineer who has not seen this codebase or this spec. They write id
 
 Save to `docs/plans/YYYY-MM-DD-<feature>.md` unless the project prefers another path, and commit it.
 
+### Choose the approach
+
+Do this before you map files when the plan adds or moves a module, an interface or a data format, or when a step would tell the implementer to reproduce a block of code that already exists ("as in `X`"). Skip it when the designs would differ only inside one function, or the repetition is a few lines. A design the user already picked (in the conversation, the spec, a design doc or an accepted ADR) settles the approach: record it under **Approach** with their words, or the run that executes the plan asks again. So does an existing module that does the job as it stands: use it.
+
+1. **Lay out** the designs that differ in structure and meet every acceptance criterion. When the new code would repeat existing code, three designs are always on the list:
+   - **Copy** it.
+   - **Reuse** the existing module as it stands: extend it, call it, or contain it.
+   - **Extract** the common part into a new module that both the old and the new one use. This changes the old file and keeps its behaviour. Reuse failing says nothing about extraction: judge it on its own.
+2. **Drop the infeasible ones yourself, with evidence.** Only two things rule a design out: a build or run of it that failed in a scratch directory (a checker can pass what the build rejects), or a sentence you can quote from an accepted ADR or the spec that forbids what this design does. Everything else is a cost for the maintainer to weigh, and the design stays: it changes the old file, adds a module the documents do not list yet, needs a new decision, or lets separate modules share a part.
+3. **One left:** plan it. **Several left:** the choice is the maintainer's, also when one looks clearly better to you. Copying is never your pick: a plan says "Chosen: copy" only beside the maintainer's words, the build error of the extraction, or a quoted sentence that forbids sharing code. Ask in a message of its own: each open design with its shape, its cost, and when it would be the right pick; the dropped ones with their evidence, one line each; your recommendation; then the question. Offer only designs you would build.
+4. **Ask before you build, then wait.** Send the message as soon as the options are clear, ahead of any independent task. Write no task or code that rests on the choice until it is answered. Then record it under **Approach** in the plan: the pick, the maintainer's reason, and what was dropped and why.
+
+A `ready-for-agent` label does not make this choice; only a brief that names the design does. In a project with `docs/architecture/arc42.md`, a choice that needs an ADR is also drafted as a `proposed` one ([references/quality-requirements.md](references/quality-requirements.md) › In a plan). With nobody in the conversation, commit the plan with the question under **Approach**, do the tasks that do not rest on it, and end your report with the same message. As a subagent, report `NEEDS_DECISION` with the message to whoever dispatched you.
+
 ### Scope and file structure
 
 If the spec covers independent subsystems, write one plan per subsystem. Each plan should produce working, testable software on its own.
@@ -123,6 +137,7 @@ Each step is one action with a checkable result:
 Use [references/plan-template.md](references/plan-template.md). Required parts:
 
 - **Header**: feature name, one-sentence goal, 2-3 sentence architecture, tech stack, path to the spec.
+- **Approach**, when "Choose the approach" applied or an earlier pick settled it: the pick, or the open question.
 - **Global Constraints**: project-wide requirements copied verbatim from the spec, one line each: version floors, dependency limits, naming and copy rules, platform requirements. Every task implicitly includes this section.
 - **Quality Requirements**, in a set-up project only, as the reference above says.
 - **Review Focus**: the five input classes or failure modes the spec implies but no task's tests exercise, most likely to bite first, one line each. The spec says what the software must do, not everything it will meet. Silence on an input is not permission for it to break. Write the list once with the spec in front of you, then add the test that pins each line to the task that owns the code.
@@ -155,7 +170,7 @@ Run this yourself; do not dispatch it.
 
 Link the plan and ask the user to review it and confirm it captures what they want before implementation. If they already chose an execution method, respect it; otherwise ask them to choose the mode [executing-plans](../executing-plans/SKILL.md) offers, with a one-sentence recommendation based on task coupling, task count, and the cost of a shipped mistake.
 
-A plan written for a `ready-for-agent` issue needs no further approval: the triaged brief is the approval. Commit the plan and continue with executing-plans.
+A plan written for a `ready-for-agent` issue needs no further approval once its approach is settled: the triaged brief is the approval. Commit the plan and continue with executing-plans.
 
 Wait for approval, then invoke [executing-plans](../executing-plans/SKILL.md). Implementation follows the plan task by task with [test-driven-development](../test-driven-development/SKILL.md).
 
@@ -172,6 +187,9 @@ Wait for approval, then invoke [executing-plans](../executing-plans/SKILL.md). I
 | "I'll interview the user for the spec" | No. Synthesize the conversation. Interview is design-dialogue. |
 | "I'll pick the seams while writing" | Confirm seams first. They decide the testing decisions. |
 | "I'll skip tickets, the plan covers it" | Then say so. Tickets exist to expose order and blocking risk. |
+| "The spec says to keep `X` compatible, so I can't touch it" | Compatible is not unchanged. Quote the sentence; if it does not forbid the design, the design stays open. |
+| "Extending `X` fails, so the new one stands alone" | That is a copy. Extracting what both share is still open. Ask. |
+| "It works and the ADRs allow it, so I'll plan it" | Then ask what else works. Several workable designs are the maintainer's choice. |
 | "Plans can leave the file names open" | The implementer cannot know them. Name every file. |
 | "I'll describe the algorithm line by line" | Only when the signature and tests do not determine it. |
 | "The plan is long, so it is thorough" | Longer than the spec means it wrote the code. |
