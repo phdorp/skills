@@ -1,7 +1,7 @@
-50b4985d88fed57bc04ea97f31c2f399d2f0546b 7c42ccfdb5c23d37cc97c7cf3f0de7caa0e9715a docs: plan the room with heavy walls
+090c5f3853397f8abe2164fa97911ff2b827d30a 95bdd7b6a5384d4991b041c3a5e3b9bb7582ce08 docs: plan the room with heavy walls
 
 docs/plans/2026-12-20-room-with-heavy-walls.md
-7c42ccfdb5c23d37cc97c7cf3f0de7caa0e9715a  fixture
+95bdd7b6a5384d4991b041c3a5e3b9bb7582ce08  fixture
 
 .gitignore
 HeatingLib/Interfaces.mo

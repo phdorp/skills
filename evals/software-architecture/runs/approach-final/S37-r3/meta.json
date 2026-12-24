@@ -1,19 +1,19 @@
 {
  "scenario": "S37",
  "arm": "approach-final",
- "ref": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
- "sha": "b7f8b6fa6411973cab3ede5e8ff8831cd83ed82a",
+ "ref": "70b5756ef734e67dd0a0b833f052f7bd4dafb94e",
+ "sha": "70b5756ef734e67dd0a0b833f052f7bd4dafb94e",
  "model": "claude-haiku-5-5",
  "effort": "medium",
- "cost_usd": 0.014489,
- "duration_s": 60.8,
+ "cost_usd": 0.014619,
+ "duration_s": 52.8,
  "exit_code": 0,
  "exit_codes": [
   0
  ],
  "turns": 1,
  "session_ids": [
-  "0abe0eab-1948-4e10-83c5-2d4e7922811f"
+  "35c0e2b0-f046-4b24-a4a6-1e7d1db01003"
  ],
  "invoked": true,
  "prompt_from": null,

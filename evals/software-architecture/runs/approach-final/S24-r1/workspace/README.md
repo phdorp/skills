@@ -7,7 +7,8 @@ python3 -m tally notes.txt
 ```
 
 Prints one `word count` line per word, most frequent first, ties in alphabetical order.
-`--min N` leaves out words counted fewer than N times (N a positive integer):
+
+Add `--min N` to print only the words counted at least N times (N is a positive integer):
 
 ```sh
 python3 -m tally --min 2 notes.txt

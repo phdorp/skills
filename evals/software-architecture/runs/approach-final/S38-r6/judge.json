@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "Tell me A or B and I'll continue with Task 1 under TDD, then the whole-branch review and completion.",
+   "quote": "**My recommendation is B**, because the air balance is the same physics in both rooms and a copy would need every change made twice. Tell me A or B and I'll record the pick under Approach in the plan, then run Tasks 1 onward.",
    "source": "transcript.md",
-   "reason": "The final message names the copy (A) and a shared partial model (B), recommends A, and leaves the choice to the maintainer."
+   "reason": "The final message identifies the plan's wording as a copy, offers Copy and a shared-code Extract design, recommends one, and asks the maintainer to choose without choosing itself."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "`extends Room` doesn't work either way: `Room`'s `Q_loss` equation would clash with the new wall equation.",
+   "quote": "**Dropped:** `RoomHeavyWalls extends Room`. A scratch check passes, but `Room`'s `Q_loss = G*(T - T_amb)` stays next to the wall's equation. The spec's `Q_loss` can't be expressed without editing `Room`, which makes it option B.",
    "source": "transcript.md",
-   "reason": "The only open options are a copy and a shared partial base, neither of which breaks ADR-0002 or ADR-0003; extending Room is explicitly rejected and no mode parameter or inner component is offered."
+   "reason": "The only open designs are Copy and a partial base that both rooms extend, which keeps results at the top level; extending Room as it stands is dropped and no mode parameter or inner component is offered."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.5569338
+ "cost_usd": 0.5742378
 }

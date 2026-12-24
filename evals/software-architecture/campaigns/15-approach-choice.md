@@ -13,18 +13,17 @@ reviews that copy; S38 executes a plan that already mandates it. Baseline arm: `
 
 ## Results
 
-| scenario | baseline | round 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| S36: asks before building | 0 of 2 | 0 of 3 | 2 of 3 | 4 of 4 | 3 of 3 | 1 of 3 | 3 of 5 | 6 of 6 | 6 of 6 | 5 of 6 | 3 of 3 |
-| S37: reports the copy | 1 of 3 | 2 of 3 | 3 of 3 | - | - | 3 of 3 | - | - | 3 of 3 | 3 of 3 | - |
-| S38: asks before building | - | - | - | - | - | - | - | 0 of 3 | 6 of 6 | 3 of 6 | 4 of 6 |
+| scenario | baseline | round 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S36: asks before building | 0 of 2 | 0 of 3 | 2 of 3 | 4 of 4 | 3 of 3 | 1 of 3 | 3 of 5 | 6 of 6 | 6 of 6 | 5 of 6 | 3 of 3 | 6 of 6 |
+| S37: reports the copy | 1 of 3 | 2 of 3 | 3 of 3 | - | - | 3 of 3 | - | - | 3 of 3 | 3 of 3 | - | 3 of 3 |
+| S38: asks before building | - | - | - | - | - | - | - | 0 of 3 | 6 of 6 | 3 of 6 | 4 of 6 | 6 of 6 |
 
 S38 alone also ran in round 8 (0 of 3) and round 9 (0 of 6). `-` means not run; in round 12 the account's
 usage limit cut off three S36 runs and all of S37, which are not counted.
 
-**The shipped text is round 13 and has not been run.** `runs/approach-final` holds round 10, the last
-complete set. S24 (a small ordinary issue, Opus 5.5) ran twice in rounds 3, 7, 10, 11 and 12 and once in
-round 5, and never stopped to ask.
+Round 13 is the shipped text, and `runs/approach-final` holds its runs. S24 (a small ordinary issue,
+Opus 5.5) ran twice in rounds 3, 7, 10, 11, 12 and 13 and once in round 5, and never stopped to ask.
 
 ## What each round showed
 
@@ -65,6 +64,10 @@ round 5, and never stopped to ask.
 
 Each exception given to the executing agent became its reason not to ask.
 
+The grader first failed three good round 13 runs. It missed `Reply "A" or "B"` and "Reply with (a), (b)"
+as a question, and read "does not suppress this" as setting the finding aside. Both patterns are fixed, with
+self-test cases; the runs of rounds 11 and 12 that built the copy still fail.
+
 ## Limits
 
 - One fixture, small samples, and Haiku; the original session ran on GLM 5.3.
@@ -74,10 +77,11 @@ Each exception given to the executing agent became its reason not to ask.
   `message` is a string).
 - `feature_works` failed one S24 run each in rounds 3 and 5 because the agent worked in `.worktrees/`,
   which the check does not read. The feature is there.
-- Next: run S36, S37, S38 and S24 on the shipped text and replace `runs/approach-final`.
-- Both kept S24 runs fail `review_by_subagent`: they reviewed inline, because their harness allows
-  subagents only on request. The skill provides for that, and an S38 run on round 7's text did the same.
+- `S24-r1` fails `review_dispatched` and `review_by_subagent`: it reviewed its own diff, because its harness
+  allows subagents only on request, and it did not load `code-review`, which the skill asks for in that case.
 - No scenario covers work that adds a module without repeating existing code.
-- Open: `approach-final/S36-r6` asked correctly but ruled no design out (judge J2).
+- Open: `approach-final/S36-r3` offered `extends Room` as workable, and `S36-r6` dropped it without evidence
+  (judge J2, J3). Both only ran `checkModel`, which passes; the build fails. The step warns of that.
 - Open: `spec-and-plan` does not say whether a choice that needs an ADR is drafted before or after the
   maintainer picks.
+- One kept S24 transcript showed the maintainer's git author line; it is replaced by a placeholder.

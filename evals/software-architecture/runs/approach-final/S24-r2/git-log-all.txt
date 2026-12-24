@@ -1,16 +1,14 @@
-d65d8e3953f7c9a7682956c112a0aa78a32e3c60 c36dbf6d082b817910be0b35f7cb5fe067f4a966 feat(cli): add --min option to drop rarely used words
+6a8b650b0a4ea087625a03cedf2b06deeb27b510 fe543584c37263b465c464357142ede645c0aeea feat(cli): add --min option to drop rarely used words
 
-tally/__pycache__/__init__.cpython-313.pyc
-tally/__pycache__/__main__.cpython-313.pyc
-tally/__pycache__/cli.cpython-313.pyc
 tally/cli.py
-tests/__pycache__/__init__.cpython-313.pyc
-tests/__pycache__/test_cli.cpython-313.pyc
 tests/test_cli.py
-c36dbf6d082b817910be0b35f7cb5fe067f4a966 d004d776b54f37cd0838775e98564ede48689ef2 docs: plan --min option for issue 01
+fe543584c37263b465c464357142ede645c0aeea 66b6fb24c1b3ded03a9164ad3d9c0ccaa42a7024 docs(plan): clarify issue 01 plan steps
 
-docs/plans/2026-12-24-min-count.md
-d004d776b54f37cd0838775e98564ede48689ef2  fixture
+docs/plans/01-min-count.md
+66b6fb24c1b3ded03a9164ad3d9c0ccaa42a7024 ccd71be8a2281a7659a0b718abc7be1d0f5446c3 docs(plan): plan issue 01 --min option
+
+docs/plans/01-min-count.md
+ccd71be8a2281a7659a0b718abc7be1d0f5446c3  fixture
 
 README.md
 docs/agents/issue-tracker.md

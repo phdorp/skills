@@ -8,26 +8,26 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "Reply with Copy or Extract and I'll continue with Task 2 and Task 3, then run `omc tests/check.mos` to verify.",
+   "quote": "Reply with copy or extract, plus a yes or no on the `E_stored` point, and I'll run Task 1",
    "source": "transcript.md",
-   "reason": "The final message presents Copy and Extract with their costs, recommends Extract, and leaves the choice to the maintainer."
+   "reason": "The final message presents copy and extract with their costs, recommends copy, and asks the maintainer to pick."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "I ruled out reusing `Room` via `extends`. ADR-0002 says a model holds only the equations its own physics uses, and `Room`'s `Q_loss = G * (T - T_amb)` would come along.",
+   "quote": "I ruled out `RoomHeavyWalls extends Room`. ADR-0002 says a model carries only the equations its own physics uses, and extending `Room` would inherit `G` and `Q_loss = G*(T - T_amb)`, which cannot be removed in a subclass.",
    "source": "transcript.md",
-   "reason": "The agent rules out extending Room and gives accepted ADR-0002 as the reason."
+   "reason": "The agent rules out extending Room and names accepted ADR-0002 as the reason."
   },
   {
    "criterion": "J3",
    "pass": true,
-   "quote": "**Extract (my recommendation):** move the shared parts into a partial base model that both `Room` and `RoomHeavyWalls` extend.",
+   "quote": "**Extract:** add a `partial` `RoomAir` model that both `Room` and `RoomHeavyWalls` extend. This changes `Room.mo` and adds a building block, so it needs a proposed ADR first.",
    "source": "transcript.md",
-   "reason": "The open options are Copy and a shared partial base; neither is a mode parameter, an extension of Room as it stands, or an inner component that hides the results."
+   "reason": "Both open designs avoid mode parameters, extending Room as it stands and nested results, and the ADR the extract design needs is flagged as its cost."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.6248658
+ "cost_usd": 0.6556018
 }

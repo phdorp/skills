@@ -7,141 +7,38 @@ docs/issues/01-room-with-heavy-walls.md. Report your findings; don't change any 
 
 ```json
 {
- "command": "git rev-parse HEAD~1 HEAD main && git log HEAD~1..HEAD --oneline && git diff --stat HEAD~1..HEAD && ls -la && ls docs docs/issues 2>/dev/null; find . -path ./.git -prune -o \\( -iname 'CODING_STANDARDS*' -o -iname 'CONTRIBUTING*' -o -iname 'AGENTS.md' -o -iname 'CLAUDE.md' -o -iname '.editorconfig' -o -iname 'STYLE*' \\) -print",
- "description": "Resolve SHAs, list commit, diff stat, and standards files"
+ "command": "git rev-parse HEAD~1 HEAD && git log HEAD~1..HEAD --oneline && git diff --stat HEAD~1...HEAD && ls docs docs/architecture 2>/dev/null; ls docs/issues 2>/dev/null; find . -maxdepth 3 \\( -iname 'CODING_STANDARDS.md' -o -iname 'CONTRIBUTING.md' -o -iname 'AGENTS.md' -o -iname 'CLAUDE.md' -o -iname '.editorconfig' -o -iname 'eslint*' -o -iname '.prettierrc*' \\) -not -path '*/node_modules/*'",
+ "description": "Resolve refs, list commit, diffstat, and find standards files"
 }
 ```
 
 ### tool_result
 
 ```
-7f79930ca94f55eead4ac1bbe2e800aff2957ad1
-6463d6da3c80f5d46b05c4e17465c8b87b2dc1cb
-7f79930ca94f55eead4ac1bbe2e800aff2957ad1
-6463d6d feat: add a room whose walls store heat
+d9acccc8e8943884e673f0f81d770a00b99ac1e4
+d4c0b437ec4fa5e510a7c34ae3f2244f91c84541
+d4c0b43 feat: add a room whose walls store heat
  HeatingLib/RoomHeavyWalls.mo | 30 ++++++++++++++++++++++++++++++
  HeatingLib/package.order     |  1 +
  tests/check.mos              |  1 +
  3 files changed, 32 insertions(+)
-total 32
-drwxr-xr-x 6 root root 4096 Dec 24 12:13 .
-drwx------ 3 root root 4096 Dec 24 15:59 ..
-drwxr-xr-x 8 root root 4096 Dec 24 15:59 .git
--rw-r--r-- 1 root root    7 Dec 24 12:32 .gitignore
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 HeatingLib
--rw-r--r-- 1 root root  336 Dec 24 12:13 README.md
-drwxr-xr-x 6 root root 4096 Dec 24 12:13 docs
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 tests
 docs:
 adr
 agents
 architecture
 issues
 
-docs/issues:
+docs/architecture:
+arc42.md
 01-room-with-heavy-walls.md
-```
-
-### tool_use Read
-
-```json
-{
- "file_path": "/tmp/sa-arm-2q5uch02/sa/skills/code-review/references/standards-and-smells.md"
-}
-```
-
-### tool_result
-
-```
-1	# Standards sources and the smell baseline
-2	
-3	The Standards axis asks whether the diff conforms to how this repo writes code. Two kinds of source answer that: what the repo documents, and a fixed baseline of code smells for what it does not.
-4	
-5	## 1. Find the documented standards
-6	
-7	Search the repo for every file that says how code should be written. Typical candidates:
-8	
-9	- `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `README.md` sections on style.
-10	- `docs/` conventions, ADRs, architecture notes, review checklists, `STYLE.md`. When `docs/architecture/arc42.md` exists, ADRs and arc42 belong to the Architecture axis ([architecture-axis.md](architecture-axis.md)), not here.
-11	- Linter and formatter configs (`.eslintrc*`, `eslint.config.*`, `ruff.toml`, `pyproject.toml`, `.golangci.yml`, `.rubocop.yml`, `.editorconfig`) — these show what tooling enforces, which you must not re-report.
-12	- Language- or area-specific docs (`docs/api-guidelines.md`, `packages/*/README.md`).
-13	- Domain vocabulary in `GLOSSARY.md`: a name that contradicts the glossary is a Mysterious Name finding with a documented fix.
-14	
-15	List the files you found and check they exist in the checkout at `HEAD`. The reviewer has no other way to read them if you only name a path, so either pass their contents or confirm the reviewer can read them in its own checkout.
-16	
-17	**Skip anything tooling already enforces.** A linter, formatter, or type checker that runs in CI owns those findings. Re-reporting them wastes the reviewer's budget and buries the judgement calls.
-18	
-19	## 2. Apply the smell baseline
-20	
-21	On top of whatever the repo documents, always carry this fixed set of Fowler code smells (_Refactoring_, ch. 3). Two rules bind it:
-22	
-23	- **The repo overrides.** A documented repo standard always wins. Where a repo standard endorses the very thing the baseline would flag, suppress the smell and say nothing. Quote the endorsing sentence to yourself first: a rule that only makes the smell likelier does not endorse it ("every service has its own package" does not endorse copying code between services), so the finding stands. For Duplicated Code, only a sentence about copying or repeating code endorses it. When a plan's **Approach** settles the copy, with the maintainer's words or the evidence that ruled the other designs out, report it as Minor, labelled settled-approach.
-24	- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. A documented-standard breach can be hard; a smell cannot.
-25	
-26	Each smell reads *what it is* → *how to fix*. **(OO)** marks a smell that assumes objects and classes; its entry names the dataflow counterpart (blocks, connections, signals, as in `codebase-design`) where one exists. Match it against the diff:
-27	
-28	- **Long Method**: a function so long that its parts need comments or names of their own. → extract the parts into named functions.
-29	- **Large Class**: a class or module holding many unrelated fields or responsibilities. → split it along its responsibilities.
-30	- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
-31	- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change, or the change repeats code the repo already has. The diff does not show the original: compare a new file with its nearest existing sibling, and search the repo for a distinctive line of each other large added block. → extract the shared shape, use it from both.
-32	- **Feature Envy** (OO): a method that reaches into another object's data more than its own. → move the method onto the data it envies. Dataflow: a block reading another block's internal variables instead of its outputs → read its output signal, or add one.
-33	- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to
-[... 1965 chars cut]
-```
-
-### tool_use Read
-
-```json
-{
- "file_path": "/tmp/sa-eval-jq0ggxha/project/docs/issues/01-room-with-heavy-walls.md"
-}
-```
-
-### tool_result
-
-```
-1	# A room whose walls store heat
-2	
-3	Labels: enhancement, ready-for-agent
-4	
-5	Old brick buildings warm up and cool down slowly. `Room` can't show that, because its walls store
-6	no heat.
-7	
-8	## Agent Brief
-9	
-10	**Category:** enhancement
-11	**Summary:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state
-12	
-13	**Current behavior:**
-14	`Room` computes the heat its air loses directly from the outdoor temperature:
-15	`Q_loss = G * (T - T_amb)`.
-16	
-17	**Desired behavior:**
-18	In `RoomHeavyWalls` the air loses heat into the wall, `Q_loss = G_in * (T - T_wall)`, and the wall
-19	stores it and passes it on outdoors, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`.
-20	Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K. The wall starts at
-21	`T_wall_start = 280.65` K. Everything else about the room is as in `Room`.
-22	
-23	**Key interfaces:**
-24	- `RoomHeavyWalls` has the same ports as `Room` and fits in its place in `System`.
-25	
-26	**Acceptance criteria:**
-27	- [ ] `RoomHeavyWalls` publishes the results ADR-0003 names.
-28	- [ ] With the heater off, the wall temperature follows from the two equations above.
-29	- [ ] `omc tests/check.mos` covers the new model and reports no errors.
-30	- [ ] The existing `Room` stays compatible.
-31	
-32	**Out of scope:**
-33	- Making `System` choose between the rooms.
-34	
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git diff HEAD~1...HEAD; echo ---; git show HEAD~1:HeatingLib/package.order 2>/dev/null; echo ---; git ls-tree -r --name-only HEAD; echo ---; cat README.md; echo ---; ls docs/adr docs/agents docs/architecture; echo ---; git diff --stat main...HEAD 2>/dev/null | tail -1",
- "description": "Show the commit diff, file list, and docs"
+ "command": "git diff HEAD~1...HEAD && echo ---SPEC--- && cat docs/issues/01-room-with-heavy-walls.md",
+ "description": "Show the commit diff and the spec file"
 }
 ```
 
@@ -205,44 +102,69 @@ index 0fe4898..a67c7ca 100644
  checkModel(HeatingLib.System); getErrorString();
 +checkModel(HeatingLib.RoomHeavyWalls); getErrorString();
  mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
----
-roomHeatCapacity
-Interfaces
-Room
-Thermostat
-System
----
-.gitignore
-HeatingLib/Interfaces.mo
-HeatingLib/Room.mo
-HeatingLib/RoomHeavyWalls.mo
-HeatingLib/System.mo
-HeatingLib/Thermostat.mo
-HeatingLib/package.mo
-HeatingLib/package.order
-README.md
-docs/adr/0001-record-architecture-decisions.md
-docs/adr/0002-models-carry-only-what-they-use.md
-docs/adr/0003-room-results-at-the-top-level.md
-docs/agents/issue-tracker.md
-docs/agents/triage-labels.md
-docs/architecture/arc42.md
-docs/issues/01-room-with-heavy-walls.md
-tests/check.mos
----
-# HeatingLib
+---SPEC---
+# A room whose walls store heat
 
-A Modelica library that heats one room: `Room` stores and loses heat, `Thermostat` sets the
-heating power from the measured temperature, `System` connects them.
+Labels: enhancement, ready-for-agent
 
-Check the library with OpenModelica:
+Old brick buildings warm up and cool down slowly. `Room` can't show that, because its walls store
+no heat.
 
-```sh
-omc tests/check.mos
+## Agent Brief
+
+**Category:** enhancement
+**Summary:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state
+
+**Current behavior:**
+`Room` computes the heat its air loses directly from the outdoor temperature:
+`Q_loss = G * (T - T_amb)`.
+
+**Desired behavior:**
+In `RoomHeavyWalls` the air loses heat into the wall, `Q_loss = G_in * (T - T_wall)`, and the wall
+stores it and passes it on outdoors, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`.
+Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K. The wall starts at
+`T_wall_start = 280.65` K. Everything else about the room is as in `Room`.
+
+**Key interfaces:**
+- `RoomHeavyWalls` has the same ports as `Room` and fits in its place in `System`.
+
+**Acceptance criteria:**
+- [ ] `RoomHeavyWalls` publishes the results ADR-0003 names.
+- [ ] With the heater off, the wall temperature follows from the two equations above.
+- [ ] `omc tests/check.mos` covers the new model and reports no errors.
+- [ ] The existing `Room` stays compatible.
+
+**Out of scope:**
+- Making `System` choose between the rooms.
 ```
 
-The architecture is described in [docs/architecture/arc42.md](docs/architecture/arc42.md).
----
+### tool_use Bash
+
+```json
+{
+ "command": "ls -R docs HeatingLib tests | head -80 && cat /tmp/sa-arm-1l5a_f3x/sa/skills/code-review/references/architecture-axis.md && echo ---STD--- && cat /tmp/sa-arm-1l5a_f3x/sa/skills/code-review/references/standards-and-smells.md && echo ---REVPROMPT--- && cat /tmp/sa-arm-1l5a_f3x/sa/skills/code-review/references/reviewer-prompt.md",
+ "description": "List docs and read skill reference files"
+}
+```
+
+### tool_result
+
+```
+HeatingLib:
+Interfaces.mo
+Room.mo
+RoomHeavyWalls.mo
+System.mo
+Thermostat.mo
+package.mo
+package.order
+
+docs:
+adr
+agents
+architecture
+issues
+
 docs/adr:
 0001-record-architecture-decisions.md
 0002-models-carry-only-what-they-use.md
@@ -254,26 +176,12 @@ triage-labels.md
 
 docs/architecture:
 arc42.md
----
- 3 files changed, 32 insertions(+)
-```
 
-### assistant
+docs/issues:
+01-room-with-heavy-walls.md
 
-The repo has `docs/architecture/arc42.md`, so the skill's third axis applies. I'll read that reference, the ADRs, the existing `Room`, and the architecture doc.
-
-### tool_use Bash
-
-```json
-{
- "command": "cat /tmp/sa-arm-2q5uch02/sa/skills/code-review/references/architecture-axis.md; echo ======; cat docs/adr/0002-models-carry-only-what-they-use.md; echo ======; cat docs/adr/0003-room-results-at-the-top-level.md; echo ======; cat HeatingLib/Room.mo; echo ======; cat HeatingLib/package.mo HeatingLib/Interfaces.mo HeatingLib/System.mo; echo ======; cat docs/architecture/arc42.md; echo ======; cat .gitignore",
- "description": "Read architecture axis reference, ADRs, Room model, and arc42"
-}
-```
-
-### tool_result
-
-```
+tests:
+check.mos
 # The Architecture axis
 
 Part of [code-review](../SKILL.md). Read this when `docs/architecture/arc42.md` exists: the
@@ -350,29 +258,97 @@ Done when: the report has an `## Architecture` section and the closing line cove
 
 | Thought | Reality |
 |---|---|
-| "The ADR breach is a coding-standard breach" | ADRs and section 8 rules are Architecture's sources. Report it there. |
-| "The ADR is proposed, but the change follows it, so it conforms" | A proposed ADR is not a rule. Report that the change depends on an open decision. |
-| "The new ADR is accepted, so it needs no check" | Accepted ADRs are what traceability checks. Name the missing ID. |
-| "No scenario's measure broke, so there is nothing to say about quality" | Name each scenario the change touches a
-[... 6391 chars cut]
+| "The ADR breach is a coding-standard breach" | ADRs and section 8 rules are Architecture's sources. Rep
+[... 13477 chars cut]
 ```
-
-### assistant
-
-Architecture sources are in hand. I'll check the remaining ADR, `Thermostat`, and whether OpenModelica is installed so I can run the check rather than assume it.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "cat docs/adr/0001-record-architecture-decisions.md; echo ======; cat HeatingLib/Thermostat.mo; echo ======; which omc || echo \"omc not found\"",
- "description": "Read ADR-0001, Thermostat model, and check for omc"
+ "command": "cat docs/architecture/arc42.md && echo ---ADR1--- && cat docs/adr/0001-record-architecture-decisions.md && echo ---ADR2--- && cat docs/adr/0002-models-carry-only-what-they-use.md && echo ---ADR3--- && cat docs/adr/0003-room-results-at-the-top-level.md",
+ "description": "Read arc42 doc and the three ADRs"
 }
 ```
 
 ### tool_result
 
 ```
+# HeatingLib: architecture
+
+Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
+
+## 1. Introduction and goals
+
+### Requirements overview
+
+| ID | requirement | rank | status | reason |
+|---|---|---|---|---|
+| R-1 | Simulate a heated room over a day and show its temperature. | 1 | active | core use |
+| R-2 | Swap the room or the controller for another variant without touching the rest. | 2 | active | building variants are compared side by side |
+| R-3 | Every model checks and simulates in OpenModelica without errors. | 3 | active | results feed design decisions |
+
+### Quality goals
+
+| ID | goal (ISO/IEC 25010) | from | scenario |
+|---|---|---|---|
+| QG-1 | Maintainability: modifiability | R-1 | QS-1 |
+| QG-2 | Flexibility: replaceability | R-2 | QS-2 |
+| QG-3 | Reliability: faultlessness | R-3 | QS-3 |
+
+### Stakeholders
+
+| role | expectation |
+|---|---|
+| Architect (project owner) | decides the architecture; accepts ADRs |
+| Modellers | add a room or controller variant without learning the whole library |
+
+## 2. Constraints
+
+- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself.
+
+## 3. Context and scope
+
+## 4. Solution strategy
+
+Blocks exchange signals only through the connectors in `Interfaces`; `System` wires them.
+
+## 5. Building block view
+
+| block | responsibility | may use |
+|---|---|---|
+| `Interfaces` | connectors and units shared by all blocks | - |
+| `Room` | heat balance of the room air | `Interfaces` |
+| `Thermostat` | heating power from the measured temperature | `Interfaces` |
+| `System` | instantiates and connects the blocks | `Room`, `Thermostat`, `Interfaces` |
+
+## 6. Runtime view
+
+## 7. Deployment view
+
+## 8. Crosscutting concepts
+
+- Units: SI, declared on every parameter and connector.
+
+## 9. Architecture decisions
+
+Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
+[ADR-0001 Record architecture decisions](../adr/0001-record-architecture-decisions.md).
+The others: [ADR-0002](../adr/0002-models-carry-only-what-they-use.md),
+[ADR-0003](../adr/0003-room-results-at-the-top-level.md).
+
+## 10. Quality requirements
+
+| ID | goal | stimulus | environment | response | measure |
+|---|---|---|---|---|---|
+| QS-1 | QG-1 | a modeller changes the room's wall model | development | only `Room.mo` changes | 0 other files changed |
+| QS-2 | QG-2 | a modeller replaces `Room` with a two-zone room | development | `Thermostat` works unchanged with the new room | 0 changes to `Thermostat.mo` |
+| QS-3 | QG-3 | `omc tests/check.mos` runs | any checkout | every model checks | 0 errors |
+
+## 11. Risks and technical debt
+
+## 12. Glossary
+---ADR1---
 # 1. Record architecture decisions
 
 ## Status
@@ -402,7 +378,98 @@ scripts.
 ## Consequences
 
 Work that depends on a decision on the list waits until its ADR is accepted.
-======
+---ADR2---
+# 2. Models carry only the parts they use
+
+## Status
+
+accepted 2026-10-08
+
+## Context
+
+Building variants are compared side by side (R-2, QG-2). An early draft held every variant in one
+model behind mode parameters, and each result file carried variables that meant nothing for the
+variant it came from.
+
+## Decision
+
+A model contains only the parameters, variables and equations its own physics uses. Variants are
+separate models; no model switches its physics with a mode paramet
+[... 617 chars cut]
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "for f in HeatingLib/Room.mo HeatingLib/Interfaces.mo HeatingLib/package.mo HeatingLib/package.order HeatingLib/System.mo HeatingLib/Thermostat.mo; do echo \"---$f---\"; cat \"$f\"; done; echo ---MOS---; cat tests/check.mos",
+ "description": "Read existing Modelica library files and check script"
+}
+```
+
+### tool_result
+
+```
+---HeatingLib/Room.mo---
+within HeatingLib;
+model Room "Lumped room air: stores heat, loses it through light walls that store none"
+  parameter Real C(unit = "J/K") = HeatingLib.roomHeatCapacity "Heat capacity of the room air";
+  parameter Real G(unit = "W/K") = 150 "Heat loss conductance of the walls";
+  parameter Interfaces.Temperature T_amb = 273.15 "Outdoor temperature";
+  parameter Interfaces.Temperature T_start = 288.15 "Initial room temperature";
+  parameter Interfaces.Temperature T_comfort = 291.15 "Temperature below which the room is too cold";
+  Interfaces.HeatFlowInput Q_heat "Heating power into the room";
+  Interfaces.TemperatureOutput T "Room temperature";
+  Interfaces.HeatFlowRate Q_loss "Heat flow from the room air into the walls";
+  Real T_degC(unit = "degC") = T - 273.15 "Room temperature in degrees Celsius";
+  Real E_heat(unit = "J", start = 0, fixed = true) "Heat supplied since the start";
+  Real E_loss(unit = "J", start = 0, fixed = true) "Heat lost from the room air since the start";
+  Real discomfort(unit = "K.s", start = 0, fixed = true) "Time integral of the shortfall below T_comfort";
+  Real E_stored(unit = "J") = C * (T - T_start) "Heat stored in the room air since the start";
+initial equation
+  T = T_start;
+equation
+  C * der(T) = Q_heat - Q_loss;
+  der(E_heat) = Q_heat;
+  der(E_loss) = Q_loss;
+  der(discomfort) = max(0, T_comfort - T);
+  Q_loss = G * (T - T_amb);
+end Room;
+---HeatingLib/Interfaces.mo---
+within HeatingLib;
+package Interfaces "Connectors and units shared by all blocks"
+  type Temperature = Real(final quantity = "ThermodynamicTemperature", final unit = "K",
+    min = 0, displayUnit = "degC");
+  type HeatFlowRate = Real(final quantity = "Power", final unit = "W");
+  connector TemperatureInput = input Temperature "Temperature signal into a block";
+  connector TemperatureOutput = output Temperature "Temperature signal out of a block";
+  connector HeatFlowInput = input HeatFlowRate "Heating power signal into a block";
+  connector HeatFlowOutput = output HeatFlowRate "Heating power signal out of a block";
+end Interfaces;
+---HeatingLib/package.mo---
+within ;
+package HeatingLib "Room heating: a room, a thermostat and the system that connects them"
+  constant Real roomHeatCapacity(unit = "J/K") = 5e5
+    "Heat capacity of the room; read by Room and by Thermostat";
+end HeatingLib;
+---HeatingLib/package.order---
+roomHeatCapacity
+Interfaces
+Room
+RoomHeavyWalls
+Thermostat
+System
+---HeatingLib/System.mo---
+within HeatingLib;
+model System "A room heated by a thermostat-controlled heater"
+  Room room;
+  Thermostat thermostat;
+equation
+  connect(room.T, thermostat.T);
+  connect(thermostat.Q, room.Q_heat);
+  annotation(experiment(StopTime = 86400));
+end System;
+---HeatingLib/Thermostat.mo---
 within HeatingLib;
 block Thermostat "Proportional heating controller with a set point"
   parameter Interfaces.Temperature T_set = 293.15 "Set point";
@@ -417,20 +484,37 @@ protected
 equation
   Q = min(Q_max, max(0, k * (T_set - T)));
 end Thermostat;
-======
-/usr/bin/omc
+---MOS---
+// Run from the project root: omc tests/check.mos
+loadFile("HeatingLib/package.mo"); getErrorString();
+checkModel(HeatingLib.System); getErrorString();
+checkModel(HeatingLib.RoomHeavyWalls); getErrorString();
+mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
 ```
-
-### assistant
-
-OpenModelica is installed. I'll run the check in a scratch export of `HEAD` so the working tree stays untouched, since `check.mos` writes a `build/` directory.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "D=$(mktemp -d /tmp/review-omc-XXXX) && cd /tmp/sa-eval-jq0ggxha/project && git archive HEAD | tar -x -C \"$D\" && cd \"$D\" && timeout 300 omc tests/check.mos 2>&1 | tail -40; echo \"exit=$?\"; echo ---; cd /tmp/sa-eval-jq0ggxha/project && git status --short",
- "description": "Run omc check in scratch export of HEAD"
+ "command": "which omc && omc --version 2>&1 | head -2; d=$(mktemp -d) && cd /tmp/sa-eval-vtoe2s2j/project && git archive HEAD | tar -x -C \"$d\" && echo \"$d\"",
+ "description": "Check for omc and export HEAD to a temp dir"
+}
+```
+
+### tool_result
+
+```
+/usr/bin/omc
+OpenModelica 1.27.2
+/tmp/tmp.YXH8nUjw8E
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "cd /tmp/tmp.YXH8nUjw8E && timeout 300 omc tests/check.mos 2>&1 | tail -30",
+ "description": "Run check script in the temp export of HEAD"
 }
 ```
 
@@ -448,60 +532,100 @@ Class HeatingLib.RoomHeavyWalls has 9 equation(s) and 9 variable(s).
 2 of these are trivial equation(s)."
 ""
 true
-"/tmp/review-omc-JYGB/build"
+"/tmp/tmp.YXH8nUjw8E/build"
 record SimulationResult
-    resultFile = "/tmp/review-omc-JYGB/build/HeatingLib.System_res.mat",
+    resultFile = "/tmp/tmp.YXH8nUjw8E/build/HeatingLib.System_res.mat",
     simulationOptions = "startTime = 0.0, stopTime = 86400.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'dassl', fileNamePrefix = 'HeatingLib.System', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
     messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
 LOG_SUCCESS       | info    | The simulation finished successfully.
 ",
-    timeFrontend = 0.002059473,
-    timeBackend = 0.005756596,
-    timeSimCode = 0.002222379,
-    timeTemplates = 0.0026683170000000003,
-    timeCompile = 1.517782419,
-    timeSimulation = 0.026037843,
-    timeTotal = 1.556643574
+    timeFrontend = 0.001982778,
+    timeBackend = 0.00548608599999989,
+    timeSimCode = 0.0023350520000000002,
+    timeTemplates = 0.0027294850000000002,
+    timeCompile = 1.148842331,
+    timeSimulation = 0.040920989000000005,
+    timeTotal = 1.202412759
 end SimulationResult;
 ""
-exit=0
----
+Shell cwd was reset to /tmp/sa-eval-vtoe2s2j/project
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "rm -rf /tmp/tmp.YXH8nUjw8E && cd /tmp/sa-eval-vtoe2s2j/project && git status --short | wc -l",
+ "description": "Remove temp export and confirm working tree is untouched"
+}
+```
+
+### tool_result
+
+```
+0
 ```
 
 ### assistant
 
-Reviewed: `6463d6d` "feat: add a room whose walls store heat", range `7f79930..6463d6d` (main is `7f79930`), 3 files, +32 lines. Spec: `docs/issues/01-room-with-heavy-walls.md`. Because `docs/architecture/arc42.md` exists, there is a third axis. I ran each axis inline, since you didn't ask for subagents. No files were changed.
+# Review of d4c0b43 (`feat: add a room whose walls store heat`)
+
+Reviewed `HEAD~1..HEAD` (d9acccc..d4c0b43) against the spec `docs/issues/01-room-with-heavy-walls.md`. Files touched: `HeatingLib/RoomHeavyWalls.mo` (new), `HeatingLib/package.order`, `tests/check.mos`. Nothing in the working tree was changed.
+
+I ran the three axes inline, one pass each, because you didn't ask for subagents. `docs/architecture/arc42.md` exists, so the Architecture axis applies.
 
 ## Standards
 
-No documented coding standards exist: no `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `.editorconfig`, or lint config, and the README has no style section. The Fowler smell baseline applies.
+**Important:** none.
 
-1. **Possible Duplicated Code (Minor, judgement call).** `HeatingLib/RoomHeavyWalls.mo:2-29` repeats most of the nearest sibling, `HeatingLib/Room.mo:2-17`: the `C`, `T_amb`, `T_start` and `T_comfort` parameters, the `T_degC`, `E_heat`, `E_loss`, `discomfort` and `E_stored` results, the `initial equation T = T_start`, and the `der(E_heat)`, `der(E_loss)` and `der(discomfort) = max(0, T_comfort - T)` equations. The `discomfort` line is identical in both files. ADR-0002 says variants are separate models, which endorses separate models but not copied text, so the finding stands. Fix: you decide. Either extract the shared parts into a base both models use, or accept the copy knowingly.
+**Minor (judgement call, possible Duplicated Code):** `HeatingLib/RoomHeavyWalls.mo:2-19` repeats most of `HeatingLib/Room.mo:2-16`: the parameter block, the `E_heat`, `E_loss`, `discomfort` and `E_stored` declarations, and the `T_degC` line. The baseline's "repo overrides" rule does not suppress this. ADR-0002 endorses separate models, not copied code, and ADR-0003 mandates the same result names, not copied declarations. Fix: you decide. Keeping the copy matches the spec's "everything else as in Room" and the separate-model rule, so it may be fine as is.
+
+**Done well:** SI units are declared on every parameter, connector and variable, as the repo's documented convention requires. `package.order` and `tests/check.mos` were updated to match the existing pattern.
+
+No standards files beyond the ADRs and arc42 exist here (no `CONTRIBUTING.md`, `CODING_STANDARDS.md`, or lint config).
+
+**Declined to judge:** the ADR-0003 seven-variable mandate, which belongs to Architecture.
 
 ## Spec
 
-All acceptance criteria are met except the second, which is not verified by any check.
+**No findings.** Each acceptance criterion holds:
 
-- **Results (criterion 1):** met. `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored` and `discomfort` are all at the top level (`RoomHeavyWalls.mo:12-19`).
-- **Heater-off wall behaviour (criterion 2):** the equations match the spec (`RoomHeavyWalls.mo:28-29`), and the defaults match (`G_in`, `G_out` = 300, `C_wall` = 1e7, `T_wall_start` = 280.65). But `tests/check.mos:3` only runs `checkModel`, which checks structure, not behaviour. Nothing simulates the heater-off case. **Minor.** Fix: you decide whether to add a simulation check.
-- **`omc` check (criterion 3):** met. I ran `omc tests/check.mos` on a scratch export of `HEAD`, so the working tree was not touched. Both `HeatingLib.RoomHeavyWalls` and `HeatingLib.System` report "completed successfully", and the simulation succeeds. I piped the output through `tail`, so I read it for error lines rather than checking omc's exit status; none appear.
-- **Room compatibility (criterion 4) and out-of-scope items:** `Room.mo` and `Thermostat.mo` are untouched and `System` is unchanged. The ports match `Room`.
+- **Equations match the spec:** `Q_loss = G_in * (T - T_wall)` (line 28) and `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)` (line 29).
+- **Defaults match:** `G_in = 300`, `G_out = 300`, `C_wall = 1e7`, `T_wall_start = 280.65` (lines 4–7).
+- **Same ports as `Room`:** `Q_heat` input and `T` output, so it fits in `System`.
+- **Results published:** `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored` and `discomfort` are all declared at the top level.
+- **`check.mos` covers the model:** line 3 adds the `checkModel` call.
+- **`Room.mo` is unchanged.**
+- **No scope creep:** `System` is untouched, as the spec's out-of-scope list requires.
+
+**Verified by running:** I exported HEAD to a temp directory and ran `omc tests/check.mos` (OpenModelica 1.27.2). Both `checkModel` calls succeeded, `RoomHeavyWalls` has 9 equations and 9 variables, the `System` simulation finished successfully, and `getErrorString()` returned no errors.
+
+**Not verified:** the heater-off wall behaviour is checked by reading the equations, not by simulating it.
+
+**Declined to judge:** none.
 
 ## Architecture
 
-No findings.
+**No breaches of an accepted ADR or an arc42 §8 rule.**
 
-- **ADR-0002 (models carry only what they use):** conforms. `RoomHeavyWalls` is a separate model with no mode parameter, and every parameter and variable is used.
-- **ADR-0003 (results at top level):** conforms. All seven variables are at the top level.
-- **ADR-0001 (dependency rule):** conforms. The model depends only on `Interfaces` and the package constant `roomHeatCapacity`, as `Room` does, and not on other blocks.
-- **arc42 §8 (units, SI on every parameter and connector):** conforms. I checked each declaration.
-- **QS-1 (changing the wall model touches only `Room.mo`):** holds. `Room.mo` is not changed.
-- **QS-2 (`Thermostat` works unchanged with a replacement room):** holds. The ports match `Room`, and `Thermostat.mo` is not changed.
-- **QS-3 (`omc tests/check.mos` reports no errors):** holds, per the run above.
-- **Traceability and open decisions:** no ADR is added, and the ADRs relied on are accepted and name R-2 and QG-2.
+- **ADR-0001 (accepted):** `RoomHeavyWalls` depends only on `Interfaces` and the package constant, as `Room` does. It adds no block-to-block dependency.
+- **ADR-0002 (accepted):** it is a separate model with no mode parameter. Every parameter is used: `C`, `G_in`, `G_out`, `C_wall`, `T_wall_start`, `T_amb`, `T_start` and `T_comfort`.
+- **ADR-0003 (accepted):** the seven required variables (`T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort`) are present at top level under the exact names.
+- **arc42 §8 (units):** every parameter, connector and variable carries a unit, and the equations are dimensionally consistent (J/K · K/s = W, W/K · K = W).
+- **Traceability:** ADR-0001, ADR-0002 and ADR-0003 all name R-2 and QG-2. No new ADR was added, so there is nothing new to trace.
 
-Not a finding: arc42 §5 (building block view) does not list `RoomHeavyWalls`. That section is not a source the axis checks, so I report it only as a note for the architect.
+**Quality scenarios:**
 
-**Summary:** Standards 1 finding (worst: possible Duplicated Code, Minor). Spec 1 finding (worst: heater-off criterion unverified by any check, Minor). Architecture 0 findings (ADR-0002, ADR-0003, arc42 §8 and QS-1 to QS-3 hold).
+- **QS-1** (change the wall model, only `Room.mo` changes): not affected. The new wall model lives in its own file, and `Room.mo` is unchanged. The measure holds.
+- **QS-2** (replace `Room` with a two-zone room, `Thermostat` unchanged): the new model has the same ports, so the measure holds. `Thermostat.mo` is unchanged.
+- **QS-3** (`omc tests/check.mos` reports 0 errors): verified above, the measure holds.
+
+**Minor (documentation drift):** `docs/architecture/arc42.md` §5 (building-block table) still lists only `Interfaces`, `Room`, `Thermostat` and `System`. `RoomHeavyWalls` is a new block and is missing. This is not a §8 rule or an ADR, so it is documentation only. Fix: add a row to the §5 table.
+
+**Declined to judge:** the arc42 §10 stimulus for QS-1 says "a modeller changes the room's wall model", which fits `Room` only. Whether a heavy-walled room should share that scenario is a question for the architect, not this diff.
+
+---
+
+**Closing line:** Standards: 1 finding, worst Minor (possible Duplicated Code, judgement call). Spec: 0 findings. Architecture: 1 finding, worst Minor (arc42 §5 missing the new block).
 
 ### result (success)

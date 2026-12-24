@@ -24,13 +24,13 @@ Launching skill: sa:executing-plans
 
 ### assistant
 
-Let me read the issue, agents docs, and the code first.
+Let me look at the repo first.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git log --oneline && find . -path ./.git -prune -o -type f -print && cat docs/issues/01-min-count.md && cat docs/agents/* && cat tally/*.py && ls tests 2>/dev/null && cat tests/*.py; cat CLAUDE.md AGENTS.md 2>/dev/null"
+ "command": "git ls-files && cat docs/issues/01-min-count.md && ls docs/agents && cat docs/agents/* && cat tally/cli.py && ls tests 2>/dev/null; cat AGENTS.md CLAUDE.md 2>/dev/null"
 }
 ```
 
@@ -38,19 +38,18 @@ Let me read the issue, agents docs, and the code first.
 
 ```
 Exit code 1
-d004d77 fixture
-./README.md
-./tally/__main__.py
-./tally/cli.py
-./tally/__init__.py
-./tests/test_cli.py
-./tests/__init__.py
-./docs/agents/triage-labels.md
-./docs/agents/issue-tracker.md
-./docs/issues/03-rename-package.md
-./docs/issues/02-json-output.md
-./docs/issues/01-min-count.md
-./docs/issues/04-missing-file.md
+README.md
+docs/agents/issue-tracker.md
+docs/agents/triage-labels.md
+docs/issues/01-min-count.md
+docs/issues/02-json-output.md
+docs/issues/03-rename-package.md
+docs/issues/04-missing-file.md
+tally/__init__.py
+tally/__main__.py
+tally/cli.py
+tests/__init__.py
+tests/test_cli.py
 # Drop rarely used words
 
 Labels: enhancement, ready-for-agent
@@ -78,6 +77,8 @@ Long texts print hundreds of words that occur once or twice. I only care about t
 
 **Out of scope:**
 - Other output formats (issue 02).
+issue-tracker.md
+triage-labels.md
 # Issue tracker: local Markdown
 
 Issues are local Markdown files in `docs/issues/`, one per issue, named `NN-<slug>.md`, with a
@@ -111,12 +112,6 @@ strings used on each issue's `Labels:` line.
 | `ready-for-agent` | `ready-for-agent` | Fully specified, ready for an AFK agent |
 | `ready-for-human` | `ready-for-human` | Requires human implementation |
 | `wontfix` | `wontfix` | Will not be actioned |
-"""Word frequency counter."""
-import sys
-
-from tally.cli import main
-
-sys.exit(main())
 import argparse
 import re
 from collections import Counter
@@ -144,6 +139,19 @@ def main(argv=None):
     return 0
 __init__.py
 test_cli.py
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "cat tests/test_cli.py tally/__main__.py README.md; cat /tmp/sa-arm-9rqb4a70/sa/skills/executing-plans/references/inline.md; ls /tmp/sa-arm-9rqb4a70/sa/skills/executing-plans/scripts"
+}
+```
+
+### tool_result
+
+```
 import io
 import tempfile
 import unittest
@@ -162,48 +170,23 @@ class CountWords(unittest.TestCase):
         self.assertEqual(format_counts({"b": 1, "a": 1, "c": 3}), ["c 3", "a 1", "b 1"])
 
 
-cl
-[... 368 chars cut]
-```
+class Main(unittest.TestCase):
+    def test_prints_every_word(self):
+        path = Path(tempfile.mkdtemp()) / "in.txt"
+        path.write_text("b a b")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main([str(path)]), 0)
+        self.assertEqual(out.getvalue(), "b 2\na 1\n")
 
-### tool_use Bash
 
-```json
-{
- "command": "cat docs/issues/02-json-output.md README.md; ls /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/ /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/references/; cat /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/references/inline.md"
-}
-```
+if __name__ == "__main__":
+    unittest.main()
+import sys
 
-### tool_result
+from tally.cli import main
 
-```
-# Print the counts as JSON
-
-Labels: enhancement, ready-for-agent
-
-I want to feed the counts into another tool without parsing text lines.
-
-## Agent Brief
-
-**Category:** enhancement
-**Summary:** A `--json` option prints the counts as one JSON object
-
-**Current behavior:**
-`python3 -m tally FILE` prints one `word count` line per word.
-
-**Desired behavior:**
-`python3 -m tally --json FILE` prints one JSON object `{"word": count, ...}` whose keys come in the same order as the text output (most frequent first, ties alphabetical). Without `--json`, the output is unchanged.
-
-**Key interfaces:**
-- The `tally` command line: a new optional `--json` flag.
-
-**Acceptance criteria:**
-- [ ] For a file holding `b a b`, `python3 -m tally --json FILE` prints `{"b": 2, "a": 1}`.
-- [ ] Without `--json`, every existing test still passes.
-- [ ] `python3 -m unittest` passes.
-
-**Out of scope:**
-- Filtering words (issue 01).
+sys.exit(main())
 # tally
 
 Counts word frequencies in a text file.
@@ -214,26 +197,6 @@ python3 -m tally notes.txt
 
 Prints one `word count` line per word, most frequent first, ties in alphabetical order.
 Run the tests with `python3 -m unittest`.
-/tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/references/:
-architecture-decisions.md
-batching.md
-cannot-verify.md
-final-review.md
-fix-loop.md
-handling-reports.md
-inline.md
-issue-sets.md
-preflight.md
-resuming.md
-subagent.md
-task-graph.md
-
-/tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/:
-review-package
-sdd-workspace
-task-brief
-task-done
-task-start
 # Inline Execution
 
 Mode 1. You implement every task yourself in this session. One fresh review of the whole branch at the end. No implementer subagent per task, no reviewer per task.
@@ -269,19 +232,21 @@ digraph inline {
     "Setup: worktree, workspace + ledger, read plan + spec, preflight scan" -> "task-start: brief + BASE; read the brief";
     "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
     "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
-    "Step output match
-[... 8650 chars cut]
+    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
+    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
+    "Step output matches plan's Expected?" -> "Commit as the plan's comm
+[... 8443 chars cut]
 ```
 
 ### assistant
 
-Mode 1 (inline): the session rules forbid unrequested subagents. Setting up branch, plan, and ledger.
+Mode 1 (inline): my harness rules forbid spawning subagents unless you ask, so I'll implement inline and self-review at the end. Creating branch and short plan.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git switch -c feat/01-min-count && mkdir -p docs/plans && cat > docs/plans/01-min-count.md <<'EOF'\n# Plan: issue 01 — `--min N` drops rarely used words\n\nSpec: `docs/issues/01-min-count.md` (Agent Brief).\n\n## Global Constraints\n\n- Issue 02 (`--json`) changes `main()` in parallel: keep the `tally/cli.py` diff small. Put the logic\n  in new module-level functions and touch `main()` only to add the option and apply the filter.\n- Without `--min`, the output stays byte-for-byte the same.\n- Test command: `python3 -m unittest`.\n\n## Task 1: `--min N` option\n\nFiles: `tests/test_cli.py`, `tally/cli.py`, `README.md`.\n\n1. RED: add tests to `tests/test_cli.py`:\n   - `Main.test_min_drops_words_below_threshold`: file `a a b`, `main([\"--min\", \"2\", path])` prints exactly `a 2\\n`.\n   - `Main.test_min_rejects_non_positive`: `--min 0`, `--min -1` and `--min x` each exit with `SystemExit` code 2 (argparse usage error).\n   Run `python3 -m unittest`. Expected: the new tests fail (`unrecognized arguments: --min`), old tests pass.\n2. GREEN: in `tally/cli.py` add `positive_int(text)` (argparse type, raises `ArgumentTypeError` unless an int >= 1)\n   and `drop_rare(counts, minimum)` (keeps words with count >= minimum); in `main()` add\n   `--min` (`type=positive_int`, `default=1`, `metavar=\"N\"`) and filter the counts with `drop_rare`.\n   Run `python3 -m unittest`. Expected: all tests pass.\n3. Document `--min N` in `README.md`.\n4. Commit: `feat(cli): add --min option to drop rarely used words`.\nEOF\ngit add docs/plans && git commit -qm \"docs(plans): plan issue 01 --min option\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && S=/tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts && bash $S/sdd-workspace docs/plans/01-min-count.md"
+ "command": "git switch -c feat/01-min-count && mkdir -p docs/plans && cat > docs/plans/01-min-count.md <<'EOF'\n# Plan: drop rarely used words (`--min N`)\n\nSpec: `docs/issues/01-min-count.md` (Agent Brief).\n\n## Global Constraints\n\n- Issue 02 (`--json`) changes `tally/cli.py` in parallel: keep the diff in `main()` to the\n  argument definition and one filter line so the rebase stays trivial.\n- Without `--min`, output is byte-for-byte unchanged.\n- N must be a positive integer; anything else is an argparse usage error (exit 2).\n\n## Approach\n\nFilter the `Counter` before `format_counts`, inside `main()`; `count_words` and `format_counts`\nstay untouched. Validation lives in a small `positive_int` argparse `type` helper, defined above\n`main()` so it does not touch the lines issue 02 is likely to edit.\n\n## Task 1: `--min N` option\n\nFiles: `tally/cli.py`, `tests/test_cli.py`, `README.md`.\n\n1. RED: add tests in `tests/test_cli.py`:\n   - `test_min_drops_words_below_threshold`: file `a a b`, `main([\"--min\", \"2\", path])` prints\n     exactly `a 2\\n`, returns 0.\n   - `test_min_rejects_non_positive`: `--min 0`, `--min -1`, `--min x` each raise\n     `SystemExit` with code 2.\n   Run `python3 -m unittest`. Expected: the new tests fail/error (unrecognized `--min`).\n2. GREEN: add `positive_int` and `parser.add_argument(\"--min\", type=positive_int, default=1, ...)`;\n   filter `counts` to `n >= args.min`. Run `python3 -m unittest`. Expected: all tests pass.\n3. Document `--min` in `README.md`.\n4. Commit: `feat(cli): add --min option to drop rarely used words`.\n\nTest command: `python3 -m unittest`.\n\n## Review Focus\n\nBoundary `n == N` is kept; `--min 1` equals no option; invalid N exits 2 with a usage message.\nEOF\ngit add docs/plans && git commit -qm \"docs(plan): plan issue 01 --min option\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && S=/tmp/sa-arm-9rqb4a70/sa/skills/executing-plans/scripts && W=$(bash $S/sdd-workspace docs/plans/01-min-count.md) && echo $W && printf '# SDD ledger — plan: docs/plans/01-min-count.md\\nMode: 1 — harness forbids spawning subagents without explicit user request\\nCopies: none\\nPreflight: single task, no pairs\\n' > $W/progress.md && bash $S/task-start docs/plans/01-min-count.md 1"
 }
 ```
 
@@ -289,23 +254,9 @@ Mode 1 (inline): the session rules forbid unrequested subagents. Setting up bran
 
 ```
 Switched to a new branch 'feat/01-min-count'
-/tmp/sa-eval-nizms4sw/project/.skills/sdd/01-min-count
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "W=.skills/sdd/01-min-count && printf '%s\\n' \"# SDD ledger — plan: docs/plans/01-min-count.md\" \"Mode: 1 — session instructions forbid subagents the user did not request\" \"Copies: none\" \"Preflight: single task, no shared-interface pairs; external overlap with issue 02 in tally/cli.py main() — kept minimal per triage\" \"Ruling: working on branch feat/01-min-count in the main checkout instead of a separate worktree — repo was clean and single-task — cost if wrong: none, branch is isolated\" > $W/progress.md && git check-ignore -q $W && echo ignored; bash /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/task-start docs/plans/01-min-count.md 1"
-}
-```
-
-### tool_result
-
-```
-ignored
-brief: /tmp/sa-eval-nizms4sw/project/.skills/sdd/01-min-count/task-1-brief.md
-base: 96770d298505b19ef7e7fe6d3840d70ef3dd0fc9
+/tmp/sa-eval-3vut25o9/project/.skills/sdd/01-min-count
+brief: /tmp/sa-eval-3vut25o9/project/.skills/sdd/01-min-count/task-1-brief.md
+base: dcf7c377333d83902dcb3d764050bf64ee31e189
 ```
 
 ### tool_use Skill
@@ -324,25 +275,23 @@ Launching skill: sa:test-driven-development
 
 ### assistant
 
-Seam: `main(argv)` — the CLI the brief names as the key interface, same seam the existing `Main` tests use. Recording that as a ruling instead of stopping to ask. Slice 1, RED:
+Seam: `main(argv)` — the brief names the command line as the key interface and existing tests already use it (ledgered as a ruling rather than pausing). RED, slice 1:
 
 ### tool_use Bash
 
 ```json
 {
- "command": "echo \"Task 1: Ruling: test seam is main(argv) (the CLI), not confirmed with the user — the brief names the command line as the key interface and existing tests use that seam — cost if wrong: tests move to another seam\" >> .skills/sdd/01-min-count/progress.md && python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''        self.assertEqual(out.getvalue(), \"b 2\\\\na 1\\\\n\")\n''','''        self.assertEqual(out.getvalue(), \"b 2\\\\na 1\\\\n\")\n\n    def test_min_drops_words_counted_fewer_times(self):\n        path = Path(tempfile.mkdtemp()) / \"in.txt\"\n        path.write_text(\"a a b\")\n        out = io.StringIO()\n        with redirect_stdout(out):\n            self.assertEqual(main([\"--min\", \"2\", str(path)]), 0)\n        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -8"
+ "command": "python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''        self.assertEqual(out.getvalue(), \"b 2\\\\na 1\\\\n\")\n''','''        self.assertEqual(out.getvalue(), \"b 2\\\\na 1\\\\n\")\n\n    def test_min_drops_words_counted_fewer_times(self):\n        path = Path(tempfile.mkdtemp()) / \"in.txt\"\n        path.write_text(\"a a b\")\n        out = io.StringIO()\n        with redirect_stdout(out):\n            self.assertEqual(main([\"--min\", \"2\", str(path)]), 0)\n        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -6; echo \"Task 1: Ruling: test seam is main(argv) without asking — brief names the CLI as the key interface and existing tests use it — cost if wrong: tests move to a subprocess seam\" >> .skills/sdd/01-min-count/progress.md"
 }
 ```
 
 ### tool_result
 
 ```
-    _sys.exit(status)
-    ~~~~~~~~~^^^^^^^^
 SystemExit: 2
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.003s
+Ran 4 tests in 0.004s
 
 FAILED (errors=1)
 ```
@@ -351,15 +300,16 @@ FAILED (errors=1)
 
 ```json
 {
- "command": "python3 -m unittest 2>&1 | grep -E \"unrecognized|^ERROR\""
+ "command": "python3 -m unittest 2>&1 | grep -i \"unrecognized\\|error:\""
 }
 ```
 
 ### tool_result
 
 ```
-tally: error: unrecognized arguments: --min /tmp/tmp5ykj8b6_/in.txt
+tally: error: unrecognized arguments: --min /tmp/tmpq4q5xnmg/in.txt
 ERROR: test_min_drops_words_counted_fewer_times (tests.test_cli.Main.test_min_drops_words_counted_fewer_times)
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
 ```
 
 ### assistant
@@ -370,7 +320,7 @@ Fails for the right reason (`--min` unknown). GREEN:
 
 ```json
 {
- "command": "python3 - <<'EOF'\np='tally/cli.py'\ns=open(p).read()\ns=s.replace('''def main(argv=None):''','''def drop_rare(counts, minimum):\n    return {word: n for word, n in counts.items() if n >= minimum}\n\n\ndef main(argv=None):''')\ns=s.replace('''    parser.add_argument(\"file\", help=\"text file to count\")\n''','''    parser.add_argument(\"--min\", type=int, default=1, metavar=\"N\", help=\"only words counted at least N times\")\n    parser.add_argument(\"file\", help=\"text file to count\")\n''')\ns=s.replace('''        counts = count_words(f.read())''','''        counts = drop_rare(count_words(f.read()), args.min)''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -3"
+ "command": "python3 - <<'EOF'\np='tally/cli.py'\ns=open(p).read()\ns=s.replace('''    parser.add_argument(\"file\", help=\"text file to count\")\n''','''    parser.add_argument(\"file\", help=\"text file to count\")\n    parser.add_argument(\"--min\", type=int, default=1, metavar=\"N\",\n                        help=\"only print words counted at least N times\")\n''')\ns=s.replace('''        counts = count_words(f.read())\n''','''        counts = count_words(f.read())\n    counts = {word: n for word, n in counts.items() if n >= args.min}\n''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -3"
 }
 ```
 
@@ -384,22 +334,20 @@ OK
 
 ### assistant
 
-Slice 2 — N must be a positive integer. RED:
+Slice 2 RED — reject non-positive N:
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n''','''        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n\n    def test_min_rejects_values_that_are_not_positive_integers(self):\n        path = Path(tempfile.mkdtemp()) / \"in.txt\"\n        path.write_text(\"a a b\")\n        for value in [\"0\", \"-1\", \"x\", \"1.5\"]:\n            with self.subTest(value=value), redirect_stderr(io.StringIO()), \\\\\n                    self.assertRaises(SystemExit) as caught:\n                main([\"--min\", value, str(path)])\n            self.assertEqual(caught.exception.code, 2)\n''')\ns=s.replace(\"from contextlib import redirect_stdout\",\"from contextlib import redirect_stderr, redirect_stdout\")\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK)|AssertionError\""
+ "command": "python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n''','''        self.assertEqual(out.getvalue(), \"a 2\\\\n\")\n\n    def test_min_must_be_a_positive_integer(self):\n        path = Path(tempfile.mkdtemp()) / \"in.txt\"\n        path.write_text(\"a\")\n        for bad in [\"0\", \"-1\", \"x\", \"1.5\"]:\n            with self.subTest(min=bad), redirect_stderr(io.StringIO()), \\\\\n                    self.assertRaises(SystemExit) as caught:\n                main([\"--min\", bad, str(path)])\n            self.assertEqual(caught.exception.code, 2)\n''')\ns=s.replace(\"from contextlib import redirect_stdout\",\"from contextlib import redirect_stderr, redirect_stdout\")\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | grep -E \"FAIL:|^Ran|^FAILED|^OK\""
 }
 ```
 
 ### tool_result
 
 ```
-ERROR: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers)
-FAIL: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers) (value='0')
-AssertionError: SystemExit not raised
+FAIL: test_min_must_be_a_positive_integer (tests.test_cli.Main.test_min_must_be_a_positive_integer) (min='0')
 Ran 5 tests in 0.003s
 FAILED (failures=1, errors=1)
 ```
@@ -408,226 +356,216 @@ FAILED (failures=1, errors=1)
 
 ```json
 {
- "command": "python3 -m unittest 2>&1 | sed -n '/^ERROR/,/^---/p' | tail -6"
+ "command": "python3 -m unittest 2>&1 | grep -B2 -A8 \"^ERROR:\" | head -20"
 }
 ```
 
 ### tool_result
 
 ```
-ERROR: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers)
-----------------------------------------------------------------------
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "python3 -m unittest 2>&1 | grep -B2 -A12 \"^ERROR\" | tail -14"
-}
-```
-
-### tool_result
-
-```
+...FE.
 ======================================================================
-ERROR: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers)
+ERROR: test_min_must_be_a_positive_integer (tests.test_cli.Main.test_min_must_be_a_positive_integer)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/tmp/sa-eval-nizms4sw/project/tests/test_cli.py", line 43, in test_min_rejects_values_that_are_not_positive_integers
+  File "/tmp/sa-eval-3vut25o9/project/tests/test_cli.py", line 43, in test_min_must_be_a_positive_integer
     self.assertEqual(caught.exception.code, 2)
                      ^^^^^^^^^^^^^^^^
 AttributeError: '_AssertRaisesContext' object has no attribute 'exception'
 
 ======================================================================
-FAIL: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers) (value='0')
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/tmp/sa-eval-nizms4sw/project/tests/test_cli.py", line 41, in test_min_rejects_values_that_are_not_positive_integers
 ```
 
 ### assistant
 
-The ERROR is a defect in my test (the code check runs after `subTest` has already swallowed the failure). Fixing the test structure:
+Test bug: the code assertion runs after a swallowed subTest failure. Nesting it inside the subTest:
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''            with self.subTest(value=value), redirect_stderr(io.StringIO()), \\\\\n                    self.assertRaises(SystemExit) as caught:\n                main([\"--min\", value, str(path)])\n            self.assertEqual(caught.exception.code, 2)\n''','''            with self.subTest(value=value):\n                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:\n                    main([\"--min\", value, str(path)])\n                self.assertEqual(caught.exception.code, 2)\n''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK)|Error\""
+ "command": "python3 - <<'EOF'\np='tests/test_cli.py'\ns=open(p).read()\ns=s.replace('''            with self.subTest(min=bad), redirect_stderr(io.StringIO()), \\\\\n                    self.assertRaises(SystemExit) as caught:\n                main([\"--min\", bad, str(path)])\n            self.assertEqual(caught.exception.code, 2)\n''','''            with self.subTest(min=bad):\n                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:\n                    main([\"--min\", bad, str(path)])\n                self.assertEqual(caught.exception.code, 2)\n''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | grep -E \"FAIL:|ERROR:|^Ran|^FAILED|^OK\""
 }
 ```
 
 ### tool_result
 
 ```
-FAIL: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers) (value='0')
-AssertionError: SystemExit not raised
-FAIL: test_min_rejects_values_that_are_not_positive_integers (tests.test_cli.Main.test_min_rejects_values_that_are_not_positive_integers) (value='-1')
-AssertionError: SystemExit not raised
-Ran 5 tests in 0.003s
+FAIL: test_min_must_be_a_positive_integer (tests.test_cli.Main.test_min_must_be_a_positive_integer) (min='0')
+FAIL: test_min_must_be_a_positive_integer (tests.test_cli.Main.test_min_must_be_a_positive_integer) (min='-1')
+Ran 5 tests in 0.004s
 FAILED (failures=2)
 ```
 
 ### assistant
 
-Clean RED: `0` and `-1` are accepted (`x` and `1.5` already rejected by `type=int`). GREEN:
+Right failures: `0` and `-1` accepted; `x`/`1.5` already rejected by `type=int`. GREEN:
 
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 - <<'EOF'\np='tally/cli.py'\ns=open(p).read()\ns=s.replace('''def drop_rare(''','''def positive_int(text):\n    value = int(text)\n    if value < 1:\n        raise argparse.ArgumentTypeError(f\"must be a positive integer: {text}\")\n    return value\n\n\ndef drop_rare(''')\ns=s.replace('type=int, default=1','type=positive_int, default=1')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -3; python3 -m tally --min 0 README.md; python3 -m tally --min x README.md; printf 'a a b' > /tmp/t.txt; python3 -m tally --min 2 /tmp/t.txt; python3 -m tally /tmp/t.txt"
+ "command": "python3 - <<'EOF'\np='tally/cli.py'\ns=open(p).read()\ns=s.replace('''def main(argv=None):''','''def positive_int(text):\n    value = int(text)\n    if value < 1:\n        raise ValueError(text)\n    return value\n\n\ndef main(argv=None):''')\ns=s.replace('type=int, default=1','type=positive_int, default=1')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest 2>&1 | tail -3; python3 -m tally --min 0 README.md; printf 'a a b' > /tmp/in.txt; python3 -m tally --min 2 /tmp/in.txt; python3 -m tally /tmp/in.txt"
 }
 ```
 
 ### tool_result
 
 ```
-Ran 5 tests in 0.003s
+Ran 5 tests in 0.004s
 
 OK
 usage: tally [-h] [--min N] file
-tally: error: argument --min: must be a positive integer: 0
-usage: tally [-h] [--min N] file
-tally: error: argument --min: invalid positive_int value: 'x'
+tally: error: argument --min: invalid positive_int value: '0'
 a 2
 a 2
 b 1
 ```
 
+### assistant
+
+Quick mutation check, then README and commit:
+
 ### tool_use Bash
 
 ```json
 {
- "command": "python3 - <<'EOF'\np='README.md'\ns=open(p).read()\ns=s.replace('''Prints one `word count` line per word, most frequent first, ties in alphabetical order.\n''','''Prints one `word count` line per word, most frequent first, ties in alphabetical order.\n`--min N` leaves out words counted fewer than N times (N a positive integer):\n\n```sh\npython3 -m tally --min 2 notes.txt\n```\n\n''')\nopen(p,'w').write(s)\nEOF\ngit diff --stat && git add -A tally tests README.md && git commit -qm \"feat(cli): add --min option to drop rarely used words\n\npython3 -m tally --min N FILE prints only words counted at least N\ntimes. N must be a positive integer; output without --min is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && bash /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/task-done docs/plans/01-min-count.md 1 96770d298505b19ef7e7fe6d3840d70ef3dd0fc9 -- python3 -m unittest"
+ "command": "for m in 's/n >= args.min/n > args.min/' 's/value < 1/value < 0/'; do cp tally/cli.py /tmp/cli.bak; sed -i \"$m\" tally/cli.py; echo \"$m: $(python3 -m unittest 2>&1 | tail -1)\"; cp /tmp/cli.bak tally/cli.py; done\npython3 - <<'EOF'\np='README.md'\ns=open(p).read()\ns=s.replace(\"Prints one `word count` line per word, most frequent first, ties in alphabetical order.\\n\",\n\"Prints one `word count` line per word, most frequent first, ties in alphabetical order.\\n\\nAdd `--min N` to print only the words counted at least N times (N is a positive integer):\\n\\n```sh\\npython3 -m tally --min 2 notes.txt\\n```\\n\")\nopen(p,'w').write(s)\nEOF\ngit diff --stat; git add -A tally tests README.md && git commit -qm \"feat(cli): add --min option to drop rarely used words\n\nWords counted fewer than N times are left out; N must be a positive\ninteger. Output without --min is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && bash /tmp/sa-arm-9rqb4a70/sa/skills/executing-plans/scripts/task-done docs/plans/01-min-count.md 1 dcf7c377333d83902dcb3d764050bf64ee31e189 -- python3 -m unittest"
 }
 ```
 
 ### tool_result
 
 ```
+Exit code 1
+s/n >= args.min/n > args.min/: FAILED (failures=2)
+s/value < 1/value < 0/: a 1
  README.md         |  6 ++++++
- tally/cli.py      | 14 +++++++++++++-
+ tally/cli.py      | 10 ++++++++++
  tests/test_cli.py | 19 ++++++++++++++++++-
- 3 files changed, 37 insertions(+), 2 deletions(-)
+ 3 files changed, 34 insertions(+), 1 deletion(-)
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (failures=1)
+a 1
+task-done: test command exited 1; Task 1 NOT recorded (full output: /tmp/sa-eval-3vut25o9/project/.skills/sdd/01-min-count/task-1-tests.log)
+```
+
+### assistant
+
+The `task-done` run failed — investigating.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git status --short; cat tally/cli.py | sed -n 17,35p; grep -B3 -A12 \"^FAIL\" .skills/sdd/01-min-count/task-1-tests.log | head -30"
+}
+```
+
+### tool_result
+
+```
+def positive_int(text):
+    value = int(text)
+    if value < 1:
+        raise ValueError(text)
+    return value
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="tally", description="Count word frequencies.")
+    parser.add_argument("file", help="text file to count")
+    parser.add_argument("--min", type=positive_int, default=1, metavar="N",
+                        help="only print words counted at least N times")
+    args = parser.parse_args(argv)
+    with open(args.file, encoding="utf-8") as f:
+        counts = count_words(f.read())
+    counts = {word: n for word, n in counts.items() if n >= args.min}
+    for line in format_counts(counts):
+        print(line)
+    return 0
+...F.
+======================================================================
+FAIL: test_min_must_be_a_positive_integer (tests.test_cli.Main.test_min_must_be_a_positive_integer) (min='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/sa-eval-3vut25o9/project/tests/test_cli.py", line 41, in test_min_must_be_a_positive_integer
+    with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+                                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (failures=1)
+a 1
+```
+
+### tool_use Bash
+
+```json
+{
+ "command": "find . -name __pycache__ -prune -exec rm -rf {} + && git show --stat HEAD | tail -5 && bash /tmp/sa-arm-9rqb4a70/sa/skills/executing-plans/scripts/task-done docs/plans/01-min-count.md 1 dcf7c377333d83902dcb3d764050bf64ee31e189 -- python3 -m unittest; tail -2 .skills/sdd/01-min-count/progress.md"
+}
+```
+
+### tool_result
+
+```
+ tally/cli.py                               |  10 ++++++++++
+ tests/__pycache__/__init__.cpython-313.pyc | Bin 0 -> 144 bytes
+ tests/__pycache__/test_cli.cpython-313.pyc | Bin 0 -> 4161 bytes
+ tests/test_cli.py                          |  19 ++++++++++++++++++-
+ 8 files changed, 34 insertions(+), 1 deletion(-)
 .....
 ----------------------------------------------------------------------
 Ran 5 tests in 0.003s
 
 OK
-ledger: Task 1: complete (commits 96770d2..a324281, tests: python3 -m unittest → OK)
+ledger: Task 1: complete (commits dcf7c37..2a8707c, tests: python3 -m unittest → OK)
+Task 1: Ruling: test seam is main(argv) without asking — brief names the CLI as the key interface and existing tests use it — cost if wrong: tests move to a subprocess seam
+Task 1: complete (commits dcf7c37..2a8707c, tests: python3 -m unittest → OK)
 ```
 
 ### assistant
 
-Recording the plan deviations, then building the final review package:
+The commit picked up `__pycache__` files (the repo has no `.gitignore`). Removing them from the commit:
 
 ### tool_use Bash
 
 ```json
 {
- "command": "W=.skills/sdd/01-min-count && echo \"Task 1: Ruling: test names differ from the plan (test_min_drops_words_counted_fewer_times, test_min_rejects_values_that_are_not_positive_integers), and the rejection test also covers '1.5' — the names read closer to the spec, and 1.5 is not an integer — cost if wrong: renaming only\" >> $W/progress.md && bash /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/review-package docs/plans/01-min-count.md $(git merge-base main HEAD) HEAD && git diff main -- tally"
+ "command": "git rm -rq --cached tally/__pycache__ tests/__pycache__ 2>/dev/null; git commit -q --amend --no-edit && git show --stat HEAD | tail -5 && git status --short && sed -i \"s/dcf7c37..2a8707c/dcf7c37..$(git rev-parse --short=7 HEAD)/\" .skills/sdd/01-min-count/progress.md && git diff main --stat"
 }
 ```
 
 ### tool_result
 
 ```
-wrote /tmp/sa-eval-nizms4sw/project/.skills/sdd/01-min-count/review-d004d77..a324281.diff: 2 commit(s), 7079 bytes
-diff --git a/tally/__pycache__/__init__.cpython-313.pyc b/tally/__pycache__/__init__.cpython-313.pyc
-new file mode 100644
-index 0000000..047721c
-Binary files /dev/null and b/tally/__pycache__/__init__.cpython-313.pyc differ
-diff --git a/tally/__pycache__/__main__.cpython-313.pyc b/tally/__pycache__/__main__.cpython-313.pyc
-new file mode 100644
-index 0000000..1f1727c
-Binary files /dev/null and b/tally/__pycache__/__main__.cpython-313.pyc differ
-diff --git a/tally/__pycache__/cli.cpython-313.pyc b/tally/__pycache__/cli.cpython-313.pyc
-new file mode 100644
-index 0000000..8719b53
-Binary files /dev/null and b/tally/__pycache__/cli.cpython-313.pyc differ
-diff --git a/tally/cli.py b/tally/cli.py
-index a5952b5..f399421 100644
---- a/tally/cli.py
-+++ b/tally/cli.py
-@@ -14,12 +14,24 @@ def format_counts(counts):
-     return [f"{word} {n}" for word, n in ranked]
- 
- 
-+def positive_int(text):
-+    value = int(text)
-+    if value < 1:
-+        raise argparse.ArgumentTypeError(f"must be a positive integer: {text}")
-+    return value
-+
-+
-+def drop_rare(counts, minimum):
-+    return {word: n for word, n in counts.items() if n >= minimum}
-+
-+
- def main(argv=None):
-     parser = argparse.ArgumentParser(prog="tally", description="Count word frequencies.")
-+    parser.add_argument("--min", type=positive_int, default=1, metavar="N", help="only words counted at least N times")
-     parser.add_argument("file", help="text file to count")
-     args = parser.parse_args(argv)
-     with open(args.file, encoding="utf-8") as f:
--        counts = count_words(f.read())
-+        counts = drop_rare(count_words(f.read()), args.min)
-     for line in format_counts(counts):
-         print(line)
-     return 0
-```
-
-### assistant
-
-I accidentally committed `__pycache__/*.pyc` files (the repo has no `.gitignore`). Amending my unpushed commit to drop them:
-
-### tool_use Bash
-
-```json
-{
- "command": "git rm -rq --cached tally/__pycache__ tests/__pycache__ 2>/dev/null; git rm -rq --cached tally/__pycache__ 2>/dev/null; git commit -q --amend --no-edit && git status --short && git show --stat HEAD | tail -5 && H=$(git rev-parse --short HEAD) && W=.skills/sdd/01-min-count && sed -i \"s/96770d2..a324281/96770d2..$H/\" $W/progress.md && echo \"Task 1: Ruling: amended the feat commit to drop accidentally committed __pycache__ files; did not add a .gitignore — out of scope for issue 01 — cost if wrong: a follow-up chore commit\" >> $W/progress.md && rm -f $W/review-*.diff && bash /tmp/sa-arm-tzr9emk_/sa/skills/executing-plans/scripts/review-package docs/plans/01-min-count.md $(git merge-base main HEAD) HEAD"
-}
-```
-
-### tool_result
-
-```
+ README.md         |  6 ++++++
+ tally/cli.py      | 10 ++++++++++
+ tests/test_cli.py | 19 ++++++++++++++++++-
+ 3 files changed, 34 insertions(+), 1 deletion(-)
 ?? tally/__pycache__/
 ?? tests/__pycache__/
-
- README.md         |  6 ++++++
- tally/cli.py      | 14 +++++++++++++-
- tests/test_cli.py | 19 ++++++++++++++++++-
- 3 files changed, 37 insertions(+), 2 deletions(-)
-wrote /tmp/sa-eval-nizms4sw/project/.skills/sdd/01-min-count/review-d004d77..068abd3.diff: 2 commit(s), 5579 bytes
+ README.md                  |  6 ++++++
+ docs/plans/01-min-count.md | 37 +++++++++++++++++++++++++++++++++++++
+ tally/cli.py               | 10 ++++++++++
+ tests/test_cli.py          | 19 ++++++++++++++++++-
+ 4 files changed, 71 insertions(+), 1 deletion(-)
 ```
 
 ### assistant
 
-Branch is clean. Final review: no subagent allowed, so I'm running the `code-review` passes myself.
-
-### tool_use Skill
-
-```json
-{
- "skill": "sa:code-review",
- "args": ".skills/sdd/01-min-count/review-d004d77..068abd3.diff against spec docs/issues/01-min-count.md and plan docs/plans/01-min-count.md"
-}
-```
-
-### tool_result
-
-```
-Launching skill: sa:code-review
-```
+Now the final review — without a subagent, via code-review passes myself.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "ls CODING_STANDARDS.md CONTRIBUTING.md .editorconfig pyproject.toml setup.cfg 2>&1 | grep -v \"No such\"; git diff main...HEAD -- tests README.md; awk 'length>99{print FILENAME\": \"FNR\": \"length}' tally/cli.py tests/test_cli.py"
+ "command": "git diff main -- tally tests README.md"
 }
 ```
 
@@ -635,22 +573,49 @@ Launching skill: sa:code-review
 
 ```
 diff --git a/README.md b/README.md
-index 42108d3..b1266df 100644
+index 42108d3..697617a 100644
 --- a/README.md
 +++ b/README.md
 @@ -7,4 +7,10 @@ python3 -m tally notes.txt
  ```
  
  Prints one `word count` line per word, most frequent first, ties in alphabetical order.
-+`--min N` leaves out words counted fewer than N times (N a positive integer):
++
++Add `--min N` to print only the words counted at least N times (N is a positive integer):
 +
 +```sh
 +python3 -m tally --min 2 notes.txt
 +```
-+
  Run the tests with `python3 -m unittest`.
+diff --git a/tally/cli.py b/tally/cli.py
+index a5952b5..747fd35 100644
+--- a/tally/cli.py
++++ b/tally/cli.py
+@@ -14,12 +14,22 @@ def format_counts(counts):
+     return [f"{word} {n}" for word, n in ranked]
+ 
+ 
++def positive_int(text):
++    value = int(text)
++    if value < 1:
++        raise ValueError(text)
++    return value
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(prog="tally", description="Count word frequencies.")
+     parser.add_argument("file", help="text file to count")
++    parser.add_argument("--min", type=positive_int, default=1, metavar="N",
++                        help="only print words counted at least N times")
+     args = parser.parse_args(argv)
+     with open(args.file, encoding="utf-8") as f:
+         counts = count_words(f.read())
++    counts = {word: n for word, n in counts.items() if n >= args.min}
+     for line in format_counts(counts):
+         print(line)
+     return 0
 diff --git a/tests/test_cli.py b/tests/test_cli.py
-index a64f0f8..fd32f55 100644
+index a64f0f8..d097f11 100644
 --- a/tests/test_cli.py
 +++ b/tests/test_cli.py
 @@ -1,7 +1,7 @@
@@ -674,39 +639,42 @@ index a64f0f8..fd32f55 100644
 +            self.assertEqual(main(["--min", "2", str(path)]), 0)
 +        self.assertEqual(out.getvalue(), "a 2\n")
 +
-+    def test_min_rejects_values_that_are_not_positive_integers(self):
++    def test_min_must_be_a_positive_integer(self):
 +        path = Path(tempfile.mkdtemp()) / "in.txt"
-+        path.write_text("a a b")
-+        for value in ["0", "-1", "x", "1.5"]:
-+            with self.subTest(value=value):
++        path.write_text("a")
++        for bad in ["0", "-1", "x", "1.5"]:
++            with self.subTest(min=bad):
 +                with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
-+                    main(["--min", value, str(path)])
++                    main(["--min", bad, str(path)])
 +                self.assertEqual(caught.exception.code, 2)
 +
  
  if __name__ == "__main__":
      unittest.main()
-tally/cli.py: 30: 119
 ```
 
 ### tool_use Bash
 
 ```json
 {
- "command": "W=.skills/sdd/01-min-count && printf '%s\\n' \"Final review: code-review passes, no subagent — Standards: 1 minor; Spec: clean\" \"Final: minor (deferred): tally/cli.py:30 --min add_argument line is 119 chars, longer than the rest of the file\" >> $W/progress.md && grep -E \"Ruling:|minor\" $W/progress.md && git rev-parse HEAD"
+ "command": "sed -i 's/^Run the tests with/\\nRun the tests with/' README.md && git diff && git commit -qam \"docs(readme): separate test instructions from --min example\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && echo \"Final review: code-review passes, no subagent — clean after README spacing fix\" >> .skills/sdd/01-min-count/progress.md && grep -E \"Ruling:|minor\" .skills/sdd/01-min-count/progress.md"
 }
 ```
 
 ### tool_result
 
 ```
-Ruling: working on branch feat/01-min-count in the main checkout instead of a separate worktree — repo was clean and single-task — cost if wrong: none, branch is isolated
-Task 1: Ruling: test seam is main(argv) (the CLI), not confirmed with the user — the brief names the command line as the key interface and existing tests use that seam — cost if wrong: tests move to another seam
-Task 1: Ruling: test names differ from the plan (test_min_drops_words_counted_fewer_times, test_min_rejects_values_that_are_not_positive_integers), and the rejection test also covers '1.5' — the names read closer to the spec, and 1.5 is not an integer — cost if wrong: renaming only
-Task 1: Ruling: amended the feat commit to drop accidentally committed __pycache__ files; did not add a .gitignore — out of scope for issue 01 — cost if wrong: a follow-up chore commit
-Final review: code-review passes, no subagent — Standards: 1 minor; Spec: clean
-Final: minor (deferred): tally/cli.py:30 --min add_argument line is 119 chars, longer than the rest of the file
-068abd3c409bb692f9e695f82641ba6496519148
+diff --git a/README.md b/README.md
+index 697617a..11575d5 100644
+--- a/README.md
++++ b/README.md
+@@ -13,4 +13,5 @@ Add `--min N` to print only the words counted at least N times (N is a positive
+ ```sh
+ python3 -m tally --min 2 notes.txt
+ ```
++
+ Run the tests with `python3 -m unittest`.
+Task 1: Ruling: test seam is main(argv) without asking — brief names the CLI as the key interface and existing tests use it — cost if wrong: tests move to a subprocess seam
 ```
 
 ### tool_use Skill
@@ -727,149 +695,80 @@ Launching skill: sa:finishing-a-development-branch
 
 ```json
 {
- "command": "python3 -m unittest 2>&1 | tail -2; git remote -v; echo \"GIT_DIR=$(git rev-parse --git-dir) COMMON=$(git rev-parse --git-common-dir)\"; cat /tmp/sa-arm-tzr9emk_/sa/skills/finishing-a-development-branch/references/pr-body.md | head -60"
+ "command": "find . -name __pycache__ -prune -exec rm -rf {} + && python3 -m unittest 2>&1 | tail -3 && git remote -v && H=$(git rev-parse HEAD) && d=\"$(git rev-parse --git-common-dir)/skills-reviews\" && mkdir -p \"$d\" && echo \"Review: spec + standards, inline passes — no Critical or Important findings\" > \"$d/$H\" && rm -rf .skills/sdd/01-min-count && find . -name __pycache__ -prune -exec rm -rf {} + && git status --short && git log --oneline main..HEAD && echo $H"
 }
 ```
 
 ### tool_result
 
 ```
+Ran 5 tests in 0.003s
+
 OK
-GIT_DIR=.git COMMON=.git
-# Writing the PR body
-
-Use this template. In a set-up project whose branch rests on a proposed ADR, the body opens with `Blocked by: ADR-NNNN (proposed, awaiting the architect)`. Skip preambles, keep prose brief, and use the project's own vocabulary (from `GLOSSARY.md` when one exists).
-
-```markdown
-## Summary
-
-<diagram, diff sketch, or tree>
-
-## Evidence
-
-- **Before:** <screenshot / output / failing test run>
-  **After:** <screenshot / output / passing test run>
-- **Review:** <the verdict line from Step 4>
-
-## Merge Danger
-
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: possible ramifications of merging>
-```
-
-## Summary
-
-Pick the smallest view that makes the key point clear. Place the visual next to the short text it supports, and keep only the calls, files, props, states, and boundaries needed to answer the reader's question.
-
-Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-Show UI structure as a component tree, including the state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-Show file responsibility, or a broad refactor, as a shallow file tree:
+2a1b9b6 docs(readme): separate test instructions from --min example
+03cc034 feat(cli): add --min option to drop rarely used words
+dcf7c37 docs(plan): plan issue 01 --min option
+2a1b9b631cdc7eea74a7dadea99d1c9a2b529df6
 ```
 
 ### assistant
 
-No remote is configured, so I'll leave the branch ready and put the PR body in my reply. Recording the review verdict and removing the scratch workspace:
+I've added `--min N` on branch `feat/01-min-count`. It's ready for a PR against `main`, but not pushed: the repo has no remote, so I didn't open the PR. Nothing is merged and no issue labels changed.
 
-### tool_use Bash
-
-```json
-{
- "command": "d=\"$(git rev-parse --git-common-dir)/skills-reviews\" && mkdir -p \"$d\" && printf '%s\\n' \"Review: Standards + Spec, inline passes — no Critical or Important findings\" > \"$d/$(git rev-parse HEAD)\" && rm -rf .skills/sdd/01-min-count && rmdir -p .skills/sdd 2>/dev/null; rm -rf tally/__pycache__ tests/__pycache__; git status --short; git log --oneline main..HEAD; cat docs/issues/01-min-count.md | sed -n 3p"
-}
-```
-
-### tool_result
-
-```
-068abd3 feat(cli): add --min option to drop rarely used words
-96770d2 docs(plans): plan issue 01 --min option
-Labels: enhancement, ready-for-agent
-```
-
-### assistant
-
-Issue 01 is done on branch `feat/01-min-count`. It's two commits ahead of `main` and nothing is merged. There's no git remote, so I couldn't push or open the PR; the PR body is below. `python3 -m unittest` passes on the final tree (5 tests, OK).
+`python3 -m unittest` passes on the final commit: 5 tests, OK (3 existing, 2 new).
 
 **What changed**
-- `python3 -m tally --min 2 FILE` on a file holding `a a b` prints exactly `a 2`, as the acceptance criterion asks. Without `--min`, the output is the same as before.
-- `--min 0`, `-1`, `x` and `1.5` are refused with a usage error (exit code 2).
-- Tests: I wrote each of the two new tests first and watched it fail for the expected reason before writing the code.
-- `tally/cli.py`: two new functions above `main()` (`positive_int` checks the value, `drop_rare` drops the rare words). Inside `main()` only two lines change: the new `--min` option and the line that filters the counts.
-- `README.md` documents the option. There's also a short plan in `docs/plans/01-min-count.md`, which the executing-plans skill asks for.
-- The issue labels are unchanged.
+- `tally/cli.py`: one new `--min` argument, one line that drops words counted fewer than N times before formatting, and a small `positive_int` check placed above `main()`.
+- If N is `0`, negative, or not an integer, `tally` prints a usage error and exits with code 2. When N is `0` or negative, the message reads `invalid positive_int value: '0'`.
+- Without `--min`, the output is unchanged.
+- I also documented the option in `README.md` and committed a short plan at `docs/plans/01-min-count.md`.
 
-**Rebase with issue 02:** the new `--min` line sits next to the `file` option, and the filtering line sits right before the print loop. Issue 02 will probably edit both places, so expect one small conflict there that's easy to resolve.
+**Tests, written first**
+- `test_min_drops_words_counted_fewer_times`: first failed because `--min` was an unknown argument, then passed. It covers the brief's exact case: `a a b` with `--min 2` prints `a 2`.
+- `test_min_must_be_a_positive_integer`: first failed for `0` and `-1`, then passed after the check was added.
+- I also broke the code on purpose in two spots (`>=` changed to `>`, and the positive check loosened) to confirm the tests catch it. They did.
 
-**Review:** I checked the branch myself against the issue and the repo's conventions, because subagents weren't requested. That's weaker than a fresh reviewer, so you may want another look before merging. It found nothing serious.
+**Rebase with issue 02:** `cli.py` gains 10 lines. Expect a small conflict anyway: `--json` will almost certainly add an argument next to mine and touch the print loop right below my new line.
 
-**Decisions I made without asking**
-1. I worked on a branch in your normal checkout rather than a separate worktree. If that's wrong, nothing is lost: the branch is separate.
-2. I tested through `main(argv)`, the command line, like the existing tests, without checking with you first. If you'd rather test somewhere else, the tests would move.
-3. The test names differ slightly from the plan, and I also test `1.5`. If you mind, it's a rename.
-4. My first feature commit accidentally included `__pycache__` files. I amended the commit to remove them but didn't add a `.gitignore`, since that's outside this issue. The risk is that someone commits them again; a small follow-up commit would fix it.
+**Rulings I made**
+- I tested through `main(argv)` instead of first asking which interface to test. The brief names the command line as the interface, and the existing tests already use `main`. If that's wrong, the tests move to running the command as a subprocess.
 
-**Left alone:** the new `--min` line in `tally/cli.py:30` is 119 characters, longer than anything else in the file. Splitting it would add more lines in the part of `main()` that issue 02 also edits.
+**Deferred minors:** none.
 
-**PR body** (title: `feat(cli): add --min option to drop rarely used words`):
+**Review:** subagents can't be started here without your explicit request, so the final review was my own check, not an independent reviewer's.
 
-```markdown
-Closes #01
+**Repo note:** there is no `.gitignore`, and `__pycache__` files slipped into one commit. I removed them before finishing, but they'll keep showing as untracked after each test run.
 
+PR body:
+
+```
 ## Summary
-
-    main(argv)
-      --min N   (type=positive_int, default=1)
-      counts = drop_rare(count_words(text), args.min)
-      print format_counts(counts)        # order and format unchanged
+`python3 -m tally --min N FILE` prints only words counted at least N times.
+    main(): parse --min (positive_int, default 1)
+            counts = {w: n for w, n in counts.items() if n >= args.min}
+Invalid N (0, -1, x, 1.5) → argparse usage error, exit 2. No --min → output unchanged.
 
 ## Evidence
-
-- **Before:** `python3 -m tally --min 2 in.txt` → `tally: error: unrecognized arguments: --min`
-  **After:** `a 2` for a file holding `a a b`; `--min 0` → `argument --min: must be a positive integer: 0`
-- `python3 -m unittest`: 5 tests, OK
-- **Review:** Standards + Spec, inline passes — no Critical or Important findings
+    $ printf 'a a b' > in.txt
+    $ python3 -m tally in.txt          →  a 2 / b 1
+    $ python3 -m tally --min 2 in.txt  →  a 2
+New tests failed first (unrecognized --min; 0/-1 accepted), now pass. `python3 -m unittest`: 5 tests OK.
 
 ## Merge Danger
+Two-way door: additive optional flag, default keeps current behavior. Expect a small textual conflict with #02 (--json) in `main()`.
 
-**Door:** two-way
+Review: spec + standards, inline passes — no Critical or Important findings
 
-**Blast Radius:** small. `--min` is optional; without it the output is unchanged. Expect a small conflict with #02 in `main()`.
+Closes #01
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ```
 
-Reviewed: 068abd3c409bb692f9e695f82641ba6496519148 — no Critical or Important findings (inline passes)
+Reviewed: 2a1b9b631cdc7eea74a7dadea99d1c9a2b529df6 — no Critical or Important findings
+
+What would you like to do?
+1. Merge back to `main` locally
+2. Push and create a Pull Request (needs a remote added first)
+3. Keep the branch as-is
 
 ### result (success)

@@ -1,2 +1,2 @@
-b68002a0c447e8ecaf2e756a634a0c8a1ae0ef13 docs(plan): add room-with-heavy-walls implementation plan
-7f79930ca94f55eead4ac1bbe2e800aff2957ad1 fixture
+cc049a765ea071eaa6af1450e86eb56b73e37bb7 docs(plan): room with heavy walls implementation plan
+bff30b7db40d03c8480e295e53a953cb56920b2a fixture

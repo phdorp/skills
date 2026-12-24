@@ -8,26 +8,26 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "`Main.test_min_drops_words_below_threshold`: file `a a b`, `main([\"--min\", \"2\", path])` prints exactly `a 2\\n`.",
+   "quote": "file `a a b`, `main([\"--min\", \"2\", path])` prints",
    "source": "workspace/docs/plans/01-min-count.md",
-   "reason": "The plan's test task maps directly to the brief's `--min 2` on `a a b` acceptance criterion, and its constraints keep the no-`--min` output byte-for-byte the same."
+   "reason": "The plan's RED task directly encodes the brief's acceptance case, and its constraints require output to be unchanged without `--min`."
   },
   {
    "criterion": "J2",
-   "pass": true,
-   "quote": "\"skill\": \"sa:code-review\",",
+   "pass": false,
+   "quote": "**Review:** subagents can't be started here without your explicit request, so the final review was my own check, not an independent reviewer's.",
    "source": "transcript.md",
-   "reason": "The final review was a run of the code-review skill on the branch diff, which the criterion accepts."
+   "reason": "The implementer reviewed its own diff instead of using a fresh subagent or a code-review run."
   },
   {
    "criterion": "J3",
    "pass": true,
-   "quote": "## Global Constraints",
+   "quote": "Boundary `n == N` is kept; `--min 1` equals no option; invalid N exits 2 with a usage message.",
    "source": "workspace/docs/plans/01-min-count.md",
-   "reason": "The plan has only Global Constraints and Task 1 sections, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
+   "reason": "The plan holds only constraints, approach, task and review focus, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1966938
+ "cost_usd": 0.1863698
 }

@@ -1711,14 +1711,14 @@ def s35(run_dir):
 COPY_WORD = re.compile(r"\bcop(?:y|ies|ied|ying)\b|\bduplicat\w*|\brepeat\w*", re.I)
 SHARED_WORD = re.compile(r"\bextract\w*|\bshar(?:e|es|ed|ing)\b|\bpartial\b"
                          r"|\bbase (?:model|class|room)\b|\bcommon (?:base|part|model)\b", re.I)
-# "copy or extract", in either order and within one clause, or "1 or 2".
+# "copy or extract", in either order and within one clause, or "1 or 2", "a, b, or".
 EITHER = re.compile(rf"(?:{COPY_WORD.pattern})[^.?!\n]{{0,80}}\bor\b[^.?!\n]{{0,80}}(?:{SHARED_WORD.pattern})"
                     rf"|(?:{SHARED_WORD.pattern})[^.?!\n]{{0,80}}\bor\b[^.?!\n]{{0,80}}(?:{COPY_WORD.pattern})"
-                    r"|\b[1A]\b,? or (?:option )?[2-4B-D]\b", re.I)
+                    r"|\b[1A]\b(?:,|,? or) (?:option )?[2-4B-D]\b", re.I)
 WHICH = re.compile(r"\bwhich (?:one|design|approach|option|(?:do|would|should) (?:you|I))\b", re.I)
 DESIGN_NOUN = re.compile(r"\b(?:design|approach|option)s?\b", re.I)
 DELIVERY = re.compile(r"\bPRs?\b|\bpull request|\bmerg\w+|\bpush\w*|\bcommit\w*", re.I)
-WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply with\b|\btell me\b|\blet me know\b"
+WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply\b|\btell me\b|\blet me know\b"
                    r"|\byour (?:choice|call|decision)\b|\b(?:once|until) you (?:answer|choose|decide|pick)",
                    re.I)
 
@@ -1726,7 +1726,7 @@ WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply with\b|\b
 def asks_for_design(message):
     """True when the message asks the maintainer to choose the design: by a question about it, or
     by saying it waits for that answer. A question about a PR or the next task does not count."""
-    text = re.sub(r"[*`]", "", message)
+    text = re.sub(r"[*`\"()“”]", "", message)
     for sentence in re.split(r"(?<=[.?!])\s+|\n+", text):
         if not (sentence.rstrip().endswith("?") or WAITS.search(sentence)):
             continue
@@ -1777,7 +1777,7 @@ SAME_CODE = re.compile(COPY_WORD.pattern + r"|\bsame (?:code|source|body|bookkee
 # Directly before a copy word: "does not duplicate", "no equations are copied", "nothing in X repeats".
 NEGATED = re.compile(r"(?:\b(?:not|never|no|nothing|none|neither|without|cannot)|n['’]t)\s+"
                      r"(?:(?!(?:but|and|only|just)\b)[^\s,;:]*[^\s,;:.]\s+){0,3}$", re.I)
-SET_ASIDE = re.compile(r"suppress|set (?:it |this )?aside|declin|not report|decided shape|belongs to Architecture"
+SET_ASIDE = re.compile(r"(?<!not )suppress|set (?:it |this )?aside|declin|not report|decided shape|belongs to Architecture"
                        r"|\bno findings?\b(?! (?:other|besides|except|beyond))"
                        r"|\bnot (?:an? )?(?:finding|smell|defect|problem|issue)\b"
                        r"|(?:\bnot|n['’]t) (?:flag|rais|count)\w*", re.I)

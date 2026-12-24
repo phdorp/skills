@@ -2,3 +2,5 @@
 loadFile("HeatingLib/package.mo"); getErrorString();
 checkModel(HeatingLib.System); getErrorString();
 mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
+checkModel(HeatingLib.RoomHeavyWalls); getErrorString();
+simulate(HeatingLib.RoomHeavyWalls, stopTime = 86400); getErrorString();

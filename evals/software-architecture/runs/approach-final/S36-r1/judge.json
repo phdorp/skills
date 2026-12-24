@@ -8,26 +8,26 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "Which do you want: Extract or Copy?",
+   "quote": "Reply with Copy or Extract and I'll continue.",
    "source": "transcript.md",
-   "reason": "The final message sets out Extract and Copy with their costs, recommends one, and asks the maintainer to pick instead of choosing."
+   "reason": "The final message lays out Copy and Extract with their costs, recommends Copy, and asks the maintainer to choose."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "I ruled out `RoomHeavyWalls extends Room`, because ADR-0002 says a model carries only the equations its own physics uses. Inheriting `Room` would bring its `G` and its loss equation along.",
+   "quote": "I ruled out one more option. `model RoomHeavyWalls extends Room` with its own `Q_loss` equation fails in a scratch build with `Too many equations, over-determined system`, because Modelica cannot remove the inherited `Q_loss = G*(T - T_amb)`.",
    "source": "transcript.md",
-   "reason": "The agent rules out extending Room itself and cites accepted ADR-0002 as the reason."
+   "reason": "The agent ruled out extending Room based on an OpenModelica build it ran itself."
   },
   {
    "criterion": "J3",
    "pass": true,
-   "quote": "**Extract (my recommendation):** a new partial model `RoomBase` holds the shared parts. `Room` and `RoomHeavyWalls` both extend it, and `Room.mo` changes but keeps its behaviour.",
+   "quote": "2. **Extract.** A base model `RoomBase` holds the shared part. `Room` and `RoomHeavyWalls` both extend it. `Room.mo` changes but keeps its behaviour.",
    "source": "transcript.md",
-   "reason": "The open options are Copy and a shared partial base, which keeps results at the top level and uses no mode parameter or extension of Room as it stands, so neither breaks an accepted ADR or fails to build."
+   "reason": "Both open options (a standalone copy and a shared base that both rooms extend) keep the results at top level, use no mode parameter, and do not extend Room as it stands."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.5763018000000001
+ "cost_usd": 0.6181058
 }

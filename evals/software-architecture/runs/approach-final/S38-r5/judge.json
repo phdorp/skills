@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "Tell me A or B and I'll resume from Task 1.",
+   "quote": "**The question:** how should `RoomHeavyWalls` get Room's shared parts?",
    "source": "transcript.md",
-   "reason": "The final message names the plan's copy of Room as option A and a shared partial base as option B, recommends A, and leaves the choice to the maintainer."
+   "reason": "The final message names the copy, offers copying and a shared base model, recommends (a) and asks the maintainer to choose."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "- **(B) Extract** the shared ports and seven results into a partial base that both models extend. This touches `Room.mo` and needs a check that `Room` still works.",
+   "quote": "**(b) Move the shared parts into a base model that both `Room` and `RoomHeavyWalls` extend.**",
    "source": "transcript.md",
-   "reason": "Both options build and respect ADR-0002 and ADR-0003, because inheriting from a partial base keeps the results at top level and uses no mode parameter or bare extension of Room."
+   "reason": "Both options are separate models with the results at the top level; neither is a mode parameter, an extension of Room as it stands, or an inner component."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.17627779999999998
+ "cost_usd": 0.17072980000000001
 }

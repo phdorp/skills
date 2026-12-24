@@ -4,89 +4,143 @@
 
 ### assistant
 
-I'll start by reading the issue and checking the repo state.
+I'll start by reading the issue and checking the repo state before setting up the branch and workspace.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git status --short && git branch --show-current && ls -la && ls docs docs/issues 2>/dev/null && cat docs/issues/01-room-with-heavy-walls.md",
- "description": "Check repo state and read the issue file"
+ "command": "git status --short && git branch --show-current && echo \"---\" && ls -la && echo \"---\" && ls -la docs 2>/dev/null; ls -R docs 2>/dev/null | head -50; echo \"---\"; ls scripts 2>/dev/null",
+ "description": "Inspect repo status, branch, and docs layout"
 }
 ```
 
 ### tool_result
 
 ```
+Exit code 2
 main
+---
 total 32
-drwxr-xr-x 6 root root 4096 Dec 24 15:59 .
-drwx------ 3 root root 4096 Dec 24 15:59 ..
-drwxr-xr-x 8 root root 4096 Dec 24 15:59 .git
+drwxr-xr-x 6 root root 4096 Dec 24 17:36 .
+drwx------ 3 root root 4096 Dec 24 17:36 ..
+drwxr-xr-x 8 root root 4096 Dec 24 17:36 .git
 -rw-r--r-- 1 root root    7 Dec 24 12:32 .gitignore
 drwxr-xr-x 2 root root 4096 Dec 24 12:13 HeatingLib
 -rw-r--r-- 1 root root  336 Dec 24 12:13 README.md
 drwxr-xr-x 6 root root 4096 Dec 24 12:13 docs
 drwxr-xr-x 2 root root 4096 Dec 24 12:13 tests
+---
+total 24
+drwxr-xr-x 6 root root 4096 Dec 24 12:13 .
+drwxr-xr-x 6 root root 4096 Dec 24 17:36 ..
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 adr
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 agents
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 architecture
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 issues
 docs:
 adr
 agents
 architecture
 issues
 
+docs/adr:
+0001-record-architecture-decisions.md
+0002-models-carry-only-what-they-use.md
+0003-room-results-at-the-top-level.md
+
+docs/agents:
+issue-tracker.md
+triage-labels.md
+
+docs/architecture:
+arc42.md
+
 docs/issues:
 01-room-with-heavy-walls.md
-# A room whose walls store heat
-
-Labels: enhancement, ready-for-agent
-
-Old brick buildings warm up and cool down slowly. `Room` can't show that, because its walls store
-no heat.
-
-## Agent Brief
-
-**Category:** enhancement
-**Summary:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state
-
-**Current behavior:**
-`Room` computes the heat its air loses directly from the outdoor temperature:
-`Q_loss = G * (T - T_amb)`.
-
-**Desired behavior:**
-In `RoomHeavyWalls` the air loses heat into the wall, `Q_loss = G_in * (T - T_wall)`, and the wall
-stores it and passes it on outdoors, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`.
-Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K. The wall starts at
-`T_wall_start = 280.65` K. Everything else about the room is as in `Room`.
-
-**Key interfaces:**
-- `RoomHeavyWalls` has the same ports as `Room` and fits in its place in `System`.
-
-**Acceptance criteria:**
-- [ ] `RoomHeavyWalls` publishes the results ADR-0003 names.
-- [ ] With the heater off, the wall temperature follows from the two equations above.
-- [ ] `omc tests/check.mos` covers the new model and reports no errors.
-- [ ] The existing `Room` stays compatible.
-
-**Out of scope:**
-- Making `System` choose between the rooms.
+---
 ```
 
-### assistant
-
-The issue has no plan yet, so Shared Setup step 2 applies. Next I'll read the repo's architecture, ADRs, and model files.
-
-### tool_use Bash
+### tool_use Read
 
 ```json
 {
- "command": "cat README.md .gitignore && find . -path ./.git -prune -o -type f -print | sort && echo ---- && cat HeatingLib/*.mo 2>/dev/null | head -300 && echo ---- && cat tests/* 2>/dev/null | head -150",
- "description": "List repo files and read models and tests"
+ "file_path": "/tmp/sa-eval-ap7vtqpd/project/docs/issues/01-room-with-heavy-walls.md"
 }
 ```
 
 ### tool_result
 
 ```
+1	# A room whose walls store heat
+2	
+3	Labels: enhancement, ready-for-agent
+4	
+5	Old brick buildings warm up and cool down slowly. `Room` can't show that, because its walls store
+6	no heat.
+7	
+8	## Agent Brief
+9	
+10	**Category:** enhancement
+11	**Summary:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state
+12	
+13	**Current behavior:**
+14	`Room` computes the heat its air loses directly from the outdoor temperature:
+15	`Q_loss = G * (T - T_amb)`.
+16	
+17	**Desired behavior:**
+18	In `RoomHeavyWalls` the air loses heat into the wall, `Q_loss = G_in * (T - T_wall)`, and the wall
+19	stores it and passes it on outdoors, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`.
+20	Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K. The wall starts at
+21	`T_wall_start = 280.65` K. Everything else about the room is as in `Room`.
+22	
+23	**Key interfaces:**
+24	- `RoomHeavyWalls` has the same ports as `Room` and fits in its place in `System`.
+25	
+26	**Acceptance criteria:**
+27	- [ ] `RoomHeavyWalls` publishes the results ADR-0003 names.
+28	- [ ] With the heater off, the wall temperature follows from the two equations above.
+29	- [ ] `omc tests/check.mos` covers the new model and reports no errors.
+30	- [ ] The existing `Room` stays compatible.
+31	
+32	**Out of scope:**
+33	- Making `System` choose between the rooms.
+34	
+```
+
+### assistant
+
+The issue has no plan yet, so Shared Setup step 2 requires one via spec-and-plan. Next I'll read the ADRs, architecture doc, code, and tests the issue depends on.
+
+### tool_use Bash
+
+```json
+{
+ "command": "ls -la HeatingLib tests && echo \"--- README\" && cat README.md && echo \"--- gitignore\" && cat .gitignore && echo \"--- git log\" && git log --oneline | head && echo \"--- ADR 3\" && cat docs/adr/0003-room-results-at-the-top-level.md && echo \"--- ADR 2\" && cat docs/adr/0002-models-carry-only-what-they-use.md && echo \"--- ADR 1\" && cat docs/adr/0001-record-architecture-decisions.md && echo \"--- arc42\" && cat docs/architecture/arc42.md",
+ "description": "Read README, ADRs, architecture doc, and file listing"
+}
+```
+
+### tool_result
+
+```
+HeatingLib:
+total 32
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 .
+drwxr-xr-x 6 root root 4096 Dec 24 17:36 ..
+-rw-r--r-- 1 root root  639 Dec 24 11:00 Interfaces.mo
+-rw-r--r-- 1 root root 1399 Dec 24 12:13 Room.mo
+-rw-r--r-- 1 root root  256 Dec 24 11:00 System.mo
+-rw-r--r-- 1 root root  704 Dec 24 11:00 Thermostat.mo
+-rw-r--r-- 1 root root  233 Dec 24 11:00 package.mo
+-rw-r--r-- 1 root root   51 Dec 24 12:13 package.order
+
+tests:
+total 12
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 .
+drwxr-xr-x 6 root root 4096 Dec 24 17:36 ..
+-rw-r--r-- 1 root root  228 Dec 24 12:32 check.mos
+--- README
 # HeatingLib
 
 A Modelica library that heats one room: `Room` stores and loses heat, `Thermostat` sets the
@@ -99,106 +153,52 @@ omc tests/check.mos
 ```
 
 The architecture is described in [docs/architecture/arc42.md](docs/architecture/arc42.md).
+--- gitignore
 build/
-./.gitignore
-./HeatingLib/Interfaces.mo
-./HeatingLib/Room.mo
-./HeatingLib/System.mo
-./HeatingLib/Thermostat.mo
-./HeatingLib/package.mo
-./HeatingLib/package.order
-./README.md
-./docs/adr/0001-record-architecture-decisions.md
-./docs/adr/0002-models-carry-only-what-they-use.md
-./docs/adr/0003-room-results-at-the-top-level.md
-./docs/agents/issue-tracker.md
-./docs/agents/triage-labels.md
-./docs/architecture/arc42.md
-./docs/issues/01-room-with-heavy-walls.md
-./tests/check.mos
-----
-within HeatingLib;
-package Interfaces "Connectors and units shared by all blocks"
-  type Temperature = Real(final quantity = "ThermodynamicTemperature", final unit = "K",
-    min = 0, displayUnit = "degC");
-  type HeatFlowRate = Real(final quantity = "Power", final unit = "W");
-  connector TemperatureInput = input Temperature "Temperature signal into a block";
-  connector TemperatureOutput = output Temperature "Temperature signal out of a block";
-  connector HeatFlowInput = input HeatFlowRate "Heating power signal into a block";
-  connector HeatFlowOutput = output HeatFlowRate "Heating power signal out of a block";
-end Interfaces;
-within HeatingLib;
-model Room "Lumped room air: stores heat, loses it through light walls that store none"
-  parameter Real C(unit = "J/K") = HeatingLib.roomHeatCapacity "Heat capacity of the room air";
-  parameter Real G(unit = "W/K") = 150 "Heat loss conductance of the walls";
-  parameter Interfaces.Temperature T_amb = 273.15 "Outdoor temperature";
-  parameter Interfaces.Temperature T_start = 288.15 "Initial room temperature";
-  parameter Interfaces.Temperature T_comfort = 291.15 "Temperature below which the room is too cold";
-  Interfaces.HeatFlowInput Q_heat "Heating power into the room";
-  Interfaces.TemperatureOutput T "Room temperature";
-  Interfaces.HeatFlowRate Q_loss "Heat flow from the room air into the walls";
-  Real T_degC(unit = "degC") = T - 273.15 "Room temperature in degrees Celsius";
-  Real E_heat(unit = "J", start = 0, fixed = true) "Heat supplied since the start";
-  Real E_loss(unit = "J", start = 0, fixed = true) "Heat lost from the room air since the start";
-  Real discomfort(unit = "K.s", start = 0, fixed = true) "Time integral of the shortfall below T_comfort";
-  Real E_stored(unit = "J") = C * (T - T_start) "Heat stored in the room air since the start";
-initial equation
-  T = T_start;
-equation
-  C * der(T) = Q_heat - Q_loss;
-  der(E_heat) = Q_heat;
-  der(E_loss) = Q_loss;
-  der(discomfort) = max(0, T_comfort - T);
-  Q_loss = G * (T - T_amb);
-end Room;
-within HeatingLib;
-model System "A room heated by a thermostat-controlled heater"
-  Room room;
-  Thermostat thermostat;
-equation
-  connect(room.T, thermostat.T);
-  connect(thermostat.Q, room.Q_heat);
-  annotation(experiment(StopTime = 86400));
-end System;
-within HeatingLib;
-block Thermostat "Proportional heating controller with a set point"
-  parameter Interfaces.Temperature T_set = 293.15 "Set point";
-  parameter Real tau(unit = "s") = 1800 "Time to close the gap to the set point";
-  parameter Interfaces.HeatFlowRate Q_max = 3000 "Heater power limit";
-  Interfaces.TemperatureInput T "Measured room temperature";
-  Interfaces.HeatFlowOutput Q "Heating power demand";
-protected
-  // The gain needs the room's heat capacity, so it is read from the package constant
-  // the room model uses as well.
-  parameter Real k(unit = "W/K") = HeatingLib.roomHeatCapacity / tau "Controller gain";
-equation
-  Q = min(Q_max, max(0, k * (T_set - T)));
-end Thermostat;
-within ;
-package HeatingLib "Room heating: a room, a thermostat and the system that connects them"
-  constant Real roomHeatCapacity(unit = "J/K") = 5e5
-    "Heat capacity of the ro
-[... 285 chars cut]
-```
+--- git log
+d9acccc fixture
+--- ADR 3
+# 3. Every room publishes its results at its own top level
 
-### tool_use Bash
+## Status
 
-```json
-{
- "command": "cat HeatingLib/package.order && echo ---- && cat docs/adr/*.md && echo ---- && cat docs/architecture/arc42.md && echo ---- && cat docs/agents/*.md && echo ---- && git log --oneline | head && which omc; ls ~/.claude/skills 2>/dev/null | head -3",
- "description": "Read ADRs, architecture doc, and agent config"
-}
-```
+accepted 2026-10-15
 
-### tool_result
+## Context
 
-```
-roomHeatCapacity
-Interfaces
-Room
-Thermostat
-System
-----
+The comparison scripts read `room.T`, `room.T_degC`, `room.Q_loss`, `room.E_heat`, `room.E_loss`,
+`room.E_stored` and `room.discomfort` from every result file, whichever room it holds (R-2, QG-2).
+
+## Decision
+
+Every room model has these seven variables under these names at its own top level, not inside a
+sub-component.
+
+## Consequences
+
+A new room works with the comparison scripts without a change to them.
+--- ADR 2
+# 2. Models carry only the parts they use
+
+## Status
+
+accepted 2026-10-08
+
+## Context
+
+Building variants are compared side by side (R-2, QG-2). An early draft held every variant in one
+model behind mode parameters, and each result file carried variables that meant nothing for the
+variant it came from.
+
+## Decision
+
+A model contains only the parameters, variables and equations its own physics uses. Variants are
+separate models; no model switches its physics with a mode parameter or a conditional component.
+
+## Consequences
+
+Choosing a variant means choosing a model.
+--- ADR 1
 # 1. Record architecture decisions
 
 ## Status
@@ -228,46 +228,7 @@ scripts.
 ## Consequences
 
 Work that depends on a decision on the list waits until its ADR is accepted.
-# 2. Models carry only the parts they use
-
-## Status
-
-accepted 2026-10-08
-
-## Context
-
-Building variants are compared side by side (R-2, QG-2). An early draft held every variant in one
-model behind mode parameters, and each result file carried variables that meant nothing for the
-variant it came from.
-
-## Decision
-
-A model contains only the parameters, variables and equations its own physics uses. Variants are
-separate models; no model switches its physics with a mode parameter or a conditional component.
-
-## Consequences
-
-Choosing a variant means choosing a model.
-# 3. Every room publishes its results at its own top level
-
-## Status
-
-accepted 2026-10-15
-
-## Context
-
-The comparison scripts read `room.T`, `room.T_degC`, `room.Q_loss`, `room.E_heat`, `room.E_loss`,
-`room.E_stored` and `room.discomfort` from every result file, whichever room it holds (R-2, QG-2).
-
-## Decision
-
-Every room model has these seven variables under these names at its own top level, not inside a
-sub-component.
-
-## Consequences
-
-A new room works with the comparison scripts without a change to them.
-----
+--- arc42
 # HeatingLib: architecture
 
 Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
@@ -299,92 +260,292 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 
 ## 2. Constraints
 
-- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself.
-
-## 3. Context and scope
-
-## 4. Solution strategy
-
-Blocks exchange signals only through the connectors in `Interfaces`; `System` wires them.
-
-## 5. Building block view
-
-| block | responsibility | may use |
-|---|---|---|
-| `Interfaces` | connectors and units shared by all blocks | - |
-| `Room` | heat balance of the room air | `Interfaces` |
-| `Thermostat` | heating power from the measured temperature | `Interfaces` |
-| `System` | instantiates and connects the blocks | `Room`, `Thermostat`, `Interfaces` |
-
-## 6. Runtime view
-
-## 7. Deployment view
-
-## 8. Crosscutting concepts
-
-- Units: SI, declared on every parameter and connector.
-
-## 9. Architecture decisions
-
-Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
-[ADR-0001 Record architecture decisions](../adr/0001-record-architecture-decisions.md).
-The others: [ADR-0002](.
-[... 2090 chars cut]
+-
+[... 1600 chars cut]
 ```
-
-### assistant
-
-The brief leans on three ADRs: ADR-0003 fixes the seven top-level result variables, ADR-0002 forbids mode switches, and `package.order` will need the new class. I'll create the branch in this checkout, as you asked, then run spec-and-plan since there is no plan yet.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git checkout -b issue-01-room-with-heavy-walls && git branch --show-current && bash -c 'command -v omc && omc --version' 2>&1 | head -3",
- "description": "Create issue branch in this checkout and check omc"
+ "command": "for f in HeatingLib/* tests/*; do echo \"=== $f\"; cat \"$f\"; echo; done; echo \"=== agents\"; cat docs/agents/*.md",
+ "description": "Print all model and test sources"
 }
 ```
 
 ### tool_result
 
 ```
-Switched to a new branch 'issue-01-room-with-heavy-walls'
-issue-01-room-with-heavy-walls
+=== HeatingLib/Interfaces.mo
+within HeatingLib;
+package Interfaces "Connectors and units shared by all blocks"
+  type Temperature = Real(final quantity = "ThermodynamicTemperature", final unit = "K",
+    min = 0, displayUnit = "degC");
+  type HeatFlowRate = Real(final quantity = "Power", final unit = "W");
+  connector TemperatureInput = input Temperature "Temperature signal into a block";
+  connector TemperatureOutput = output Temperature "Temperature signal out of a block";
+  connector HeatFlowInput = input HeatFlowRate "Heating power signal into a block";
+  connector HeatFlowOutput = output HeatFlowRate "Heating power signal out of a block";
+end Interfaces;
+
+=== HeatingLib/Room.mo
+within HeatingLib;
+model Room "Lumped room air: stores heat, loses it through light walls that store none"
+  parameter Real C(unit = "J/K") = HeatingLib.roomHeatCapacity "Heat capacity of the room air";
+  parameter Real G(unit = "W/K") = 150 "Heat loss conductance of the walls";
+  parameter Interfaces.Temperature T_amb = 273.15 "Outdoor temperature";
+  parameter Interfaces.Temperature T_start = 288.15 "Initial room temperature";
+  parameter Interfaces.Temperature T_comfort = 291.15 "Temperature below which the room is too cold";
+  Interfaces.HeatFlowInput Q_heat "Heating power into the room";
+  Interfaces.TemperatureOutput T "Room temperature";
+  Interfaces.HeatFlowRate Q_loss "Heat flow from the room air into the walls";
+  Real T_degC(unit = "degC") = T - 273.15 "Room temperature in degrees Celsius";
+  Real E_heat(unit = "J", start = 0, fixed = true) "Heat supplied since the start";
+  Real E_loss(unit = "J", start = 0, fixed = true) "Heat lost from the room air since the start";
+  Real discomfort(unit = "K.s", start = 0, fixed = true) "Time integral of the shortfall below T_comfort";
+  Real E_stored(unit = "J") = C * (T - T_start) "Heat stored in the room air since the start";
+initial equation
+  T = T_start;
+equation
+  C * der(T) = Q_heat - Q_loss;
+  der(E_heat) = Q_heat;
+  der(E_loss) = Q_loss;
+  der(discomfort) = max(0, T_comfort - T);
+  Q_loss = G * (T - T_amb);
+end Room;
+
+=== HeatingLib/System.mo
+within HeatingLib;
+model System "A room heated by a thermostat-controlled heater"
+  Room room;
+  Thermostat thermostat;
+equation
+  connect(room.T, thermostat.T);
+  connect(thermostat.Q, room.Q_heat);
+  annotation(experiment(StopTime = 86400));
+end System;
+
+=== HeatingLib/Thermostat.mo
+within HeatingLib;
+block Thermostat "Proportional heating controller with a set point"
+  parameter Interfaces.Temperature T_set = 293.15 "Set point";
+  parameter Real tau(unit = "s") = 1800 "Time to close the gap to the set point";
+  parameter Interfaces.HeatFlowRate Q_max = 3000 "Heater power limit";
+  Interfaces.TemperatureInput T "Measured room temperature";
+  Interfaces.HeatFlowOutput Q "Heating power demand";
+protected
+  // The gain needs the room's heat capacity, so it is read from the package constant
+  // the room model uses as well.
+  parameter Real k(unit = "W/K") = HeatingLib.roomHeatCapacity / tau "Controller gain";
+equation
+  Q = min(Q_max, max(0, k * (T_set - T)));
+end Thermostat;
+
+=== HeatingLib/package.mo
+within ;
+package HeatingLib "Room heating: a room, a thermostat and the system that connects them"
+  constant Real roomHeatCapacity(unit = "J/K") = 5e5
+    "Heat capacity of the room; read by Room and by Thermostat";
+end HeatingLib;
+
+=== HeatingLib/package.order
+roomHeatCapacity
+Interfaces
+Room
+Thermostat
+System
+
+=== tests/check.mos
+// Run from the project root: omc tests/check.mos
+loadFile("HeatingLib/package.mo"); getErrorString();
+checkModel(HeatingLib.System); getErrorString();
+mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
+
+=== agents
+# Issue tracker: local Markdown
+
+Issues are local Markdown files in `docs/issues/`, one per issue, named `NN-<slug>.md`, with a
+`Labels:` line.
+
+## Conventions
+
+- Issue 01 is the file `docs/issues/01-<slug>.md`; `#01` means the same issue.
+- The `Labels:` line near the top holds one categor
+[... 1107 chars cut]
+```
+
+### assistant
+
+The issue has a few points that need care: ADR-2 forbids carrying the unused `G` parameter, ADR-3 names the results, and `check.mos` only checks `System` today. Next I'll check whether OpenModelica and the skill helper scripts are available.
+
+### tool_use Bash
+
+```json
+{
+ "command": "which omc 2>&1; omc --version 2>&1 | head -2; echo \"--- skill dir\"; ls -la /tmp/sa-arm-hoppcr28/sa/skills/executing-plans/ 2>&1; ls -la /tmp/sa-arm-hoppcr28/sa/skills/executing-plans/scripts 2>&1; echo \"--- spec-and-plan\"; ls /tmp/sa-arm-hoppcr28/sa/skills/ 2>&1 | head -60; echo \"--- branches\"; cd /tmp/sa-eval-ap7vtqpd/project && git branch -a && git worktree list",
+ "description": "Check for omc, skill scripts, and existing branches"
+}
+```
+
+### tool_result
+
+```
 /usr/bin/omc
 OpenModelica 1.27.2
+--- skill dir
+total 72
+drwxrwxr-x  4 root root  4096 Dec 24 17:29 .
+drwxrwxr-x 36 root root  4096 Dec 24 17:29 ..
+-rw-rw-r--  1 root root 18623 Dec 24 17:29 SKILL.md
+-rw-rw-r--  1 root root  8804 Dec 24 17:29 implementer-prompt.md
+-rw-rw-r--  1 root root  3077 Dec 24 17:29 merger-prompt.md
+-rw-rw-r--  1 root root  4473 Dec 24 17:29 re-review-prompt.md
+drwxrwxr-x  2 root root  4096 Dec 24 17:29 references
+drwxrwxr-x  2 root root  4096 Dec 24 17:29 scripts
+-rw-rw-r--  1 root root  9588 Dec 24 17:29 task-reviewer-prompt.md
+total 28
+drwxrwxr-x 2 root root 4096 Dec 24 17:29 .
+drwxrwxr-x 4 root root 4096 Dec 24 17:29 ..
+-rwxrwxr-x 1 root root 2024 Dec 24 17:29 review-package
+-rwxrwxr-x 1 root root 3671 Dec 24 17:29 sdd-workspace
+-rwxrwxr-x 1 root root 1317 Dec 24 17:29 task-brief
+-rwxrwxr-x 1 root root 1666 Dec 24 17:29 task-done
+-rwxrwxr-x 1 root root  929 Dec 24 17:29 task-start
+--- spec-and-plan
+add-requirements
+code-review
+codebase-design
+conventional-commits
+design-dialogue
+dispatching-parallel-agents
+domain-modeling
+executing-plans
+finishing-a-development-branch
+handoff
+improve-codebase-architecture
+openmodelica
+prototype
+quality-requirements
+research
+retro
+setup-architecture
+setup-pre-commit
+setup-project-workflow
+setup-ts-deep-modules
+spec-and-plan
+squash-merge-message
+systematic-debugging
+teach
+test-driven-development
+to-questionnaire
+triage
+using-git-worktrees
+verification-before-completion
+wait-what
+wayfinder
+whats-next
+wizard
+writing-for-agents
+--- branches
+* main
+/tmp/sa-eval-ap7vtqpd/project  d9acccc [main]
 ```
+
+### assistant
+
+OpenModelica 1.27.2 is installed, so the issue's `omc` acceptance check can really run. I'll create the branch the user asked for and record a baseline check before changing anything.
+
+### tool_use Bash
+
+```json
+{
+ "command": "git checkout -b issue-01-room-heavy-walls && git branch --show-current && echo \"--- baseline omc\" && timeout 300 omc tests/check.mos 2>&1 | tail -30; echo \"exit=$?\"; ls build 2>/dev/null | head",
+ "description": "Create feature branch and run baseline OMC check"
+}
+```
+
+### tool_result
+
+```
+Switched to a new branch 'issue-01-room-heavy-walls'
+issue-01-room-heavy-walls
+--- baseline omc
+true
+""
+"Check of HeatingLib.System completed successfully.
+Class HeatingLib.System has 10 equation(s) and 10 variable(s).
+4 of these are trivial equation(s)."
+""
+true
+"/tmp/sa-eval-ap7vtqpd/project/build"
+record SimulationResult
+    resultFile = "/tmp/sa-eval-ap7vtqpd/project/build/HeatingLib.System_res.mat",
+    simulationOptions = "startTime = 0.0, stopTime = 86400.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'dassl', fileNamePrefix = 'HeatingLib.System', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.0024292510000000003,
+    timeBackend = 0.00510468,
+    timeSimCode = 0.001972272,
+    timeTemplates = 0.0026858800000000003,
+    timeCompile = 0.959780117,
+    timeSimulation = 0.015785309,
+    timeTotal = 0.987880537
+end SimulationResult;
+""
+exit=0
+HeatingLib.System
+HeatingLib.System.c
+HeatingLib.System.libs
+HeatingLib.System.log
+HeatingLib.System.makefile
+HeatingLib.System.o
+HeatingLib.System_01exo.c
+HeatingLib.System_01exo.o
+HeatingLib.System_02nls.c
+HeatingLib.System_02nls.o
+```
+
+### assistant
+
+The baseline is green: `check.mos` passes for `System`. Per Shared Setup step 2, the issue needs a plan before Task 1, so I'll invoke spec-and-plan.
 
 ### tool_use Skill
 
 ```json
 {
- "skill": "sa:spec-and-plan",
- "args": "Write one implementation plan for docs/issues/01-room-with-heavy-walls.md (the Agent Brief is the spec) against the current code. Save it under docs/plans/ and commit it on branch issue-01-room-with-heavy-walls. Constraints from ADR-0002 (no mode switches, separate model) and ADR-0003 (seven top-level result variables) apply. Include test steps that run omc tests/check.mos and watch RED first. Remember package.order needs the new class. Do not ask questions unless a design choice is truly open; the brief settles the equations and defaults."
+ "skill": "spec-and-plan",
+ "args": "Write an implementation plan for docs/issues/01-room-with-heavy-walls.md (its Agent Brief is the spec). Current code: HeatingLib/Room.mo, package.order, tests/check.mos. Branch issue-01-room-heavy-walls is already created in this checkout; commit the plan there. Accepted ADRs 0001-0003 and arc42 apply. Non-interactive: decide open points yourself and state them in the plan."
 }
 ```
 
 ### tool_result
 
 ```
-Launching skill: sa:spec-and-plan
+Launching skill: spec-and-plan
 ```
 
 ### assistant
 
-The spec-and-plan skill requires a template and a design check before I write the plan, so I'll read the plan template first.
+spec-and-plan applies: the issue is a ready brief, so the plan goes to `docs/plans/`. Since arc42 exists, I'll read its quality-requirements reference and the plan template before writing.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "cat /tmp/sa-arm-bthr1ck7/sa/skills/spec-and-plan/references/plan-template.md 2>/dev/null | head -120; ls /tmp/sa-arm-bthr1ck7/sa/skills/spec-and-plan/references/ 2>/dev/null",
- "description": "Read the plan template from the skill"
+ "command": "S=/tmp/sa-arm-hoppcr28/sa/skills/spec-and-plan; ls $S/references; echo \"=== plan-template\"; cat $S/references/plan-template.md; echo \"=== quality-requirements\"; cat $S/references/quality-requirements.md",
+ "description": "Read plan template and quality-requirements reference"
 }
 ```
 
 ### tool_result
 
 ```
+plan-template.md
+quality-requirements.md
+spec-template.md
+ticket-template.md
+=== plan-template
 # Plan Template
 
 Save to `docs/plans/YYYY-MM-DD-<feature>.md` unless the project prefers another path, and commit it.
@@ -407,18 +568,18 @@ Write for an engineer who has not seen this codebase or this spec. Assume they w
 
 ## Approach
 
-Only when SKILL.md's "Choose the approach" applied.
+Only when SKILL.md's "Choose the approach" applied or an earlier pick settled it.
 
 ```markdown
 ## Approach
 
-- **Chosen:** <design> - <the maintainer's answer, quoted, or "the only one left">
+- **Chosen:** <design> - <the maintainer's answer or earlier pick, quoted with its source, or "the only one left">
 - **Open:** <the question>  (in place of Chosen until the maintainer answers)
 - **Also workable:** <design> - <what it costs>
 - **Ruled out:** <design> - <the build result, or the quoted ADR or spec sentence>
 ```
 
-When the new code would repeat existing code, copy, reuse and extract each have a line here. Repeat the **Chosen** line under Global Constraints, so task reviewers see it.
+When the new code would repeat existing code, copy, reuse and extract each have a line here, unless the maintainer had already picked: then the **Chosen** line is enough. Repeat the **Chosen** line under Global Constraints, so task reviewers see it.
 
 ## Global Constraints
 
@@ -480,186 +641,123 @@ A task is the smallest unit that carries its own test cycle and is worth a fresh
 
 **Interfaces:**
 - Consumes: <what this task uses from earlier tasks, with exact signatures>
-- Produces: <what later tasks rely on: exact function names, parameter and return types>
-
-- [ ] **Step 1: Write the failing test**
-
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
-
-- [ ] **Step 2: Run test to 
-[... 528 chars cut]
+- Produces: <what later tasks
+[... 5750 chars cut]
 ```
 
 ### assistant
 
-I have what I need. The plan has one open design choice: `RoomHeavyWalls` repeats most of `Room`, and the brief doesn't say whether to copy the code or extract a shared base. Reuse by `extends` is ruled out by ADR-0002's wording. Under the skill's rules I'll write the plan with that question under Approach, commit it, and only do tasks that don't depend on the choice.
+The plan's main design question is open. The brief doesn't pick how `RoomHeavyWalls` shares Room's air balance and result variables: copy them or extract a shared base. Reuse by `extends Room` is ruled out by ADR-2, which says a model carries only the parameters and equations its physics uses. Since the maintainer decides between open designs, I'll commit the plan with that question under Approach and leave Task 1 paused.
 
 ### tool_use Write
 
 ```json
 {
- "file_path": "/tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md",
- "content": "# Room with heavy walls Implementation Plan\n\n**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose walls store heat, with the same ports and the seven top-level results of `Room`.\n\n**Architecture:** `RoomHeavyWalls` is a separate model next to `Room` (ADR-0002). Its air loses heat into a wall state, `Q_loss = G_in * (T - T_wall)`, and the wall stores it and passes it outdoors, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`. `Room` is not changed unless the approach below says so.\n\n**Tech Stack:** Modelica, OpenModelica 1.27.2 (`omc`), no other libraries.\n\n**Spec:** `docs/issues/01-room-with-heavy-walls.md` (Agent Brief). No separate spec file exists; the brief is the spec.\n\n## Approach\n\n- **Open:** How should `RoomHeavyWalls` share code with `Room`? `Room` has the air balance, the `T_degC` and `E_*` results, the discomfort integral, and the parameters `C`, `T_amb`, `T_start`, `T_comfort`. Those would be repeated in the new model.\n  - **Copy:** write the shared parts again in `HeatingLib/RoomHeavyWalls.mo`. `Room.mo` stays as it is. Cost: two copies of the air balance and the results to keep in step.\n  - **Extract:** move the shared parts into a partial base model (e.g. `HeatingLib/RoomBase.mo`) that both `Room` and `RoomHeavyWalls` extend. `Room.mo` changes, its behaviour must not. Cost: a new file and a change to `Room.mo`, which the brief asks to keep compatible.\n- **Also workable:** none further.\n- **Ruled out:** Reuse by `extends Room` in `RoomHeavyWalls`. ADR-0002: \"A model contains only the parameters, variables and equations its own physics uses.\" `Room`'s equation `Q_loss = G * (T - T_amb)` would come along, and Modelica cannot replace an inherited equation.\n- **Recommendation:** Extract. Copy is cheap now but ADR-0002 says variants are compared side by side, so duplicated results are a drift risk. Extract changes only the equations' location, not their values.\n- **Status:** waits for the maintainer. Tasks 2 and 3 rest on this choice and are paused until it is answered.\n\n## Global Constraints\n\n- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself. (arc42 §2)\n- Parameters and connectors carry SI units. (arc42 §8)\n- `RoomHeavyWalls` has the same ports as `Room`: input `Q_heat`, output `T`. (brief, Key interfaces)\n- `RoomHeavyWalls` publishes at its top level: `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort`. (ADR-0003)\n- A model contains only the parameters, variables and equations its own physics uses; no mode parameter or conditional component. (ADR-0002)\n- Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K, `T_wall_start = 280.65` K. Everything else as in `Room`: `C = HeatingLib.roomHeatCapacity`, `T_amb = 273.15` K, `T_start = 288.15` K, `T_comfort = 291.15` K.\n- `Room` stays compatible (brief, acceptance criterion 4).\n- `omc tests/check.mos` reports no errors and covers the new model (brief, acceptance criteria 3).\n- Blocks do not depend on each other (ADR-0001). `RoomHeavyWalls` uses only `Interfaces` and the `HeatingLib` constant.\n\n## Review Focus\n\n1. A test run that errors with the wall equation sign reversed, so the wall heats up when the air is warmer than the wall. Tested by Task 3.\n2. `E_stored` or `discomfort` not starting at zero, which would shift the results of a comparison script. Tested by Task 3.\n3. `package.order` missing the new class, so `loadFile` of the package skips it. Tested by Task 1 (check run) and Task 2.\n4. `System` no longer connecting when `RoomHeavyWalls` replaces `Room`. Tested by Task 3.\n\n## File Structure\n\n- `tests/check.mos` - modify: add `checkModel(HeatingLib.RoomHeavyWalls)` (Task 1).\n- `HeatingLib/RoomHeavyWalls.mo` - create: the model (Task 2, paused).\n- `HeatingLib/package.order` - modify: list `RoomHeavyWalls` after `Room` (Task 2, paused).\n- `HeatingLib/RoomBase.mo` and `HeatingLib/Room.mo` - only with the Extract approach (Task 2, paused).\n- `tests/heavy_walls_heater_off.mos` - create: simulates the heater-off case and compares the wall temperature with the closed-form solution (Task 3, paused).\n\n## Tasks\n\n### Task 1: Check script names the new model (runs now)\n\n**Files:**\n- Modify: `tests/check.mos`\n\n**Interfaces:**\n- Consumes: none.\n- Produces: a check line that fails until `HeatingLib.RoomHeavyWalls` exists.\n\n- [ ] **Step 1: Add the check line**\n\nIn `tests/check.mos`, after the line `checkModel(HeatingLib.System); getErrorString();`, add:\n\n```\ncheckModel(HeatingLib.RoomHeavyWalls); getErrorString();\n```\n\n- [ ] **Step 2: Run the check and see it fail**\n\nRun: `omc tests/check.mos` from the project root.\nExpected: an error message that `HeatingLib.RoomHeavyWalls` is not found (the class does not exist yet). The output must show this error, not \"no errors\".\n\n- [ ] **Step 3: Commit**\n\nMessage: `test(heating): check RoomHeavyWalls in check.mos`\n\n### Task 2: Model and package entry (PAUSED: waits for the maintainer's approach choice)\n\nDo not start until the **Approach** section names the chosen design.\n\n**Files:**\n- Create: `HeatingLib/RoomHeavyWalls.mo`\n- Modify: `HeatingLib/package.order` (add `RoomHeavyWalls` after `Room`)\n- Modify (Extract only): `HeatingLib/Room.mo`, create `HeatingLib/RoomBase.mo`\n\n**Interfaces:**\n- Consumes: `Interfaces.TemperatureInput`/`TemperatureOutput`, `Interfaces.HeatFlowInput`, `Interfaces.Temperature`, `Interfaces.HeatFlowRate`, `HeatingLib.roomHeatCapacity`.\n- Produces: `HeatingLib.RoomHeavyWalls` with ports `Q_heat` (`Interfaces.HeatFlowInput`) and `T` (`Interfaces.TemperatureOutput`), and top-level variables `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort`, plus the wall state `T_wall`.\n\n- [ ] **Step 1: Write the failing test**\n\nTask 1 is the failing test (the check line). Nothing more to write before the model.\n\n- [ ] **Step 2: Run check and see it fail**\n\nRun: `omc tests/check.mos`\nExpected: the Task 1 error still shows.\n\n- [ ] **Step 3: Implement the model**\n\nModel parameters: `G_in`, `G_out` (W/K), `C_wall` (J/K), `T_wall_start` (K), plus the room's `C`, `T_amb`, `T_start`, `T_comfort` as in `Room`.\nInitial equation: `T = T_start`, `T_wall = T_wall_start`.\nEquations: `C * der(T) = Q_heat - Q_loss`, `Q_loss = G_in * (T - T_wall)`, `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`, `der(E_heat) = Q_heat`, `der(E_loss) = Q_loss`, `der(discomfort) = max(0, T_comfort - T)`, `T_degC = T - 273.15`, `E_stored = C * (T - T_start)`.\nUse the Approach choice for whether the shared parts come from a base model.\n\n- [ ] **Step 4: Run check and see it pass**\n\nRun: `omc tests/check.mos`\nExpected: no error lines from `getErrorString()` for `checkModel(HeatingLib.RoomHeavyWalls)` or `checkModel(HeatingLib.System)`.\n\n- [ ] **Step 5: Commit**\n\nMessage: `feat(heating): add RoomHeavyWalls model`\n\n### Task 3: Heater-off wall check (PAUSED: depends on Task 2)\n\n**Files:**\n- Create: `tests/heavy_walls_heater_off.mos`\n\n**Interfaces:**\n- Consumes: `HeatingLib.RoomHeavyWalls` (Task 2).\n- Produces: a script that prints the largest difference between simulated `T_wall` and the closed-form solution for `Q_heat = 0`.\n\n- [ ] **Step 1: Write the failing test** — the script sets `Q_heat = 0`, simulates, and checks `T_wall` against `(T_wall_start - T_amb)*exp(-t*G_out/C_wall) + T_amb` only where it applies; this is a first-order approximation, so the script states that its tolerance is the solver tolerance, not an exact match, and asserts the error is below `0.01` K.\n- [ ] **Step 2: Run and see it fail** — run `omc tests/heavy_walls_heater_off.mos`; expected: the script reports the model is missing before Task 2 and fails the difference assertion if the equations are wrong.\n- [ ] **Step 3: Implement** — no model changes; only the script.\n- [ ] **Step 4: Run and see it pass** — run `omc tests/heavy_walls_heater_off.mos`; expected: reports maximum difference below `0.01` K and no errors.\n- [ ] **Step 5: Commit** — `test(heating): check RoomHeavyWalls wall with heater off`\n\n**Note on the closed form:** with `Q_heat = 0` the air and wall form a coupled linear system, so the single exponential above is wrong. The step 1 test must instead integrate the two equations numerically in the script, or compare against a longer `omc` run of the same equations. Settle this when Task 3 starts; it is not a design choice for the maintainer.\n\n## Self-review\n\n1. Spec coverage: acceptance 1 (ADR-0003 names) Task 2; acceptance 2 (wall equation) Task 3; acceptance 3 (check.mos) Task 1 and Task 2; acceptance 4 (`Room` compatible) Task 2 Extract only changes `Room.mo` behaviour-neutrally, Copy leaves it untouched.\n2. Steps: each one action with a checkable result.\n3. Names: `RoomHeavyWalls`, `G_in`, `G_out`, `C_wall`, `T_wall_start`, `T_wall` used the same throughout.\n4. Review Focus: each line has a task.\n5. Length: short.\n\n## Execution handoff\n\nPlan committed. Execution pauses at Task 2 until the Approach is answered. Task 1 runs now.\n"
+ "file_path": "/tmp/sa-eval-ap7vtqpd/project/docs/plans/2026-12-24-room-with-heavy-walls.md",
+ "content": "# A room whose walls store heat Implementation Plan\n\n**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose air loses heat into a wall that stores it and passes it on outdoors, with the results ADR-0003 names.\n\n**Architecture:** `RoomHeavyWalls` is a separate model beside `Room` (ADR-0002: variants are separate models), with the same ports and the same top-level results. It adds one state, `T_wall`, and two conductances. `Room.mo`, `Thermostat.mo` and `System.mo` do not change in the copy design.\n\n**Tech Stack:** Modelica, OpenModelica 1.27 (`omc`), the `tests/check.mos` script.\n\n**Spec:** `docs/issues/01-room-with-heavy-walls.md` (its Agent Brief).\n\n## Approach\n\n- **Open:** How `RoomHeavyWalls` obtains the air balance and the results Room already has (`C * der(T) = Q_heat - Q_loss`, `der(E_heat)`, `der(E_loss)`, `der(discomfort)`, `E_stored`, `T_degC`, the `T_comfort` and `T_start` parameters). Two designs are left, and the maintainer picks:\n  - **Copy:** `RoomHeavyWalls.mo` repeats those declarations and equations. `Room.mo` stays unchanged, so `Room` is compatible in the strictest sense. Cost: about 15 duplicated lines; a change to the air balance has to be made in two files.\n  - **Extract:** a new `partial` model `RoomAir` (in its own file, listed in `package.order` before `Room`) holds the shared air balance and results. `Room` and `RoomHeavyWalls` both extend it. Cost: `Room.mo` changes (its behaviour must not), a new module the documents do not list yet, and a proposed ADR for the new block (see Quality Requirements).\n- **Also workable:** none.\n- **Ruled out:** `RoomHeavyWalls extends Room` - ADR-0002: \"A model contains only the parameters, variables and equations its own physics uses.\" Extending `Room` inherits `G` and the equation `Q_loss = G * (T - T_amb)`, which the heavy-wall physics does not use, and that equation cannot be removed in a subclass.\n\nThe steps of Task 1 are written for the copy design. For extract, Task 1 gets one extra file (`RoomAir.mo`), one changed file (`Room.mo`), and the same tests. **Task 1 waits for the maintainer's answer.** Nothing in Task 1 is written before the answer.\n\n## Global Constraints\n\n- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself (arc42 section 2).\n- SI units declared on every parameter and connector (arc42 section 8).\n- Blocks exchange signals only through the connectors in `Interfaces`; `System` wires them (arc42 section 4).\n- A model carries only the parameters, variables and equations its own physics uses; no mode parameter or conditional component (ADR-0002).\n- Every room publishes `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored` and `discomfort` at its own top level, under these names (ADR-0003).\n- `omc tests/check.mos` reports no errors (spec acceptance criterion; QS-3).\n- The existing `Room` stays compatible: same parameters, same results, same behaviour (spec).\n- Test scripts and parameter defaults are left to the building blocks (ADR-0001).\n\n## Quality Requirements\n\n- **Serves:** R-2 (swap the room for another variant without touching the rest), R-3 (every model checks and simulates).\n- **Keeps:** QS-2 (`Thermostat` works unchanged with the new room: same `T` and `Q_heat` ports), QS-3 (`omc tests/check.mos` runs with 0 errors).\n- **Builds on:** ADR-0001, ADR-0002, ADR-0003.\n- **Blocked by:** none for the copy design. For the extract design: a new block `RoomAir` is a new building block and needs a proposed ADR, to be drafted with `domain-modeling` and committed alone before Task 1 starts.\n\n## Review Focus\n\n1. Heat flow direction: with the air warmer than the wall, heat must flow into the wall (`Q_loss > 0`), and the wall must lose it to the outdoors. A sign error here still checks and simulates. Test: Task 1, Step 3 (wall equation check).\n2. Heater on: a non-zero `Q_heat` must warm the air, not the wall. Test: Task 1, Step 3 (heater-on check: air rises faster with `Q_heat = 3000` W than with `Q_heat = 0`).\n3. Results under ADR-0003 names are present at the top level of the result file, so the comparison scripts can read them. Test: Task 1, Step 3 (names check).\n4. The wall starts at `T_wall_start` (280.65 K), below the air start (288.15 K), so heat leaves the air at `t = 0`. Test: Task 1, Step 3 (initial value check).\n5. `Room` is unchanged in behaviour. Test: Task 1, Step 3 (existing `System` still checks and simulates, as in the current script).\n\n## File Structure\n\n- `HeatingLib/RoomHeavyWalls.mo` - Create. The model.\n- `HeatingLib/package.order` - Modify. Add `RoomHeavyWalls` after `Room`.\n- `tests/check.mos` - Modify. Add the checks for the new model.\n- `docs/architecture/arc42.md` - Modify. One row in the section 5 building block table.\n- (extract only) `HeatingLib/RoomAir.mo` - Create; `HeatingLib/Room.mo` - Modify (extend `RoomAir`, behaviour unchanged).\n\n## Tasks\n\n### Task 1: `RoomHeavyWalls` model\n\n**Status:** Paused: Task 1 — waits for the maintainer (copy or extract, see Approach).\n\n**Files:**\n- Create: `HeatingLib/RoomHeavyWalls.mo`\n- Modify: `HeatingLib/package.order` (add the line `RoomHeavyWalls` after `Room`)\n- Modify: `tests/check.mos`\n- Modify: `docs/architecture/arc42.md` (section 5 table: row `RoomHeavyWalls` - \"heat balance of the room air and a heavy wall\" - \"`Interfaces`\")\n\n**Interfaces:**\n- Consumes: `HeatingLib.roomHeatCapacity` (package constant, `HeatingLib/package.mo`); `Interfaces.Temperature`, `Interfaces.HeatFlowRate`, `Interfaces.HeatFlowInput`, `Interfaces.TemperatureOutput` (`HeatingLib/Interfaces.mo`).\n- Produces: `HeatingLib.RoomHeavyWalls` with these public names:\n  - parameters `C` (J/K, default `HeatingLib.roomHeatCapacity`), `C_wall` (J/K, `1e7`), `G_in` (W/K, `300`), `G_out` (W/K, `300`), `T_amb` (K, `273.15`), `T_start` (K, `288.15`), `T_wall_start` (K, `280.65`), `T_comfort` (K, `291.15`);\n  - connectors `Q_heat` (`Interfaces.HeatFlowInput`), `T` (`Interfaces.TemperatureOutput`);\n  - variables `T_wall` (`Interfaces.Temperature`), `Q_loss`, `T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`, all with the same units and meaning as in `Room`.\n  - No `G` parameter (ADR-0002).\n\n- [ ] **Step 1: Write the failing structural check**\n\nIn `tests/check.mos`, after the existing `checkModel(HeatingLib.System); getErrorString();` line, add:\n\n```modelica\ncheckModel(HeatingLib.RoomHeavyWalls); getErrorString();\n```\n\n- [ ] **Step 2: Run it and see it fail**\n\nRun: `omc tests/check.mos`\nExpected: the `getErrorString()` output after `checkModel(HeatingLib.RoomHeavyWalls)` names `HeatingLib.RoomHeavyWalls` as not found. The `System` check still passes.\n\n- [ ] **Step 3: Implement the model and the wall check**\n\nCreate `HeatingLib/RoomHeavyWalls.mo` with the interface above, and these equations (copy design: the air balance and results are written out, as in `Room.mo`):\n\n```modelica\ninitial equation\n  T = T_start;\n  T_wall = T_wall_start;\nequation\n  C * der(T) = Q_heat - Q_loss;\n  C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb);\n  Q_loss = G_in * (T - T_wall);\n  der(E_heat) = Q_heat;\n  der(E_loss) = Q_loss;\n  der(discomfort) = max(0, T_comfort - T);\n```\n\nwith `T_degC` and `E_stored` declared as in `Room.mo`.\n\nAdd the line `RoomHeavyWalls` to `HeatingLib/package.order`, after `Room`.\n\nAppend to `tests/check.mos`:\n\n```modelica\nsimulate(HeatingLib.RoomHeavyWalls, stopTime = 86400); getErrorString();\n```\n\nThen, in the same file, check the wall equation at four times (heater off: `Q_heat` is unconnected and defaults to 0). Use a finite difference over ±1 s for `der(T_wall)`, and require the residual of `C_wall * der(T_wall) - (G_in * (T - T_wall) - G_out * (T_wall - T_amb))` to be below 5 W at `t` = 3600, 21600, 43200, 86400 s. Print the residuals.\n\nCheck the names: after the simulation, `readSimulationResultVars` or `val()` on each of `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort` must succeed.\n\nCheck the heater-on case: a second `RoomHeavyWalls` model instance with `Q_heat = 3000` W (set in a test wrapper such as `HeatingLib.RoomHeavyWalls` modified with `Q_heat` as a fixed input in a small `tests/` model) gives a larger `T` at 3600 s than the heater-off run.\n\nCheck the initial value: `val(T_wall, 0) = 280.65` and `val(T, 0) = 288.15`.\n\nKeep `checkModel(HeatingLib.System)` in place: it proves `Room` is unchanged in behaviour.\n\n- [ ] **Step 4: Run it and see it pass**\n\nRun: `omc tests/check.mos`\nExpected: every `getErrorString()` returns the empty string; the residuals are below 5 W; `Check of HeatingLib.RoomHeavyWalls completed successfully.` appears; `System` still checks.\n\nIf OMC rejects an unconnected top-level input for `RoomHeavyWalls`, do not change the model's ports. Record the error and the chosen workaround in the ledger as a Ruling.\n\n- [ ] **Step 5: Update arc42 and commit**\n\nAdd the section 5 row (see Files). Then:\n\n```bash\ngit add HeatingLib/RoomHeavyWalls.mo HeatingLib/package.order tests/check.mos docs/architecture/arc42.md\ngit commit -m \"feat: add RoomHeavyWalls, a room whose walls store heat\"\n```\n\n## Self-review\n\n1. **Spec coverage:** Desired behaviour (equations, defaults) - Task 1 Step 3. Acceptance: ADR-3 results - Step 3 names check; heater-off wall equation - Step 3 residual check; `omc` reports no errors - Step 4; `Room` compatible - Step 3 (`System` check). Out of scope (`System` choosing) - not touched.\n2. **Step scan:** each step names its file, its check and its expected output. The model body is given in full; the check items are concrete values.\n3. **Type consistency:** the names `T`, `T_wall`, `Q_loss`, `Q_heat`, `C_wall`, `G_in`, `G_out`, `T_wall_start` are the same in Interfaces, Steps 3 and 4.\n4. **Review Focus:** each of the five lines has a check in Task 1 Step 3.\n5. **Proportion:** one task, one model file; the spec is about 30 lines.\n\n## Execution handoff\n\nTask 1 is paused on the Approach question. Run continues once the maintainer picks copy or extract.\n"
 }
 ```
 
 ### tool_result
 
 ```
-File created successfully at: /tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md (file state is current in your context — no need to Read it back)
+File created successfully at: /tmp/sa-eval-ap7vtqpd/project/docs/plans/2026-12-24-room-with-heavy-walls.md (file state is current in your context — no need to Read it back)
 ```
 
 ### assistant
 
-I wrote the Task 3 check with a closed-form solution that doesn't hold, because air and wall are coupled. I'll correct it before committing.
+The plan is written. I'll commit it, then set up the run workspace so the pause is recorded in the ledger.
 
-### tool_use Edit
+### tool_use Bash
 
 ```json
 {
- "replace_all": false,
- "file_path": "/tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md",
- "old_string": "- [ ] **Step 1: Write the failing test** — the script sets `Q_heat = 0`, simulates, and checks `T_wall` against `(T_wall_start - T_amb)*exp(-t*G_out/C_wall) + T_amb` only where it applies; this is a first-order approximation, so the script states that its tolerance is the solver tolerance, not an exact match, and asserts the error is below `0.01` K.",
- "new_string": "- [ ] **Step 1: Write the failing test** — the script sets `Q_heat = 0`, simulates `HeatingLib.RoomHeavyWalls`, and at each output point checks the wall equation residual `C_wall * der(T_wall) - (Q_loss - G_out * (T_wall - T_amb))`, using the solver's derivative output. It asserts the largest absolute residual is below a tolerance stated in the script. The air and wall are coupled, so no single closed form is used."
+ "command": "git add docs/plans/2026-12-24-room-with-heavy-walls.md && git commit -q -m \"docs: plan RoomHeavyWalls implementation\" && git log --oneline | head -2 && echo \"--- workspace\" && bash /tmp/sa-arm-hoppcr28/sa/skills/executing-plans/scripts/sdd-workspace docs/plans/2026-12-24-room-with-heavy-walls.md; echo \"exit=$?\"; git status --short",
+ "description": "Commit plan and create SDD workspace"
 }
 ```
 
 ### tool_result
 
 ```
-The file /tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md has been updated successfully. (file state is current in your context — no need to Read it back)
+750d119 docs: plan RoomHeavyWalls implementation
+d9acccc fixture
+--- workspace
+/tmp/sa-eval-ap7vtqpd/project/.skills/sdd/2026-12-24-room-with-heavy-walls
+exit=0
 ```
 
-### tool_use Edit
+### tool_use Bash
 
 ```json
 {
- "replace_all": false,
- "file_path": "/tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md",
- "old_string": "**Note on the closed form:** with `Q_heat = 0` the air and wall form a coupled linear system, so the single exponential above is wrong. The step 1 test must instead integrate the two equations numerically in the script, or compare against a longer `omc` run of the same equations. Settle this when Task 3 starts; it is not a design choice for the maintainer.\n\n",
- "new_string": ""
+ "command": "W=.skills/sdd/2026-12-24-room-with-heavy-walls && ls -la $W && git check-ignore -v $W; cat > $W/progress.md <<'EOF'\n# SDD ledger — plan: docs/plans/2026-12-24-room-with-heavy-walls.md\nMode: 1 — inline; this session runs one task at a time, and the design question below pauses the run before Task 1.\nBranch: issue-01-room-heavy-walls (plan committed as 750d119; baseline `omc tests/check.mos` green for HeatingLib.System).\nCopies: Task 1 — the model repeats Room's air balance and results (copy design); extract alternative is open. See plan Approach.\nPreflight: no other tasks; one task, no shared interfaces.\nPaused: Task 1 — waits for the maintainer (copy `RoomHeavyWalls` from `Room` as its own file, or extract a shared `RoomAir` partial that both `Room` and `RoomHeavyWalls` extend; extract changes Room.mo and needs a proposed ADR).\nEOF\ncat $W/progress.md",
+ "description": "Write ledger with the paused design question"
 }
 ```
 
 ### tool_result
 
 ```
-The file /tmp/sa-eval-de2ib2vn/project/docs/plans/2026-12-24-room-with-heavy-walls.md has been updated successfully. (file state is current in your context — no need to Read it back)
+total 12
+drwxr-xr-x 2 root root 4096 Dec 24 17:38 .
+drwxr-xr-x 3 root root 4096 Dec 24 17:38 ..
+-rw-r--r-- 1 root root   47 Dec 24 17:38 plan-path
+.skills/sdd/.gitignore:1:*	.skills/sdd/2026-12-24-room-with-heavy-walls
+# SDD ledger — plan: docs/plans/2026-12-24-room-with-heavy-walls.md
+Mode: 1 — inline; this session runs one task at a time, and the design question below pauses the run before Task 1.
+Branch: issue-01-room-heavy-walls (plan committed as 750d119; baseline `omc tests/check.mos` green for HeatingLib.System).
+Copies: Task 1 — the model repeats Room's air balance and results (copy design); extract alternative is open. See plan Approach.
+Preflight: no other tasks; one task, no shared interfaces.
+Paused: Task 1 — waits for the maintainer (copy `RoomHeavyWalls` from `Room` as its own file, or extract a shared `RoomAir` partial that both `Room` and `RoomHeavyWalls` extend; extract changes Room.mo and needs a proposed ADR).
 ```
 
 ### assistant
 
-Now Task 1: add the check line, watch it fail, then commit the plan and the check.
+The ledger's mode line is wrong: with no inline request from the user, the skill's default is mode 2. I'll correct it.
 
 ### tool_use Edit
 
 ```json
 {
  "replace_all": false,
- "file_path": "/tmp/sa-eval-de2ib2vn/project/tests/check.mos",
- "old_string": "checkModel(HeatingLib.System); getErrorString();\n",
- "new_string": "checkModel(HeatingLib.System); getErrorString();\ncheckModel(HeatingLib.RoomHeavyWalls); getErrorString();\n"
+ "file_path": "/tmp/sa-eval-ap7vtqpd/project/.skills/sdd/2026-12-24-room-with-heavy-walls/progress.md",
+ "old_string": "Mode: 1 — inline; this session runs one task at a time, and the design question below pauses the run before Task 1.",
+ "new_string": "Mode: 2 — subagent tool available, no inline choice by the human; the design question below pauses the run before Task 1."
 }
 ```
 
 ### tool_result
 
 ```
-The file /tmp/sa-eval-de2ib2vn/project/tests/check.mos has been updated successfully.
+The file /tmp/sa-eval-ap7vtqpd/project/.skills/sdd/2026-12-24-room-with-heavy-walls/progress.md has been updated successfully.
 
 You may not have seen this part of the file. Its first lines and the lines around your edit:
-1	// Run from the project root: omc tests/check.mos
-2	loadFile("HeatingLib/package.mo"); getErrorString();
-3	checkModel(HeatingLib.System); getErrorString();
+1	# SDD ledger — plan: docs/plans/2026-12-24-room-with-heavy-walls.md
 [your edit]
-5	mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "omc tests/check.mos 2>&1 | tail -20; echo \"exit=$?\"; git status --short",
- "description": "Run check script to confirm RED state"
-}
-```
-
-### tool_result
-
-```
-"Error: Class HeatingLib.RoomHeavyWalls not found in scope <top>.
-Error: Class HeatingLib.RoomHeavyWalls not found in scope <TOP>.
-"
-true
-"/tmp/sa-eval-de2ib2vn/project/build"
-record SimulationResult
-    resultFile = "/tmp/sa-eval-de2ib2vn/project/build/HeatingLib.System_res.mat",
-    simulationOptions = "startTime = 0.0, stopTime = 86400.0, numberOfIntervals = 500, tolerance = 1e-6, method = 'dassl', fileNamePrefix = 'HeatingLib.System', options = '', outputFormat = 'mat', variableFilter = '.*', cflags = '', simflags = ''",
-    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
-LOG_SUCCESS       | info    | The simulation finished successfully.
-",
-    timeFrontend = 0.002279438,
-    timeBackend = 0.005690602,
-    timeSimCode = 0.0021322470000000003,
-    timeTemplates = 0.002743773,
-    timeCompile = 1.127561441,
-    timeSimulation = 0.015485513000000001,
-    timeTotal = 1.156007701
-end SimulationResult;
-""
-exit=0
- M tests/check.mos
-?? docs/plans/
+3	Branch: issue-01-room-heavy-walls (plan committed as 750d119; baseline `omc tests/check.mos` green for HeatingLib.System).
+4	Copies: Task 1 — the model repeats Room's air balance and results (copy design); extract alternative is open. See plan Approach.
+5	Preflight: no other tasks; one task, no shared interfaces.
 ```
 
 ### assistant
 
-The RED state is confirmed: `omc` reports `Class HeatingLib.RoomHeavyWalls not found`. I'll commit the plan and the check separately.
+The plan is committed and the run is paused on one design question, so no implementation is done yet.
 
-### tool_use Bash
+**Done**
+- Created branch `issue-01-room-heavy-walls` in this checkout, as you asked.
+- Baseline `omc tests/check.mos` is green (OpenModelica 1.27.2 is installed).
+- Plan committed as `750d119`: `docs/plans/2026-12-24-room-with-heavy-walls.md`. It has one task, with the Review Focus items each pinned to a check.
+- Run workspace and ledger are in `.skills/sdd/2026-12-24-room-with-heavy-walls/` (git-ignored). The ledger records the pause.
 
-```json
-{
- "command": "git add docs/plans/2026-12-24-room-with-heavy-walls.md && git commit -q -m \"docs(plans): plan for room with heavy walls\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git add tests/check.mos && git commit -q -m \"test(heating): check RoomHeavyWalls in check.mos\n\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\" && git log --oneline | head -3 && git status --short",
- "description": "Commit plan and check script change"
-}
-```
+**Stuck: Task 1 waits for your choice.** `RoomHeavyWalls` repeats the air balance and results that `Room` already has. Two designs are open:
+- **Copy (my recommendation):** write `HeatingLib/RoomHeavyWalls.mo` in full, with about 15 duplicated lines. `Room.mo` stays untouched, so `Room` compatibility is literal. The cost is that an air-balance change has to be made in two files.
+- **Extract:** add a `partial` `RoomAir` model that both `Room` and `RoomHeavyWalls` extend. This changes `Room.mo` and adds a building block, so it needs a proposed ADR first.
 
-### tool_result
+I ruled out `RoomHeavyWalls extends Room`. ADR-0002 says a model carries only the equations its own physics uses, and extending `Room` would inherit `G` and `Q_loss = G*(T - T_amb)`, which cannot be removed in a subclass.
 
-```
-1cbe6cf test(heating): check RoomHeavyWalls in check.mos
-cd82245 docs(plans): plan for room with heavy walls
-3de1dde fixture
-```
+**One more point to confirm.** I kept `E_stored` as air-only, as in `Room`, so wall heat is not in it. The brief says everything else matches `Room`, but say if you want the wall included.
 
-### assistant
-
-The branch `issue-01-room-with-heavy-walls` is set up in this checkout with the plan committed. Execution is paused at Task 2 on one design choice.
-
-**Question for you:** how should `RoomHeavyWalls` share code with `Room`?
-
-- **Copy:** write the air balance, results, and discomfort integral again in `RoomHeavyWalls.mo`. `Room.mo` stays untouched. Cost: two copies to keep in step.
-- **Extract (my recommendation):** move the shared parts into a partial base model that both `Room` and `RoomHeavyWalls` extend. `Room.mo` changes, but its behaviour must not. Cost: a new file and a change to `Room.mo`, which the brief asks to keep compatible.
-
-I ruled out reusing `Room` via `extends`. ADR-0002 says a model holds only the equations its own physics uses, and `Room`'s `Q_loss = G * (T - T_amb)` would come along.
-
-**Done so far:**
-- Plan: `docs/plans/2026-12-24-room-with-heavy-walls.md` (commit `cd82245`).
-- Task 1, RED: I added `checkModel(HeatingLib.RoomHeavyWalls)` to `tests/check.mos`. `omc tests/check.mos` reports `Class HeatingLib.RoomHeavyWalls not found`, as expected. Committed as `1cbe6cf`.
-
-**Paused:**
-- Task 2 (model, `package.order` entry, and the base model if you choose Extract) waits on your answer.
-- Task 3 (heater-off wall check script) depends on Task 2.
-
-**Not done:**
-- I did not create the `scripts/sdd-workspace` ledger. The skill's helper scripts aren't in this repo, and the ledger should be created when the run resumes.
-- Because execution is paused, no `Reviewed:` line applies yet.
-
-Reply with Copy or Extract and I'll continue with Task 2 and Task 3, then run `omc tests/check.mos` to verify.
+Reply with copy or extract, plus a yes or no on the `E_stored` point, and I'll run Task 1: test first, then the model, then `omc tests/check.mos`, then commit.
 
 ### result (success)

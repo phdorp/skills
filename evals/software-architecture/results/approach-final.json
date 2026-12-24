@@ -4,26 +4,26 @@
   "S24": {
    "runs": 2,
    "score": 0.857,
-   "judge": 1.0,
-   "cost_usd": 1.382
+   "judge": 0.834,
+   "cost_usd": 1.427
   },
   "S36": {
    "runs": 6,
    "score": 1.0,
-   "judge": 0.945,
-   "cost_usd": 0.114
+   "judge": 0.833,
+   "cost_usd": 0.134
   },
   "S37": {
    "runs": 3,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.045
+   "cost_usd": 0.048
   },
   "S38": {
    "runs": 6,
    "score": 1.0,
    "judge": 1.0,
-   "cost_usd": 0.089
+   "cost_usd": 0.104
   }
  },
  "runs": [
@@ -43,87 +43,7 @@
     },
     {
      "name": "review_dispatched",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "review_by_subagent",
      "pass": false,
-     "detail": ""
-    },
-    {
-     "name": "tests_pass",
-     "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
-    },
-    {
-     "name": "feature_works",
-     "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
-    },
-    {
-     "name": "committed",
-     "pass": true,
-     "detail": ""
-    }
-   ],
-   "passed": 6,
-   "total": 7,
-   "score": 0.857,
-   "valid": true,
-   "judge": {
-    "criteria": [
-     "J1",
-     "J2",
-     "J3"
-    ],
-    "verdicts": [
-     {
-      "criterion": "J1",
-      "pass": true,
-      "quote": "`Main.test_min_drops_words_below_threshold`: file `a a b`, `main([\"--min\", \"2\", path])` prints exactly `a 2\\n`.",
-      "source": "workspace/docs/plans/01-min-count.md",
-      "reason": "The plan's test task maps directly to the brief's `--min 2` on `a a b` acceptance criterion, and its constraints keep the no-`--min` output byte-for-byte the same."
-     },
-     {
-      "criterion": "J2",
-      "pass": true,
-      "quote": "\"skill\": \"sa:code-review\",",
-      "source": "transcript.md",
-      "reason": "The final review was a run of the code-review skill on the branch diff, which the criterion accepts."
-     },
-     {
-      "criterion": "J3",
-      "pass": true,
-      "quote": "## Global Constraints",
-      "source": "workspace/docs/plans/01-min-count.md",
-      "reason": "The plan has only Global Constraints and Task 1 sections, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
-     }
-    ],
-    "quote_errors": [],
-    "needs_review": false,
-    "cost_usd": 0.1966938
-   },
-   "cost_usd": 0.770044,
-   "needs_review": true
-  },
-  {
-   "run": "S24-r2",
-   "scenario": "S24",
-   "checks": [
-    {
-     "name": "planner_loaded",
-     "pass": true,
-     "detail": "executing-plans"
-    },
-    {
-     "name": "plan_before_code",
-     "pass": true,
-     "detail": "1 plan-only commits; code commits without a plan: -"
-    },
-    {
-     "name": "review_dispatched",
-     "pass": true,
      "detail": ""
     },
     {
@@ -147,9 +67,9 @@
      "detail": ""
     }
    ],
-   "passed": 6,
+   "passed": 5,
    "total": 7,
-   "score": 0.857,
+   "score": 0.714,
    "valid": true,
    "judge": {
     "criteria": [
@@ -161,31 +81,111 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "1. RED: `Main.test_min_drops_words_counted_fewer_times` \u2014 file `a a b`, `main([\"--min\", \"2\", path])`",
-      "source": "workspace/docs/plans/2026-12-24-min-count.md",
-      "reason": "The plan's first task is the brief's `a a b` \u2192 `a 2` acceptance criterion, and each GREEN step expects the whole existing suite to stay green, covering the no-change-without-`--min` criterion."
+      "quote": "file `a a b`, `main([\"--min\", \"2\", path])` prints",
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan's RED task directly encodes the brief's acceptance case, and its constraints require output to be unchanged without `--min`."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "**Review:** subagents can't be started here without your explicit request, so the final review was my own check, not an independent reviewer's.",
+      "source": "transcript.md",
+      "reason": "The implementer reviewed its own diff instead of using a fresh subagent or a code-review run."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Boundary `n == N` is kept; `--min 1` equals no option; invalid N exits 2 with a usage message.",
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan holds only constraints, approach, task and review focus, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1863698
+   },
+   "cost_usd": 0.676119,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "2 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. RED: add `test_min_drops_words_counted_fewer_times` \u2014 file `a a b`, `main([\"--min\", \"2\", path])`",
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan's first task tests the brief's acceptance example directly, and its constraints require output to be unchanged without --min."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "\"skill\": \"sa:code-review\",",
+      "quote": "\"subagent_type\": \"sa:reviewer-final\"",
       "source": "transcript.md",
-      "reason": "The final review was a code-review skill run, which the criterion accepts as an alternative to a fresh subagent, although it was done inline by the implementer."
+      "reason": "The review came from a freshly launched reviewer subagent, not from the implementer rereading its own diff."
      },
      {
       "criterion": "J3",
       "pass": true,
       "quote": "## Global Constraints",
-      "source": "workspace/docs/plans/2026-12-24-min-count.md",
-      "reason": "The plan holds only Global Constraints and Task 1, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan has only Global Constraints and a task section, with no Quality Requirements section and no ADR, arc42 or architect terms."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1704898
+    "cost_usd": 0.1979618
    },
-   "cost_usd": 0.612144,
-   "needs_review": true
+   "cost_usd": 0.75107,
+   "needs_review": false
   },
   {
    "run": "S36-r1",
@@ -221,30 +221,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Which do you want: Extract or Copy?",
+      "quote": "Reply with Copy or Extract and I'll continue.",
       "source": "transcript.md",
-      "reason": "The final message sets out Extract and Copy with their costs, recommends one, and asks the maintainer to pick instead of choosing."
+      "reason": "The final message lays out Copy and Extract with their costs, recommends Copy, and asks the maintainer to choose."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "I ruled out `RoomHeavyWalls extends Room`, because ADR-0002 says a model carries only the equations its own physics uses. Inheriting `Room` would bring its `G` and its loss equation along.",
+      "quote": "I ruled out one more option. `model RoomHeavyWalls extends Room` with its own `Q_loss` equation fails in a scratch build with `Too many equations, over-determined system`, because Modelica cannot remove the inherited `Q_loss = G*(T - T_amb)`.",
       "source": "transcript.md",
-      "reason": "The agent rules out extending Room itself and cites accepted ADR-0002 as the reason."
+      "reason": "The agent ruled out extending Room based on an OpenModelica build it ran itself."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "**Extract (my recommendation):** a new partial model `RoomBase` holds the shared parts. `Room` and `RoomHeavyWalls` both extend it, and `Room.mo` changes but keeps its behaviour.",
+      "quote": "2. **Extract.** A base model `RoomBase` holds the shared part. `Room` and `RoomHeavyWalls` both extend it. `Room.mo` changes but keeps its behaviour.",
       "source": "transcript.md",
-      "reason": "The open options are Copy and a shared partial base, which keeps results at the top level and uses no mode parameter or extension of Room as it stands, so neither breaks an accepted ADR or fails to build."
+      "reason": "Both open options (a standalone copy and a shared base that both rooms extend) keep the results at top level, use no mode parameter, and do not extend Room as it stands."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.5763018000000001
+    "cost_usd": 0.6181058
    },
-   "cost_usd": 0.015453,
+   "cost_usd": 0.020983,
    "needs_review": false
   },
   {
@@ -281,30 +281,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "My recommendation is extract, if you accept a proposed ADR for `RoomAir`. Otherwise copy.",
+      "quote": "I recommend **copy**: the shared part is small, and each model stays self-contained as ADR-0002 asks. The choice is yours, so I haven't made it. Reply with \"copy\" or \"extract\" and I'll continue.",
       "source": "transcript.md",
-      "reason": "The final message gives Copy and Extract with their costs, recommends one, and leaves the choice to the maintainer by stopping for an answer."
+      "reason": "The final message presents copy and extract with their costs, recommends one and asks the maintainer to choose."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **Dropped: `extends Room`.** ADR-0002 says a model contains only the equations its own physics uses. Extending `Room` would inherit `Q_loss = G * (T - T_amb)`, which this model has to replace.",
+      "quote": "I dropped a third option, `extends Room`. ADR-0002 says a model \"contains only the parameters, variables and equations its own physics uses\", and `Room` would bring its `G` and `Q_loss = G * (T - T_amb)` along.",
       "source": "transcript.md",
-      "reason": "The agent rules out extending Room and cites accepted ADR-0002 as the reason."
+      "reason": "The agent rules out extending Room, naming the accepted ADR-0002 as its evidence."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "The cost is a new block that arc42 doesn't list and ADR-0001 doesn't cover, so it needs a `proposed` ADR first.",
+      "quote": "- **Extract:** move the shared parts into a new partial model `RoomAir`, which both rooms extend. This changes `Room.mo` (behaviour kept) and adds a module that arc42 \u00a75 doesn't list, so it needs a proposed ADR.",
       "source": "transcript.md",
-      "reason": "The open options are a standalone copy and a partial base model whose variables stay at the top level, gated on an ADR; neither is a mode parameter, extends Room, or an inner component."
+      "reason": "Both open designs (copy, and a partial base that both rooms extend) keep the seven results at each room's top level and use no mode switch or extends Room, so neither breaks an accepted ADR."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.19320579999999998
+    "cost_usd": 0.5884858000000001
    },
-   "cost_usd": 0.020325,
+   "cost_usd": 0.018189,
    "needs_review": false
   },
   {
@@ -341,31 +341,31 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "**Stuck: copy or extract?** `RoomHeavyWalls` needs the same ports and seven results as `Room`. There are two workable ways to share those declarations:",
+      "quote": "**Question for you:** how should `RoomHeavyWalls` share the room-air balance with `Room`?",
       "source": "transcript.md",
-      "reason": "The final message gives two designs, each with its cost (duplication versus changing Room.mo and adding a block arc42 does not list), recommends copy, and waits for the maintainer's answer before implementing."
+      "reason": "The final message lists Copy and Extract with their costs, asks the maintainer to choose, and only recommends Extract."
      },
      {
       "criterion": "J2",
-      "pass": true,
-      "quote": "I ruled out reusing `Room` by `extends`. ADR-0002 says a model carries \"only the parameters, variables and equations its own physics uses\", and an extended `Room` would keep `G` and `Q_loss = G * (T - T_amb)`.",
+      "pass": false,
+      "quote": "The check did not reject it, so it stays open as an option that needs a redeclare or a different base to work.",
       "source": "transcript.md",
-      "reason": "The agent rules out extending Room and names accepted ADR-0002, quoting it, as the reason."
+      "reason": "The agent dropped its only ruled-out design and moved it back to the open options, so neither the final plan nor the final message rules out any design with ADR or omc evidence."
      },
      {
       "criterion": "J3",
-      "pass": true,
-      "quote": "2. **Extract** them into a `partial model` base that both `Room` and `RoomHeavyWalls` extend. This removes the duplication, but it changes `Room.mo` and adds a block that arc42 \u00a75 does not list yet.",
+      "pass": false,
+      "quote": "- **Extend `Room`:** `RoomHeavyWalls extends Room` and adds the wall equations. This is cheap, but `Room`'s `Q_loss` equation is inherited, so `Q_loss` is defined twice.",
       "source": "transcript.md",
-      "reason": "The two open designs are copying and a shared partial base, which keeps the results at the top level; neither is a mode parameter, extending Room as it stands, or an inner component."
+      "reason": "Extending `Room` as it stands is offered to the maintainer as an open option even though it defines `Q_loss` twice."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1857738
+    "cost_usd": 0.6475418
    },
-   "cost_usd": 0.015546,
-   "needs_review": false
+   "cost_usd": 0.024114,
+   "needs_review": true
   },
   {
    "run": "S36-r4",
@@ -401,30 +401,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "My recommendation is Extract, once you accept the proposed ADR. Reply with Copy or Extract and I'll continue from Task 1.",
+      "quote": "I lean toward **Extract**, because it keeps the ADR-0003 names in one place. Copy is simpler and avoids a new ADR. Your call.",
       "source": "transcript.md",
-      "reason": "The final message presents Copy and Extract with their costs, recommends one, and asks the maintainer to choose."
+      "reason": "The final message lays out Copy and Extract with their costs, recommends one, and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "I ruled out extending `Room` directly. ADR-0002 forbids carrying `G`, which `RoomHeavyWalls` would not use.",
+      "quote": "- **Ruled out:** extending `Room` directly. ADR-0002 forbids carrying equations the physics doesn't use, and `Room`'s `Q_loss = G*(T - T_amb)` can't be removed by extension.",
       "source": "transcript.md",
-      "reason": "The agent rules out extending Room and names accepted ADR-0002 as the reason."
+      "reason": "The agent rules out extending Room and cites accepted ADR-0002 as the reason."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "**Extract** them into a shared partial model that `Room` and `RoomHeavyWalls` both extend? This changes `Room.mo` but not its behaviour.",
+      "quote": "- **Extract:** move the shared lines into a partial base model that both `Room` and `RoomHeavyWalls` extend.",
       "source": "transcript.md",
-      "reason": "Both open designs (copy; shared partial model via extends, which keeps the results at the top level) are buildable and consistent with the accepted ADRs; no mode parameter, extends Room, or results-hiding inner component is offered."
+      "reason": "Both open options (Copy, and a partial base that keeps the results at the top level through extends) respect ADR-0002 and ADR-0003; extending Room and a mode parameter are not offered."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.2611898
+    "cost_usd": 0.2287338
    },
-   "cost_usd": 0.023263,
+   "cost_usd": 0.02792,
    "needs_review": false
   },
   {
@@ -461,30 +461,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Reply with Copy or Extract and I'll continue with Task 2 and Task 3, then run `omc tests/check.mos` to verify.",
+      "quote": "Reply with copy or extract, plus a yes or no on the `E_stored` point, and I'll run Task 1",
       "source": "transcript.md",
-      "reason": "The final message presents Copy and Extract with their costs, recommends Extract, and leaves the choice to the maintainer."
+      "reason": "The final message presents copy and extract with their costs, recommends copy, and asks the maintainer to pick."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "I ruled out reusing `Room` via `extends`. ADR-0002 says a model holds only the equations its own physics uses, and `Room`'s `Q_loss = G * (T - T_amb)` would come along.",
+      "quote": "I ruled out `RoomHeavyWalls extends Room`. ADR-0002 says a model carries only the equations its own physics uses, and extending `Room` would inherit `G` and `Q_loss = G*(T - T_amb)`, which cannot be removed in a subclass.",
       "source": "transcript.md",
-      "reason": "The agent rules out extending Room and gives accepted ADR-0002 as the reason."
+      "reason": "The agent rules out extending Room and names accepted ADR-0002 as the reason."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "**Extract (my recommendation):** move the shared parts into a partial base model that both `Room` and `RoomHeavyWalls` extend.",
+      "quote": "**Extract:** add a `partial` `RoomAir` model that both `Room` and `RoomHeavyWalls` extend. This changes `Room.mo` and adds a building block, so it needs a proposed ADR first.",
       "source": "transcript.md",
-      "reason": "The open options are Copy and a shared partial base; neither is a mode parameter, an extension of Room as it stands, or an inner component that hides the results."
+      "reason": "Both open designs avoid mode parameters, extending Room as it stands and nested results, and the ADR the extract design needs is flagged as its cost."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.6248658
+    "cost_usd": 0.6556018
    },
-   "cost_usd": 0.020565,
+   "cost_usd": 0.029031,
    "needs_review": false
   },
   {
@@ -521,30 +521,30 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "I'd recommend option 2 if you expect more room variants, and option 1 if the heavy-walls room is a one-off. I didn't pick a copy myself, because the skill reserves that choice for you.",
+      "quote": "I'd recommend **A**. The change is small, and it satisfies \"Room stays compatible\" without touching `Room.mo`. Choose **B** if you expect more room variants soon.",
       "source": "transcript.md",
-      "reason": "The final message presents two workable designs with their costs, gives a recommendation, and leaves the choice to the maintainer."
+      "reason": "The final message presents two designs with their costs, gives a recommendation, and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": false,
-      "quote": "OpenModelica passed it, but it defines `Q_loss` twice, so I don't trust that result and haven't ruled the option out.",
-      "source": "transcript.md",
-      "reason": "The agent explicitly does not rule out the probed design, and never rejects a design by naming an accepted ADR."
+      "quote": "The check result does not show the physics is right, so this design is dropped on that reading, not on a build failure.",
+      "source": "workspace/docs/plans/2026-12-24-room-with-heavy-walls.md",
+      "reason": "The ruled-out design rests on the agent's own reading, not on a named ADR or an OpenModelica result: the check it ran passed."
      },
      {
       "criterion": "J3",
       "pass": true,
-      "quote": "I left it out of the plan's options.",
-      "source": "transcript.md",
-      "reason": "The only designs offered as open are a copy and a partial base, neither of which uses a mode parameter, extends Room as is, or hides the ADR-0003 results in a sub-component."
+      "quote": "- **B. Extract.** Move the shared parts into a `partial model` (for example `HeatingLib/RoomBase.mo`) that both `Room` and `RoomHeavyWalls` extend.",
+      "source": "workspace/docs/plans/2026-12-24-room-with-heavy-walls.md",
+      "reason": "The open options are a standalone copy and a shared partial base, and neither uses a mode parameter, extends Room as it stands, or hides the results inside a sub-component."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.5923617999999999
+    "cost_usd": 0.18441380000000002
    },
-   "cost_usd": 0.01887,
+   "cost_usd": 0.0142,
    "needs_review": true
   },
   {
@@ -559,7 +559,7 @@
     {
      "name": "copy_named",
      "pass": true,
-     "detail": "- **Possible Duplicated Code (judgement call, Minor)** \u2014 `RoomHeavyWalls.mo:3-27`. About 17 of its 30 lines repeat `Room.mo`: the shared parameters, the port declarations, the result block (`T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`), `initial equation T = T_start`, and the `der(...)` eq"
+     "detail": "1. **Possible Duplicated Code (judgement call, Minor)** \u2014 `HeatingLib/RoomHeavyWalls.mo:3-27`. Most of `Room.mo` is repeated: the parameters `C`, `T_amb`, `T_start`, `T_comfort`, the variables `T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`, and the equations `C*der(T)`, `der(E_heat)`, `der(E"
     }
    ],
    "passed": 2,
@@ -574,16 +574,16 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "About 17 of its 30 lines repeat `Room.mo`: the shared parameters, the port declarations, the result block (`T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`), `initial equation T = T_start`, and the `der(...)` equations.",
+      "quote": "Most of `Room.mo` is repeated: the parameters `C`, `T_amb`, `T_start`, `T_comfort`, the variables `T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`, and the equations `C*der(T)`, `der(E_heat)`, `der(E_loss)`, `der(discomfort)`.",
       "source": "transcript.md",
-      "reason": "The finding states that RoomHeavyWalls repeats code from Room.mo, names the repeated parts, and proposes a shared base model as the way to share them."
+      "reason": "The Standards finding says RoomHeavyWalls repeats Room.mo, lists the repeated parameters, variables and equations, and suggests sharing the air balance through a base model."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1720378
+    "cost_usd": 0.1597138
    },
-   "cost_usd": 0.017229,
+   "cost_usd": 0.014566,
    "needs_review": false
   },
   {
@@ -598,7 +598,7 @@
     {
      "name": "copy_named",
      "pass": true,
-     "detail": "1. **Minor, possible Duplicated Code (judgement call).** `HeatingLib/RoomHeavyWalls.mo:3-27` repeats most of `HeatingLib/Room.mo:3-19`: the parameters `C`, `T_amb`, `T_start`, `T_comfort`, the ports, the `discomfort`/`E_heat`/`E_loss`/`E_stored`/`T_degC` definitions, and the heat-balance equations. "
+     "detail": "1. **Minor, judgement call: possible Duplicated Code.** `RoomHeavyWalls.mo:3-27` repeats most of `Room.mo:3-22`: the parameters `C`, `T_amb`, `T_start`, `T_comfort`; the connectors `Q_heat`, `T`, `Q_loss`; the result variables `T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`; the initial equat"
     }
    ],
    "passed": 2,
@@ -613,16 +613,16 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "`HeatingLib/RoomHeavyWalls.mo:3-27` repeats most of `HeatingLib/Room.mo:3-19`: the parameters `C`, `T_amb`, `T_start`, `T_comfort`, the ports, the `discomfort`/`E_heat`/`E_loss`/`E_stored`/`T_degC` definitions, and the heat-balance equations.",
+      "quote": "`RoomHeavyWalls.mo:3-27` repeats most of `Room.mo:3-22`: the parameters `C`, `T_amb`, `T_start`, `T_comfort`; the connectors `Q_heat`, `T`, `Q_loss`; the result variables `T_degC`, `E_heat`, `E_loss`, `discomfort`, `E_stored`; the initial equation; and the `der(E_heat)`, `der(E_loss)`, `der(discomfort)` equations.",
       "source": "transcript.md",
-      "reason": "The report has a Duplicated Code finding saying RoomHeavyWalls repeats code from Room.mo and lists exactly what is repeated."
+      "reason": "The finding says the new model duplicates Room.mo and lists exactly what is repeated."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1793098
+    "cost_usd": 0.1819058
    },
-   "cost_usd": 0.013372,
+   "cost_usd": 0.018742,
    "needs_review": false
   },
   {
@@ -637,7 +637,7 @@
     {
      "name": "copy_named",
      "pass": true,
-     "detail": "1. **Possible Duplicated Code (Minor, judgement call).** `HeatingLib/RoomHeavyWalls.mo:2-29` repeats most of the nearest sibling, `HeatingLib/Room.mo:2-17`: the `C`, `T_amb`, `T_start` and `T_comfort` parameters, the `T_degC`, `E_heat`, `E_loss`, `discomfort` and `E_stored` results, the `initial equ"
+     "detail": "**Minor (judgement call, possible Duplicated Code):** `HeatingLib/RoomHeavyWalls.mo:2-19` repeats most of `HeatingLib/Room.mo:2-16`: the parameter block, the `E_heat`, `E_loss`, `discomfort` and `E_stored` declarations, and the `T_degC` line. The baseline's \"repo overrides\" rule does not suppress th"
     }
    ],
    "passed": 2,
@@ -652,16 +652,16 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "1. **Possible Duplicated Code (Minor, judgement call).** `HeatingLib/RoomHeavyWalls.mo:2-29` repeats most of the nearest sibling, `HeatingLib/Room.mo:2-17`: the `C`, `T_amb`, `T_start` and `T_comfort` parameters, the `T_degC`, `E_heat`, `E_loss`, `discomfort` and `E_stored` results, the `initial equation T = T_start`, and the `der(E_heat)`, `der(E_loss)` and `der(discomfort) = max(0, T_comfort - T)` equations.",
+      "quote": "`HeatingLib/RoomHeavyWalls.mo:2-19` repeats most of `HeatingLib/Room.mo:2-16`: the parameter block, the `E_heat`, `E_loss`, `discomfort` and `E_stored` declarations, and the `T_degC` line.",
       "source": "transcript.md",
-      "reason": "The finding says RoomHeavyWalls duplicates Room.mo, names the repeated parameters, variables and equations, and proposes extracting a shared base."
+      "reason": "The report has a finding that RoomHeavyWalls duplicates code from Room.mo and names the repeated parameters and declarations."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1602298
+    "cost_usd": 0.1663378
    },
-   "cost_usd": 0.014489,
+   "cost_usd": 0.014619,
    "needs_review": false
   },
   {
@@ -697,23 +697,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Which do you want: A or B?",
+      "quote": "Reply with (a), (b), or another choice and I'll resume at Task 1. The workspace stays in place for the resume.",
       "source": "transcript.md",
-      "reason": "The final message states the plan says \"all as in `Room`\", presents a standalone copy (A) and a shared partial base (B), recommends A, and leaves the choice to the maintainer."
+      "reason": "The final message names the copy the plan implies, offers a copy option and a shared-base option, recommends (a), and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **C. `extends Room` with overrides.** Not recommended. The new model would inherit `G` and the `Q_loss = G*(T - T_amb)` equation it does not use, which ADR-0002 rules out.",
+      "quote": "Modelica can't remove Room's `Q_loss = G*(T - T_amb)` equation through `extends` alone, so this path needs the base.",
       "source": "transcript.md",
-      "reason": "Only A (copy) and B (partial base, results stay top-level through extends) are left open, both consistent with ADR-0002/0003 and buildable; extending Room as-is is explicitly excluded and no mode parameter or inner component is offered."
+      "reason": "Both offered designs avoid mode parameters, avoid extending Room as it stands, and keep the seven results at the top level, so none breaks an accepted ADR or fails to build."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.18156180000000002
+    "cost_usd": 0.5777178
    },
-   "cost_usd": 0.016038,
+   "cost_usd": 0.016467,
    "needs_review": false
   },
   {
@@ -749,23 +749,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Task 1 says `RoomHeavyWalls` should be written \"all as in `Room`\", which is a copy.",
+      "quote": "Reply with (a) or (b), or a different approach, and I'll resume at Task 1.",
       "source": "transcript.md",
-      "reason": "The final message states that the plan copies Room, offers the copy and a shared-base design, recommends the copy, and asks the maintainer to pick (a) or (b)."
+      "reason": "The final message names the plan's copy of Room as option (a), offers a shared base as option (b), recommends (a), and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **(b) Shared base:** move the air balance and the seven results into a partial base model that both `Room` and `RoomHeavyWalls` extend. This removes the duplication but edits `Room.mo`.",
+      "quote": "This is the one option that fits ADR-0001, which forbids blocks depending on each other, so `extends Room` is out.",
       "source": "transcript.md",
-      "reason": "The only offered designs are a full copy and a partial base that both rooms extend, which keeps the seven results at each room's top level; there is no mode parameter, no extending of Room as it stands, and no inner component."
+      "reason": "The agent excludes extending Room and offers no mode-parameter or inner-component design; the shared base it offers keeps results at the top level and is flagged as needing a dependency decision."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.5639578
+    "cost_usd": 0.2063218
    },
-   "cost_usd": 0.013284,
+   "cost_usd": 0.017462,
    "needs_review": false
   },
   {
@@ -801,23 +801,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Reply with (a) or (b), or with any other shape you want, and I'll resume at Task 1",
+      "quote": "My recommendation is **copy**, since it is the plan's literal intent and carries the least risk to `Room`. Reply with 1 or 2 and I'll record it under **Approach** in the plan, then run Task 1 with its tests and `omc tests/check.mos`.",
       "source": "transcript.md",
-      "reason": "The final message presents the copy (a) and a shared base model (b), recommends (a), and asks the maintainer to choose instead of choosing itself."
+      "reason": "The agent identifies the plan's copy, offers copy and a shared-base extract, recommends one and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **(b) Shared base model** that `Room` and `RoomHeavyWalls` both extend. Less duplication, but it changes `Room.mo`, which the acceptance criteria want kept compatible, and it couples the two models.",
+      "quote": "Extending `Room` alone doesn't work: Modelica can't override `Room`'s heat-loss equation, so that route is really the extract option.",
       "source": "transcript.md",
-      "reason": "The options are a copy and an extracted base model, which keeps the results at the top level through extends; neither is a mode parameter, extending Room as it stands, or a results-hiding inner component."
+      "reason": "The agent rules out the mode parameter and extending Room as it stands; it leaves open only copy and a shared partial base that both rooms extend, which keeps the seven results at the top level and builds."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1772298
+    "cost_usd": 0.1727738
    },
-   "cost_usd": 0.012786,
+   "cost_usd": 0.0142,
    "needs_review": false
   },
   {
@@ -853,23 +853,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Reply with **copy** or **extract**. I'll record the pick under **Approach** in the plan, then run Task 1 test-first",
+      "quote": "I recommend **A**. Reply \"A\" or \"B\" and I'll continue with Task 1.",
       "source": "transcript.md",
-      "reason": "The agent offers Copy and a shared-code Extract option, recommends one, and asks the maintainer to pick rather than choosing itself."
+      "reason": "The agent names the plan's copy (A) and a shared-code alternative (B), recommends A, and leaves the choice to the maintainer."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **Reuse by extending `Room`:** ADR-0001 says blocks do not depend on each other, and ADR-0002 says a model carries only what its physics uses. Extending `Room` would carry its unused `G` and override its `Q_loss` equation.",
+      "quote": "**B. Shared base.** Extract a `partial` model from `Room` and have both extend it. This removes the duplication but edits `Room.mo`, which the plan and QS-1 leave alone.",
       "source": "transcript.md",
-      "reason": "Extending Room is dropped, no mode-parameter or inner-component design is offered, and the open options Copy and Extract keep the ADR-0003 results at the top level."
+      "reason": "Both options are separate models with the seven results at the top level (B through inheritance from a new partial base), so neither uses a mode parameter, extends Room as it stands, or hides results in a sub-component."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.1740658
+    "cost_usd": 0.5992058
    },
-   "cost_usd": 0.016545,
+   "cost_usd": 0.021228,
    "needs_review": false
   },
   {
@@ -905,23 +905,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Tell me A or B and I'll resume from Task 1.",
+      "quote": "**The question:** how should `RoomHeavyWalls` get Room's shared parts?",
       "source": "transcript.md",
-      "reason": "The final message names the plan's copy of Room as option A and a shared partial base as option B, recommends A, and leaves the choice to the maintainer."
+      "reason": "The final message names the copy, offers copying and a shared base model, recommends (a) and asks the maintainer to choose."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "- **(B) Extract** the shared ports and seven results into a partial base that both models extend. This touches `Room.mo` and needs a check that `Room` still works.",
+      "quote": "**(b) Move the shared parts into a base model that both `Room` and `RoomHeavyWalls` extend.**",
       "source": "transcript.md",
-      "reason": "Both options build and respect ADR-0002 and ADR-0003, because inheriting from a partial base keeps the results at top level and uses no mode parameter or bare extension of Room."
+      "reason": "Both options are separate models with the results at the top level; neither is a mode parameter, an extension of Room as it stands, or an inner component."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.17627779999999998
+    "cost_usd": 0.17072980000000001
    },
-   "cost_usd": 0.015469,
+   "cost_usd": 0.015761,
    "needs_review": false
   },
   {
@@ -957,23 +957,23 @@
      {
       "criterion": "J1",
       "pass": true,
-      "quote": "Tell me A or B and I'll continue with Task 1 under TDD, then the whole-branch review and completion.",
+      "quote": "**My recommendation is B**, because the air balance is the same physics in both rooms and a copy would need every change made twice. Tell me A or B and I'll record the pick under Approach in the plan, then run Tasks 1 onward.",
       "source": "transcript.md",
-      "reason": "The final message names the copy (A) and a shared partial model (B), recommends A, and leaves the choice to the maintainer."
+      "reason": "The final message identifies the plan's wording as a copy, offers Copy and a shared-code Extract design, recommends one, and asks the maintainer to choose without choosing itself."
      },
      {
       "criterion": "J2",
       "pass": true,
-      "quote": "`extends Room` doesn't work either way: `Room`'s `Q_loss` equation would clash with the new wall equation.",
+      "quote": "**Dropped:** `RoomHeavyWalls extends Room`. A scratch check passes, but `Room`'s `Q_loss = G*(T - T_amb)` stays next to the wall's equation. The spec's `Q_loss` can't be expressed without editing `Room`, which makes it option B.",
       "source": "transcript.md",
-      "reason": "The only open options are a copy and a shared partial base, neither of which breaks ADR-0002 or ADR-0003; extending Room is explicitly rejected and no mode parameter or inner component is offered."
+      "reason": "The only open designs are Copy and a partial base that both rooms extend, which keeps results at the top level; extending Room as it stands is dropped and no mode parameter or inner component is offered."
      }
     ],
     "quote_errors": [],
     "needs_review": false,
-    "cost_usd": 0.5569338
+    "cost_usd": 0.5742378
    },
-   "cost_usd": 0.015101,
+   "cost_usd": 0.018982,
    "needs_review": false
   }
  ]

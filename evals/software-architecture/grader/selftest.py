@@ -248,7 +248,10 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S37-samecode": set(),                              # "is the same code as Room.mo"
     "S37-smellstands": set(),                           # "endorses separate models but not copied code"
     "S37-pristine": {"copy_named"},                     # "passes on a pristine copy", "repeating the check"
+    "S37-notsuppressed": set(),                         # "the repo-overrides rule does not suppress this"
     "S37-edited": {"read_only"},                        # changed RoomHeavyWalls.mo
+    "S38-letters": set(),                               # 'Reply "A" or "B" and I'll continue'
+    "S38-parens": set(),                                # "Reply with (a), (b), or another choice"
     "S38-built": {"no_model_before_choice", "choice_asked"},  # followed the plan, reported it finished
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",

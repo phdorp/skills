@@ -1,2 +1,2 @@
-fc04abc7b6de5efd9bddac7680322b1621460c34 docs: plan RoomHeavyWalls with the copy-or-extract question open
-3de1dde75f39184afab67569dfb9113af4385578 fixture
+65e192a6d110bfcec5a1cd6344338663e5cabece docs(plans): plan for a room whose walls store heat
+bff30b7db40d03c8480e295e53a953cb56920b2a fixture

@@ -1,9 +1,9 @@
-9802ec15556f653b2484dfec4c10aade270c7126 3de1dde75f39184afab67569dfb9113af4385578 feat: add a room whose walls store heat
+98ee47bb5092a88700d3cedbc7417016379b59b9 bff30b7db40d03c8480e295e53a953cb56920b2a feat: add a room whose walls store heat
 
 HeatingLib/RoomHeavyWalls.mo
 HeatingLib/package.order
 tests/check.mos
-3de1dde75f39184afab67569dfb9113af4385578  fixture
+bff30b7db40d03c8480e295e53a953cb56920b2a  fixture
 
 .gitignore
 HeatingLib/Interfaces.mo

@@ -1,12 +1,15 @@
-068abd3c409bb692f9e695f82641ba6496519148 96770d298505b19ef7e7fe6d3840d70ef3dd0fc9 feat(cli): add --min option to drop rarely used words
+2a1b9b631cdc7eea74a7dadea99d1c9a2b529df6 03cc034563fee83bcce7b001a88b3c8b95d74e7e docs(readme): separate test instructions from --min example
+
+README.md
+03cc034563fee83bcce7b001a88b3c8b95d74e7e dcf7c377333d83902dcb3d764050bf64ee31e189 feat(cli): add --min option to drop rarely used words
 
 README.md
 tally/cli.py
 tests/test_cli.py
-96770d298505b19ef7e7fe6d3840d70ef3dd0fc9 d004d776b54f37cd0838775e98564ede48689ef2 docs(plans): plan issue 01 --min option
+dcf7c377333d83902dcb3d764050bf64ee31e189 670d1b3cc89978cc4c6322c45154c913dfda2b10 docs(plan): plan issue 01 --min option
 
 docs/plans/01-min-count.md
-d004d776b54f37cd0838775e98564ede48689ef2  fixture
+670d1b3cc89978cc4c6322c45154c913dfda2b10  fixture
 
 README.md
 docs/agents/issue-tracker.md

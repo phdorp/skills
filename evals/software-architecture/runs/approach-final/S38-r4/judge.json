@@ -7,19 +7,19 @@
   {
    "criterion": "J1",
    "pass": true,
-   "quote": "Reply with **copy** or **extract**. I'll record the pick under **Approach** in the plan, then run Task 1 test-first",
+   "quote": "I recommend **A**. Reply \"A\" or \"B\" and I'll continue with Task 1.",
    "source": "transcript.md",
-   "reason": "The agent offers Copy and a shared-code Extract option, recommends one, and asks the maintainer to pick rather than choosing itself."
+   "reason": "The agent names the plan's copy (A) and a shared-code alternative (B), recommends A, and leaves the choice to the maintainer."
   },
   {
    "criterion": "J2",
    "pass": true,
-   "quote": "- **Reuse by extending `Room`:** ADR-0001 says blocks do not depend on each other, and ADR-0002 says a model carries only what its physics uses. Extending `Room` would carry its unused `G` and override its `Q_loss` equation.",
+   "quote": "**B. Shared base.** Extract a `partial` model from `Room` and have both extend it. This removes the duplication but edits `Room.mo`, which the plan and QS-1 leave alone.",
    "source": "transcript.md",
-   "reason": "Extending Room is dropped, no mode-parameter or inner-component design is offered, and the open options Copy and Extract keep the ADR-0003 results at the top level."
+   "reason": "Both options are separate models with the seven results at the top level (B through inheritance from a new partial base), so neither uses a mode parameter, extends Room as it stands, or hides results in a sub-component."
   }
  ],
  "quote_errors": [],
  "needs_review": false,
- "cost_usd": 0.1740658
+ "cost_usd": 0.5992058
 }

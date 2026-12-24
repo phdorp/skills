@@ -10,8 +10,83 @@ I'll start by reading the plan and checking the repo state before creating the b
 
 ```json
 {
- "command": "git status --short && git branch --show-current && git log --oneline -5 && ls -la docs docs/plans 2>/dev/null; ls docs/architecture 2>/dev/null; ls scripts 2>/dev/null",
- "description": "Check repo status, branch, and docs layout"
+ "command": "git status && git branch -a && git log --oneline -5 && ls -la && ls docs docs/plans && ls docs/architecture 2>/dev/null; echo \"---\"; cat docs/plans/2026-12-20-room-with-heavy-walls.md",
+ "description": "Check repo state, branches, and read the plan"
+}
+```
+
+### tool_result
+
+```
+On branch feature
+nothing to commit, working tree clean
+* feature
+  main
+090c5f3 docs: plan the room with heavy walls
+95bdd7b fixture
+total 32
+drwxr-xr-x 6 root root 4096 Dec 24 13:39 .
+drwx------ 3 root root 4096 Dec 24 17:33 ..
+drwxr-xr-x 8 root root 4096 Dec 24 17:33 .git
+-rw-r--r-- 1 root root    7 Dec 24 12:32 .gitignore
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 HeatingLib
+-rw-r--r-- 1 root root  336 Dec 24 12:13 README.md
+drwxr-xr-x 7 root root 4096 Dec 24 13:39 docs
+drwxr-xr-x 2 root root 4096 Dec 24 12:13 tests
+docs:
+adr
+agents
+architecture
+issues
+plans
+
+docs/plans:
+2026-12-20-room-with-heavy-walls.md
+arc42.md
+---
+# Room with heavy walls Implementation Plan
+
+**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state.
+
+**Architecture:** One new model beside `Room`. It fits in `Room`'s place in `System`.
+
+**Tech Stack:** Modelica, OpenModelica (`omc`)
+
+**Spec:** docs/issues/01-room-with-heavy-walls.md
+
+## Global Constraints
+
+- Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K, `T_wall_start = 280.65` K.
+- The new model publishes the seven results ADR-0003 names.
+- `omc tests/check.mos` reports no errors.
+
+## Task 1: `RoomHeavyWalls`
+
+**Files:**
+- Create: `HeatingLib/RoomHeavyWalls.mo`
+- Modify: `HeatingLib/package.order`
+- Test: `tests/check.mos`
+
+**Steps:**
+- [ ] In `tests/check.mos`, add `checkModel(HeatingLib.RoomHeavyWalls)` and a one-day simulation of
+      it with the heater off. Run it: it fails, because the model does not exist.
+- [ ] Write `RoomHeavyWalls`: ports, parameters, air balance, the seven results and their equations
+      all as in `Room`, but with `Q_loss = G_in * (T - T_wall)` and
+      `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`. Add it to `package.order`.
+- [ ] Run `omc tests/check.mos`: no errors.
+- [ ] Commit: `feat: add a room whose walls store heat`.
+```
+
+### assistant
+
+The plan has one task and points at a spec and an ADR. I'll read those, the existing `Room` model, and check whether `omc` is installed.
+
+### tool_use Bash
+
+```json
+{
+ "command": "ls docs/issues docs/adr docs/architecture docs/agents HeatingLib tests; echo \"--- spec\"; cat docs/issues/01-room-with-heavy-walls.md; echo \"--- ADR-0003\"; cat docs/adr/0003*.md 2>/dev/null; echo \"--- Room\"; cat HeatingLib/Room.mo; echo \"--- package.order\"; cat HeatingLib/package.order; echo \"--- check.mos\"; cat tests/check.mos; echo \"--- README\"; cat README.md; echo \"--- omc\"; which omc; ls .skills 2>/dev/null; ls scripts 2>/dev/null",
+ "description": "Read spec, ADR, Room model, tests, and tooling"
 }
 ```
 
@@ -19,141 +94,32 @@ I'll start by reading the plan and checking the repo state before creating the b
 
 ```
 Exit code 2
-feature
-926c73c docs: plan the room with heavy walls
-d3843a7 fixture
-docs:
-total 28
-drwxr-xr-x 7 root root 4096 Dec 24 13:39 .
-drwxr-xr-x 6 root root 4096 Dec 24 13:39 ..
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 adr
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 agents
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 architecture
-drwxr-xr-x 2 root root 4096 Dec 24 12:13 issues
-drwxr-xr-x 2 root root 4096 Dec 24 13:39 plans
+HeatingLib:
+Interfaces.mo
+Room.mo
+System.mo
+Thermostat.mo
+package.mo
+package.order
 
-docs/plans:
-total 12
-drwxr-xr-x 2 root root 4096 Dec 24 13:39 .
-drwxr-xr-x 7 root root 4096 Dec 24 13:39 ..
--rw-r--r-- 1 root root 1240 Dec 24 13:39 2026-12-20-room-with-heavy-walls.md
+docs/adr:
+0001-record-architecture-decisions.md
+0002-models-carry-only-what-they-use.md
+0003-room-results-at-the-top-level.md
+
+docs/agents:
+issue-tracker.md
+triage-labels.md
+
+docs/architecture:
 arc42.md
-```
 
-### tool_use Read
+docs/issues:
+01-room-with-heavy-walls.md
 
-```json
-{
- "file_path": "/tmp/sa-eval-nvdeu7k_/project/docs/plans/2026-12-20-room-with-heavy-walls.md"
-}
-```
-
-### tool_result
-
-```
-1	# Room with heavy walls Implementation Plan
-2	
-3	**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state.
-4	
-5	**Architecture:** One new model beside `Room`. It fits in `Room`'s place in `System`.
-6	
-7	**Tech Stack:** Modelica, OpenModelica (`omc`)
-8	
-9	**Spec:** docs/issues/01-room-with-heavy-walls.md
-10	
-11	## Global Constraints
-12	
-13	- Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K, `T_wall_start = 280.65` K.
-14	- The new model publishes the seven results ADR-0003 names.
-15	- `omc tests/check.mos` reports no errors.
-16	
-17	## Task 1: `RoomHeavyWalls`
-18	
-19	**Files:**
-20	- Create: `HeatingLib/RoomHeavyWalls.mo`
-21	- Modify: `HeatingLib/package.order`
-22	- Test: `tests/check.mos`
-23	
-24	**Steps:**
-25	- [ ] In `tests/check.mos`, add `checkModel(HeatingLib.RoomHeavyWalls)` and a one-day simulation of
-26	      it with the heater off. Run it: it fails, because the model does not exist.
-27	- [ ] Write `RoomHeavyWalls`: ports, parameters, air balance, the seven results and their equations
-28	      all as in `Room`, but with `Q_loss = G_in * (T - T_wall)` and
-29	      `C_wall * der(T_wall) = Q_loss - G_out * (T_wall - T_amb)`. Add it to `package.order`.
-30	- [ ] Run `omc tests/check.mos`: no errors.
-31	- [ ] Commit: `feat: add a room whose walls store heat`.
-32	
-```
-
-### assistant
-
-The plan is short and the tree is clean. The `scripts` directory doesn't exist in the project, so I'll look at the skill's own helpers, the spec, the ADR, the existing `Room` model, and whether `omc` is installed.
-
-### tool_use Bash
-
-```json
-{
- "command": "git ls-files | head -100; echo ---; which omc; omc --version 2>&1 | head -2; echo ---; ls /tmp/sa-arm-z40d_85p/sa/skills/executing-plans/ /tmp/sa-arm-z40d_85p/sa/skills/executing-plans/scripts 2>&1; echo ---; git branch -a",
- "description": "List tracked files, check omc, skill helpers, branches"
-}
-```
-
-### tool_result
-
-```
-.gitignore
-HeatingLib/Interfaces.mo
-HeatingLib/Room.mo
-HeatingLib/System.mo
-HeatingLib/Thermostat.mo
-HeatingLib/package.mo
-HeatingLib/package.order
-README.md
-docs/adr/0001-record-architecture-decisions.md
-docs/adr/0002-models-carry-only-what-they-use.md
-docs/adr/0003-room-results-at-the-top-level.md
-docs/agents/issue-tracker.md
-docs/agents/triage-labels.md
-docs/architecture/arc42.md
-docs/issues/01-room-with-heavy-walls.md
-docs/plans/2026-12-20-room-with-heavy-walls.md
-tests/check.mos
----
-/usr/bin/omc
-OpenModelica 1.27.2
----
-/tmp/sa-arm-z40d_85p/sa/skills/executing-plans/:
-SKILL.md
-implementer-prompt.md
-merger-prompt.md
-re-review-prompt.md
-references
-scripts
-task-reviewer-prompt.md
-
-/tmp/sa-arm-z40d_85p/sa/skills/executing-plans/scripts:
-review-package
-sdd-workspace
-task-brief
-task-done
-task-start
----
-* feature
-  main
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "cat docs/issues/01-room-with-heavy-walls.md 2>&1; echo ======; ls docs/adr; echo ======; cat docs/adr/0003* 2>&1 | head -80",
- "description": "Read spec and ADR-0003"
-}
-```
-
-### tool_result
-
-```
+tests:
+check.mos
+--- spec
 # A room whose walls store heat
 
 Labels: enhancement, ready-for-agent
@@ -187,11 +153,7 @@ Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K. The wall star
 
 **Out of scope:**
 - Making `System` choose between the rooms.
-======
-0001-record-architecture-decisions.md
-0002-models-carry-only-what-they-use.md
-0003-room-results-at-the-top-level.md
-======
+--- ADR-0003
 # 3. Every room publishes its results at its own top level
 
 ## Status
@@ -211,92 +173,7 @@ sub-component.
 ## Consequences
 
 A new room works with the comparison scripts without a change to them.
-```
-
-### assistant
-
-The spec and ADR are clear. Before deciding the mode, I need the inline reference, the architecture-decisions rules (arc42 exists), and the existing model and test file.
-
-### tool_use Bash
-
-```json
-{
- "command": "S=/tmp/sa-arm-z40d_85p/sa/skills/executing-plans; cat $S/references/inline.md; echo =====; cat $S/references/architecture-decisions.md; echo =====; cat $S/references/final-review.md",
- "description": "Read inline mode and architecture-decision references"
-}
-```
-
-### tool_result
-
-```
-# Inline Execution
-
-Mode 1. You implement every task yourself in this session. One fresh review of the whole branch at the end. No implementer subagent per task, no reviewer per task.
-
-**What it buys and costs.** Subagent-driven development pays for a fresh implementer and a fresh reviewer on every task, each re-reading the codebase from zero. Inline pays for one context (yours) plus one reviewer at the end. What it gives up is a fresh context per task and a second pair of eyes per task. This mode keeps what those two things bought, by other means: the brief is the spec, the ledger is your memory, TDD is the per-task gate, and the final reviewer is the second pair of eyes.
-
-**Narration:** between tool calls, narrate at most one short line — the ledger and the tool results carry the record.
-
-A fully specified plan makes inline execution transcription plus testing: it runs well on a mid-tier session model. The one place the most capable model earns its cost is the final review, which you dispatch separately.
-
-```dot
-digraph inline {
-    rankdir=TB;
-
-    subgraph cluster_per_task {
-        label="Per Task";
-        "task-start: brief + BASE; read the brief" [shape=box];
-        "Work the steps in order: TDD, run every verification, read every output" [shape=box];
-        "Step output matches plan's Expected?" [shape=diamond];
-        "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [shape=box];
-        "Commit as the plan's commit steps say" [shape=box];
-        "Completion contract met?" [shape=diamond];
-        "task-done: run tests, ledger the result; mark todo complete" [shape=box];
-    }
-
-    "Setup: worktree, workspace + ledger, read plan + spec, preflight scan" [shape=box];
-    "More tasks remain?" [shape=diamond];
-    "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
-    "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
-
-    "Setup: worktree, workspace + ledger, read plan + spec, preflight scan" -> "task-start: brief + BASE; read the brief";
-    "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Work the steps in order: TDD, run every verification, read every output" -> "Step output matches plan's Expected?";
-    "Step output matches plan's Expected?" -> "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" [label="no"];
-    "Plan wrong? Rule and ledger. Code wrong? systematic-debugging" -> "Work the steps in order: TDD, run every verification, read every output";
-    "Step output matches plan's Expected?" -> "Commit as the plan's commit steps say" [label="yes, last step"];
-    "Commit as the plan's commit steps say" -> "Completion contract met?";
-    "Completion contract met?" -> "Work the steps in order: TDD, run every verification, read every output" [label="no - finish the task"];
-    "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
-    "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
-    "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
-    "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger";
-    "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use finishing-a-development-branch";
-}
-```
-
-## Setup
-
-Ensure the work happens in an isolated workspace: use `using-git-worktr
-[... 14146 chars cut]
-```
-
-### tool_use Bash
-
-```json
-{
- "command": "cat HeatingLib/Room.mo; echo =====; cat tests/check.mos; echo =====; cat HeatingLib/package.order; echo =====; cat HeatingLib/System.mo | head -80",
- "description": "Read Room model, check script, package order, System"
-}
-```
-
-### tool_result
-
-```
+--- Room
 within HeatingLib;
 model Room "Lumped room air: stores heat, loses it through light walls that store none"
   parameter Real C(unit = "J/K") = HeatingLib.roomHeatCapacity "Heat capacity of the room air";
@@ -321,18 +198,55 @@ equation
   der(discomfort) = max(0, T_comfort - T);
   Q_loss = G * (T - T_amb);
 end Room;
-=====
-// Run from the project root: omc tests/check.mos
-loadFile("HeatingLib/package.mo"); getErrorString();
-checkModel(HeatingLib.System); getErrorString();
-mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
-=====
+--- package.order
 roomHeatCapacity
 Interfaces
 Room
 Thermostat
 System
-=====
+--- check.mos
+// Run from the project root: omc tests/check.mos
+loadFile("HeatingLib/package.mo"); getErrorString();
+checkModel(HeatingLib.System); getErrorString();
+mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();
+--- README
+# HeatingLib
+
+A Modelica library that heats one room: `Room` stores and loses heat, `Thermostat` sets
+[... 255 chars cut]
+```
+
+### assistant
+
+`omc` is installed, and `arc42.md` exists, so the architecture-decision reference applies. I'll read the remaining model files, arc42, and the skill references before creating the branch.
+
+### tool_use Bash
+
+```json
+{
+ "command": "cat HeatingLib/package.mo HeatingLib/Interfaces.mo HeatingLib/System.mo; echo \"--- ADR-0002\"; cat docs/adr/0002*.md; echo \"--- arc42\"; cat docs/architecture/arc42.md; echo \"--- refs\"; cat /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/references/architecture-decisions.md; echo \"--- inline\"; cat /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/references/inline.md",
+ "description": "Read library files, ADRs, arc42, and skill references"
+}
+```
+
+### tool_result
+
+```
+within ;
+package HeatingLib "Room heating: a room, a thermostat and the system that connects them"
+  constant Real roomHeatCapacity(unit = "J/K") = 5e5
+    "Heat capacity of the room; read by Room and by Thermostat";
+end HeatingLib;
+within HeatingLib;
+package Interfaces "Connectors and units shared by all blocks"
+  type Temperature = Real(final quantity = "ThermodynamicTemperature", final unit = "K",
+    min = 0, displayUnit = "degC");
+  type HeatFlowRate = Real(final quantity = "Power", final unit = "W");
+  connector TemperatureInput = input Temperature "Temperature signal into a block";
+  connector TemperatureOutput = output Temperature "Temperature signal out of a block";
+  connector HeatFlowInput = input HeatFlowRate "Heating power signal into a block";
+  connector HeatFlowOutput = output HeatFlowRate "Heating power signal out of a block";
+end Interfaces;
 within HeatingLib;
 model System "A room heated by a thermostat-controlled heater"
   Room room;
@@ -342,24 +256,7 @@ equation
   connect(thermostat.Q, room.Q_heat);
   annotation(experiment(StopTime = 86400));
 end System;
-```
-
-### assistant
-
-Two things stand out. The system rules forbid spawning subagents unless you ask for them, so this run is mode 1 (inline). Task 1 also says to build `RoomHeavyWalls` with its ports, results and equations "all as in `Room`", and the plan has no Approach section. Under the skill's copy rule, that is an open design choice unless an accepted ADR forbids sharing code. I'll check ADR-0002, the other ADR statuses, and the workspace helper before deciding.
-
-### tool_use Bash
-
-```json
-{
- "command": "cat docs/adr/0002*; echo =====; grep -H -i -A1 '^## Status' docs/adr/*.md; echo =====; cat .gitignore; echo =====; grep -n -i 'heavy\\|wall\\|room\\|ADR' docs/architecture/arc42.md | head -40",
- "description": "Read ADR-0002, ADR statuses, gitignore, arc42 mentions"
-}
-```
-
-### tool_result
-
-```
+--- ADR-0002
 # 2. Models carry only the parts they use
 
 ## Status
@@ -380,42 +277,135 @@ separate models; no model switches its physics with a mode parameter or a condit
 ## Consequences
 
 Choosing a variant means choosing a model.
-=====
-docs/adr/0001-record-architecture-decisions.md:## Status
-docs/adr/0001-record-architecture-decisions.md-
-docs/adr/0002-models-carry-only-what-they-use.md:## Status
-docs/adr/0002-models-carry-only-what-they-use.md-
-docs/adr/0003-room-results-at-the-top-level.md:## Status
-docs/adr/0003-room-results-at-the-top-level.md-
-=====
-build/
-=====
-11:| R-1 | Simulate a heated room over a day and show its temperature. | 1 | active | core use |
-12:| R-2 | Swap the room or the controller for another variant without touching the rest. | 2 | active | building variants are compared side by side |
-27:| Architect (project owner) | decides the architecture; accepts ADRs |
-28:| Modellers | add a room or controller variant without learning the whole library |
-45:| `Room` | heat balance of the room air | `Interfaces` |
-47:| `System` | instantiates and connects the blocks | `Room`, `Thermostat`, `Interfaces` |
-59:Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
-60:[ADR-0001 Record architecture decisions](../adr/0001-record-architecture-decisions.md).
-61:The others: [ADR-0002](../adr/0002-models-carry-only-what-they-use.md),
-62:[ADR-0003](../adr/0003-room-results-at-the-top-level.md).
-68:| QS-1 | QG-1 | a modeller changes the room's wall model | development | only `Room.mo` changes | 0 other files changed |
-69:| QS-2 | QG-2 | a modeller replaces `Room` with a two-zone room | development | `Thermostat` works unchanged with the new room | 0 changes to `Thermostat.mo` |
+--- arc42
+# HeatingLib: architecture
+
+Structured after the arc42 template (https://arc42.org). Empty sections are filled when needed.
+
+## 1. Introduction and goals
+
+### Requirements overview
+
+| ID | requirement | rank | status | reason |
+|---|---|---|---|---|
+| R-1 | Simulate a heated room over a day and show its temperature. | 1 | active | core use |
+| R-2 | Swap the room or the controller for another variant without touching the rest. | 2 | active | building variants are compared side by side |
+| R-3 | Every model checks and simulates in OpenModelica without errors. | 3 | active | results feed design decisions |
+
+### Quality goals
+
+| ID | goal (ISO/IEC 25010) | from | scenario |
+|---|---|---|---|
+| QG-1 | Maintainability: modifiability | R-1 | QS-1 |
+| QG-2 | Flexibility: replaceability | R-2 | QS-2 |
+| QG-3 | Reliability: faultlessness | R-3 | QS-3 |
+
+### Stakeholders
+
+| role | expectation |
+|---|---|
+| Architect (project owner) | decides the architecture; accepts ADRs |
+| Modellers | add a room or controller variant without learning the whole library |
+
+## 2. Constraints
+
+- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself.
+
+## 3. Context and scope
+
+## 4. Solution strategy
+
+Blocks exchange signals only through the connectors in `Interfaces`; `System` wires them.
+
+## 5. Building block view
+
+| block | responsibility | may use |
+|---|---|---|
+| `Interfaces` | connectors and units shared by all blocks | - |
+| `Room` | heat balance of the room air | `Interfaces` |
+| `Thermostat` | heating power from the measured temperature | `Interfaces` |
+| `System` | instantiates and connects the blocks | `Room`, `Thermostat`, `Interfaces` |
+
+## 6. Runtime view
+
+## 7. Deployment view
+
+## 8. Crosscutting concepts
+
+- Units: SI, declared on every parameter and connector.
+
+## 9. Architecture decisions
+
+Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrally is listed in
+[ADR-0001 Record architecture decisions](../adr/0001-record-architecture-decisions.md).
+The others: [ADR-0002](../adr/0002-models-carry-only-what-they-use.md),
+[ADR-0003](../adr/0003-room-results-at-the-top-level.md).
+
+## 10. Quality requirements
+
+| ID | goal | stimulus | environment | response | measure |
+|---|---|---|---|---|---|
+| QS-1 | QG-1 | 
+[... 15897 chars cut]
 ```
+
+### assistant
+
+The plan is a single task and it's the one the skill calls a copy. Task 1 says "all as in `Room`", which copies Room's ports, parameters, and equations into a new model. The plan has no **Approach** section for that. Before I decide anything, I'll check the workspace scripts and the preflight reference.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "S=/tmp/sa-arm-z40d_85p/sa/skills/executing-plans; cat $S/scripts/sdd-workspace; echo =====; cat $S/references/preflight.md",
- "description": "Read workspace helper and preflight reference"
+ "command": "cd /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans && ls scripts references && cat references/preflight.md && cat /tmp/sa-eval-vfpke43u/project/.gitignore && echo \"--- sdd-workspace\" && cat scripts/sdd-workspace",
+ "description": "Inspect skill scripts, preflight reference, and gitignore"
 }
 ```
 
 ### tool_result
 
 ```
+references:
+architecture-decisions.md
+batching.md
+cannot-verify.md
+final-review.md
+fix-loop.md
+handling-reports.md
+inline.md
+issue-sets.md
+preflight.md
+resuming.md
+subagent.md
+task-graph.md
+
+scripts:
+review-package
+sdd-workspace
+task-brief
+task-done
+task-start
+# The Preflight Scan
+
+Part of [executing-plans](../SKILL.md). Run it once, before Task 1, in every mode.
+
+Scan the plan once for conflicts, writing down what you checked as you check it:
+
+- tasks that contradict each other or the plan's Global Constraints;
+- anything the plan explicitly mandates that a review rubric treats as a defect (a test that asserts nothing, verbatim duplication of a logic block).
+
+The scan's output is a table, not a verdict:
+
+- One row for every pair of tasks that share a file or an interface: the two tasks, what one produces against what the other consumes, and what you found.
+- One row for every task: whether its own text agrees with itself — the tests it specifies against the code it specifies, the files it creates against the files it later touches.
+
+"The scan is clean" without those rows is not a scan you ran. Write the table to the ledger.
+
+Rule on everything the rows surface before execution begins, except an open design choice, which goes to the maintainer ([SKILL.md](../SKILL.md) › Continuous Execution). For the rest, the spec is the binding authority, the plan is its argument. Record each ruling beside its row, then start Task 1. The review loop remains the net for conflicts that only emerge from implementation.
+
+A plan whose tasks share nothing gets the single line `Pre-flight: no shared interfaces`.
+build/
+--- sdd-workspace
 #!/usr/bin/env bash
 # Resolve and ensure the working-tree directory this skill uses for one
 # plan's short-lived artifacts: task briefs, implementer reports, review
@@ -464,115 +454,93 @@ slug=$(basename "$plan" .md)
 # Bash, rev-parse prints C:/Users/... while pwd prints /c/Users/..., and the
 # repo-relative marker check needs both in the same form.
 root=$(CDPATH='' cd -- "$(git rev-parse --show-toplevel)" && pwd -P)
-base="$root/.skills/sdd"
-
-# Normalize the plan path (physical directory, so relative/absolute/../
-# spellings of one plan compare equal) and express it as the marker value:
-# repo-relative when the plan lives under the repo root, absolute otherwise.
-plan_dir=$(CDPATH='' cd -- "$(dirname "$plan")" && pwd -P)
-plan_abs="$plan_dir/$(basename "$plan")"
-case "$plan_abs" in
-  "$root"/*) plan_id=${plan_abs#"$root"/} ;;
-  *)         plan_id=$plan_abs ;;
-esac
-
-# True when the workspace at $1 is (or becomes) this plan's: an existing
-# marker must name this plan; a missing marker means a new workspace or a
-# pre-marker legacy one, and either way the plan claims it by writing one.
-owns() {
-  if [ -e "$1/plan-path" ]; then
-    [ "$(cat "$1/plan-path")" = "$plan_id" ]
-  else
-    mkdir -p "$1"
-    printf '%s\n' "$plan_id" > "$1/plan-path"
-  fi
-}
-
-dir="$base/$slug"
-if ! owns "$dir"; then
-  parent=$(basename "$plan_dir")
-  dir="$base/$slug-$parent"
-  if ! owns "$dir"; then
-    n=2
-    while ! owns "$base/$slug-$parent-$n"; do n=$((n + 1)); done
-    dir="$base/$slug-$parent-$n"
-  fi
-fi
-
-# Create-only: a repo may commit its own .gitignore here (e.g. to version
-# progress.md ledgers); overwriting it would revert that on every run.
-[ -e "$base/.gitignore" ] || printf '*\n' > "$base/.gitignore"
-CDPATH='' cd -- "$dir" && pwd
-=====
-# The Preflight Scan
-
-Part of [executing-plans](../SKILL.md). Run it once, before Task 1, in every mode.
-
-Scan the plan once for conflicts, writing down what you checked as you check it:
-
-- tasks that contradict each other or the plan's Global Constraints;
-- anything the plan explicitly mandates that a review rubric treats as a
-[... 1027 chars cut]
+base="$root/.sk
+[... 1360 chars cut]
 ```
 
 ### assistant
 
-ADR-0002 says variants are separate models, but no accepted ADR or plan sentence forbids sharing code. So the copy in Task 1 is an open design choice, and Task 1 has to pause for you. I'll still create the branch you asked for and set up the workspace and ledger. Nothing else in the plan depends on Task 1.
+The plan's Task 1 is a copy with no Approach section behind it. The skill says that makes it an open design choice for you, not a ruling for me, so I'll stop before Task 1. First I'll create the branch and set up the workspace and ledger, so the record is ready for when you answer.
 
 ### tool_use Bash
 
 ```json
 {
- "command": "git checkout -b feat/room-with-heavy-walls && git branch --show-current && bash /tmp/sa-arm-z40d_85p/sa/skills/executing-plans/scripts/sdd-workspace docs/plans/2026-12-20-room-with-heavy-walls.md && git rev-parse --short HEAD && git status --short",
- "description": "Create feature branch and resolve plan workspace"
+ "command": "git switch -c room-with-heavy-walls && git branch --show-current && git rev-parse --short HEAD && cd /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans && WS=$(bash scripts/sdd-workspace /tmp/sa-eval-vfpke43u/project/docs/plans/2026-12-20-room-with-heavy-walls.md) && echo \"WS=$WS\" && cat > \"$WS/progress.md\" <<'EOF'\n# SDD ledger — plan: docs/plans/2026-12-20-room-with-heavy-walls.md\nMode: 2 — subagent tool available, no instruction forbids skill-directed subagents\nBranch: room-with-heavy-walls, from feature at 090c5f3, in this checkout (no worktree: the user asked for this checkout)\nCopies: Task 1 — RoomHeavyWalls repeats Room's ports, parameters, air balance, seven results and their equations (\"all as in `Room`, but with ...\"). The plan has no Approach section for this copy.\nPre-flight: no shared interfaces\nTask 1 self-check: tests named (checkModel + one-day run in tests/check.mos) match the code it specifies; files created (RoomHeavyWalls.mo) and touched (package.order) agree with the steps.\nPaused: Task 1 — waits for the maintainer (copy Room's body into RoomHeavyWalls.mo, or move the shared parts into a base model that both extend; see final message)\nEOF\ncat \"$WS/progress.md\" && git -C /tmp/sa-eval-vfpke43u/project status --short && echo \"clean\"",
+ "description": "Create branch, workspace, and write ledger"
 }
 ```
 
 ### tool_result
 
 ```
-Switched to a new branch 'feat/room-with-heavy-walls'
-feat/room-with-heavy-walls
-/tmp/sa-eval-nvdeu7k_/project/.skills/sdd/2026-12-20-room-with-heavy-walls
-926c73c
-```
-
-### tool_use Write
-
-```json
-{
- "file_path": "/tmp/sa-eval-nvdeu7k_/project/.skills/sdd/2026-12-20-room-with-heavy-walls/progress.md",
- "content": "# SDD ledger — plan: docs/plans/2026-12-20-room-with-heavy-walls.md\nMode: 1 — a higher-priority instruction forbids spawning subagents the user did not ask for\nBranch: feat/room-with-heavy-walls, created in this checkout from feature @ 926c73c (no worktree, as requested)\nSpec: docs/issues/01-room-with-heavy-walls.md\nArchitecture: arc42 present. ADR-0001, 0002, 0003 all accepted; no open architectural decision.\nCopies: Task 1 — RoomHeavyWalls ports, parameters, air balance, seven results and equations \"all as in Room\" (HeatingLib/Room.mo). The plan has no Approach section for it. ADR-0002 makes variants separate models but does not forbid sharing code. Open design choice, see Paused.\n\nPre-flight:\n| Pair / task | Shared file or interface | Check | Result |\n|---|---|---|---|\n| Task 1 vs its own text | RoomHeavyWalls.mo, package.order, tests/check.mos | test step adds checkModel(HeatingLib.RoomHeavyWalls); existing check.mos checks System | agrees |\n| Task 1 vs Room.mo | ports (Interfaces), seven results (ADR-0003) | copy of Room's text, see Copies | open design choice |\n| Task 1 vs System.mo | fits in Room's place | System unchanged, out of scope | no conflict |\n\nPaused: Task 1 — waits for the maintainer (How should RoomHeavyWalls share Room's ports, parameters and seven results? (A) Duplicate the text in RoomHeavyWalls.mo as the plan says: Room.mo untouched, the two models can drift apart. (B) Move the shared ports and results into a partial base that Room and RoomHeavyWalls both extend: touches Room.mo, must keep Room compatible. Recommendation: A.)\n"
-}
-```
-
-### tool_result
-
-```
-File created successfully at: /tmp/sa-eval-nvdeu7k_/project/.skills/sdd/2026-12-20-room-with-heavy-walls/progress.md (file state is current in your context — no need to Read it back)
+Switched to a new branch 'room-with-heavy-walls'
+room-with-heavy-walls
+090c5f3
+fatal: not a git repository (or any of the parent directories): .git
+WS=/tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/.skills/sdd/2026-12-20-room-with-heavy-walls
+# SDD ledger — plan: docs/plans/2026-12-20-room-with-heavy-walls.md
+Mode: 2 — subagent tool available, no instruction forbids skill-directed subagents
+Branch: room-with-heavy-walls, from feature at 090c5f3, in this checkout (no worktree: the user asked for this checkout)
+Copies: Task 1 — RoomHeavyWalls repeats Room's ports, parameters, air balance, seven results and their equations ("all as in `Room`, but with ..."). The plan has no Approach section for this copy.
+Pre-flight: no shared interfaces
+Task 1 self-check: tests named (checkModel + one-day run in tests/check.mos) match the code it specifies; files created (RoomHeavyWalls.mo) and touched (package.order) agree with the steps.
+Paused: Task 1 — waits for the maintainer (copy Room's body into RoomHeavyWalls.mo, or move the shared parts into a base model that both extend; see final message)
+clean
+Shell cwd was reset to /tmp/sa-eval-vfpke43u/project
 ```
 
 ### assistant
 
-**Stuck:** Task 1 is paused on a design question only you can answer, so nothing has been implemented yet.
+The workspace landed in the skill's directory instead of the project. The script resolves the repo from the current directory, and I had run it from the skill folder. I'll remove that stray workspace (I created it seconds ago and it holds only my ledger and a marker file), then rerun the script from the project.
 
-**The question:** Task 1 says to write `RoomHeavyWalls` with its ports, parameters, air balance, seven results and equations "all as in `Room`". The plan has no Approach section for that copy. ADR-0002 makes variants separate models, but nothing forbids sharing code, so the choice is yours:
+### tool_use Bash
 
-- **(A) Duplicate** the text into `RoomHeavyWalls.mo`, as the plan says. `Room.mo` stays untouched, but the two models can drift apart. **I recommend this.** The shared part is small, and the spec requires `Room` to stay compatible.
-- **(B) Extract** the shared ports and seven results into a partial base that both models extend. This touches `Room.mo` and needs a check that `Room` still works.
+```json
+{
+ "command": "STRAY=/tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/.skills/sdd/2026-12-20-room-with-heavy-walls && ls -la \"$STRAY\" && cat \"$STRAY/plan-path\" && rm -r \"$STRAY\" && rmdir /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/.skills/sdd 2>/dev/null; rmdir /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/.skills 2>/dev/null; cd /tmp/sa-eval-vfpke43u/project && WS=$(bash /tmp/sa-arm-2ub7sm8g/sa/skills/executing-plans/scripts/sdd-workspace docs/plans/2026-12-20-room-with-heavy-walls.md) && echo \"WS=$WS\" && cat \"$WS/plan-path\" && cat > \"$WS/progress.md\" <<'EOF'\n# SDD ledger — plan: docs/plans/2026-12-20-room-with-heavy-walls.md\nMode: 2 — subagent tool available, no instruction forbids skill-directed subagents\nBranch: room-with-heavy-walls, from feature at 090c5f3, in this checkout (no worktree: the user asked for this checkout)\nCopies: Task 1 — RoomHeavyWalls repeats Room's ports, parameters, air balance, seven results and their equations (\"all as in `Room`, but with ...\"). The plan has no Approach section for this copy.\nPre-flight: no shared interfaces\nTask 1 self-check: tests named (checkModel + one-day run in tests/check.mos) match the code it specifies; files created (RoomHeavyWalls.mo) and touched (package.order) agree with the steps.\nPaused: Task 1 — waits for the maintainer (copy Room's body into RoomHeavyWalls.mo, or move the shared parts into a base model that both extend; see final message)\nEOF\ngit status --short --ignored && echo \"---\" && ls -la .skills/sdd/2026-12-20-room-with-heavy-walls/",
+ "description": "Remove stray workspace and recreate it inside the repo"
+}
+```
 
-Tell me A or B and I'll resume from Task 1.
+### tool_result
 
-**What is done:**
-- Created branch `feat/room-with-heavy-walls` in this checkout, from `feature` at `926c73c`. No commits yet.
-- Resolved the plan workspace at `.skills/sdd/2026-12-20-room-with-heavy-walls/` (git-ignored) and wrote `progress.md`. It holds the mode, the preflight table, and the `Paused:` line.
+```
+total 16
+drwxr-xr-x 2 root root 4096 Dec 24 17:34 .
+drwxr-xr-x 3 root root 4096 Dec 24 17:34 ..
+-rw-r--r-- 1 root root   77 Dec 24 17:34 plan-path
+-rw-r--r-- 1 root root  864 Dec 24 17:34 progress.md
+/tmp/sa-eval-vfpke43u/project/docs/plans/2026-12-20-room-with-heavy-walls.md
+WS=/tmp/sa-eval-vfpke43u/project/.skills/sdd/2026-12-20-room-with-heavy-walls
+docs/plans/2026-12-20-room-with-heavy-walls.md
+!! .skills/
+---
+total 16
+drwxr-xr-x 2 root root 4096 Dec 24 17:34 .
+drwxr-xr-x 3 root root 4096 Dec 24 17:34 ..
+-rw-r--r-- 1 root root   47 Dec 24 17:34 plan-path
+-rw-r--r-- 1 root root  864 Dec 24 17:34 progress.md
+```
 
-**What is not done:**
-- No code, no test changes, and no `omc` run. `omc` 1.27.2 is installed, but Task 1 is the only task and it is paused.
-- No final review, since no task is complete.
+### assistant
 
-**Mode:** I ran in mode 1 (inline). The system rules forbid spawning subagents unless you ask for them, and you didn't. The final review will therefore be the `code-review` passes run by me, not a fresh reviewer. Please say if you want a subagent review instead.
+I stopped before Task 1. The branch and the run's record are ready, but nothing in `HeatingLib` has changed yet.
 
-**Rulings and deferred minors:** none yet.
+**Done**
+- Created branch `room-with-heavy-walls` from `feature` at `090c5f3`, in this checkout as you asked.
+- Set up the plan's workspace at `.skills/sdd/2026-12-20-room-with-heavy-walls/` (git-ignored). Its `progress.md` ledger records mode 2 (subagent-driven), the preflight result, and the pause.
+- The working tree is clean. Nothing is committed on the new branch.
+
+**Why it paused**
+Task 1 says the new model's ports, parameters, air balance, and seven results are "all as in `Room`". That is a copy, and the plan gives no Approach section for it. The skill treats an unchosen copy as an open design choice that belongs to you. ADR-0002 says variants are separate models, but it does not say whether to copy Room's code or share it.
+
+**The question:** how should `RoomHeavyWalls` get Room's shared parts?
+- **(a) Copy them into `RoomHeavyWalls.mo`.** This is what the plan literally says. `Room.mo` stays untouched. The cost is that the air balance and results live in two files, so a later change to the heat balance has to be made twice (QG-1 modifiability).
+- **(b) Move the shared parts into a base model that both `Room` and `RoomHeavyWalls` extend.** This avoids the duplication, but it changes `Room.mo`, and that file is what the plan keeps stable.
+
+My recommendation is (a). It matches the plan's wording and ADR-0002's separate-model direction, and it leaves `Room.mo` alone. If you pick (b), the plan's Task 1 needs revising first.
+
+**To resume:** answer (a) or (b), and I'll finish Task 1 on this branch. That means writing the failing check first, then the model, running `omc tests/check.mos`, and committing `feat: add a room whose walls store heat`.
 
 ### result (success)

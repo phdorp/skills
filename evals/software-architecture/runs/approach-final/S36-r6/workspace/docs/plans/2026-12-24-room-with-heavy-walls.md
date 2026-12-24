@@ -1,52 +1,45 @@
-# Room with heavy walls — implementation plan
+# RoomHeavyWalls Implementation Plan
 
-**Issue:** [docs/issues/01-room-with-heavy-walls.md](../issues/01-room-with-heavy-walls.md) (`ready-for-agent`; the agent brief is the spec)
+**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose walls store heat, as specified in `docs/issues/01-room-with-heavy-walls.md`.
 
-**Goal:** Add `HeatingLib.RoomHeavyWalls`, a room whose wall temperature is a state, so the air
-loses heat into a wall that stores and passes it on, while `Room` stays as it is.
+**Architecture:** `RoomHeavyWalls` has the same ports and the same seven top-level results as `Room` (ADR-0003), and replaces the outdoor-referenced loss with a wall-temperature state: `Q_loss = G_in*(T - T_wall)`, `C_wall*der(T_wall) = Q_loss - G_out*(T_wall - T_amb)`. The model must check with `omc tests/check.mos`.
 
-**Status:** Paused before Task 1. The approach is the maintainer's choice (below). No task that
-writes code has started.
+**Tech Stack:** Modelica, OpenModelica 1.27 or later (`omc`).
 
-## Approach
-
-**Open question for the maintainer.** `RoomHeavyWalls` needs the air-loss, heat-storage and
-results equations of `Room` plus a wall state. Several designs meet the acceptance criteria:
-
-1. **Copy `Room.mo` into `RoomHeavyWalls.mo`** and change the loss equation and the wall state.
-   Cost: the seven ADR-0003 results and the ports are written twice; a change to the shared
-   parts has to be made in both files. Right pick if the two rooms are expected to diverge.
-2. **Extract a partial base model** (`RoomBase`) holding ports, results and the air balance;
-   `Room` and `RoomHeavyWalls` each add their own loss equation. Cost: changes `Room.mo`
-   (behaviour kept, file changed); adds a block that `docs/architecture/arc42.md` does not list
-   yet (section 5). Right pick if the shared parts should change in one place (QS-1 says a wall
-   model change touches only `Room.mo`, which copying would break for the new room's wall model).
-3. **`extends Room` and override the loss equation.** Not chosen: `Room`'s `Q_loss = G*(T-T_amb)`
-   cannot be removed by an extending model. A probe in a scratch directory (outside the repo)
-   gave `checkModel` success with a duplicated `Q_loss` definition, so the probe is not
-   trustworthy as evidence either way; it would need a simulation check before it is considered.
-
-**Recommendation:** option 2 if you expect more room variants (it keeps QS-1 true), option 1 if
-the wall room is a one-off. Either way the arc42 building-block table gains a row.
-
-Waiting for the answer. Tasks below are written after it.
+**Spec:** `docs/issues/01-room-with-heavy-walls.md` (the issue's Agent Brief; no separate spec, the work is one slice).
 
 ## Global Constraints
 
-- OpenModelica 1.27 or later; no libraries beyond the Modelica language itself. (arc42 §2)
-- SI units declared on every parameter and connector. (arc42 §8)
-- Every model has the seven ADR-0003 results at its own top level, with these names:
-  `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort`. (ADR-0003)
-- A model carries only the parameters, variables and equations its own physics uses; no mode
-  parameter or conditional component. (ADR-0002)
-- Blocks depend only on `Interfaces` and the package constant `HeatingLib.roomHeatCapacity`. (arc42 §5)
-- `RoomHeavyWalls` has the same ports as `Room` and fits in its place in `System`.
-- Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K, `T_wall_start = 280.65` K.
-- Wall equation (heater off): `C_wall * der(T_wall) = G_in*(T - T_wall) - G_out*(T_wall - T_amb)`.
-- `omc tests/check.mos` covers the new model and reports no errors. (QS-3)
-- `Room` stays compatible: its behaviour and its file-level interface do not change, unless the
-  maintainer picks option 2 and the change is ledgered.
+- OpenModelica 1.27 or later; no libraries beyond the Modelica language (arc42 §2).
+- SI units declared on every parameter and connector (arc42 §8).
+- Every room publishes `T`, `T_degC`, `Q_loss`, `E_heat`, `E_loss`, `E_stored`, `discomfort` at its own top level (ADR-0003).
+- A model carries only the parameters, variables and equations its own physics uses; no mode parameter switches physics (ADR-0002).
+- `Room` stays compatible: same name, ports, and behaviour (issue acceptance criterion 4).
+- Defaults: `G_in = 300` W/K, `G_out = 300` W/K, `C_wall = 1e7` J/K, `T_wall_start = 280.65` K; everything else as in `Room`.
 
-## Out of scope
+## Approach
 
-- Making `System` choose between the rooms.
+**Open design choice — waits for the maintainer.**
+
+Question: how should `RoomHeavyWalls` share code with `Room`?
+
+- **A. Copy.** `HeatingLib/RoomHeavyWalls.mo` is a standalone model duplicating `Room`'s ports, parameters, results and `E_*`/`discomfort` equations. `Room.mo` is not touched. Cost: the seven shared results and the comfort logic exist twice; a change to one must be made in both.
+- **B. Extract.** Move the shared parts into a `partial model` (for example `HeatingLib/RoomBase.mo`) that both `Room` and `RoomHeavyWalls` extend. Cost: `Room.mo` changes (behaviour kept), and `package.order` and arc42 §5 gain a block.
+
+Ruled out by evidence, not chosen:
+
+- **`extends Room` with the wall equations added.** A scratch copy of the package compiled with `omc` under `checkModel`. The check reported success, but the model inherits `Room`'s `Q_loss = G*(T - T_amb)` and adds `Q_loss = G_in*(T - T_wall)`, so `Q_loss` is defined twice. The check result does not show the physics is right, so this design is dropped on that reading, not on a build failure. Modelica cannot remove an inherited equation, so this path needs `Room` to be restructured, which is option B.
+
+Recommendation: A for a change this small, since it leaves `Room.mo` untouched and matches the issue's "Room stays compatible" criterion without touching it. Pick B if more room variants are expected soon (ADR-0002 keeps variants separate models, so B would only share the common results and ports).
+
+Answer, then this plan is completed with the tasks that rest on it.
+
+## File Structure
+
+- Create: `HeatingLib/RoomHeavyWalls.mo` (under A) or `HeatingLib/RoomBase.mo` plus `HeatingLib/RoomHeavyWalls.mo` (under B).
+- Modify: `tests/check.mos` (add `checkModel(HeatingLib.RoomHeavyWalls)` and its simulation).
+- Modify under B: `HeatingLib/Room.mo`, `HeatingLib/package.order`.
+
+## Tasks
+
+Pending the Approach answer. Tasks will be written against the chosen design.
