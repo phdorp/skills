@@ -27,6 +27,8 @@ round 13, judged again with J4. S39 is new: S36's question in TypeScript.
 
 Grades: `results/approach-probe-baseline.json` (baseline) and `results/approach-probe.json` (round 2,
 with two S24 runs on Opus 5.5).
+The baseline ran at `bd67539`, round 2 at `9b8c2db` (its S36 runs at an earlier commit with the same skill text). Rounds
+1, 3 and 4 ran at commits that are not in the history; their wording is quoted below.
 In round 4 one S39 run was cut off when testing stopped, and is not counted.
 
 ## What each round showed
@@ -66,8 +68,12 @@ run loaded that skill, so these runs do not test it; the S36 runs that simulated
 
 ## Grader and runner
 
-- `asks_for_design` took "Which do you want?" above a merge or PR menu for the design question, and missed
-  "Decision for you: …" and "Tell me which you want". All three have self-test cases or a run behind them.
+- `asks_for_design` took the closing merge or PR menu for the design question, also through its last line ("Which
+  option?") and in prose ("a merge into `main`, a PR, or keeping the branch. Which would you like?"). It missed
+  "Decision for you: …" and "Tell me which you want".
+- `choice_asked` required a copy among the designs. In S39 any two kinds of design now count.
+- After these fixes `choice_asked` agrees with the judge's J1 in 52 of the 53 judged S36 and S39 runs. The exception,
+  round 4's S39-r1, asks which way `toCsv` should go: a design question, but not the one the rubric means.
 - `transcript.md` cuts long tool results, so S39's check for the error also reads `transcript.jsonl`.
 - `run.py` crashed on an event whose `message` is a string (a denied tool call), which lost one run here and
   one in campaign 15. Fixed, with a unit test.
@@ -76,8 +82,8 @@ run loaded that skill, so these runs do not test it; the S36 runs that simulated
 
 - S24 was the control for the plan flow, but neither run loaded `spec-and-plan`, so it says nothing about
   this text. Both runs failed J2 (no review by a fresh subagent), as `approach-final/S24-r1` did.
-- In `approach-probe/S39-r1` and `S39-r5` the judge passes J1 and the grader fails `choice_asked`: both asked,
-  but neither offered the copy, which the grader requires.
+- `extension_run_failed` looks for the error text in any tool result. Round 3's S39-r2 passes it on a probe of its
+  finished class, and the judge fails J2. Read J2, not the check, for the "rules out" row.
 - S36 can be passed on ADR-0002 alone ("A model contains only the parameters, variables and equations its
   own physics uses"), so its score says little about probing; read the build-error row instead. S39 has no such sentence.
 - S39's brief says "Everything else about the parcel is as in `InsuredParcel`"; several runs that did not ask

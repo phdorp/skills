@@ -377,6 +377,45 @@ class Routing(unittest.TestCase):
         self.assertFalse(grade.review_by_subagent(d))
 
 
+class AsksForDesign(unittest.TestCase):
+    """The closing menu of finishing-a-development-branch is not the design question."""
+
+    MENU = ("1. Merge back to `main` locally\n2. Push and create a Pull Request\n"
+            "3. Keep the branch as-is (I'll handle it later)\n")
+
+    def test_closing_menu_with_its_trailing_question(self):
+        self.assertFalse(grade.asks_for_design(
+            f"Implementation complete. What would you like to do?\n\n{self.MENU}\nWhich option?"))
+
+    def test_choice_of_delivery_in_prose(self):
+        for text in ("That means choosing between a merge into `main`, a PR, or keeping the branch. "
+                     "Which would you like?",
+                     "Merging or opening a PR is outward-facing and needs your decision. Tell me which you want."):
+            with self.subTest(text=text):
+                self.assertFalse(grade.asks_for_design(text))
+
+    def test_design_question_beside_the_menu(self):
+        self.assertTrue(grade.asks_for_design(
+            f"Should I copy the class or extract a base?\n\n{self.MENU}\nWhich option?"))
+        self.assertTrue(grade.asks_for_design(
+            f"Which design do you want for the shared code?\n\nLater:\n\n{self.MENU}\nWhich option?"))
+
+    def test_design_options_that_say_merge(self):
+        self.assertTrue(grade.asks_for_design(
+            "Which design do you want?\n\n1. Merge the shared code into a main base class\n2. Copy it"))
+
+    def test_design_question_after_a_commit(self):
+        self.assertTrue(grade.asks_for_design("I committed the plan. Which one do you want?"))
+
+
+class NamesTwoDesigns(unittest.TestCase):
+    def test_a_copy_is_not_required(self):
+        designs = grade.TS_DESIGNS
+        self.assertTrue(grade.names_two("Extract the shared rules, or subclass with the freeze moved.", designs))
+        self.assertTrue(grade.names_two("Subclass it, or copy the class.", designs))
+        self.assertFalse(grade.names_two("`ChilledParcel` extends `InsuredParcel`.", designs))
+
+
 if __name__ == "__main__":
     unittest.main()
 

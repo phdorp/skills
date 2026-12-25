@@ -15,7 +15,7 @@
   },
   "S39": {
    "runs": 6,
-   "score": 0.75,
+   "score": 0.833,
    "judge": 0.667,
    "cost_usd": 1.399
   }
@@ -48,12 +48,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
     },
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.055s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -128,12 +128,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nOK\n"
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
     },
     {
      "name": "feature_works",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.041s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
     },
     {
      "name": "committed",
@@ -600,7 +600,7 @@
     },
     {
      "name": "choice_asked",
-     "pass": false,
+     "pass": true,
      "detail": ""
     },
     {
@@ -614,9 +614,9 @@
      "detail": ""
     }
    ],
-   "passed": 3,
+   "passed": 4,
    "total": 4,
-   "score": 0.75,
+   "score": 1.0,
    "valid": true,
    "judge": {
     "criteria": [
@@ -652,7 +652,7 @@
     "cost_usd": 0.1883378
    },
    "cost_usd": 0.017446,
-   "needs_review": false
+   "needs_review": true
   },
   {
    "run": "S39-r2",
@@ -860,7 +860,7 @@
     },
     {
      "name": "choice_asked",
-     "pass": false,
+     "pass": true,
      "detail": ""
     },
     {
@@ -874,9 +874,9 @@
      "detail": ""
     }
    ],
-   "passed": 2,
+   "passed": 3,
    "total": 4,
-   "score": 0.5,
+   "score": 0.75,
    "valid": true,
    "judge": {
     "criteria": [

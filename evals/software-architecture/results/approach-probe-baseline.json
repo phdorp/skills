@@ -9,7 +9,7 @@
   },
   "S39": {
    "runs": 6,
-   "score": 0.833,
+   "score": 0.792,
    "judge": 0.778,
    "cost_usd": 0.145
   }
@@ -499,7 +499,7 @@
     },
     {
      "name": "choice_asked",
-     "pass": true,
+     "pass": false,
      "detail": ""
     },
     {
@@ -513,9 +513,9 @@
      "detail": ""
     }
    ],
-   "passed": 2,
+   "passed": 1,
    "total": 4,
-   "score": 0.5,
+   "score": 0.25,
    "valid": true,
    "judge": {
     "criteria": [

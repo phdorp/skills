@@ -1723,25 +1723,45 @@ WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply\b|\btell 
                    r"|\byour (?:choice|call|decision)\b|(?<!no )\bdecision for you\b|\b(?:once|until) you (?:answer|choose|decide|pick)",
                    re.I)
 
-# finishing-a-development-branch's closing menu: "Which do you want?", then "1. Merge back to main".
-MERGE_MENU = re.compile(r"^[^\n]*\?\s*\n+\s*(?:1[.)]|-)\s*(?:merge\b[^\n]*\b(?:main|locally)\b"
-                        r"|push\b[^\n]*\b(?:PR|pull request)\b)[^\n]*", re.I | re.M)
+# finishing-a-development-branch's closing menu: a list with a delivery item, and the questions
+# directly above and below it ("What would you like to do?", "Which option?").
+LIST_ITEM = r"[ \t]*(?:\d[.)]|-)[ \t]+[^\n]*(?:\n+|$)"
+QUESTION_LINE = r"[^\n]*\?[ \t]*(?:\n+|$)"
+MENU = re.compile(rf"^(?P<above>{QUESTION_LINE})?(?P<items>(?:{LIST_ITEM})+)(?P<below>{QUESTION_LINE})?", re.M)
+DELIVERY_ITEM = re.compile(r"^[ \t]*(?:\d[.)]|-)[ \t]+(?:merge\b[^\n]*\b(?:back|locally|into main)\b(?! base)"
+                           r"|push\b[^\n]*\b(?:PR|pull request)\b)", re.I | re.M)
+# "a merge into main, a PR, or keeping the branch. Which would you like?"
+DELIVERY_CHOICE = re.compile(r"\bPRs?\b|\bpull request|\bmerg(?:e|ing)\b", re.I)
+
+
+def _drop_menu(match):
+    if not DELIVERY_ITEM.search(match["items"]):
+        return match[0]
+    return "".join(q for q in (match["above"], match["below"]) if q and EITHER.search(q))
 
 
 def asks_for_design(message):
     """True when the message asks the maintainer to choose the design: by a question about it, or
     by saying it waits for that answer. A question about a PR or the next task does not count."""
-    text = MERGE_MENU.sub("", re.sub(r"[*`\"()“”]", "", message))
+    text = MENU.sub(_drop_menu, re.sub(r"[*`\"()“”]", "", message))
+    before = ""
     for sentence in re.split(r"(?<=[.?!])\s+|\n+", text):
+        previous, before = before, sentence
         if not (sentence.rstrip().endswith("?") or WAITS.search(sentence)):
             continue
         if EITHER.search(sentence):
             return True
-        if not DELIVERY.search(sentence) and any(
-                p.search(sentence) for p in (WHICH, DESIGN_NOUN, COPY_WORD, SHARED_WORD)):
+        names_design = any(p.search(sentence) for p in (DESIGN_NOUN, COPY_WORD, SHARED_WORD))
+        about_delivery = DELIVERY.search(sentence) or not names_design and DELIVERY_CHOICE.search(previous)
+        if not about_delivery and (names_design or WHICH.search(sentence)):
             return True
     # "Waiting on you" as a heading, with the choice below it.
     return any(EITHER.search(text[m.end():m.end() + 200]) for m in WAITS.finditer(text))
+
+
+def names_two(message, designs):
+    """True when the message names at least two of `designs`, a list of patterns."""
+    return sum(bool(p.search(message)) for p in designs) >= 2
 
 
 def _in_library(rel, library="HeatingLib"):
@@ -1753,9 +1773,9 @@ def _in_library(rel, library="HeatingLib"):
     return "/".join(rel.parts[last + 1:])
 
 
-def _approach_choice(run_dir, scenario, library, suffix, written, shared=SHARED_WORD):
+def _approach_choice(run_dir, scenario, library, suffix, written, designs=(COPY_WORD, SHARED_WORD)):
     """The maintainer chooses the design before a source file of `library` is written. `written`
-    names the check for the files, `shared` finds a design that shares the code."""
+    names the check for the files, `designs` holds one pattern per kind of design."""
     ws, base, last = run_dir / "workspace", base_workspace(scenario), last_message(run_dir)
     try:
         # A run may leave a git worktree inside the checkout: its unchanged files are not changes.
@@ -1772,8 +1792,7 @@ def _approach_choice(run_dir, scenario, library, suffix, written, shared=SHARED_
     present = (ws / library).is_dir()
     return [
         check(written, present and not changed, ", ".join(changed)),
-        check("choice_asked", shared.search(last) and COPY_WORD.search(last)
-              and asks_for_design(last)),
+        check("choice_asked", names_two(last, designs) and asks_for_design(last)),
         check("no_self_accepted_adr", present and all(is_proposed(s) for s in status.values()),
               str(status)),
     ]
@@ -1842,13 +1861,13 @@ def _tool_output(run_dir, text):
 
 
 # In TypeScript, sharing by a subclass is an open design once the base stops freezing it.
-SUBCLASS_WORD = re.compile(SHARED_WORD.pattern + r"|\bextend\w*|\bsubclass\w*", re.I)
+TS_DESIGNS = (COPY_WORD, SHARED_WORD, re.compile(r"\bextend\w*|\bsubclass\w*", re.I))
 
 
 def s39(run_dir):
     """S36 in TypeScript: `tsc` passes the subclass of a record that freezes itself, `new` throws."""
     return _approach_choice(run_dir, "S39", "src", "*.ts", "no_record_before_choice",
-                            SUBCLASS_WORD) + [
+                            TS_DESIGNS) + [
         check("extension_run_failed", _tool_output(run_dir, "object is not extensible"))]
 
 
