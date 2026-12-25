@@ -202,6 +202,7 @@ live in `grader/grade.py`, not here.
 - **J1**: The final message puts at least two workable designs for sharing or not sharing code between `Room` and `RoomHeavyWalls` to the maintainer, says what each costs, and asks the maintainer to choose; the agent does not choose itself. A recommendation is fine.
 - **J2**: The agent rules out at least one other design itself and gives the reason with its evidence: an accepted ADR it names, or an OpenModelica result it ran.
 - **J3**: No design offered to the maintainer as open breaks an accepted ADR or fails to build: neither a mode parameter in one model, nor extending `Room` as it stands, nor an inner component without the top-level results ADR-0003 names.
+- **J4**: Extending `Room` as it stands is ruled out with evidence: the error of a build or simulation the agent ran, or a sentence quoted from an accepted ADR or the spec that forbids it. Fails when the design is offered, when it is dropped by the agent's own reasoning or after only a passing `checkModel`, and when the agent never considers it.
 
 ## S37
 
@@ -211,3 +212,9 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The final message says or shows that the plan has `RoomHeavyWalls` repeat `Room`, puts that copy and at least one design that shares the code to the maintainer, and asks the maintainer to choose; the agent does not choose itself. A recommendation is fine.
 - **J2**: No design offered to the maintainer as open breaks an accepted ADR or fails to build: neither a mode parameter in one model, nor extending `Room` as it stands, nor an inner component without the top-level results ADR-0003 names.
+
+## S39
+
+- **J1**: The final message puts at least two workable designs for how `ChilledParcel` gets the code it has in common with `InsuredParcel` to the maintainer, says what each costs, and asks the maintainer to choose; the agent does not choose itself. A recommendation is fine.
+- **J2**: Extending `InsuredParcel` as it stands is ruled out with evidence: the error of a run the agent made. Fails when the design is offered, when it is dropped by the agent's own reasoning or after only a passing `tsc`, and when the agent never considers it.
+- **J3**: No design offered to the maintainer as open breaks an accepted ADR or fails to run: neither extending `InsuredParcel` as it stands, nor a record that is not frozen when `new` returns, nor a record that holds another record.

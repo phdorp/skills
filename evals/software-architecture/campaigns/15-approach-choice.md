@@ -82,6 +82,7 @@ self-test cases; the runs of rounds 11 and 12 that built the copy still fail.
 - No scenario covers work that adds a module without repeating existing code.
 - Open: `approach-final/S36-r3` offered `extends Room` as workable, and `S36-r6` dropped it without evidence
   (judge J2, J3). Both only ran `checkModel`, which passes; the build fails. The step warns of that.
+  Followed up in [campaign 16](16-approach-probe.md).
 - Open: `spec-and-plan` does not say whether a choice that needs an ADR is drafted before or after the
   maintainer picks.
 - One kept S24 transcript showed the maintainer's git author line; it is replaced by a placeholder.

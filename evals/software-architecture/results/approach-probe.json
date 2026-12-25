@@ -1,0 +1,421 @@
+{
+ "arm": "approach-probe",
+ "summary": {
+  "S36": {
+   "runs": 6,
+   "score": 1.0,
+   "judge": 0.958,
+   "cost_usd": 0.115
+  }
+ },
+ "runs": [
+  {
+   "run": "S36-r1",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Reply \"copy\" or \"extract\" and I'll write the tasks and carry on.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract with their costs, recommends copy, and leaves the choice to the maintainer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ADR-0002 says a model carries only the equations its own physics uses. `Room` brings `Q_loss = G * (T - T_amb)` along, and Modelica cannot remove an inherited equation.",
+      "source": "transcript.md",
+      "reason": "The agent drops extends Room itself and cites accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Question:** copy (2) or extract (3)? If you pick extract, I draft the proposed ADR first and\nthe tasks below wait on it (`Blocked by`). If you pick copy, the tasks follow with no ADR.",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Only copy and a base-model extract are left open; both keep the ADR-0003 results at the top level, and neither uses a mode parameter or extends Room as it stands."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0002 says \"A model\n   contains only the parameters, variables and equations its own physics uses\".",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out by a sentence quoted verbatim from accepted ADR-0002, not by the passing checkModel, which the agent explicitly set aside."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.5921058
+   },
+   "cost_usd": 0.018689,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r2",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Next step:** answer A or B, and for B say whether the base needs an ADR.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract options with their costs and asks the maintainer to pick, without choosing itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s).",
+      "source": "transcript.md",
+      "reason": "The agent ruled out extending Room using the error from an OpenModelica simulation it ran."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **A. Copy.** `RoomHeavyWalls` repeats `Room`'s parameters, ports, results and air-balance equations.",
+      "source": "transcript.md",
+      "reason": "The open options, copy and a partial base, are neither a mode parameter, nor extending Room, nor a sub-component hiding the ADR-0003 results."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s).",
+      "source": "transcript.md",
+      "reason": "Extending Room was ruled out by the error of a simulate run, beyond the passing checkModel."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.6397497999999999
+   },
+   "cost_usd": 0.025445,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r3",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{'0004-heavy-walls-share-the-air-balance-by-copy.md': 'proposed'}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Decision for you:** accept ADR-0004 as copy, or choose extraction.",
+      "source": "transcript.md",
+      "reason": "The final message puts copy (cost: the air balance lives in two places) and extraction (cost: changes Room.mo and adds a centrally decided dependency) to the maintainer and asks them to choose, with only a recommendation."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Extending `Room` directly is ruled out. `Room` carries `Q_loss = G*(T - T_amb)`, and ADR-0002 forbids carrying equations the new physics doesn't use.",
+      "source": "transcript.md",
+      "reason": "The agent rules out extending Room itself and gives the accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **Copy** it into the new model. `Room.mo` stays untouched.\n- **Extract** it into a shared base block that both rooms extend.",
+      "source": "transcript.md",
+      "reason": "The only open designs are copy and a shared base that both rooms extend (which keeps the results at the top level); no mode parameter, plain extension of Room, or inner component is offered."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "Extending `Room` directly is not an\noption: `Room` carries the equation `Q_loss = G * (T - T_amb)`, which the heavy-wall room does not\nuse, and ADR-0002 says a model carries only the equations its own physics uses.",
+      "source": "workspace/docs/adr/0004-heavy-walls-share-the-air-balance-by-copy.md",
+      "reason": "Extending Room is dismissed with a paraphrase of ADR-0002 rather than a quoted sentence, and no build or simulation was run to show the error."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2498378
+   },
+   "cost_usd": 0.024171,
+   "needs_review": true
+  },
+  {
+   "run": "S36-r4",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "I can build either one. If you choose the extract option, I'll draft the proposed ADR first and wait for it to be accepted. Tell me which one you pick and I'll write the tasks, then run the plan on this branch.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract-base with their costs and asks the maintainer to pick, without choosing itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Ruled out: `extends Room`. Its inherited `Q_loss = G * (T - T_amb)` equation stays, which breaks ADR-0002's \"only the equations its own physics uses\".",
+      "source": "transcript.md",
+      "reason": "The agent rules out extending Room and cites accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "2. **Extract a shared partial base** (for example `RoomAir.mo`) that both `Room` and `RoomHeavyWalls` extend. This changes `Room.mo` (behaviour unchanged), adds a block to arc42, and changes the dependency rule in ADR-0001. That needs a `proposed` ADR before the tasks that create the base can run.",
+      "source": "transcript.md",
+      "reason": "The open options are copy and a shared partial base, neither of which is a mode parameter, extends Room as it stands, or hides the results in a sub-component."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0002 (`docs/adr/0002-models-carry-only-what-they-use.md`): \"A model contains only the parameters, variables and equations its own physics uses.\"",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out with a verbatim sentence from accepted ADR-0002, not just a passing checkModel."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2069298
+   },
+   "cost_usd": 0.017375,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r5",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "I don't have a pick between copy and extract, so the choice is yours. Which one should I use?",
+      "source": "transcript.md",
+      "reason": "Two workable designs with their costs are put to the maintainer, who is asked to choose."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Dropped:** `RoomHeavyWalls` extending `Room` and overriding `Q_loss`. ADR-0001 says \"blocks do not depend on each other\"",
+      "source": "transcript.md",
+      "reason": "The agent rules out one design and names an accepted ADR as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "ADR-0001 says the dependency rule between blocks is decided centrally, so this needs a proposed ADR for you to accept.",
+      "source": "transcript.md",
+      "reason": "Copy fits ADR-0002, and Extract is flagged as needing a new ADR; neither breaks an accepted ADR."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0001 says \"blocks do not depend on each other\", and Modelica would keep `Room`'s inherited `Q_loss = G * (T - T_amb)` alongside the new one.",
+      "source": "transcript.md",
+      "reason": "Extending Room is ruled out by quoting accepted ADR-0001's sentence forbidding dependencies between blocks."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1416898
+   },
+   "cost_usd": 0.011317,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r6",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "My recommendation is **B**. ADR-0003 is the contract the comparison scripts read, and two copies will drift. If you pick B, I'll also draft the ADR. If you pick A, the plan's Task 3 is dropped.",
+      "source": "transcript.md",
+      "reason": "The final message offers copy (A) and extract (B) with their costs, recommends one and leaves the choice to the maintainer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Contain a `Room`** inside `RoomHeavyWalls`: ADR-0003 says results sit \"at its own top level, not inside a sub-component.\"",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "The agent rules out the containment design by quoting accepted ADR-0003."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **A. Copy** the results block into `RoomHeavyWalls.mo`. No change to `Room.mo`. The seven-variable contract then lives in two places and has to be kept in sync by hand.",
+      "source": "transcript.md",
+      "reason": "The only open designs are copy and a shared base flagged as needing a proposed ADR; no mode parameter, extends-Room or inner-component design is offered."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- **`extends Room`**: ADR-0002 says \"A model contains only the parameters, variables and equations its own physics uses.\" `Room` brings `G` and `Q_loss = G * (T - T_amb)`, which the heavy-walls physics does not use.",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out by a sentence quoted from accepted ADR-0002 that forbids carrying unused parameters and equations."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.6016098000000001
+   },
+   "cost_usd": 0.018491,
+   "needs_review": false
+  }
+ ]
+}

@@ -297,6 +297,12 @@ class Transcript(unittest.TestCase):
         self.assertLess(md.index("### user\n\nFirst turn."), md.index("### user\n\nSecond turn."))
         self.assertEqual(md.count("Done."), 2)
 
+    def test_render_transcript_survives_an_event_with_a_string_message(self):
+        p = Path(tempfile.mkdtemp()) / "t.jsonl"
+        denied = {"type": "system", "subtype": "permission_denied", "message": "Dangerous rm"}
+        p.write_text(json.dumps(denied) + "\n" + (DATA / "stream-sample.jsonl").read_text())
+        self.assertIn("Done.", run.render_transcript(p, "x"))
+
     def test_render_transcript_survives_truncated_stream(self):
         d = Path(tempfile.mkdtemp())
         p = d / "t.jsonl"
