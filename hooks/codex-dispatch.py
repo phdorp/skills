@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Run launch-gate.py in Codex without approving the pending tool call.
 
-spawn_agent counts as Task, so the gate's issue warning and its denials pass through unchanged.
+spawn_agent counts as Task, so the gate's issue warning passes through unchanged. The gate denies
+only Claude Code's Agent, so nothing is denied here. The warning needs a readable prompt: a message
+Codex encrypts, as multi-agent v2 does, gets none.
 Codex takes an edited input only together with an approval of the call, so where the gate would add
 the skill line to a launch prompt, this adapter only advises adding it.
 """

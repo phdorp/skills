@@ -107,7 +107,7 @@ class LaunchGate(unittest.TestCase):
         prompt = ("Record this approved decision in docs/adr/ and change nothing else: "
                   "\"We build the motion source first and defer the 5-DOF check to issue #145.\"")
         result = gate("Agent", {"description": "Record ADR", "prompt": prompt, **ROLE})
-        self.assertIsNone(denied(result), result)
+        self.assert_issue_warned(result)
 
     def test_allows_ticket_brief_from_template(self):
         brief = ("You are implementing ticket 03: parser. "

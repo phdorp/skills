@@ -137,7 +137,8 @@ For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-s
 into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses
 the `.claude/skills-src` submodule path above; adjust the commands if installed elsewhere.
 Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. For a
-`spawn_agent` call that hands out an issue, Codex gets the same warning. For an issue thread or
+`spawn_agent` call that hands out an issue, Codex gets the same warning when the hook can read the
+prompt; a call whose message Codex encrypts, as multi-agent v2 does, gets none. For an issue thread or
 delegated-task launch that lacks the skill line, it gets advice to tell the implementer to use
 `executing-plans`, because Codex accepts an edited prompt only together with an approval of the
 call. Neither blocks the call or approves it. Hook coverage depends on the Codex client and tool

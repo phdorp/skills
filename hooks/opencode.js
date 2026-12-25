@@ -5,7 +5,6 @@
 //   review-gate.py   bash tool          deny     -> throw, so the call does not run
 //   launch-gate.py   task / subagent    context  -> append to the call's result, when it ends
 //                    MCP launch         edit     -> rewrite output.args in place
-//                    either             deny     -> throw
 //   prompt-route.py  user message       context  -> add a synthetic text part
 // OpenCode also sends subagent prompts and expanded slash commands through chat.message; Claude
 // Code's UserPromptSubmit sees neither, so the prompt route skips both.
@@ -23,7 +22,7 @@ const HOOKS = dirname(realpathSync(fileURLToPath(import.meta.url)))
 const LAUNCH_MCP = /^(.+)_(delegate_task|t3_thread_launch|create_threads)$/
 // Claude Code stops a hook after 60 s by default; a hung python3 must not hold the call longer.
 const TIMEOUT_MS = 60_000
-// A failed call gets no after hook, so its warning is never collected; keep only the newest ones.
+// OpenCode 1 runs no after hook for most failed calls, so their warnings are never collected.
 const MAX_WARNINGS = 20
 // Two install modes can load two copies of this file into one process; only one copy may answer.
 // The project's own copy wins (a submodule pins it); otherwise the copy OpenCode loaded first.
@@ -119,7 +118,6 @@ export const SkillsHooks = async ({ directory, worktree, client }) => {
         tool_input: args,
         cwd: directory,
       })
-      if (answer?.permissionDecision === "deny") throw new Error(answer.permissionDecisionReason)
       // OpenCode runs the tool with the args object it passed in, so edit that object in place.
       if (answer?.updatedInput) Object.assign(args, answer.updatedInput)
       if (answer?.additionalContext) {

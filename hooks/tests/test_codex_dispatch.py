@@ -35,6 +35,10 @@ class CodexDispatchTest(unittest.TestCase):
                     text = self.advice({'tool_name': name, 'tool_input': {'message': message}})
                     self.assertIn('whole issue', text)
 
+    def test_encrypted_message_gives_no_output(self):
+        self.assertIsNone(run({'tool_name': 'collaborationspawn_agent', 'tool_input': {
+            'task_name': 'task_a', 'message': 'gAAAAABpQ3xk9Zr2mT7vLw0sHc4yNf1dKe8uJb6oXa5iVg=='}}))
+
     def test_matcher_fires_for_every_spawn_name(self):
         matchers = [h['matcher'] for h in json.loads(SETTINGS.read_text())['hooks']['PreToolUse']
                     if 'codex-dispatch.py' in h['hooks'][0]['command']]
