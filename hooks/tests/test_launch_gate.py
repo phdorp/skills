@@ -124,6 +124,8 @@ class LaunchGate(unittest.TestCase):
             ("tilde", f"~~~verbatim\n{task}\n~~~"),
             ("label among other words", f"``` text verbatim title\n{task}\n```"),
             ("indented three spaces", f"   ```verbatim\n{task}\n   ```"),
+            ("indented under a list step", f"1. Save:\n\n    ```verbatim\n    {task}\n    ```"),
+            ("indented with tabs", f"\t```verbatim\n\t{task}\n\t```"),
             ("longer closer, trailing blanks", f"```verbatim\n{task}\n````  "),
             ("CRLF", f"```verbatim\r\n{task}\r\n```\r\n"),
             ("shorter inner fence", f"````verbatim\n```\nx\n```\n{task}\n````"),
@@ -144,14 +146,14 @@ class LaunchGate(unittest.TestCase):
             ("closer of the other character", f"```verbatim\n{task}\n~~~"),
             ("closer followed by text", f"```verbatim\n{task}\n``` done"),
             ("closer inside a line", f"```verbatim\n{task} ```"),
-            ("closer indented four spaces", f"```verbatim\n{task}\n    ```"),
-            ("opener indented four spaces", f"    ```verbatim\n{task}\n```"),
             ("opener inside a line", f"See ```verbatim\n{task}\n```"),
             ("two backticks", f"``verbatim\n{task}\n``"),
             ("nonverbatim", f"```nonverbatim\n{task}\n```"),
             ("verbatim-ish", f"```verbatim-ish\n{task}\n```"),
             ("backtick in a backtick fence's info", f"```verbatim `x`\n{task}\n```"),
             ("nested in an unmarked fence", f"````\n```verbatim\n{task}\n```\n````"),
+            ("indented, nested in an unmarked fence",
+             f"````\n    ```verbatim\n    {task}\n    ```\n````"),
             ("nested in an unclosed fence", f"````\n```verbatim\n{task}\n```"),
             ("before the fence", f"{task}\n```verbatim\nx\n```"),
             ("after the fence",
@@ -160,6 +162,21 @@ class LaunchGate(unittest.TestCase):
         ):
             with self.subTest(name):
                 self.assert_issue_denied(self.record(prompt))
+
+    def test_counts_an_issue_named_only_inside_a_verbatim_fence(self):
+        prompt = ("Implement the issue below end to end and open a PR.\n\n"
+                  "```verbatim\n#91: Retry uploads\n\nAn upload that fails is lost.\n```")
+        self.assert_issue_denied(self.record(prompt))
+        for tool, field in (("delegate_task", "task"), ("t3_thread_launch", "message")):
+            with self.subTest(tool):
+                self.assertEqual(edited(gate("mcp__t3-code__" + tool, {field: prompt})),
+                                 {field: prompt + "\n\n" + LAUNCH_LINE})
+
+    def test_denies_hand_out_with_review_only_in_a_verbatim_fence_of_a_label_field(self):
+        for field in ("description", "title", "role"):
+            with self.subTest(field):
+                self.assert_issue_denied(gate("Task", {field: "```verbatim\nreview\n```",
+                                                       "prompt": "Implement issue #91."}))
 
     def test_routes_hand_out_although_a_verbatim_fence_names_the_skill(self):
         task = ("Implement issue #91.\n\nPost this comment when you are done:\n"

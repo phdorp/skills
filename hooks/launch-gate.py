@@ -17,9 +17,10 @@ wrong workflow.
 
 A recording task carries text the subagent only copies. It marks that text with a complete
 Markdown fence whose info string has `verbatim` as a whole word (```verbatim, ```markdown
-verbatim). The hook drops such fences before classifying, so their wording neither assigns an issue
-nor exempts an assignment. Everything else is classified in full: other fences and whatever they
-contain, unclosed fences, and all text around a marked fence.
+verbatim). Issue references count wherever they are, inside such a fence too. Implementation
+wording, the text and label exemptions and the skill name are searched outside such fences only:
+in other fences and whatever they contain, in unclosed fences, and in all text around a marked
+fence.
 
 It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
 a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
@@ -37,13 +38,14 @@ IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|atio
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text
 LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
 # A Markdown fence, matched in document order so that a fence inside a longer one stays its content.
-# Opener: three or more backticks or tildes, indented at most three spaces; a backtick fence's info
-# string holds no backtick. Closer: at least as many of the same character. A fence left unclosed
-# runs to the end of the text and has no `closer` group.
+# Opener: three or more backticks or tildes after any spaces or tabs, so a fence under a list step
+# counts; a backtick fence's info string holds no backtick. Closer: at least as many of the same
+# character, however indented. A fence left unclosed runs to the end of the text and has no
+# `closer` group. A fence in a blockquote is not recognised.
 FENCE = re.compile(
-    r"(?m)^[ \t]{0,3}(?P<fence>(?P<marker>`|~)(?P=marker){2,})"
+    r"(?m)^[ \t]*(?P<fence>(?P<marker>`|~)(?P=marker){2,})"
     r"(?!(?<=`)[^\r\n]*`)(?P<info>[^\r\n]*)"
-    r"(?s:.*?)(?:(?P<closer>^[ \t]{0,3}(?P=fence)(?P=marker)*[ \t]*\r?$)|\Z)"
+    r"(?s:.*?)(?:(?P<closer>^[ \t]*(?P=fence)(?P=marker)*[ \t]*\r?$)|\Z)"
 )
 COPY_LABEL = "verbatim"  # the word in a fence's info string that marks text to copy
 PLAN_TASK = re.compile(r"\bTask \d+\b")
@@ -62,7 +64,9 @@ ISSUE_SUBAGENT_REASON = (
     "the maintainer one launch prompt per group to start by hand, or work the groups one after "
     "another in this session, each as an ordinary executing-plans run. To have a subagent record "
     "text (an ADR, glossary entry, tracker comment or map line), put only that text, never "
-    "instructions to carry out, in a fence labelled `verbatim`.")
+    "instructions to carry out, in a fence labelled `verbatim`, longer than any fence inside the "
+    "text. Wording outside the fence is still classified: leave implement, fix, build, resolve "
+    "and 'work on' out of it, titles and paths included.")
 DENY_REASON = ("Name a role agent as subagent_type ({roles}), with any prefix your agent list shows, "
                "or pass model. Without either, the subagent runs on this session's model.")
 
@@ -112,11 +116,12 @@ def assigns_issue(unit):
     if agent in READ_ONLY_AGENTS or agent.rsplit(":", 1)[-1] in read_only_roles(AGENTS_DIR):
         return False
     text = _instruction_text(unit)
-    label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
+    label = " ".join(_without_verbatim_fences(str(unit.get(field, ""))) for field in LABEL_FIELDS)
     if ("code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text)
             or BRIEF_TEMPLATE in text or MERGER_TEMPLATE in text):
         return False
-    return bool(ISSUE.search(text) and IMPLEMENT.search(text))
+    # An issue named only in copied text is still what "the issue below" points at.
+    return bool(ISSUE.search("\n".join(_strings(unit))) and IMPLEMENT.search(text))
 
 
 def hands_out_issue(unit):
