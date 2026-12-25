@@ -112,11 +112,12 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 ## Completion
 
-1. Once a fresh reviewer has given the final review and its fixes are committed, write `Reviewed: <git rev-parse HEAD> — <verdict>`, and end your final message with the same line. Only a fresh reviewer earns it: your own check of the diff does not, however small the change.
+1. Once a fresh reviewer has given the final review and its fixes are committed, write `Reviewed: <git rev-parse HEAD> — <verdict>` to the ledger, and end your final message with the same line. Only a fresh reviewer earns it: your own check of the diff does not, however small the change.
 2. Call the Skill tool with "finishing-a-development-branch" before you write your final message, also when the request asks only for a branch. It skips its own review for the exact HEAD of a `Reviewed:` line. Without that line, its review is this run's final review, and it works without subagents.
-3. `verification-before-completion` governs every claim in your final message.
-4. Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong. Collect every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive: your final message is the only place the decisions you took on your human partner's behalf reach them.
-5. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
+3. Do two things after that skill's review step and before its menu, because a local merge removes the worktree and the ledger in it:
+   - Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong, and every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive and go into the message that shows the menu, your final message: it is the only place the decisions you took on your human partner's behalf reach them.
+   - Then delete this plan's workspace. The git history is the record now. Sibling directories belong to other plans; leave them alone.
+4. `verification-before-completion` governs every claim in your final message.
 
 ## Roles
 

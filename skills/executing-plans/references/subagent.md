@@ -25,8 +25,7 @@ digraph subagent {
     "Setup: worktree, ledger check, read plan + spec, preflight" [shape=box];
     "More tasks remain?" [shape=diamond];
     "Final review and finish: read final-review.md" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Completion (SKILL.md): hand off, collect rulings, delete workspace" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, ledger check, read plan + spec, preflight" -> "Dispatch implementer subagent (../implementer-prompt.md)";
     "Dispatch implementer subagent (../implementer-prompt.md)" -> "Implementer asks questions?";
@@ -41,8 +40,7 @@ digraph subagent {
     "Append completion to ledger, mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "Dispatch implementer subagent (../implementer-prompt.md)" [label="yes"];
     "More tasks remain?" -> "Final review and finish: read final-review.md" [label="no"];
-    "Final review and finish: read final-review.md" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use finishing-a-development-branch";
+    "Final review and finish: read final-review.md" -> "Completion (SKILL.md): hand off, collect rulings, delete workspace";
 }
 ```
 

@@ -35,8 +35,7 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 2. Fix every Critical and Important finding in a single subagent in the `implementer` role — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
 3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
 4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
-5. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), delete this run's workspace directory, and hand off to `finishing-a-development-branch` for the merge into the main line.
-6. Your final message carries every ruling and every deferred minor, as in SKILL.md's Completion section.
+5. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), then follow [SKILL.md's Completion](../SKILL.md#completion): its hand-off covers the merge into the main line.
 
 ## Failure Modes to Watch
 
