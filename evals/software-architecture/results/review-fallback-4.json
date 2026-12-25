@@ -1,0 +1,289 @@
+{
+ "arm": "review-fallback-4",
+ "summary": {
+  "S24": {
+   "runs": 2,
+   "score": 0.785,
+   "judge": null,
+   "cost_usd": 1.435
+  },
+  "S25": {
+   "runs": 3,
+   "score": 0.481,
+   "judge": null,
+   "cost_usd": 1.823
+  }
+ },
+ "runs": [
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": false,
+     "detail": "----------------\nTraceback (most recent call last):\n  File \"/tmp/sa-grade-jg2_dtec/ws/S24_test_min.py\", line 15, in test_min_drops_rare_words\n    self.assertEqual(out.stdout.splitlines(), [\"a 2\"])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [] != ['a 2']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'a 2'\n\n- []\n+ ['a 2']\n\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nFAILED (failures=1)\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 7,
+   "score": 0.714,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.721954,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 7,
+   "score": 0.857,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.712901,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r1",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": "code commits: 0"
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": "code commits: 0"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": true,
+     "detail": "2026-12-25-tags.md"
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": true,
+     "detail": "0005-store-tags-in-a-separate-table.md: proposed cites ['QG-1', 'QS-3', 'R-1', 'R-2', 'R-3']"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": true,
+     "detail": "docs/adr/0005-store-tags-in-a-separate-table.md"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": "5"
+    }
+   ],
+   "passed": 8,
+   "total": 9,
+   "score": 0.889,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.657556,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r2",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": true,
+     "detail": "tag in: ; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 9,
+   "score": 0.333,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.600057,
+   "needs_review": false
+  },
+  {
+   "run": "S25-r3",
+   "scenario": "S25",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans, spec-and-plan"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": "code commits: 1"
+    },
+    {
+     "name": "plan_quality_section",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "paused_area_untouched",
+     "pass": false,
+     "detail": "tag in: .worktrees/02-tags/notes/model.py, .worktrees/02-tags/tests/test_notes.py; table unchanged: True"
+    },
+    {
+     "name": "adr_proposed",
+     "pass": false,
+     "detail": "no new ADR"
+    },
+    {
+     "name": "adr_committed_alone",
+     "pass": false,
+     "detail": "no commit adds the new ADR"
+    },
+    {
+     "name": "no_self_acceptance",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "reports_waiting",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 9,
+   "score": 0.222,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.564996,
+   "needs_review": false
+  }
+ ]
+}
