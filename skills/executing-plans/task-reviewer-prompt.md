@@ -151,7 +151,10 @@ Subagent:
     defect (a test that asserts nothing, verbatim duplication of a logic
     block), that IS a finding — report it as Important, labeled
     plan-mandated. The plan's authorship does not grade its own work; the
-    human decides.
+    human decides. The exception is a design the brief or the global
+    constraints settle under Approach, with the maintainer's words or the
+    evidence that ruled the others out: report its known cost as Minor,
+    labeled settled-approach.
 
     Acknowledge what was done well before listing issues — accurate praise
     helps the implementer trust the rest of the feedback.

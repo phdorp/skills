@@ -112,13 +112,17 @@ Subagent:
     worse than no work. You will not be penalized for escalating.
 
     **STOP and escalate when:**
-    - The task requires architectural decisions with multiple valid approaches
     - You need to understand code beyond what was provided and can't find clarity
     - You feel uncertain about whether your approach is correct
     - The task involves restructuring existing code in ways the plan didn't anticipate
     - You've been reading file after file without progress
 
-    **How to escalate:** report status BLOCKED or NEEDS_CONTEXT. Describe
+    **Several workable designs** that the brief does not choose between, such as
+    copying existing code or extracting what both share: report NEEDS_DECISION
+    with the options, their costs and your recommendation, as the spec-and-plan
+    skill's "Choose the approach" says. Leave the code behind it unwritten.
+
+    **How to escalate the rest:** report status BLOCKED or NEEDS_CONTEXT. Describe
     specifically what you're stuck on, what you tried, and what help you need.
 
     ## Before Reporting Back: Self-Review
@@ -173,7 +177,7 @@ Subagent:
     - Your concerns, if any
     - The report file path
 
-    If BLOCKED or NEEDS_CONTEXT, put the specifics in the final message
+    If BLOCKED, NEEDS_CONTEXT or NEEDS_DECISION, put the specifics in the final message
     itself — the controller acts on it directly.
 
     Use DONE_WITH_CONCERNS if you completed the work but have doubts about

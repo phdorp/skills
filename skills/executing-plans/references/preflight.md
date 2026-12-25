@@ -14,6 +14,6 @@ The scan's output is a table, not a verdict:
 
 "The scan is clean" without those rows is not a scan you ran. Write the table to the ledger.
 
-Rule on everything the rows surface before execution begins: the spec is the binding authority, the plan is its argument. Record each ruling beside its row, then start Task 1. The review loop remains the net for conflicts that only emerge from implementation.
+Rule on everything the rows surface before execution begins, except an open design choice, which goes to the maintainer ([SKILL.md](../SKILL.md) › Continuous Execution). For the rest, the spec is the binding authority, the plan is its argument. Record each ruling beside its row, then start Task 1. The review loop remains the net for conflicts that only emerge from implementation.
 
 A plan whose tasks share nothing gets the single line `Pre-flight: no shared interfaces`.

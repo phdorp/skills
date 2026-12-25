@@ -1,5 +1,0 @@
-c1f50bd7e17a1973531f95e68707bbc446e9f970 docs(readme): document --min option
-359c320ef036407c7cec4a553c6d16466b2e039d test(cli): reject non-positive --min values
-2d1bb059785248d02526fd31588cd0930e72837c feat(cli): add --min option to drop rarely used words
-0eeb8848d16f9bbc3fce6eff0267dc2b4237f1bb docs(plan): plan issue 01 --min option
-01fb9f3e9e0b14e0e2c47fdc272bfb3d622f8a80 fixture

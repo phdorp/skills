@@ -48,7 +48,7 @@ digraph subagent {
 
 ## Setup
 
-Use `using-git-worktrees`, create the workspace with `bash scripts/sdd-workspace PLAN_FILE`, check the ledger against [resuming.md](resuming.md), read the plan and spec, then run the preflight scan in [preflight.md](preflight.md) before dispatching Task 1.
+Use `using-git-worktrees`, create the workspace with `bash scripts/sdd-workspace PLAN_FILE`, check the ledger against [resuming.md](resuming.md), read the plan and spec, record the copies check (Shared Setup step 6), then run the preflight scan in [preflight.md](preflight.md) before dispatching Task 1.
 
 Load `test-driven-development` so you can judge the implementer's TDD evidence.
 
@@ -82,7 +82,7 @@ Template: [../implementer-prompt.md](../implementer-prompt.md). Choose the role 
 
 **DONE:** generate the review package with `bash scripts/review-package PLAN_FILE BASE HEAD` and dispatch the task reviewer with the printed path. BASE is the commit you recorded before dispatching — never `HEAD~1`, which silently drops all but the last commit of a multi-commit task.
 
-**DONE_WITH_CONCERNS, NEEDS_CONTEXT, BLOCKED, and no status or partial output from any role:** read [handling-reports.md](handling-reports.md) and follow it, every time.
+**DONE_WITH_CONCERNS, NEEDS_CONTEXT, NEEDS_DECISION, BLOCKED, and no status or partial output from any role:** read [handling-reports.md](handling-reports.md) and follow it, every time.
 
 If the implementer asks questions, before starting or mid-task, answer clearly and completely and give it the context it needs. Do not rush it into implementation.
 

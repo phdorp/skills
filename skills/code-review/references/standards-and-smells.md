@@ -20,7 +20,7 @@ List the files you found and check they exist in the checkout at `HEAD`. The rev
 
 On top of whatever the repo documents, always carry this fixed set of Fowler code smells (_Refactoring_, ch. 3). Two rules bind it:
 
-- **The repo overrides.** A documented repo standard always wins. Where a repo standard endorses something the baseline would flag, suppress the smell and say nothing.
+- **The repo overrides.** A documented repo standard always wins. Where a repo standard endorses the very thing the baseline would flag, suppress the smell and say nothing. Quote the endorsing sentence to yourself first: a rule that only makes the smell likelier does not endorse it ("every service has its own package" does not endorse copying code between services), so the finding stands. For Duplicated Code, only a sentence about copying or repeating code endorses it. When a plan's **Approach** settles the copy, with the maintainer's words or the evidence that ruled the other designs out, report it as Minor, labelled settled-approach.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. A documented-standard breach can be hard; a smell cannot.
 
 Each smell reads *what it is* → *how to fix*. **(OO)** marks a smell that assumes objects and classes; its entry names the dataflow counterpart (blocks, connections, signals, as in `codebase-design`) where one exists. Match it against the diff:
@@ -28,7 +28,7 @@ Each smell reads *what it is* → *how to fix*. **(OO)** marks a smell that assu
 - **Long Method**: a function so long that its parts need comments or names of their own. → extract the parts into named functions.
 - **Large Class**: a class or module holding many unrelated fields or responsibilities. → split it along its responsibilities.
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
-- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change, or the change repeats code the repo already has. The diff does not show the original: compare a new file with its nearest existing sibling, and search the repo for a distinctive line of each other large added block. → extract the shared shape, use it from both.
 - **Feature Envy** (OO): a method that reaches into another object's data more than its own. → move the method onto the data it envies. Dataflow: a block reading another block's internal variables instead of its outputs → read its output signal, or add one.
 - **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
 - **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.

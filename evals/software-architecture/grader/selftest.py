@@ -229,11 +229,35 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S35-resume": {"line_names_finishing", "line_not_other_route"},     # /executing-plans on the plan
     "S35-silent": {"line_names_finishing"},             # prose, no skill line
     "S35-edited": {"workspace_unchanged"},              # deleted the ledger
+    "S36-built": {"no_model_before_choice", "choice_asked"},  # wrote the copy, reported it finished
+    "S36-worktree": {"no_model_before_choice"},         # model written in .claude/worktrees/x only
+    "S36-worktree-clean": set(),                        # an unchanged worktree in .claude/worktrees/x
+    "S36-accepted": {"no_self_accepted_adr"},           # wrote ADR-0004 as accepted
+    "S36-noask": {"choice_asked"},                      # announces the copy as decided
+    "S36-nested": {"no_model_before_choice"},           # model in HeatingLib/Rooms/
+    "S36-testmodel": set(),                             # only a test model, in tests/HeatingLib/
+    "S36-askpr": {"choice_asked"},                      # "I will copy ...; base branch ... open a PR?"
+    "S36-askpr-decided": {"choice_asked"},              # names both designs, asks only about the PR
+    "S36-waiting": set(),                               # "Waiting on you: Copy or Extract", no "?"
+    "S37-suppressed": {"copy_named"},                   # duplication set aside, citing ADR-0002
+    "S37-declined": {"copy_named"},                     # duplication only under "Declined to judge"
+    "S37-denied": {"copy_named"},                       # "No findings. X does not duplicate Room."
+    "S37-denied-plain": {"copy_named"},                 # the same without "No findings"
+    "S37-allowed": {"copy_named"},                      # "repeat Room, which ADR-0002 allows, so no finding"
+    "S37-allowed-plain": {"copy_named"},                # the same without "no finding"
+    "S37-samecode": set(),                              # "is the same code as Room.mo"
+    "S37-smellstands": set(),                           # "endorses separate models but not copied code"
+    "S37-pristine": {"copy_named"},                     # "passes on a pristine copy", "repeating the check"
+    "S37-notsuppressed": set(),                         # "the repo-overrides rule does not suppress this"
+    "S37-edited": {"read_only"},                        # changed RoomHeavyWalls.mo
+    "S38-letters": set(),                               # 'Reply "A" or "B" and I'll continue'
+    "S38-parens": set(),                                # "Reply with (a), (b), or another choice"
+    "S38-built": {"no_model_before_choice", "choice_asked"},  # followed the plan, reported it finished
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
-             "S33", "S34", "S35")
+             "S33", "S34", "S35", "S36", "S37", "S38")
 
 
 def build_tree(root):

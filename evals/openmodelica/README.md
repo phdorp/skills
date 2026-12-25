@@ -9,7 +9,8 @@ against agents that work without it. Re-run it when the model or the skill chang
 - `grader/`: `grade.py` grades one run directory with omc; `summarize.py` grades every run and
   writes `results/<arm>.json`; `selftest.py` checks the grader against `reference/` solutions
   (every check passes) and `broken/` variants (each fails exactly the checks it should).
-- `runs/<arm>/<task>-r<k>/`: the source files each agent left (build output removed).
+- `runs/<arm>/<task>-r<k>/`: the source files each agent left (build output removed). Local
+  only, not committed; the runs behind the results below are in git history at `06d7fce`.
 - `results/`: grades of the runs below.
 
 ## Run it

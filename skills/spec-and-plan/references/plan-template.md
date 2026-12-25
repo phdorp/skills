@@ -18,6 +18,21 @@ Write for an engineer who has not seen this codebase or this spec. Assume they w
 **Spec:** <path to the spec or design doc this plan implements>
 ```
 
+## Approach
+
+Only when SKILL.md's "Choose the approach" applied or an earlier pick settled it.
+
+```markdown
+## Approach
+
+- **Chosen:** <design> - <the maintainer's answer or earlier pick, quoted with its source, or "the only one left">
+- **Open:** <the question>  (in place of Chosen until the maintainer answers)
+- **Also workable:** <design> - <what it costs>
+- **Ruled out:** <design> - <the build result, or the quoted ADR or spec sentence>
+```
+
+When the new code would repeat existing code, copy, reuse and extract each have a line here, unless the maintainer had already picked: then the **Chosen** line is enough. Repeat the **Chosen** line under Global Constraints, so task reviewers see it.
+
 ## Global Constraints
 
 The spec's project-wide requirements, one line each, with exact values copied verbatim from the spec:

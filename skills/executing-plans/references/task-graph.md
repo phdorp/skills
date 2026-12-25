@@ -27,11 +27,11 @@ Repeat until no tickets remain:
 4. **Recompute the frontier.** A merge unblocks tickets. Dispatch them immediately — do not wait for the rest of the frontier to drain. Record the new frontier in the ledger in the same message as the merge confirmation.
 5. **Close the ticket** the way the tracker closes work — a closing commit message, a state change, or the PR's closing reference. A merged ticket that is still open is work nobody can account for.
 
-A ticket that blocks on a decision rather than a merge gets a ruling, not a stall: decide, ledger `Ruling: <decision> — <why> — <cost if wrong>`, and unblock it. An architectural decision in a project with `docs/architecture/arc42.md` is the exception: [architecture-decisions.md](architecture-decisions.md). The stops in SKILL.md's Continuous Execution are the only reasons to interrupt the human.
+A ticket that blocks on a decision rather than a merge gets a ruling, not a stall: decide, ledger `Ruling: <decision> — <why> — <cost if wrong>`, and unblock it. An architectural decision in a project with `docs/architecture/arc42.md` is one exception: [architecture-decisions.md](architecture-decisions.md). An open design choice, as SKILL.md's Continuous Execution defines it, is the other: that ticket waits for the maintainer. The stops in SKILL.md's Continuous Execution are the only reasons to interrupt the human.
 
 ## Review and Finish
 
-1. When every ticket is merged, run the whole-branch review over the integration branch against the spec: dispatch it with the `code-review` skill in the `reviewer-final` role, pointed at a review package (`bash scripts/review-package SPEC_OR_PLAN_FILE MERGE_BASE HEAD`) and the spec.
+1. When every ticket is merged, run the whole-branch review over the integration branch against the spec: dispatch it with the `code-review` skill in the `reviewer-final` role, pointed at a review package (`bash scripts/review-package SPEC_OR_PLAN_FILE MERGE_BASE HEAD`), the spec, and the Approach section of every plan the tickets had.
 2. Fix every Critical and Important finding in a single subagent in the `implementer` role — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
 3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
 4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
@@ -46,4 +46,4 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 | Two implementers editing the same file | Frontier dispatched a ticket whose blockers were not actually merged | Merge through the merger before dispatching dependents; never "just this once" |
 | Conflict resolution changes behaviour silently | Merger resolved by picking a side | Every resolution is a ruling in the ledger with its cost if wrong |
 | Integration suite green, ticket tests never ran | Merger trusted the implementer's report | Merger runs the ticket's tests itself on the integration branch |
-| Frontier empties with tickets open | The graph has a cycle, or a blocker is waiting on a decision | Rule on the cycle or the decision, ledger it, and unblock |
+| Frontier empties with tickets open | The graph has a cycle, or a blocker is waiting on a decision | Rule on the cycle or the decision, ledger it, and unblock; an ADR or an open design choice waits for its answer |

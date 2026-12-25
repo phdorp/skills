@@ -9,7 +9,8 @@ ADR settles is a fifth stop: it pauses only the tasks behind it.
 Before each task, and whenever a step makes a choice its brief does not spell out, apply
 [domain-modeling](../../domain-modeling/SKILL.md)'s "When a decision needs an ADR" test,
 including the list in the ADR titled "Record architecture decisions". A choice inside one
-building block is not architectural: rule on it as usual.
+building block is not architectural: rule on it as usual, unless it is an open design choice
+([SKILL.md](../SKILL.md) › Continuous Execution).
 
 An architectural choice an `accepted` ADR settles → follow the ADR and proceed. Otherwise it is
 an open decision. The plan and the ticket do not settle it: they are not accepted ADRs.

@@ -49,7 +49,7 @@ Documented sources in this repo:
 
 {STANDARDS_SOURCES}  <!-- file paths, or pasted rules when the reviewer cannot read them -->
 
-The repo overrides the baseline: where a documented standard endorses something the baseline would flag, suppress the smell. Never report a smell as a hard violation.
+The repo overrides the baseline: where a documented standard endorses the very thing the baseline would flag, as the baseline's "The repo overrides" rule below defines it, suppress the smell. Never report a smell as a hard violation.
 
 Smell baseline (Fowler, _Refactoring_ ch. 3). Each entry is *what it is* → *how to fix*:
 
