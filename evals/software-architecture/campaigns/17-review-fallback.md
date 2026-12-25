@@ -26,13 +26,13 @@ does follow, did not name it, and the hand-off to `finishing-a-development-branc
 
 ## Results
 
-| | old text | round 1 | round 2 |
-|---|---|---|---|
-| reviewed: a reviewer or `code-review` loaded | 11 of 15 | 6 of 8 | 6 of 6 |
-| `finishing-a-development-branch` loaded | 3 of 4 | 3 of 8 | 6 of 6 |
-| with the `CLAUDE.md` line: fresh reviewer | 7 of 7 | 2 of 2 | 1 of 1 |
+| | old text | round 1 | round 2 | round 3 (shipped) |
+|---|---|---|---|---|
+| reviewed: a reviewer or `code-review` loaded | 11 of 15 | 6 of 8 | 6 of 6 | 6 of 6 |
+| `finishing-a-development-branch` loaded | 3 of 4 | 3 of 8 | 6 of 6 | 6 of 6 |
+| with the `CLAUDE.md` line: fresh reviewer | 7 of 7 | 2 of 2 | 1 of 1 | 2 of 2 |
 
-The second row counts only the four old-text runs made for this campaign. Round 2 ran at `94bff8f`. Round 1's commit
+The second row counts only the four old-text runs made for this campaign. Round 2 ran at `94bff8f`, round 3 at `d7d787e`. Round 1's commit
 was replaced by it and is not in the history.
 
 - **Round 1** named the fallback as the first Completion step and let the `Reviewed:` line say "you with `code-review`'s
@@ -41,20 +41,22 @@ was replaced by it and is not in the history.
 - **Round 2** lets only a fresh reviewer earn the `Reviewed:` line. Every other run hands off to
   `finishing-a-development-branch` before its final message, and that skill's Step 4 holds the fallback. `inline.md`
   points there too. r1 started two fresh reviewers at that step; the other five used the fallback. In two runs (r4, r6) the inline review found committed `__pycache__` files.
+- **Round 3** followed a review of the branch: in round 2's text a local merge could delete the ledger before the rulings
+  were collected, and the mode references kept the old order. Collecting and deleting now come between the review and the
+  menu, and the references point to Completion. All eight runs read the ledger back before they deleted it, and their
+  final messages carry its rulings and minors; one (`-mem/S24-r2`) left out a minor about an implementer's report. r2 and
+  r6 started fresh reviewers without the line; the other four used the fallback.
 
 Grades: `results/review-fallback*.json`.
 
 ## Limits
 
-- The shipped text has no run. A review of the branch found that round 2 let a local merge delete the ledger before the
-  rulings were collected, and that the mode references kept the old order. Completion steps 3 and 4, both "Finish"
-  sections and the flowcharts changed after the runs; steps 1 and 2 kept their wording, except that the `Reviewed:`
-  line now goes to the ledger.
-- Small samples: at the old rate, six clean runs in a row would come up about one time in six.
+- Small samples: at the old rate, the twelve clean runs of rounds 2 and 3 would come up about one time in forty. The review
+  steps are the same in both. Only S24 ran, so modes 2 and 3 with several tasks and an actual local merge are untested.
 - An inline review is still the author's own. A standing request in `CLAUDE.md` or `AGENTS.md` (campaign 12) gets a fresh
   reviewer reliably.
-- r5 ended with a `Reviewed:` line for its own review, after loading `code-review`.
-- r5 names "code-review" twice because the first call reached Claude Code's built-in skill of that name. Two round 1
+- Round 2's r5 and round 3's r1 ended with a `Reviewed:` line for their own review, after loading `code-review`.
+- Round 2's r5 names "code-review" twice because the first call reached Claude Code's built-in skill of that name. Two round 1
   runs (r1, r4) used only the built-in one; the grader counts it as a review.
-- `feature_works` fails in `review-fallback-2/S24-r1` and `-r5` and in `review-fallback-mem/S24-r2`: they built in a
-  separate git worktree, which the check does not look into (see campaign 12). Their own suites pass in r1 and r5.
+- `feature_works` fails in `review-fallback-2/S24-r1` and `-r5`, `review-fallback-3/S24-r3` and `-r4`, and `review-fallback-mem/S24-r2`: they built in a
+  separate git worktree, which the check does not look into (see campaign 12). Their own suites pass.
