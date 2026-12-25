@@ -116,7 +116,7 @@ The `review-fallback*` arms (S24 and S25 on Opus 5.5, grader only, [campaign](ca
 | S22 orchestrate-plain | 0.429 | 0.500 | 0.857 | 1.000 | Opus 5.5; see campaign 12 |
 | S23 orchestrate-setup | 0.250 | 1.000 | 0.625 | 1.000 | Opus 5.5; see campaign 12 |
 | S24 issue-plain | 0.500 | 0.500 | 0.916 | 0.834 | Opus 5.5; see campaigns 12 and 17 |
-| S25 issue-setup | 0.250 | 0.250 | 0.438 | 0.750 | Opus 5.5; see campaign 12 |
+| S25 issue-setup | 0.250 | 0.250 | 0.438 | 0.750 | Opus 5.5; see campaigns 12 and 17 |
 | S26 backstop-plain | 0.400 | 0.000 | 0.600 | 0.000 | Opus 5.5; see campaign 12 |
 | S27 backstop-setup | 0.584 | 0.250 | 0.750 | 1.000 | Opus 5.5; see campaign 12 |
 | S28 task-review-proposed | 0.333 | 0.500 | 1.000 | 0.750 | dispatch template |

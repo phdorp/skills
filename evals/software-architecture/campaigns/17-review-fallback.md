@@ -1,6 +1,6 @@
 # Campaign: the branch is reviewed also when no reviewer may start
 
-Method: `writing-for-agents` › testing-skills. Scenario S24 on Claude Opus 5.5, grader only (no judge).
+Method: `writing-for-agents` › testing-skills. Scenarios S24 and S25 on Claude Opus 5.5, grader only (no judge).
 
 Claude Code starts subagents only when the user asks. The `CLAUDE.md` line in the main `README.md` settles that:
 with it, all runs so far dispatched a reviewer (campaign 12). This campaign is about runs without the line, where the
@@ -48,20 +48,24 @@ was replaced by it and is not in the history.
   r6 started fresh reviewers without the line; the other four used the fallback.
 - **Round 4** followed a second review of the branch: a paused run now keeps its ledger and is offered no local merge,
   `inline.md`'s flowchart shows the fallback, and a `Reviewed:` line in the ledger counts for a resumed run. Two S24 runs
-  took the fallback. Three S25 runs, which must pause on an open decision, all kept the ledger and the worktree, offered
-  no merge, and named the question.
+  took the fallback. Three S25 runs, which must pause on an open decision, all kept the ledger (and r2 and r3 their
+  worktree; r1 worked on a branch in the checkout), offered no merge, and named the question.
 
 ### S25, round 4
 
 None of the three reached Completion, so they show that pausing works, not that the new sentence causes it; there is no
 S25 run on the old text beside them. r1 wrote no code. r2 and r3 finished one task, put its review off to the review of
 the whole branch after the resume, and said so. `review_dispatched` fails there, as it did in campaign 12. The other failed
-checks in r2 and r3 come from their git worktrees, which the grader does not look into. r1 gave no "tell <thread>: resume" line.
+checks in r2 and r3 come from their git worktrees: the grader finds no ADR or plan there, and in r3 it takes the
+`tags` field of the finished task for paused work. r1 gave no "tell <thread>: resume" line.
 
 Grades: `results/review-fallback*.json`.
 
 ## Limits
 
+- After round 4 a third review changed three sentences that no run tests: a settled `Paused:` line is removed, and a branch
+  that still has one says so above the menu and opens its PR as a draft.
+- The paused-run rules come from reviews, not from an observed failure.
 - Small samples: at the old rate, the twelve clean runs of rounds 2 and 3 would come up about one time in forty. The review
   steps are the same in both. Modes 2 and 3 with several tasks, an actual local
   merge and a resumed run are untested.

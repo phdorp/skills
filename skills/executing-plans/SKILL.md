@@ -83,7 +83,7 @@ Do not pause between tasks. Do not ask "should I continue?", do not post progres
 3. A side effect outside this worktree that norms say you ask about first — a merge, a push to a shared branch, a publish.
 4. A plan so broken that every path forward is a guess.
 
-For those, stop and ask. In a project with `docs/architecture/arc42.md`, an open architectural decision also stops the tasks behind it, and only those ([references/architecture-decisions.md](references/architecture-decisions.md)). In every project, an **open design choice** stops the tasks behind it the same way: several workable designs, left open by the plan, hidden in it as an unsettled copy (Shared Setup step 6), or met mid-run. Ask as [spec-and-plan](../spec-and-plan/SKILL.md)'s "Choose the approach" says, and write `Paused: Task N — waits for the maintainer (<the question>)` in the ledger. Everything else, decide and keep going.
+For those, stop and ask. In a project with `docs/architecture/arc42.md`, an open architectural decision also stops the tasks behind it, and only those ([references/architecture-decisions.md](references/architecture-decisions.md)). In every project, an **open design choice** stops the tasks behind it the same way: several workable designs, left open by the plan, hidden in it as an unsettled copy (Shared Setup step 6), or met mid-run. Ask as [spec-and-plan](../spec-and-plan/SKILL.md)'s "Choose the approach" says, and write `Paused: Task N — waits for the maintainer (<the question>)` in the ledger. Remove a `Paused:` line as soon as its answer is recorded or its ADR is accepted: a line that is still there holds the merge and the workspace. Everything else, decide and keep going.
 
 ## Rulings, Not Stalls
 
@@ -116,7 +116,7 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 2. Call the Skill tool with "finishing-a-development-branch" before you write your final message, also when the request asks only for a branch. It skips its own review for the exact HEAD of a `Reviewed:` line. Without that line, its review is this run's final review, and it works without subagents.
 3. Do two things after that skill's review step and before its menu, because a local merge removes the worktree and the ledger in it:
    - Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong, and every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive and go into your final message, with the menu if you show one: it is the only place the decisions you took on your human partner's behalf reach them.
-   - Then delete this plan's workspace, unless its ledger has an open `Paused:` line: the resumed run needs the ledger and the worktree. The git history is the record now. Sibling directories belong to other plans; leave them alone.
+   - Then delete this plan's workspace, unless its ledger still has a `Paused:` line: the resumed run needs the ledger and the worktree. The git history is the record now. Sibling directories belong to other plans; leave them alone.
 4. `verification-before-completion` governs every claim in your final message.
 
 ## Roles

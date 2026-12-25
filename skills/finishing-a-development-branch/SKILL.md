@@ -101,7 +101,7 @@ Present the menu as written and wait. Every option comes from the list above; di
 
 **A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names `Blocked by: ADR-NNNN`, and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
 
-**A paused task holds the merge.** When the plan's ledger has an open `Paused:` line, the branch is unfinished: leave out the local merge and name the tasks that wait and the question they wait for.
+**A paused task holds the merge.** When the plan's ledger still has a `Paused:` line, the branch is unfinished: open the menu with that instead of "Implementation complete", and name the tasks that wait and the question they wait for. Leave out the local merge, and open a PR only as a draft (`--draft`) that names the same.
 
 ## Step 6: Execute the Choice
 
