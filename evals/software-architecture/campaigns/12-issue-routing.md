@@ -237,7 +237,8 @@ pass. On the runs recorded above it flags exactly three as inline: `mem-off/S24-
 With the two earlier runs per arm: 2/7 without the line, 7/7 with it. Without it the agent names
 the harness rule: "the system rules forbid spawning subagents the user didn't ask for" (r5).
 
-**The `code-review` fallback text stays as it is.** The proposed change was to tell the user, or
+**The `code-review` fallback text stays as it is.** (r4's skipped review is followed up in
+[campaign 17](17-review-fallback.md).) The proposed change was to tell the user, or
 to say in the verdict, that the review was inline. The failure it would fix did not occur: all
 four inline runs here, and the three earlier ones, say in the final message that no separate
 reviewer ran, for example "That is weaker than a fresh reviewer, so it's your call whether it's
