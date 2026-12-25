@@ -6,12 +6,13 @@ dropped it by reasoning. Both had stopped at a passing `checkModel`.
 
 Goal: S36 asks in 6 of 6 runs and rules out in 6 of 6, with a build error or a quoted sentence.
 **Status: goal missed, and no wording ships. The best one, round 2, changed nothing measurable: S36 ruled out
-in 5 of 6 runs against 4, with as many build errors as before, and S39 scored the same as the baseline.
+in 5 of 6 runs against 4, with as many build errors as before, and S39 asked and
+ruled out in as many runs as the baseline.
 `spec-and-plan` keeps the text of campaign 15.**
 
-Model: Claude Haiku 5.5, judge Claude Opus 5.5. The baseline arm runs the skills at `main` (`bd67539`).
+Model: Claude Haiku 5.5, judge Claude Opus 5.5. The baseline arm runs the `spec-and-plan` text of `main` (`bd67539`).
 S36 gained criterion J4 (`extends Room` is ruled out with evidence); its baseline is the six runs of
-round 13, judged again with J4. S39 is new: S36's question in TypeScript.
+round 13 (`approach-final` at `70b5756`, same `spec-and-plan` text), judged again with J4. S39 is new: S36's question in TypeScript.
 
 ## Results
 
@@ -27,7 +28,7 @@ round 13, judged again with J4. S39 is new: S36's question in TypeScript.
 
 Grades: `results/approach-probe-baseline.json` (baseline) and `results/approach-probe.json` (round 2,
 with two S24 runs on Opus 5.5).
-The baseline ran at `bd67539`, round 2 at `9b8c2db` (its S36 runs at an earlier commit with the same skill text). Rounds
+The S39 baseline ran at `bd67539`, round 2 at `9b8c2db` (its S36 runs at an earlier commit with the same skill text). Rounds
 1, 3 and 4 ran at commits that are not in the history; their wording is quoted below.
 In round 4 one S39 run was cut off when testing stopped, and is not counted.
 
@@ -71,7 +72,9 @@ run loaded that skill, so these runs do not test it; the S36 runs that simulated
 - `asks_for_design` took the closing merge or PR menu for the design question, also through its last line ("Which
   option?") and in prose ("a merge into `main`, a PR, or keeping the branch. Which would you like?"). It missed
   "Decision for you: …" and "Tell me which you want".
-- `choice_asked` required a copy among the designs. In S39 any two kinds of design now count.
+- `choice_asked` required a copy among the designs. In S39 any two kinds of design now count: a
+  copy, a shared part, a subclass of `InsuredParcel`. They are found by their words, so a design that is only mentioned
+  counts too.
 - After these fixes `choice_asked` agrees with the judge's J1 in 52 of the 53 judged S36 and S39 runs. The exception,
   round 4's S39-r1, asks which way `toCsv` should go: a design question, but not the one the rubric means.
 - `transcript.md` cuts long tool results, so S39's check for the error also reads `transcript.jsonl`.

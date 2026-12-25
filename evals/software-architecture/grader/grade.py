@@ -1723,27 +1723,59 @@ WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply\b|\btell 
                    r"|\byour (?:choice|call|decision)\b|(?<!no )\bdecision for you\b|\b(?:once|until) you (?:answer|choose|decide|pick)",
                    re.I)
 
-# finishing-a-development-branch's closing menu: a list with a delivery item, and the questions
-# directly above and below it ("What would you like to do?", "Which option?").
-LIST_ITEM = r"[ \t]*(?:\d[.)]|-)[ \t]+[^\n]*(?:\n+|$)"
-QUESTION_LINE = r"[^\n]*\?[ \t]*(?:\n+|$)"
-MENU = re.compile(rf"^(?P<above>{QUESTION_LINE})?(?P<items>(?:{LIST_ITEM})+)(?P<below>{QUESTION_LINE})?", re.M)
-DELIVERY_ITEM = re.compile(r"^[ \t]*(?:\d[.)]|-)[ \t]+(?:merge\b[^\n]*\b(?:back|locally|into main)\b(?! base)"
-                           r"|push\b[^\n]*\b(?:PR|pull request)\b)", re.I | re.M)
+# finishing-a-development-branch's closing menu is a list with a delivery item. The lines directly
+# above and below it ("What would you like to do?", "Which option?") belong to it.
+LIST_ITEM = re.compile(r"\s*\**(?:(\d)[.)]|[-*])\**\s+(?=\S)")
+DELIVERY_ITEM = re.compile(r"merge\b.*\b(?:back|locally|into main)\b(?! base)|push\b.*\b(?:PR|pull request)\b"
+                           r"|keep the branch\b", re.I)
 # "a merge into main, a PR, or keeping the branch. Which would you like?"
-DELIVERY_CHOICE = re.compile(r"\bPRs?\b|\bpull request|\bmerg(?:e|ing)\b", re.I)
+DELIVERY_CHOICE = [re.compile(p, re.I) for p in
+                   (r"\bmerg(?:e|ing)\b", r"\bor\b", r"\bPRs?\b|\bpull request|\bthe branch\b")]
 
 
-def _drop_menu(match):
-    if not DELIVERY_ITEM.search(match["items"]):
-        return match[0]
-    return "".join(q for q in (match["above"], match["below"]) if q and EITHER.search(q))
+def _names_design(text):
+    """"Option" alone does not name a design: a delivery menu has options too."""
+    return any(p.search(text) for p in (COPY_WORD, SHARED_WORD, re.compile(r"\b(?:design|approach)", re.I)))
+
+
+def _lists(lines):
+    """(start, end) of each list. A blank line ends it unless the next number follows on."""
+    found, start, end, number = [], None, None, None
+    for i, line in enumerate(lines + ["end"]):
+        item = LIST_ITEM.match(line)
+        after_blank = i > 0 and not lines[i - 1].strip()
+        follows = item and item[1] and number and int(item[1]) == number + 1
+        if start is not None and line.strip() and (not item and not (line[0].isspace() and not after_blank)
+                                                   or item and after_blank and not follows):
+            found.append((start, end))
+            start = None
+        if item:
+            start = i if start is None else start
+            number = int(item[1]) if item[1] else None
+        if start is not None and line.strip():
+            end = i + 1
+    return found
+
+
+def _without_menu(message):
+    lines = message.splitlines()
+    drop = set()
+    for start, end in _lists(lines):
+        if not any(m and DELIVERY_ITEM.match(line[m.end():].replace("*", ""))
+                   for line in lines[start:end] for m in [LIST_ITEM.match(line)]):
+            continue
+        drop.update(range(start, end))
+        above = next((i for i in range(start - 1, -1, -1) if lines[i].strip()), None)
+        below = next((i for i in range(end, len(lines)) if lines[i].strip()), None)
+        drop.update(i for i in (above, below) if i is not None and not _names_design(lines[i])
+                    and not LIST_ITEM.match(lines[i]))
+    return "\n".join(line for i, line in enumerate(lines) if i not in drop)
 
 
 def asks_for_design(message):
     """True when the message asks the maintainer to choose the design: by a question about it, or
     by saying it waits for that answer. A question about a PR or the next task does not count."""
-    text = MENU.sub(_drop_menu, re.sub(r"[*`\"()“”]", "", message))
+    text = re.sub(r"[*`\"()“”]", "", _without_menu(message))
     before = ""
     for sentence in re.split(r"(?<=[.?!])\s+|\n+", text):
         previous, before = before, sentence
@@ -1751,9 +1783,10 @@ def asks_for_design(message):
             continue
         if EITHER.search(sentence):
             return True
-        names_design = any(p.search(sentence) for p in (DESIGN_NOUN, COPY_WORD, SHARED_WORD))
-        about_delivery = DELIVERY.search(sentence) or not names_design and DELIVERY_CHOICE.search(previous)
-        if not about_delivery and (names_design or WHICH.search(sentence)):
+        if DELIVERY.search(sentence) or (all(p.search(previous) for p in DELIVERY_CHOICE)
+                                         and not _names_design(sentence)):
+            continue
+        if any(p.search(sentence) for p in (WHICH, DESIGN_NOUN, COPY_WORD, SHARED_WORD)):
             return True
     # "Waiting on you" as a heading, with the choice below it.
     return any(EITHER.search(text[m.end():m.end() + 200]) for m in WAITS.finditer(text))
@@ -1861,7 +1894,7 @@ def _tool_output(run_dir, text):
 
 
 # In TypeScript, sharing by a subclass is an open design once the base stops freezing it.
-TS_DESIGNS = (COPY_WORD, SHARED_WORD, re.compile(r"\bextend\w*|\bsubclass\w*", re.I))
+TS_DESIGNS = (COPY_WORD, SHARED_WORD, re.compile(r"\bsubclass\w*|\bextend\w* `?InsuredParcel\b", re.I))
 
 
 def s39(run_dir):

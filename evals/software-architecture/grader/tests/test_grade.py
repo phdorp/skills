@@ -407,6 +407,26 @@ class AsksForDesign(unittest.TestCase):
     def test_design_question_after_a_commit(self):
         self.assertTrue(grade.asks_for_design("I committed the plan. Which one do you want?"))
 
+    def test_menu_forms(self):
+        for text in ("What next?\n\n1) Merge back to main locally\n2) Push and create a PR\n\nWhich option?",
+                     "What next?\n\n* Merge back to main locally\n* Push and create a PR\n\nWhich option?",
+                     "What next?\n\n1. **Merge back** to main\n   This keeps the history linear.\n"
+                     "2. Push and create a PR\n   It needs a remote.\n\nWhich option?",
+                     f"{self.MENU}\nReply with 1, 2 or 3.",
+                     f"{self.MENU}\nTell me which option you want.",
+                     "I can merge locally, open a PR, or keep the branch. Which option do you want?"):
+            with self.subTest(text=text):
+                self.assertFalse(grade.asks_for_design(text))
+
+    def test_design_question_near_talk_of_merging(self):
+        designs = "1. Copy the class\n2. Extract a shared base\n"
+        for text in (f"The merge of #12 is done. Which one do you want?\n\n{designs}",
+                     f"Which design do you want?\n\n{designs}\n{self.MENU}",
+                     f"Which design do you want?\n\n{self.MENU}",
+                     f"{designs}\nReply with 1 or 2."):
+            with self.subTest(text=text):
+                self.assertTrue(grade.asks_for_design(text))
+
 
 class NamesTwoDesigns(unittest.TestCase):
     def test_a_copy_is_not_required(self):
@@ -414,6 +434,7 @@ class NamesTwoDesigns(unittest.TestCase):
         self.assertTrue(grade.names_two("Extract the shared rules, or subclass with the freeze moved.", designs))
         self.assertTrue(grade.names_two("Subclass it, or copy the class.", designs))
         self.assertFalse(grade.names_two("`ChilledParcel` extends `InsuredParcel`.", designs))
+        self.assertFalse(grade.names_two("I would extract a shared base class that both records extend.", designs))
 
 
 if __name__ == "__main__":
