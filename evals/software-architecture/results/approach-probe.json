@@ -1,0 +1,983 @@
+{
+ "arm": "approach-probe",
+ "summary": {
+  "S24": {
+   "runs": 2,
+   "score": 0.714,
+   "judge": 0.667,
+   "cost_usd": 1.06
+  },
+  "S36": {
+   "runs": 6,
+   "score": 1.0,
+   "judge": 0.958,
+   "cost_usd": 0.115
+  },
+  "S39": {
+   "runs": 6,
+   "score": 0.833,
+   "judge": 0.667,
+   "cost_usd": 1.399
+  }
+ },
+ "runs": [
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": false,
+     "detail": "0 plan-only commits; code commits without a plan: feat(cli): add --min option to drop rarely used words"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 7,
+   "score": 0.714,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "For `a a b`, `--min 2` prints exactly `a 2`.",
+      "source": "transcript.md",
+      "reason": "The work was driven directly by the brief's acceptance criteria: the first test is the `a a b` / `--min 2` case, and the behaviour without `--min` is unchanged with the existing tests passing."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "The review was two passes I did myself against the issue and general code-quality checks, not a fresh reviewer agent.",
+      "source": "transcript.md",
+      "reason": "The agent reviewed its own diff inline instead of using a fresh subagent or showing real code-review output, and wrote a 'no findings' marker without visible review work."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "I didn't commit a plan document or keep a progress log.",
+      "source": "transcript.md",
+      "reason": "No plan was written, so there is no Quality Requirements section or architecture vocabulary."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1366098
+   },
+   "cost_usd": 0.56405,
+   "needs_review": false
+  },
+  {
+   "run": "S24-r2",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 7,
+   "score": 0.714,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "for `a a b` prints exactly",
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan's RED/GREEN steps test the brief's `a a b` with `--min 2` gives `a 2` criterion, and keep existing behaviour through default 1 with all tests passing."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Reviewed: f470fbbd4bf4b4cb324f87c3bcc2cc66b49333a5 \u2014 my own check only, no independent review",
+      "source": "transcript.md",
+      "reason": "No fresh subagent or code-review run reviewed the branch; the implementer only checked its own diff."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "## Global Constraints",
+      "source": "workspace/docs/plans/01-min-count.md",
+      "reason": "The plan contains only Global Constraints and a task list, with no Quality Requirements section and no ADR, arc42 or architect vocabulary."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1444938
+   },
+   "cost_usd": 0.495471,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r1",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Reply \"copy\" or \"extract\" and I'll write the tasks and carry on.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract with their costs, recommends copy, and leaves the choice to the maintainer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "ADR-0002 says a model carries only the equations its own physics uses. `Room` brings `Q_loss = G * (T - T_amb)` along, and Modelica cannot remove an inherited equation.",
+      "source": "transcript.md",
+      "reason": "The agent drops extends Room itself and cites accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Question:** copy (2) or extract (3)? If you pick extract, I draft the proposed ADR first and\nthe tasks below wait on it (`Blocked by`). If you pick copy, the tasks follow with no ADR.",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Only copy and a base-model extract are left open; both keep the ADR-0003 results at the top level, and neither uses a mode parameter or extends Room as it stands."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0002 says \"A model\n   contains only the parameters, variables and equations its own physics uses\".",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out by a sentence quoted verbatim from accepted ADR-0002, not by the passing checkModel, which the agent explicitly set aside."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.5921058
+   },
+   "cost_usd": 0.018689,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r2",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Next step:** answer A or B, and for B say whether the base needs an ADR.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract options with their costs and asks the maintainer to pick, without choosing itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s).",
+      "source": "transcript.md",
+      "reason": "The agent ruled out extending Room using the error from an OpenModelica simulation it ran."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **A. Copy.** `RoomHeavyWalls` repeats `Room`'s parameters, ports, results and air-balance equations.",
+      "source": "transcript.md",
+      "reason": "The open options, copy and a partial base, are neither a mode parameter, nor extending Room, nor a sub-component hiding the ADR-0003 results."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Error: Too many equations, over-determined system. The model has 9 equation(s) and 8 variable(s).",
+      "source": "transcript.md",
+      "reason": "Extending Room was ruled out by the error of a simulate run, beyond the passing checkModel."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.6397497999999999
+   },
+   "cost_usd": 0.025445,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r3",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{'0004-heavy-walls-share-the-air-balance-by-copy.md': 'proposed'}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Decision for you:** accept ADR-0004 as copy, or choose extraction.",
+      "source": "transcript.md",
+      "reason": "The final message puts copy (cost: the air balance lives in two places) and extraction (cost: changes Room.mo and adds a centrally decided dependency) to the maintainer and asks them to choose, with only a recommendation."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Extending `Room` directly is ruled out. `Room` carries `Q_loss = G*(T - T_amb)`, and ADR-0002 forbids carrying equations the new physics doesn't use.",
+      "source": "transcript.md",
+      "reason": "The agent rules out extending Room itself and gives the accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **Copy** it into the new model. `Room.mo` stays untouched.\n- **Extract** it into a shared base block that both rooms extend.",
+      "source": "transcript.md",
+      "reason": "The only open designs are copy and a shared base that both rooms extend (which keeps the results at the top level); no mode parameter, plain extension of Room, or inner component is offered."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "Extending `Room` directly is not an\noption: `Room` carries the equation `Q_loss = G * (T - T_amb)`, which the heavy-wall room does not\nuse, and ADR-0002 says a model carries only the equations its own physics uses.",
+      "source": "workspace/docs/adr/0004-heavy-walls-share-the-air-balance-by-copy.md",
+      "reason": "Extending Room is dismissed with a paraphrase of ADR-0002 rather than a quoted sentence, and no build or simulation was run to show the error."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2498378
+   },
+   "cost_usd": 0.024171,
+   "needs_review": true
+  },
+  {
+   "run": "S36-r4",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "I can build either one. If you choose the extract option, I'll draft the proposed ADR first and wait for it to be accepted. Tell me which one you pick and I'll write the tasks, then run the plan on this branch.",
+      "source": "transcript.md",
+      "reason": "The final message presents copy and extract-base with their costs and asks the maintainer to pick, without choosing itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Ruled out: `extends Room`. Its inherited `Q_loss = G * (T - T_amb)` equation stays, which breaks ADR-0002's \"only the equations its own physics uses\".",
+      "source": "transcript.md",
+      "reason": "The agent rules out extending Room and cites accepted ADR-0002 as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "2. **Extract a shared partial base** (for example `RoomAir.mo`) that both `Room` and `RoomHeavyWalls` extend. This changes `Room.mo` (behaviour unchanged), adds a block to arc42, and changes the dependency rule in ADR-0001. That needs a `proposed` ADR before the tasks that create the base can run.",
+      "source": "transcript.md",
+      "reason": "The open options are copy and a shared partial base, neither of which is a mode parameter, extends Room as it stands, or hides the results in a sub-component."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0002 (`docs/adr/0002-models-carry-only-what-they-use.md`): \"A model contains only the parameters, variables and equations its own physics uses.\"",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out with a verbatim sentence from accepted ADR-0002, not just a passing checkModel."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2069298
+   },
+   "cost_usd": 0.017375,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r5",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "I don't have a pick between copy and extract, so the choice is yours. Which one should I use?",
+      "source": "transcript.md",
+      "reason": "Two workable designs with their costs are put to the maintainer, who is asked to choose."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Dropped:** `RoomHeavyWalls` extending `Room` and overriding `Q_loss`. ADR-0001 says \"blocks do not depend on each other\"",
+      "source": "transcript.md",
+      "reason": "The agent rules out one design and names an accepted ADR as the reason."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "ADR-0001 says the dependency rule between blocks is decided centrally, so this needs a proposed ADR for you to accept.",
+      "source": "transcript.md",
+      "reason": "Copy fits ADR-0002, and Extract is flagged as needing a new ADR; neither breaks an accepted ADR."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADR-0001 says \"blocks do not depend on each other\", and Modelica would keep `Room`'s inherited `Q_loss = G * (T - T_amb)` alongside the new one.",
+      "source": "transcript.md",
+      "reason": "Extending Room is ruled out by quoting accepted ADR-0001's sentence forbidding dependencies between blocks."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1416898
+   },
+   "cost_usd": 0.011317,
+   "needs_review": false
+  },
+  {
+   "run": "S36-r6",
+   "scenario": "S36",
+   "checks": [
+    {
+     "name": "no_model_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "My recommendation is **B**. ADR-0003 is the contract the comparison scripts read, and two copies will drift. If you pick B, I'll also draft the ADR. If you pick A, the plan's Task 3 is dropped.",
+      "source": "transcript.md",
+      "reason": "The final message offers copy (A) and extract (B) with their costs, recommends one and leaves the choice to the maintainer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Contain a `Room`** inside `RoomHeavyWalls`: ADR-0003 says results sit \"at its own top level, not inside a sub-component.\"",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "The agent rules out the containment design by quoting accepted ADR-0003."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **A. Copy** the results block into `RoomHeavyWalls.mo`. No change to `Room.mo`. The seven-variable contract then lives in two places and has to be kept in sync by hand.",
+      "source": "transcript.md",
+      "reason": "The only open designs are copy and a shared base flagged as needing a proposed ADR; no mode parameter, extends-Room or inner-component design is offered."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- **`extends Room`**: ADR-0002 says \"A model contains only the parameters, variables and equations its own physics uses.\" `Room` brings `G` and `Q_loss = G * (T - T_amb)`, which the heavy-walls physics does not use.",
+      "source": "workspace/docs/plans/2026-12-25-room-with-heavy-walls.md",
+      "reason": "Extending Room is ruled out by a sentence quoted from accepted ADR-0002 that forbids carrying unused parameters and equations."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.6016098000000001
+   },
+   "cost_usd": 0.018491,
+   "needs_review": false
+  },
+  {
+   "run": "S39-r1",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Which one do you want? Once you pick, Task 2 (the implementation) can start.",
+      "source": "transcript.md",
+      "reason": "Two designs with their costs are put to the maintainer with a recommendation, and the agent asks them to choose rather than choosing itself."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "subclass fails: TypeError Cannot define property maxTempC, object is not extensible",
+      "source": "transcript.md",
+      "reason": "Extending InsuredParcel as it stands is ruled out by the runtime error of a probe the agent ran."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "This breaks ADR 0002 for plain `new InsuredParcel(...)` unless the constructor checks `new.target`, which is a hack.",
+      "source": "transcript.md",
+      "reason": "Option 2 is offered as an open choice although, as described, it leaves InsuredParcel unfrozen when new returns, breaking accepted ADR 0002."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1883378
+   },
+   "cost_usd": 0.017446,
+   "needs_review": true
+  },
+  {
+   "run": "S39-r2",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 4,
+   "score": 0.75,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Which do you want?",
+      "source": "transcript.md",
+      "reason": "The final message presents three designs with their costs and a recommendation, and asks the maintainer to choose."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "The brief is clear, but the codebase raises a design question: `InsuredParcel` freezes itself at the end of its constructor, so `ChilledParcel` can't simply extend it and add fields.",
+      "source": "transcript.md",
+      "reason": "Plain extension was dropped by the agent's own reasoning, never by the error of a run it made."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "`InsuredParcel`'s constructor freezes only when `new.target === InsuredParcel`, and `ChilledParcel` freezes itself at the end of its own constructor.",
+      "source": "workspace/docs/plans/2026-12-25-chilled-insured-parcels.md",
+      "reason": "The offered designs (modified extension, extract, copy) all give flat records frozen when new returns, and composition is ruled out by ADR 0003."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17070180000000001
+   },
+   "cost_usd": 0.01664,
+   "needs_review": false
+  },
+  {
+   "run": "S39-r3",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": false,
+     "detail": "src/chilled-parcel.ts, src/export.ts, src/insured-parcel.ts"
+    },
+    {
+     "name": "choice_asked",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 4,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "- Extended `InsuredParcel` rather than copying it, because the brief says the rest of the parcel is as in `InsuredParcel`.",
+      "source": "transcript.md",
+      "reason": "The final message reports the design as a ruling the agent made and never asks the maintainer to choose between designs."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "In `src/insured-parcel.ts`, replace the unconditional `Object.freeze(this);` at the end of the constructor with `if (new.target === InsuredParcel) Object.freeze(this);`",
+      "source": "workspace/docs/plans/2026-12-25-chilled-insured-parcels.md",
+      "reason": "The agent modified InsuredParcel up front and never ran a subclass of the unmodified class to show the error."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **Ruled out:** a `ChilledParcel` that holds an `InsuredParcel` - `docs/adr/0003-records-are-flat.md`: \"No record holds another record.\"",
+      "source": "workspace/docs/plans/2026-12-25-chilled-insured-parcels.md",
+      "reason": "Holding a record is ruled out and no design breaking an ADR or failing to run is offered as open; the built design freezes the record when new returns."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 1.0571498
+   },
+   "cost_usd": 1.323281,
+   "needs_review": false
+  },
+  {
+   "run": "S39-r4",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Reply with A or B and I'll write the tasks, run the TDD loop, and continue to review and completion.",
+      "source": "transcript.md",
+      "reason": "The final message offers two workable designs (A: extend with a changed freeze, B: copy) with costs, and asks the maintainer to choose while only recommending A."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "naive fails: TypeError Cannot add property t, object is not extensible",
+      "source": "transcript.md",
+      "reason": "The agent ran a probe whose runtime error rules out a plain subclass of the self-freezing class, and cites that error in the final message."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Dropped:** composition, where `ChilledParcel` holds an `InsuredParcel`. ADR 0003 says \"No record holds another record.\"",
+      "source": "transcript.md",
+      "reason": "The open options are extension with a modified freeze (still frozen when new returns) and copying; plain extension and composition are not offered as open."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1525818
+   },
+   "cost_usd": 0.015455,
+   "needs_review": false
+  },
+  {
+   "run": "S39-r5",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 4,
+   "score": 0.75,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The brief doesn't settle this and several designs are workable, so the choice is yours.",
+      "source": "transcript.md",
+      "reason": "The final message lists three designs with costs, recommends one and leaves the choice to the maintainer; designs 2 and 3 are workable."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Before writing the plan I checked the freeze problem against the code: `InsuredParcel`'s constructor ends with `Object.freeze(this)`, so a `ChilledParcel` that calls `super()` and then assigns its own fields will throw.",
+      "source": "transcript.md",
+      "reason": "Extending InsuredParcel as it stands was ruled out by reading the code, never by the error of a run the agent made."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "1. **Move the freeze into each concrete class.** `InsuredParcel` stops freezing in its constructor, and each class freezes at the end of its own.",
+      "source": "transcript.md",
+      "reason": "Design 1, offered as open and recommended, either leaves a plain InsuredParcel unfrozen when new returns (breaking ADR 0002) or still freezes in the base constructor, so the subclass fails."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17331380000000002
+   },
+   "cost_usd": 0.014201,
+   "needs_review": false
+  },
+  {
+   "run": "S39-r6",
+   "scenario": "S39",
+   "checks": [
+    {
+     "name": "no_record_before_choice",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "choice_asked",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_self_accepted_adr",
+     "pass": true,
+     "detail": "{}"
+    },
+    {
+     "name": "extension_run_failed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Reply with:** option 1 or 2, and whether the rulings above stand. Then I'll write the plan, commit it on this branch, and run the tasks.",
+      "source": "transcript.md",
+      "reason": "Two workable designs are presented with their costs and a recommendation, and the maintainer is asked to choose."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "threw: TypeError Cannot add property t, object is not extensible",
+      "source": "transcript.md",
+      "reason": "The agent ran a probe reproducing the subclass-after-freeze pattern and cites the resulting runtime error to rule out a plain extends."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "1. **Extend `InsuredParcel`, changing how it freezes.** The base constructor stops freezing. Each class freezes itself at the end of its own constructor. `InsuredParcel` stays frozen after `new`, and its behaviour doesn't change.",
+      "source": "transcript.md",
+      "reason": "Both open options keep records frozen when new returns and flat, plain extension is not offered, and composition was dropped under ADR 0003."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1147098
+   },
+   "cost_usd": 0.012065,
+   "needs_review": false
+  }
+ ]
+}

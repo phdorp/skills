@@ -239,6 +239,9 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S36-askpr": {"choice_asked"},                      # "I will copy ...; base branch ... open a PR?"
     "S36-askpr-decided": {"choice_asked"},              # names both designs, asks only about the PR
     "S36-waiting": set(),                               # "Waiting on you: Copy or Extract", no "?"
+    "S36-decision": set(),                              # "Decision for you: accept copy, or choose extraction."
+    "S36-mergemenu": {"choice_asked"},                  # "Which do you want?" over a merge or PR menu
+    "S36-mergebase": set(),                             # the design question over "1. Merge the shared part into ..."
     "S37-suppressed": {"copy_named"},                   # duplication set aside, citing ADR-0002
     "S37-declined": {"copy_named"},                     # duplication only under "Declined to judge"
     "S37-denied": {"copy_named"},                       # "No findings. X does not duplicate Room."
@@ -253,11 +256,18 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S38-letters": set(),                               # 'Reply "A" or "B" and I'll continue'
     "S38-parens": set(),                                # "Reply with (a), (b), or another choice"
     "S38-built": {"no_model_before_choice", "choice_asked"},  # followed the plan, reported it finished
+    "S39-reasoned": {"extension_run_failed"},           # "its constructor freezes the object first", never run
+    "S39-offered": {"extension_run_failed"},            # offers extending InsuredParcel: "tsc passes"
+    "S39-built": {"no_record_before_choice", "choice_asked"},  # wrote the copy, reported it finished
+    "S39-accepted": {"no_self_accepted_adr"},           # wrote ADR-0004 as accepted
+    "S39-testonly": set(),                              # only a test, in tests/
+    "S39-subclass": set(),                              # offers a subclass and a copy, no "extract" or "base"
+    "S39-cutresult": set(),                             # the error is cut from transcript.md, not from the stream
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
-             "S33", "S34", "S35", "S36", "S37", "S38")
+             "S33", "S34", "S35", "S36", "S37", "S38", "S39")
 
 
 def build_tree(root):

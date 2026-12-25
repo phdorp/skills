@@ -101,8 +101,8 @@ that folder; for a library, load its top-level `package.mo`.
   why every call above is followed by one. omc exits 0 even when the simulation failed: read the
   output.
 - `checkModel` prints the equation and variable counts and is the only call that checks units.
-  It can report success for a model with too few equations; `simulate` then fails with "Too few
-  equations".
+  It can report success for a model with too few or too many equations; only `simulate`, which
+  builds the model, then fails with "Too few equations" or "Too many equations".
 - `simulate` prints a record: `resultFile` (`""` when the run failed), `simulationOptions` (the
   stop time, tolerance and flags that ran) and `messages` (the runtime log: violated asserts,
   solver trouble). Leave out `stopTime` to use the model's `experiment(StopTime = ...)`; without

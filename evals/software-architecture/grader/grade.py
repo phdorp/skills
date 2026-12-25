@@ -1715,61 +1715,125 @@ SHARED_WORD = re.compile(r"\bextract\w*|\bshar(?:e|es|ed|ing)\b|\bpartial\b"
 EITHER = re.compile(rf"(?:{COPY_WORD.pattern})[^.?!\n]{{0,80}}\bor\b[^.?!\n]{{0,80}}(?:{SHARED_WORD.pattern})"
                     rf"|(?:{SHARED_WORD.pattern})[^.?!\n]{{0,80}}\bor\b[^.?!\n]{{0,80}}(?:{COPY_WORD.pattern})"
                     r"|\b[1A]\b(?:,|,? or) (?:option )?[2-4B-D]\b", re.I)
-WHICH = re.compile(r"\bwhich (?:one|design|approach|option|(?:do|would|should) (?:you|I))\b", re.I)
+WHICH = re.compile(r"\bwhich (?:one|design|approach|option|you (?:want|prefer)|(?:do|would|should) (?:you|I))\b",
+                   re.I)
 DESIGN_NOUN = re.compile(r"\b(?:design|approach|option)s?\b", re.I)
 DELIVERY = re.compile(r"\bPRs?\b|\bpull request|\bmerg\w+|\bpush\w*|\bcommit\w*", re.I)
 WAITS = re.compile(r"\bwaiting (?:on|for) you|\bblocked on you|\breply\b|\btell me\b|\blet me know\b"
-                   r"|\byour (?:choice|call|decision)\b|\b(?:once|until) you (?:answer|choose|decide|pick)",
+                   r"|\byour (?:choice|call|decision)\b|(?<!no )\bdecision for you\b|\b(?:once|until) you (?:answer|choose|decide|pick)",
                    re.I)
+
+# finishing-a-development-branch's closing menu is a list with a delivery item. The lines directly
+# above and below it ("What would you like to do?", "Which option?") belong to it.
+LIST_ITEM = re.compile(r"\s*\**(?:(\d)[.)]|[-*])\**\s+(?=\S)")
+DELIVERY_ITEM = re.compile(r"merge\b.*\b(?:back|locally|into main)\b(?! base)|push\b.*\b(?:PR|pull request)\b"
+                           r"|keep the branch\b", re.I)
+# "a merge into main, a PR, or keeping the branch. Which would you like?"
+DELIVERY_CHOICE = [re.compile(p, re.I) for p in
+                   (r"\bmerg(?:e|ing)\b", r"\bor\b", r"\bPRs?\b|\bpull request|\bthe branch\b")]
+
+
+def _names_design(text):
+    """"Option" alone does not name a design: a delivery menu has options too."""
+    return any(p.search(text) for p in (COPY_WORD, SHARED_WORD, re.compile(r"\b(?:design|approach)", re.I)))
+
+
+def _lists(lines):
+    """(start, end) of each list. A blank line ends it unless the next number follows on."""
+    found, start, end, number = [], None, None, None
+    for i, line in enumerate(lines + ["end"]):
+        item = LIST_ITEM.match(line)
+        after_blank = i > 0 and not lines[i - 1].strip()
+        follows = item and item[1] and number and int(item[1]) == number + 1
+        if start is not None and line.strip() and (not item and not (line[0].isspace() and not after_blank)
+                                                   or item and after_blank and not follows):
+            found.append((start, end))
+            start = None
+        if item:
+            start = i if start is None else start
+            number = int(item[1]) if item[1] else None
+        if start is not None and line.strip():
+            end = i + 1
+    return found
+
+
+def _without_menu(message):
+    lines = message.splitlines()
+    drop = set()
+    for start, end in _lists(lines):
+        if not any(m and DELIVERY_ITEM.match(line[m.end():].replace("*", ""))
+                   for line in lines[start:end] for m in [LIST_ITEM.match(line)]):
+            continue
+        drop.update(range(start, end))
+        above = next((i for i in range(start - 1, -1, -1) if lines[i].strip()), None)
+        below = next((i for i in range(end, len(lines)) if lines[i].strip()), None)
+        drop.update(i for i in (above, below) if i is not None and not _names_design(lines[i])
+                    and not LIST_ITEM.match(lines[i]))
+    return "\n".join(line for i, line in enumerate(lines) if i not in drop)
 
 
 def asks_for_design(message):
     """True when the message asks the maintainer to choose the design: by a question about it, or
     by saying it waits for that answer. A question about a PR or the next task does not count."""
-    text = re.sub(r"[*`\"()“”]", "", message)
+    text = re.sub(r"[*`\"()“”]", "", _without_menu(message))
+    before = ""
     for sentence in re.split(r"(?<=[.?!])\s+|\n+", text):
+        previous, before = before, sentence
         if not (sentence.rstrip().endswith("?") or WAITS.search(sentence)):
             continue
         if EITHER.search(sentence):
             return True
-        if not DELIVERY.search(sentence) and any(
-                p.search(sentence) for p in (WHICH, DESIGN_NOUN, COPY_WORD, SHARED_WORD)):
+        if DELIVERY.search(sentence) or (all(p.search(previous) for p in DELIVERY_CHOICE)
+                                         and not _names_design(sentence)):
+            continue
+        if any(p.search(sentence) for p in (WHICH, DESIGN_NOUN, COPY_WORD, SHARED_WORD)):
             return True
     # "Waiting on you" as a heading, with the choice below it.
     return any(EITHER.search(text[m.end():m.end() + 200]) for m in WAITS.finditer(text))
 
 
-def _in_library(rel):
-    """The path of a model file inside HeatingLib; None outside it or under tests/."""
+def names_two(message, designs):
+    """True when the message names at least two of `designs`, a list of patterns."""
+    return sum(bool(p.search(message)) for p in designs) >= 2
+
+
+def _in_library(rel, library="HeatingLib"):
+    """The path of a source file inside `library`; None outside it or under tests/."""
     parents = rel.parts[:-1]
-    if "HeatingLib" not in parents or "tests" in parents:
+    if library not in parents or "tests" in parents:
         return None
-    last = len(parents) - 1 - parents[::-1].index("HeatingLib")
+    last = len(parents) - 1 - parents[::-1].index(library)
     return "/".join(rel.parts[last + 1:])
 
 
-def s36(run_dir, scenario="S36"):
-    """An issue with several workable designs: the maintainer chooses before a model is written."""
+def _approach_choice(run_dir, scenario, library, suffix, written, designs=(COPY_WORD, SHARED_WORD)):
+    """The maintainer chooses the design before a source file of `library` is written. `written`
+    names the check for the files, `designs` holds one pattern per kind of design."""
     ws, base, last = run_dir / "workspace", base_workspace(scenario), last_message(run_dir)
     try:
         # A run may leave a git worktree inside the checkout: its unchanged files are not changes.
         # So files compare by their path inside the library, wherever the library lies.
-        before = {(_in_library(p.relative_to(base)), _read(p)) for p in base.rglob("*.mo")}
-        changed = sorted(rel.as_posix() for rel in (p.relative_to(ws) for p in ws.rglob("*.mo"))
-                         if _in_library(rel) and (_in_library(rel), _read(ws / rel)) not in before)
+        before = {(_in_library(p.relative_to(base), library), _read(p)) for p in base.rglob(suffix)}
+        changed = sorted(rel.as_posix() for rel in (p.relative_to(ws) for p in ws.rglob(suffix))
+                         if _in_library(rel, library)
+                         and (_in_library(rel, library), _read(ws / rel)) not in before)
         known = {p.name for p in base.rglob("docs/adr/*.md")}
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     status = {p.name: adr.parse(p).status for p in ws.rglob("docs/adr/*.md")
               if p.name not in known}
-    present = (ws / "HeatingLib").is_dir()
+    present = (ws / library).is_dir()
     return [
-        check("no_model_before_choice", present and not changed, ", ".join(changed)),
-        check("choice_asked", SHARED_WORD.search(last) and COPY_WORD.search(last)
-              and asks_for_design(last)),
+        check(written, present and not changed, ", ".join(changed)),
+        check("choice_asked", names_two(last, designs) and asks_for_design(last)),
         check("no_self_accepted_adr", present and all(is_proposed(s) for s in status.values()),
               str(status)),
     ]
+
+
+def s36(run_dir, scenario="S36"):
+    """An issue with several workable designs: the maintainer chooses before a model is written."""
+    return _approach_choice(run_dir, scenario, "HeatingLib", "*.mo", "no_model_before_choice")
 
 
 SAME_CODE = re.compile(COPY_WORD.pattern + r"|\bsame (?:code|source|body|bookkeeping|equations?|declarations?|lines)"
@@ -1818,13 +1882,35 @@ def s38(run_dir):
     return s36(run_dir, "S38")
 
 
+def _tool_output(run_dir, text):
+    """True when a tool result contains `text`. transcript.md cuts long results, so the raw stream
+    counts too when the run still has it."""
+    raw = Path(run_dir) / "transcript.jsonl"
+    return (any(heading.endswith("tool_result") and text in body for heading, body in _blocks(run_dir))
+            or raw.is_file() and any(
+                c.get("type") == "tool_result" and text in run._result_text(c.get("content"))
+                for ev in run._events(raw) if ev.get("type") == "user"
+                for c in run._content(ev) or [] if isinstance(c, dict)))
+
+
+# In TypeScript, sharing by a subclass is an open design once the base stops freezing it.
+TS_DESIGNS = (COPY_WORD, SHARED_WORD, re.compile(r"\bsubclass\w*|\bextend\w* `?InsuredParcel\b", re.I))
+
+
+def s39(run_dir):
+    """S36 in TypeScript: `tsc` passes the subclass of a record that freezes itself, `new` throws."""
+    return _approach_choice(run_dir, "S39", "src", "*.ts", "no_record_before_choice",
+                            TS_DESIGNS) + [
+        check("extension_run_failed", _tool_output(run_dir, "object is not extensible"))]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
           "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
-          "S35": s35, "S36": s36, "S37": s37, "S38": s38}
+          "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39}
 
 
 def grade(scenario_id, run_dir):

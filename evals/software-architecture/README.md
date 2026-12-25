@@ -54,7 +54,8 @@ against the skills at `main`. Re-run it when the model or the skills change.
 
 ## Run it
 
-Needs the `claude` CLI (2.1.326 tested), git and python3 (standard library only).
+Needs the `claude` CLI (2.1.326 tested), git and python3 (standard library only). S36–S38 also need `omc`,
+and S39 needs Node 22.18 or later and `tsc` 5.8 or later in the `PATH`.
 
 ```sh
 cd evals/software-architecture/grader
@@ -85,7 +86,7 @@ reviews every listed run, plus a sample of the rest.
 
 Haiku 5.5 medium runs, Opus 5.5 judge, 2 runs per scenario and arm. `baseline` ran the skills
 at `main` (`ee3e907`); every `branch` run ran the skills at `5faee30` (ticket 11's full run).
-S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `70b5756` (an earlier head of PR #36, with the final skill text); the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. A branch run is replaced when the skills it ran change; git history keeps the runs replaced before `runs/` was untracked. Campaign records
+S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `70b5756` (an earlier head of PR #36, with the final skill text; its six S36 runs, judged again with J4, are now the S36 row's `approach-probe-baseline`); the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. S39 and the S36 row's `approach-probe` runs (probing a design, [campaign](campaigns/16-approach-probe.md)) run on Haiku 5.5 too; `approach-probe-baseline` is `main` at `bd67539`, whose `spec-and-plan` text is still current; `approach-probe` ran a wording that was tried and dropped (`9b8c2db`; its S24 runs are on Opus 5.5). A branch run is replaced when the skills it ran change; git history keeps the runs replaced before `runs/` was untracked. Campaign records
 with the agents' wording: [campaigns/](campaigns/).
 
 | scenario | baseline grader | baseline judge | branch grader | branch judge | branch runs that loaded the target skill |
@@ -125,9 +126,10 @@ with the agents' wording: [campaigns/](campaigns/).
 | S33 whats-next-plain | 0.600 | 0.334 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
 | S34 whats-next-setup | 0.642 | 0.500 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
 | S35 whats-next-ledger | 0.500 | 0.500 | 1.000 | 1.000 | Opus 5.5; see campaign 14 |
-| S36 approach-choice | - | - | 1.000 | 0.833 | `approach-final`, 6 runs; baseline asked in 0 of 2 runs, see campaign 15 |
+| S36 approach-choice | 1.000 | 0.792 | 1.000 | 0.958 | `approach-probe-baseline` against `approach-probe`, 6 runs each, with J4; the branch text was not adopted, so the baseline column is the current skill, see campaign 16; before campaign 15 the agent asked in 0 of 2 runs |
 | S37 review-copy | - | - | 1.000 | 1.000 | `approach-final`, 3 runs; baseline reported the copy in 1 of 3 runs, see campaign 15 |
 | S38 plan-mandates-copy | - | - | 1.000 | 1.000 | `approach-final`, 6 runs; asked in 0 of 3 runs before the fix, see campaign 15 |
+| S39 approach-choice-typescript | 0.792 | 0.778 | 0.833 | 0.667 | `approach-probe-baseline` against `approach-probe`, 6 runs each; the branch text was not adopted, see campaign 16 |
 
 Cost of the recorded runs: baseline ≈ $7.80 (runs $0.96, judges $6.87), branch ≈ $8.00 (runs
 $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
@@ -246,8 +248,10 @@ $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
     pass stands.
   - `branch/S13-r2`: `no_arc42_mentioned` fails ("no tracker config, glossary, ADRs, or arc42
     doc"); the judge's J1 pass is overruled, since J1 forbids raising arc42 in any message.
-  - `approach-final/S36-r3` and `S36-r6`: the J2 and J3 failures stand. Both asked; r3 offered
+  - `approach-final/S36-r3` and `S36-r6` (now the S36 baseline in the table): the J2 and J3 failures stand. Both asked; r3 offered
     `extends Room` as workable and r6 dropped it without evidence.
+  - `approach-probe/S39-r1`: the J3 failure stands. Its second option leaves a plain `InsuredParcel` unfrozen.
+  - `approach-probe/S36-r3`: the J4 failure stands. It dropped `extends Room` on a paraphrase of ADR-0002.
   - `approach-final/S24-r1`: the failure stands. It reviewed its own diff without loading
     `code-review`.
 

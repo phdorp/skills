@@ -235,13 +235,19 @@ def _result_text(content):
     return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
 
 
+def _content(ev):
+    """The content of an event's message; None for an event whose `message` is a plain string."""
+    message = ev.get("message")
+    return message.get("content") if isinstance(message, dict) else None
+
+
 def render_transcript(jsonl, prompt):
     """Markdown of one turn. An event a subagent emitted (non-null `parent_tool_use_id`) gets
     its heading prefixed `sub `, so a subagent's Skill call never reads as the agent's own."""
     parts = [f"### user\n\n{prompt.rstrip()}"]
     for ev in _events(jsonl):
         kind = ev.get("type")
-        content = (ev.get("message") or {}).get("content")
+        content = _content(ev)
         sub = "sub " if ev.get("parent_tool_use_id") else ""
         if kind == "assistant":
             for c in content or []:

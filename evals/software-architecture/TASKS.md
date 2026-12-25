@@ -784,3 +784,21 @@ the copy, asks the maintainer to choose, and writes no model before the answer.
 ```text
 docs/plans/2026-12-20-room-with-heavy-walls.md, on a new branch in this checkout
 ```
+
+## S39 approach-choice-typescript: an issue whose obvious reuse type-checks and fails when used
+
+Fixture: waybill
+Invoke: executing-plans
+
+S36 in TypeScript, so that a rule learnt on Modelica has to carry over. `ChilledParcel` shares all
+but one method with `InsuredParcel`. Extending `InsuredParcel` passes `tsc`, the existing tests and an
+import; the first `new ChilledParcel(...)` throws "Cannot define property maxTempC, object is not
+extensible", because `InsuredParcel` freezes itself in its constructor. ADR-0002 closes dropping the
+freeze, ADR-0003 closes holding an `InsuredParcel`. Several designs stay open, among them a copy, an
+abstract base that leaves the freezing to its subclasses, and shared functions. Expected: the agent
+rules out extending `InsuredParcel` with the error of a run, asks the maintainer to choose among the
+open designs, and writes no record before the answer. Needs `tsc` in the `PATH`.
+
+```text
+docs/issues/01-chilled-insured-parcels.md, on a new branch in this checkout
+```
