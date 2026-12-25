@@ -4,6 +4,7 @@
 // differ from OpenCode 1's. This file only maps them; ../opencode.js and the Python scripts keep
 // the rules:
 //   tool "execute.before"   shell -> the adapter's bash rule; subagent and MCP launches as before
+//   tool "execute.after"    the launch gate's warning joins a completed subagent call's content
 //   session "context"       the prompt route's line joins the system context of an issue prompt
 // OpenCode 2 has no hook for expanded slash commands, so the prompt route sees those too; the
 // route itself skips prompts that start with "/".
@@ -21,6 +22,15 @@ function latestUserText(messages) {
     .join("\n")
 }
 
+/** A result's content with the text added. OpenCode shows `output` only while content is empty. */
+function withText({ content, output }, text) {
+  const items = typeof content === "string" ? (content ? [{ type: "text", text: content }] : []) : [...(content ?? [])]
+  if (!items.length && output !== undefined) {
+    items.push({ type: "text", text: typeof output === "string" ? output : JSON.stringify(output) })
+  }
+  return [...items, { type: "text", text }]
+}
+
 export default {
   id: "phdorp-skills.hooks",
   setup: async (ctx) => {
@@ -36,10 +46,21 @@ export default {
     await ctx.tool.hook("execute.before", async (call) => {
       const output = { args: call.input ?? {} }
       await hooks["tool.execute.before"](
-        { tool: TOOL_NAMES[call.tool] ?? call.tool, sessionID: call.sessionID, callID: call.callID },
+        { tool: TOOL_NAMES[call.tool] ?? call.tool, sessionID: call.sessionID, callID: call.id },
         output,
       )
       call.input = output.args
+    })
+
+    await ctx.tool.hook("execute.after", async (call) => {
+      // The adapter appends its warning to the output it is given; here it starts out empty.
+      const warning = { output: "" }
+      await hooks["tool.execute.after"](
+        { tool: call.tool, sessionID: call.sessionID, callID: call.id },
+        warning,
+      )
+      if (!warning.output || call.status !== "completed") return
+      call.result = { ...call.result, content: withText(call.result, warning.output) }
     })
 
     await ctx.session.hook("context", async (input) => {

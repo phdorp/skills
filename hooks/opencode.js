@@ -3,7 +3,7 @@
 // The Python scripts hold the rules; this file only translates. It hands each script the event
 // a Claude Code hook would receive and applies the answer the OpenCode way:
 //   review-gate.py   bash tool          deny     -> throw, so the call does not run
-//   launch-gate.py   task / subagent    deny     -> throw (an issue hand-out to a subagent)
+//   launch-gate.py   task / subagent    context  -> append to the call's result, when it ends
 //                    MCP launch         edit     -> rewrite output.args in place
 //   prompt-route.py  user message       context  -> add a synthetic text part
 // OpenCode also sends subagent prompts and expanded slash commands through chat.message; Claude
@@ -22,6 +22,8 @@ const HOOKS = dirname(realpathSync(fileURLToPath(import.meta.url)))
 const LAUNCH_MCP = /^(.+)_(delegate_task|t3_thread_launch|create_threads)$/
 // Claude Code stops a hook after 60 s by default; a hung python3 must not hold the call longer.
 const TIMEOUT_MS = 60_000
+// OpenCode 1 runs no after hook for most failed calls, so their warnings are never collected.
+const MAX_WARNINGS = 20
 // Two install modes can load two copies of this file into one process; only one copy may answer.
 // The project's own copy wins (a submodule pins it); otherwise the copy OpenCode loaded first.
 const COPIES = (globalThis[Symbol.for("phdorp-skills.hooks")] ??= new Map()) // root -> copies
@@ -87,12 +89,15 @@ export const SkillsHooks = async ({ directory, worktree, client }) => {
   // OpenCode sets worktree to "/" outside a git repository.
   const runs = claim(worktree && worktree !== "/" ? worktree : directory)
   const commandSessions = new Set() // sessions whose next message is an expanded slash command
+  const warnings = new Map() // sessionID and callID -> launch-gate's warning, until the call ends
+  const callKey = (input) => `${input.sessionID}:${input.callID}`
   return {
     "command.execute.before": async (input) => {
       commandSessions.add(input.sessionID)
     },
 
     "tool.execute.before": async (input, output) => {
+      warnings.delete(callKey(input)) // a reused ID must not inherit a failed call's warning
       if (!runs()) return
       const args = output.args ?? {}
       if (input.tool === "bash") {
@@ -113,9 +118,20 @@ export const SkillsHooks = async ({ directory, worktree, client }) => {
         tool_input: args,
         cwd: directory,
       })
-      if (answer?.permissionDecision === "deny") throw new Error(answer.permissionDecisionReason)
       // OpenCode runs the tool with the args object it passed in, so edit that object in place.
       if (answer?.updatedInput) Object.assign(args, answer.updatedInput)
+      if (answer?.additionalContext) {
+        warnings.set(callKey(input), answer.additionalContext)
+        if (warnings.size > MAX_WARNINGS) warnings.delete(warnings.keys().next().value)
+      }
+    },
+
+    // Only the copy whose before hook ran holds the warning, so it is appended once.
+    "tool.execute.after": async (input, output) => {
+      const warning = warnings.get(callKey(input))
+      warnings.delete(callKey(input))
+      // A failed subtask command reaches this hook with no output.
+      if (warning && output) output.output = [output.output, warning].filter(Boolean).join("\n\n")
     },
 
     "chat.message": async (input, output) => {

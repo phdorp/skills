@@ -61,36 +61,53 @@ def denied(result):
     return hso.get("permissionDecisionReason") if hso.get("permissionDecision") == "deny" else None
 
 
+def warning(result):
+    """The added context, when the gate only advises and decides nothing about the call."""
+    code, out = result
+    if code != 0 or out is None:
+        return None
+    hso = out["hookSpecificOutput"]
+    if set(hso) != {"hookEventName", "additionalContext"} or hso["hookEventName"] != "PreToolUse":
+        return None
+    return hso["additionalContext"]
+
+
 def agent(**fields):
     return gate("Agent", dict({"description": "Fix tests", "prompt": "Fix the parser tests."},
                               **fields))
 
 
 class LaunchGate(unittest.TestCase):
-    def assert_issue_denied(self, result):
-        reason = denied(result)
-        self.assertIsNotNone(reason, result)
-        for needle in ("session", "launch prompt", "one after another"):
-            self.assertIn(needle, reason)
+    def assert_issue_warned(self, result):
+        text = warning(result)
+        self.assertIsNotNone(text, result)
+        for needle in ("subagent", "session", "issue-sets.md", "review", "ignore"):
+            self.assertIn(needle, text)
 
-    def test_denies_issue_hand_out_to_role_subagent(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_issue_hand_out_to_role_subagent(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": PROCEDURAL, **ROLE}))
 
-    def test_denies_shaped_issue_hand_out_to_subagent(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_shaped_issue_hand_out_to_subagent(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": SHAPED, **ROLE}))
 
-    def test_denies_issue_hand_out_with_model(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_issue_hand_out_with_model(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": PROCEDURAL, "model": "sonnet"}))
 
-    def test_denies_issue_hand_out_through_task(self):
-        self.assert_issue_denied(gate("Task", {"description": "Implement issue 01",
-                                               "prompt": SHAPED}))
+    def test_warns_on_issue_hand_out_through_task(self):
+        self.assert_issue_warned(gate("Task", {"description": "Implement issue 01",
+                                               "prompt": SHAPED, **ROLE}))
 
-    def test_denies_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
-        self.assert_issue_denied(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
+    def test_warns_on_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
+        self.assert_issue_warned(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
+
+    def test_does_not_block_recording_an_approved_decision_that_mentions_issues(self):
+        prompt = ("Record this approved decision in docs/adr/ and change nothing else: "
+                  "\"We build the motion source first and defer the 5-DOF check to issue #145.\"")
+        result = gate("Agent", {"description": "Record ADR", "prompt": prompt, **ROLE})
+        self.assert_issue_warned(result)
 
     def test_allows_ticket_brief_from_template(self):
         brief = ("You are implementing ticket 03: parser. "
@@ -203,8 +220,9 @@ class LaunchGate(unittest.TestCase):
     def test_denies_role_lookalike(self):
         self.assertIsNotNone(denied(agent(subagent_type="reviewer-finalx")))
 
-    def test_denies_issue_hand_out_without_role(self):
-        self.assert_issue_denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose"))
+    def test_denies_missing_role_even_with_issue_wording(self):
+        reason = denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose"))
+        self.assertTrue(reason and reason.startswith("Name a role agent"), reason)
 
     def test_allows_bare_role(self):
         self.assertEqual(agent(subagent_type="reviewer"), (0, None))

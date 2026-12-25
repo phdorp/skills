@@ -3,20 +3,25 @@
 name a role.
 
 An issue implementer plans, executes, reviews and finishes its issues, so it must be able to start
-review subagents, which no role subagent may do (executing-plans/references/issue-sets.md). This
-hook denies every issue hand-out through a subagent tool (Agent, Task: also Codex spawn_agent and
-OpenCode task/subagent, which the adapters pass as Task), whatever role or model it names, and the
-reason gives the fallback. An orchestrator that launches threads or delegated tasks for issues
-tends to write its own procedure into each prompt ("write tests first, open a PR"), and the
-implementers then never plan or review. For those launches the hook adds the skill line from
-issue-sets.md step 3 to the prompt, so the implementer loads executing-plans. That edit sets no
-permission decision, so the user's permission rules still apply to the call. It leaves alone
-reviews, read-only agents and roles, plan-task and ticket briefs, ticket merges, and prompts
-that name no issue: the skill line would send a reviewer or a plan-task implementer down the
-wrong workflow.
+review subagents, which no role subagent may do (executing-plans/references/issue-sets.md). When a
+call to a subagent tool (Agent, Task: also Codex spawn_agent and OpenCode task/subagent, which the
+adapters pass as Task) looks like an issue hand-out, whatever role or model it names, this hook
+adds a warning to the context. It guesses from the wording, so it decides nothing about the call:
+a brief that only mentions an issue runs like any other.
 
-It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
-a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
+An orchestrator that launches threads or delegated tasks for issues tends to write its own
+procedure into each prompt ("write tests first, open a PR"), and the implementers then never plan
+or review. For those launches the hook adds the skill line from issue-sets.md step 3 to the prompt,
+so the implementer loads executing-plans. That edit sets no permission decision, so the user's
+permission rules still apply to the call.
+
+Neither the warning nor the skill line applies to reviews, read-only agents and roles, plan-task
+and ticket briefs, ticket merges, and prompts that name no issue: the skill line would send a
+reviewer or a plan-task implementer down the wrong workflow.
+
+It denies one thing: an Agent dispatch that names neither a model nor a role agent from agents/.
+Such a subagent runs on the session's model, whatever the work needs. Read-only agents and forks
+pass.
 """
 import json
 import re
@@ -39,12 +44,10 @@ LAUNCH_LINE = f"Use the {SKILL} skill."
 PROMPT_FIELDS = ("prompt", "task", "message")  # Agent/Task and create_threads; delegate_task; t3_thread_launch
 AGENTS_DIR = Path(__file__).resolve().parents[1] / "agents"
 ROLE_EXEMPT = READ_ONLY_AGENTS | {"fork"}
-ISSUE_SUBAGENT_REASON = (
-    "Issue work runs in its own session, never a subagent: an issue implementer starts review "
-    "subagents, which no subagent may do (executing-plans/references/issue-sets.md). Launch a "
-    "thread or a delegated task with the issue-sets launch prompt. Without a tool for that, give "
-    "the maintainer one launch prompt per group to start by hand, or work the groups one after "
-    "another in this session, each as an ordinary executing-plans run.")
+ISSUE_SUBAGENT_WARNING = (
+    "This looks like a whole issue handed to a subagent. If it is: a role subagent cannot start "
+    "reviewers, so prefer a session for such work (executing-plans/references/issue-sets.md), and "
+    "otherwise arrange the review of its result yourself. If it is not a whole issue, ignore this.")
 DENY_REASON = ("Name a role agent as subagent_type ({roles}), with any prefix your agent list shows, "
                "or pass model. Without either, the subagent runs on this session's model.")
 
@@ -123,17 +126,15 @@ def decide(event):
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
-    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input):
-        return {"hookSpecificOutput": {
-            "hookEventName": "PreToolUse",
-            "permissionDecision": "deny",
-            "permissionDecisionReason": ISSUE_SUBAGENT_REASON}}
     roles = role_names(AGENTS_DIR)
     if names_no_role(event["tool_name"], tool_input, roles):
         return {"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
             "permissionDecisionReason": DENY_REASON.format(roles=", ".join(sorted(roles)))}}
+    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input):
+        return {"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                       "additionalContext": ISSUE_SUBAGENT_WARNING}}
     threads = tool_input.get("threads")
     if isinstance(threads, list) and threads:
         updated = dict(tool_input, threads=[_with_launch_line(t) if isinstance(t, dict) else t

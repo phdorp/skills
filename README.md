@@ -105,18 +105,17 @@ records it after its review step as `<git common dir>/skills-reviews/<HEAD sha>`
 file shared by every worktree. A commit after the review needs a new one. To record a review you
 did yourself, write that file with your verdict line.
 
-A second hook guards issue hand-outs. An issue implementer runs as its own session, because it
-starts review subagents and no subagent may
-([issue-sets.md](skills/executing-plans/references/issue-sets.md)). So the hook denies a dispatch
-through a subagent tool (`Agent`, `Task`, OpenCode `task` and `subagent`, Codex `spawn_agent`)
-that hands an issue to an implementer, whatever role or model it names. The reason offers the
-fallback: a launch prompt per group for you to start by hand, or the groups worked one after
-another in the orchestrator's own session. A delegated task or a new thread that hands out an
-issue without naming `executing-plans` gets the skill line from issue-sets.md added to its prompt
-instead, so the implementer plans and reviews; that edit leaves it to your permission rules
-whether the call runs. Reviews, read-only agents and roles (reviewers, the researcher), briefs
-built from the implementer and merger prompt templates, and prompts that name no issue pass
-unchanged.
+A second hook watches issue hand-outs. An issue implementer should run as its own session,
+because it starts review subagents and no role subagent may
+([issue-sets.md](skills/executing-plans/references/issue-sets.md)). When a dispatch through a
+subagent tool (`Agent`, `Task`, OpenCode `task` and `subagent`, Codex `spawn_agent`) looks like it
+hands an issue to an implementer, whatever role or model it names, the hook adds a warning to the
+context and leaves the call to run: it judges by the wording, which can be wrong. A delegated task
+or a new thread that hands out an issue without naming `executing-plans` gets the skill line from
+issue-sets.md added to its prompt, so the implementer plans and reviews; that edit leaves it to
+your permission rules whether the call runs. Reviews, read-only agents and roles (reviewers, the
+researcher), briefs built from the implementer and merger prompt templates, and prompts that name
+no issue get neither.
 
 The same hook denies a Claude Code `Agent` call that names neither a
 [role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role
@@ -128,20 +127,22 @@ A third hook covers threads you start by hand: when your prompt asks for issue w
 #22", "work the ready issues") without naming `executing-plans`, it adds a line telling the agent
 to load that skill first.
 
-In OpenCode the review gate fails the `bash` call (OpenCode 2: `shell`) with its reason, the
-dispatch hook fails a `task` or `subagent` call that hands out an issue and edits
-`<server>_delegate_task`-style MCP calls, and the prompt hook adds its line as a synthetic part of
-your message (OpenCode 2: to the session's system context, also for an expanded slash command,
-which OpenCode 2 does not mark).
+In OpenCode the review gate fails the `bash` call (OpenCode 2: `shell`) with its reason. The
+dispatch hook appends its warning to the result of a `task` or `subagent` call, so a call that
+fails shows none, and edits `<server>_delegate_task`-style MCP calls. The prompt hook adds its line
+as a synthetic part of your message (OpenCode 2: to the session's system context, also for an
+expanded slash command, which OpenCode 2 does not mark).
 
 For Codex, copy the `hooks` block from [hooks/codex-settings.json](hooks/codex-settings.json)
 into the trusted project’s `.codex/hooks.json`, merging any existing hooks. The example uses
 the `.claude/skills-src` submodule path above; adjust the commands if installed elsewhere.
-Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. Codex blocks a
-`spawn_agent` call that hands out an issue, with the same session fallback, and blocks an issue
-thread or delegated-task launch that lacks the skill line, asking for it on retry, preserving the
-normal permission flow. Hook coverage depends on the Codex client and tool paths; see the
-[Codex hooks documentation](https://developers.openai.com/codex/hooks).
+Enable hooks in Codex and restart it. The review and prompt hooks use the same scripts. For a
+`spawn_agent` call that hands out an issue, Codex gets the same warning when the hook can read the
+prompt; a call whose message Codex encrypts, as multi-agent v2 does, gets none. For an issue thread or
+delegated-task launch that lacks the skill line, it gets advice to tell the implementer to use
+`executing-plans`, because Codex accepts an edited prompt only together with an approval of the
+call. Neither blocks the call or approves it. Hook coverage depends on the Codex client and tool
+paths; see the [Codex hooks documentation](https://developers.openai.com/codex/hooks).
 
 ## Models per role (Codex)
 

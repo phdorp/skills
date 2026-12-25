@@ -37,7 +37,7 @@ The skills carry the procedure: planning, test-first work, the architecture chec
 - give the human one launch prompt per group, naming the `implementer` role's model at high effort, to start each thread by hand; or
 - work the groups one after another in this session, each as an ordinary `executing-plans` run on its own branch, when the human wants the work done here.
 
-The dispatch hook denies an issue hand-out to a subagent with the same choice.
+The dispatch hook does not block an issue hand-out to a subagent: it warns when a call looks like one, so keeping issue implementers in sessions is up to you.
 
 Done when every group has an implementer session, a hand-start prompt, or a place in this session's queue, and every prompt names `executing-plans`.
 
