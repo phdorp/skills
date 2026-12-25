@@ -15,6 +15,10 @@ reviews, read-only agents and roles, plan-task and ticket briefs, ticket merges,
 that name no issue: the skill line would send a reviewer or a plan-task implementer down the
 wrong workflow.
 
+Fenced text supplied verbatim for a document or comment is content. Classify the instructions
+around that text so its wording cannot turn a recording task into issue implementation or
+exempt a separate implementation instruction.
+
 It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
 a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
 """
@@ -30,6 +34,16 @@ ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text
 LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
+LITERAL_COPY = re.compile(
+    r"(?i)[ \t]*(?:(?:[-+*]|\d+[.)])[ \t]+)?"
+    r"(?:(?:copy|transcribe|write) (?:this|the (?:approved|exact|following)) "
+    r"(?:ADR|glossary entry)\b.*\b(?:verbatim|exactly)\b(?: (?:to|into) .+)?"
+    r"|post (?:this|the (?:approved|exact|following)) (?:resolution )?comment\b.*):[ \t]*"
+)
+FENCED_BLOCK = re.compile(
+    r"(?m)^[ \t]{0,3}(?P<fence>(?P<marker>`|~)(?P=marker){2,})(?!(?P=marker))[^\r\n]*\r?\n"
+    r"(?s:.*?)^[ \t]{0,3}(?P=fence)(?P=marker)*[ \t]*\r?$"
+)
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 BRIEF_TEMPLATE = "Read your task brief first:"  # executing-plans/implementer-prompt.md, plan tasks and tickets
 MERGER_TEMPLATE = "You are merging ticket"  # executing-plans/merger-prompt.md
@@ -61,6 +75,23 @@ def _strings(value):
             yield from _strings(v)
 
 
+def _without_literal_copies(text):
+    """Keep instructions, dropping only complete fences introduced as exact copies."""
+    parts = []
+    end = 0
+    for block in FENCED_BLOCK.finditer(text):
+        preceding = text[end:block.start()]
+        if LITERAL_COPY.fullmatch(preceding.rstrip().rsplit("\n", 1)[-1]):
+            parts.append(preceding)
+            end = block.end()
+    parts.append(text[end:])
+    return "".join(parts)
+
+
+def _instruction_text(unit):
+    return "\n".join(_without_literal_copies(value) for value in _strings(unit))
+
+
 def agent_type(unit):
     """The agent a dispatch names: subagent_type (Claude Code, OpenCode task) or agent (OpenCode 2)."""
     return str(unit.get("subagent_type") or unit.get("agent") or "")
@@ -76,12 +107,11 @@ def read_only_roles(agents_dir):
     return roles
 
 
-def assigns_issue(unit):
+def assigns_issue(unit, text):
     """True when this dispatch assigns an issue to implement, whether or not it names the skill."""
     agent = agent_type(unit)
     if agent in READ_ONLY_AGENTS or agent.rsplit(":", 1)[-1] in read_only_roles(AGENTS_DIR):
         return False
-    text = "\n".join(_strings(unit))
     label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
     if ("code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text)
             or BRIEF_TEMPLATE in text or MERGER_TEMPLATE in text):
@@ -91,7 +121,8 @@ def assigns_issue(unit):
 
 def hands_out_issue(unit):
     """True when this dispatch assigns an issue to implement without naming executing-plans."""
-    return SKILL not in "\n".join(_strings(unit)) and assigns_issue(unit)
+    text = _instruction_text(unit)
+    return SKILL not in text and assigns_issue(unit, text)
 
 
 def _with_launch_line(unit):
@@ -123,7 +154,7 @@ def decide(event):
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
-    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input):
+    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input, _instruction_text(tool_input)):
         return {"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",

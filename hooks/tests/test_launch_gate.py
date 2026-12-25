@@ -92,6 +92,82 @@ class LaunchGate(unittest.TestCase):
     def test_denies_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
         self.assert_issue_denied(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
 
+    def test_allows_transcribing_an_approved_adr_with_issue_references(self):
+        prompt = (
+            "Write the approved ADR verbatim to docs/adr/0037-verification.md:\n\n"
+            "```markdown\n"
+            "## Decision\n\n"
+            "The cross-model check from #122 may be implemented later.\n"
+            "```\n\n"
+            "Apply the two reciprocal ADR links and report the changed files."
+        )
+        self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}), (0, None))
+
+    def test_allows_transcribing_an_approved_glossary_entry_with_issue_references(self):
+        prompt = (
+            "Copy the approved glossary entry verbatim into GLOSSARY.md:\n"
+            "```markdown\n"
+            "**Adapter** — an implementation of the protocol from #122.\n"
+            "```"
+        )
+        self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}), (0, None))
+
+    def test_allows_posting_an_approved_comment_with_issue_references(self):
+        comment = (
+            "```\n"
+            "## Resolution\n\n"
+            "The cross-model check from #122 may be implemented later.\n"
+            "```\n\n"
+            "2. Report the resulting state of the issue."
+        )
+        for directive in (
+            "1. Post this comment on issue #91 and then close it:\n",
+            "1. Post the approved resolution comment on issue #91:\n",
+        ):
+            with self.subTest(directive=directive):
+                prompt = directive + comment
+                self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}),
+                                 (0, None))
+
+    def test_denies_issue_hand_out_given_as_fenced_instructions(self):
+        prompt = "Follow these instructions:\n```markdown\nImplement issue #91.\n```"
+        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+
+    def test_denies_issue_hand_out_introduced_as_an_implementation_to_write(self):
+        prompt = (
+            "Write the following implementation exactly:\n"
+            "```\nImplement issue #91 and open a PR.\n```"
+        )
+        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+
+    def test_keeps_issue_instructions_in_an_unclosed_literal_fence(self):
+        prompt = (
+            "Write the approved ADR below verbatim:\n"
+            "````markdown\nImplement issue #91 and open a PR.\n```"
+        )
+        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+
+    def test_denies_issue_hand_out_after_an_approved_adr(self):
+        prompt = (
+            "Write the approved ADR below verbatim:\n\n"
+            "```markdown\n"
+            "Refer to code-review before committing #122.\n"
+            "```\n\n"
+            "Implement issue #91 and send a PR."
+        )
+        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+
+    def test_routes_standalone_issue_hand_out_with_skill_name_in_an_approved_comment(self):
+        task = (
+            "Implement issue #91.\n\n"
+            "Post this comment when you are done:\n"
+            "```\n"
+            "See executing-plans for the next step.\n"
+            "```"
+        )
+        self.assertEqual(edited(gate("mcp__t3-code__delegate_task", {"task": task})),
+                         {"task": task + "\n\n" + LAUNCH_LINE})
+
     def test_allows_ticket_brief_from_template(self):
         brief = ("You are implementing ticket 03: parser. "
                  "Read your task brief first: /w/.skills/sdd/p/ticket-03-brief.md")
