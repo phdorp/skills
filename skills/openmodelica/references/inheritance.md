@@ -23,8 +23,7 @@ trajectory).
   common base's variables appear once) but NOT `equation`, `algorithm` or `when`
   sections: those written in the common base arrive once per path, even byte-identical
   ones. checkModel reports success and counts the duplicates; a closed model fails only
-  at build with "Too many equations, over-determined system". A checkModel-only gate is
-  blind to this; only a gate that compiles catches it. Declaration bindings
+  at build with "Too many equations, over-determined system". Declaration bindings
   (`Real a = 2.0;`) and `connect` equations merge, so a diamond over a base holding only
   those simulates; a duplicated `initial equation` builds, with an "initial conditions
   are over specified" warning.
