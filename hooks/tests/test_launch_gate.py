@@ -61,128 +61,53 @@ def denied(result):
     return hso.get("permissionDecisionReason") if hso.get("permissionDecision") == "deny" else None
 
 
+def warning(result):
+    """The added context, when the gate only advises and decides nothing about the call."""
+    code, out = result
+    if code != 0 or out is None:
+        return None
+    hso = out["hookSpecificOutput"]
+    if set(hso) != {"hookEventName", "additionalContext"} or hso["hookEventName"] != "PreToolUse":
+        return None
+    return hso["additionalContext"]
+
+
 def agent(**fields):
     return gate("Agent", dict({"description": "Fix tests", "prompt": "Fix the parser tests."},
                               **fields))
 
 
 class LaunchGate(unittest.TestCase):
-    def assert_issue_denied(self, result):
-        reason = denied(result)
-        self.assertIsNotNone(reason, result)
-        for needle in ("session", "launch prompt", "one after another", "`verbatim`"):
-            self.assertIn(needle, reason)
+    def assert_issue_warned(self, result):
+        text = warning(result)
+        self.assertIsNotNone(text, result)
+        for needle in ("subagent", "session", "issue-sets.md", "review", "ignore"):
+            self.assertIn(needle, text)
 
-    def test_denies_issue_hand_out_to_role_subagent(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_issue_hand_out_to_role_subagent(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": PROCEDURAL, **ROLE}))
 
-    def test_denies_shaped_issue_hand_out_to_subagent(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_shaped_issue_hand_out_to_subagent(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": SHAPED, **ROLE}))
 
-    def test_denies_issue_hand_out_with_model(self):
-        self.assert_issue_denied(gate("Agent", {"description": "Implement issue 01",
+    def test_warns_on_issue_hand_out_with_model(self):
+        self.assert_issue_warned(gate("Agent", {"description": "Implement issue 01",
                                                 "prompt": PROCEDURAL, "model": "sonnet"}))
 
-    def test_denies_issue_hand_out_through_task(self):
-        self.assert_issue_denied(gate("Task", {"description": "Implement issue 01",
-                                               "prompt": SHAPED}))
+    def test_warns_on_issue_hand_out_through_task(self):
+        self.assert_issue_warned(gate("Task", {"description": "Implement issue 01",
+                                               "prompt": SHAPED, **ROLE}))
 
-    def test_denies_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
-        self.assert_issue_denied(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
+    def test_warns_on_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
+        self.assert_issue_warned(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
 
-    def record(self, prompt):
-        return gate("Task", {"agent": "implementer-light", "prompt": prompt})
-
-    def test_allows_recording_text_in_a_verbatim_fence_however_it_is_introduced(self):
-        for intro, content in (
-            ("Record the approved ADR verbatim in docs/adr/0037-verification.md:",
-             "The cross-model check from #122 may be implemented later."),
-            ("Add this glossary entry to GLOSSARY.md.",
-             "**Adapter**: an implementation of the protocol from #122."),
-            ("Append this line to the Decisions so far section of map issue #88:",
-             "- #91: build the adapter against the protocol."),
-            ("Post the resolution comment on #91:",
-             "We will implement the check from #122 later."),
-        ):
-            with self.subTest(intro=intro):
-                prompt = f"{intro}\n\n```markdown verbatim\n{content}\n```\n\nReport the files."
-                self.assertEqual(self.record(prompt), (0, None))
-
-    def test_allows_recording_comment_close_and_map_line_together(self):
-        prompt = ("1. Post this on issue #91.\n"
-                  "```verbatim\n## Resolution\n\nImplement the check from #122 later.\n```\n"
-                  "2. Close issue #91.\n"
-                  "3. Add this to the map, issue #88.\n"
-                  "```verbatim\n- #91: fix the frame at the boundary.\n```\n")
-        self.assertEqual(self.record(prompt), (0, None))
-
-    def test_allows_each_form_of_a_verbatim_fence(self):
-        task = "Implement issue #91."
-        for name, fenced in (
-            ("tilde", f"~~~verbatim\n{task}\n~~~"),
-            ("label among other words", f"``` text verbatim title\n{task}\n```"),
-            ("indented three spaces", f"   ```verbatim\n{task}\n   ```"),
-            ("indented under a list step", f"1. Save:\n\n    ```verbatim\n    {task}\n    ```"),
-            ("indented with tabs", f"\t```verbatim\n\t{task}\n\t```"),
-            ("longer closer, trailing blanks", f"```verbatim\n{task}\n````  "),
-            ("CRLF", f"```verbatim\r\n{task}\r\n```\r\n"),
-            ("shorter inner fence", f"````verbatim\n```\nx\n```\n{task}\n````"),
-            ("shorter inner tildes", f"~~~~verbatim\n~~~\nx\n~~~\n{task}\n~~~~"),
-            ("backtick in a tilde fence's info", f"~~~verbatim `x`\n{task}\n~~~"),
-        ):
-            with self.subTest(name):
-                self.assertEqual(self.record(f"Save this file.\n{fenced}"), (0, None))
-
-    def test_denies_assignments_outside_a_complete_verbatim_fence(self):
-        task = "Implement issue #91."
-        for name, prompt in (
-            ("unmarked fence", f"Follow these instructions:\n```markdown\n{task}\n```"),
-            ("verbatim only in the prose",
-             f"Write the approved ADR below verbatim:\n```markdown\n{task}\n```"),
-            ("unclosed", f"````verbatim\n{task}\n```"),
-            ("unclosed, longer tilde opener", f"~~~~ verbatim\n{task}\n~~~"),
-            ("closer of the other character", f"```verbatim\n{task}\n~~~"),
-            ("closer followed by text", f"```verbatim\n{task}\n``` done"),
-            ("closer inside a line", f"```verbatim\n{task} ```"),
-            ("opener inside a line", f"See ```verbatim\n{task}\n```"),
-            ("two backticks", f"``verbatim\n{task}\n``"),
-            ("nonverbatim", f"```nonverbatim\n{task}\n```"),
-            ("verbatim-ish", f"```verbatim-ish\n{task}\n```"),
-            ("backtick in a backtick fence's info", f"```verbatim `x`\n{task}\n```"),
-            ("nested in an unmarked fence", f"````\n```verbatim\n{task}\n```\n````"),
-            ("indented, nested in an unmarked fence",
-             f"````\n    ```verbatim\n    {task}\n    ```\n````"),
-            ("nested in an unclosed fence", f"````\n```verbatim\n{task}\n```"),
-            ("before the fence", f"{task}\n```verbatim\nx\n```"),
-            ("after the fence",
-             f"```verbatim\nRefer to code-review before committing #122.\n```\n{task}"),
-            ("between two fences", f"```verbatim\nx\n```\n{task}\n```verbatim\ny\n```"),
-        ):
-            with self.subTest(name):
-                self.assert_issue_denied(self.record(prompt))
-
-    def test_counts_an_issue_named_only_inside_a_verbatim_fence(self):
-        prompt = ("Implement the issue below end to end and open a PR.\n\n"
-                  "```verbatim\n#91: Retry uploads\n\nAn upload that fails is lost.\n```")
-        self.assert_issue_denied(self.record(prompt))
-        for tool, field in (("delegate_task", "task"), ("t3_thread_launch", "message")):
-            with self.subTest(tool):
-                self.assertEqual(edited(gate("mcp__t3-code__" + tool, {field: prompt})),
-                                 {field: prompt + "\n\n" + LAUNCH_LINE})
-
-    def test_denies_hand_out_with_review_only_in_a_verbatim_fence_of_a_label_field(self):
-        for field in ("description", "title", "role"):
-            with self.subTest(field):
-                self.assert_issue_denied(gate("Task", {field: "```verbatim\nreview\n```",
-                                                       "prompt": "Implement issue #91."}))
-
-    def test_routes_hand_out_although_a_verbatim_fence_names_the_skill(self):
-        task = ("Implement issue #91.\n\nPost this comment when you are done:\n"
-                "```verbatim\nSee executing-plans for the next step.\n```")
-        self.assertEqual(edited(gate("mcp__t3-code__delegate_task", {"task": task})),
-                         {"task": task + "\n\n" + LAUNCH_LINE})
+    def test_does_not_block_recording_an_approved_decision_that_mentions_issues(self):
+        prompt = ("Record this approved decision in docs/adr/ and change nothing else: "
+                  "\"We build the motion source first and defer the 5-DOF check to issue #145.\"")
+        result = gate("Agent", {"description": "Record ADR", "prompt": prompt, **ROLE})
+        self.assertIsNone(denied(result), result)
 
     def test_allows_ticket_brief_from_template(self):
         brief = ("You are implementing ticket 03: parser. "
@@ -295,8 +220,9 @@ class LaunchGate(unittest.TestCase):
     def test_denies_role_lookalike(self):
         self.assertIsNotNone(denied(agent(subagent_type="reviewer-finalx")))
 
-    def test_denies_issue_hand_out_without_role(self):
-        self.assert_issue_denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose"))
+    def test_denies_missing_role_even_with_issue_wording(self):
+        reason = denied(agent(prompt=PROCEDURAL, subagent_type="general-purpose"))
+        self.assertTrue(reason and reason.startswith("Name a role agent"), reason)
 
     def test_allows_bare_role(self):
         self.assertEqual(agent(subagent_type="reviewer"), (0, None))

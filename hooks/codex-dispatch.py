@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Enforce issue routing in Codex without approving the pending tool call.
+"""Run launch-gate.py in Codex without approving the pending tool call.
 
-spawn_agent counts as Task, so launch-gate.py denies an issue hand-out to it; that deny passes
-through. A launch the gate would edit is denied instead, with the line to add.
+spawn_agent counts as Task, so the gate's issue warning and its denials pass through unchanged.
+Codex takes an edited input only together with an approval of the call, so where the gate would add
+the skill line to a launch prompt, this adapter only advises adding it.
 """
 import importlib.util
 import json
@@ -14,15 +15,20 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 
+# codex-rs joins a tool's namespace and name without a separator in hook events.
+SPAWN_TOOLS = {"spawn_agent", "collaboration.spawn_agent", "collaborationspawn_agent"}
+LAUNCH_ADVICE = (f"A launch prompt for issue work did not name {gate.SKILL}. Tell that implementer: "
+                 f'"{gate.LAUNCH_LINE}"')
+
+
 def decide(event):
     event = dict(event)
-    if event.get("tool_name") in ("spawn_agent", "collaboration.spawn_agent"):
+    if event.get("tool_name") in SPAWN_TOOLS:
         event["tool_name"] = "Task"
     result = gate.decide(event)
     if result and "updatedInput" in result["hookSpecificOutput"]:
         return {"hookSpecificOutput": {"hookEventName": "PreToolUse",
-                "permissionDecision": "deny", "permissionDecisionReason":
-                "Add 'Use the executing-plans skill.' to each issue implementation prompt and retry."}}
+                                       "additionalContext": LAUNCH_ADVICE}}
     return result
 
 

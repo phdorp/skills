@@ -37,10 +37,19 @@ function repo() {
 }
 
 // OpenCode executes the tool with the args object it handed the hook, so return that object.
-async function before(hooks, tool, args) {
-  await hooks["tool.execute.before"]({ tool, sessionID: "ses_1", callID: "call_1" }, { args })
+async function before(hooks, tool, args, callID = "call_1") {
+  await hooks["tool.execute.before"]({ tool, sessionID: "ses_1", callID }, { args })
   return args
 }
+
+/** Finishes a call and returns the result text OpenCode would give the model. */
+async function after(hooks, tool, callID = "call_1", text = "done") {
+  const output = { title: "", output: text, metadata: {} }
+  await hooks["tool.execute.after"]({ tool, sessionID: "ses_1", callID, args: {} }, output)
+  return output.output
+}
+
+const HAND_OUT = { description: "Implement issue 01", prompt: PROCEDURAL, agent: "implementer" }
 
 /** Sends one user message through the hooks of each loaded copy, in order, and returns its parts. */
 async function message(copies, text) {
@@ -74,14 +83,47 @@ test("review gate ignores other commands", async () => {
 })
 
 for (const tool of ["task", "subagent"]) {
-  test(`launch gate throws on a ${tool} call that hands out an issue`, async () => {
+  test(`launch gate lets a ${tool} issue hand-out run and warns in its result`, async () => {
     const hooks = await SkillsHooks({ directory: "/" })
-    await assert.rejects(
-      before(hooks, tool, { description: "Implement issue 01", prompt: PROCEDURAL, agent: "implementer" }),
-      /session/,
-    )
+    assert.deepEqual(await before(hooks, tool, { ...HAND_OUT }), HAND_OUT)
+    const result = await after(hooks, tool)
+    assert.ok(result.startsWith("done\n\n"), result)
+    assert.match(result, /issue-sets\.md/)
+    assert.equal(await after(hooks, tool), "done") // appended once
   })
 }
+
+test("launch gate warns nothing on an ordinary task", async () => {
+  const hooks = await SkillsHooks({ directory: "/" })
+  await before(hooks, "task", { description: "Find code", prompt: "List the parser files." })
+  assert.equal(await after(hooks, "task"), "done")
+})
+
+test("a warning stays with its own call", async () => {
+  const hooks = await SkillsHooks({ directory: "/" })
+  await before(hooks, "task", { ...HAND_OUT }, "call_1")
+  assert.equal(await after(hooks, "task", "call_2"), "done")
+  // call_1 failed, so OpenCode ran no after hook; a later call reusing its ID gets no warning.
+  await before(hooks, "task", { description: "Find code", prompt: "List the parser files." }, "call_1")
+  assert.equal(await after(hooks, "task", "call_1"), "done")
+})
+
+test("warnings of calls that never finish are dropped, oldest first", async () => {
+  const hooks = await SkillsHooks({ directory: "/" })
+  for (let i = 0; i <= 20; i++) await before(hooks, "task", { ...HAND_OUT }, `call_${i}`)
+  assert.equal(await after(hooks, "task", "call_0"), "done")
+  assert.notEqual(await after(hooks, "task", "call_20"), "done")
+})
+
+test("two loaded copies append the warning once", async () => {
+  const { SkillsHooks: SecondCopy } = await import("../opencode.js?copy=3")
+  const copies = [await SkillsHooks({ directory: "/" }), await SecondCopy({ directory: "/" })]
+  for (const hooks of copies) await before(hooks, "task", { ...HAND_OUT })
+  const output = { output: "done" }
+  for (const hooks of copies)
+    await hooks["tool.execute.after"]({ tool: "task", sessionID: "ses_1", callID: "call_1" }, output)
+  assert.equal(output.output.match(/issue-sets\.md/g).length, 1)
+})
 
 test("launch gate edits an MCP delegate_task named the OpenCode way", async () => {
   const hooks = await SkillsHooks({ directory: "/" })

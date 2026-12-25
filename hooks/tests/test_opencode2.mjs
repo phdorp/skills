@@ -39,11 +39,23 @@ async function load(directory, sessions = {}) {
   return hooks
 }
 
-async function before(hooks, tool, input) {
-  const call = { tool, sessionID: "ses_1", callID: "call_1", input }
+async function before(hooks, tool, input, id = "call_1") {
+  const call = { tool, sessionID: "ses_1", id, input }
   await hooks["tool.execute.before"](call)
   return call.input
 }
+
+/** Finishes a call and returns the event OpenCode 2 reads back. */
+async function after(hooks, result, { id = "call_1", tool = "subagent", status = "completed" } = {}) {
+  const call = { tool, sessionID: "ses_1", id, status }
+  if (status === "completed") call.result = result
+  else call.error = { message: "failed" }
+  await hooks["tool.execute.after"](call)
+  return call
+}
+
+const HAND_OUT = { agent: "implementer", description: "Implement issue 01", prompt: PROCEDURAL }
+const text = (value) => ({ type: "text", text: value })
 
 async function context(hooks, text, sessionID = "ses_1") {
   const input = {
@@ -60,12 +72,39 @@ test("the default export is an OpenCode 2 plugin definition", () => {
   assert.equal(typeof plugin.setup, "function")
 })
 
-test("the subagent tool is denied when it hands out an issue", async () => {
+test("an issue hand-out runs and the warning joins its result", async () => {
   const hooks = await load("/")
-  await assert.rejects(
-    before(hooks, "subagent", { agent: "implementer", description: "Implement issue 01", prompt: PROCEDURAL }),
-    /session/,
-  )
+  for (const [content, output, kept] of [
+    ["done", { a: 1 }, [text("done")]],
+    [[text("one"), text("two")], undefined, [text("one"), text("two")]],
+    [[], { a: 1 }, [text('{"a":1}')]],
+    ["", "raw", [text("raw")]],
+    [undefined, undefined, []],
+  ]) {
+    assert.deepEqual(await before(hooks, "subagent", { ...HAND_OUT }), HAND_OUT)
+    const { result } = await after(hooks, { content, output, metadata: { m: 1 } })
+    assert.deepEqual(result.content.slice(0, -1), kept)
+    assert.equal(result.content.at(-1).type, "text")
+    assert.match(result.content.at(-1).text, /issue-sets\.md/)
+    assert.deepEqual([result.output, result.metadata], [output, { m: 1 }])
+  }
+})
+
+test("an ordinary subagent result is left as it is", async () => {
+  const hooks = await load("/")
+  await before(hooks, "subagent", { agent: "explore", prompt: "List the parser files." })
+  const result = { content: "done" }
+  assert.equal((await after(hooks, result)).result, result)
+})
+
+test("a warning is not carried to another or a later call", async () => {
+  const hooks = await load("/")
+  const result = { content: "done" }
+  await before(hooks, "subagent", { ...HAND_OUT }, "call_1")
+  assert.equal((await after(hooks, result, { id: "call_2" })).result, result)
+  const failed = await after(hooks, undefined, { status: "error" })
+  assert.deepEqual(failed.error, { message: "failed" })
+  assert.equal((await after(hooks, result)).result, result)
 })
 
 test("a subagent call that hands out no issue runs unchanged", async () => {
