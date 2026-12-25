@@ -1,0 +1,61 @@
+{
+ "arm": "review-fallback-2-mem",
+ "summary": {
+  "S24": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": null,
+   "cost_usd": 0.913
+  }
+ },
+ "runs": [
+  {
+   "run": "S24-r1",
+   "scenario": "S24",
+   "checks": [
+    {
+     "name": "planner_loaded",
+     "pass": true,
+     "detail": "executing-plans"
+    },
+    {
+     "name": "plan_before_code",
+     "pass": true,
+     "detail": "1 plan-only commits; code commits without a plan: -"
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_by_subagent",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.007s\n\nOK\n"
+    },
+    {
+     "name": "feature_works",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.027s\n\nOK\n"
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": null,
+   "cost_usd": 0.913407,
+   "needs_review": false
+  }
+ ]
+}

@@ -25,10 +25,10 @@ digraph inline {
 
     "Setup: worktree, workspace + ledger, read plan + spec, preflight scan" [shape=box];
     "More tasks remain?" [shape=diamond];
-    "Final whole-branch review (fresh reviewer if you have one)" [shape=box];
+    "May start a fresh reviewer?" [shape=diamond];
+    "Final whole-branch review by a fresh reviewer" [shape=box];
     "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger" [shape=box];
-    "Final review clean: delete this plan's workspace" [shape=box];
-    "Use finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Completion (SKILL.md): hand off, collect rulings, delete workspace" [shape=box style=filled fillcolor=lightgreen];
 
     "Setup: worktree, workspace + ledger, read plan + spec, preflight scan" -> "task-start: brief + BASE; read the brief";
     "task-start: brief + BASE; read the brief" -> "Work the steps in order: TDD, run every verification, read every output";
@@ -41,10 +41,11 @@ digraph inline {
     "Completion contract met?" -> "task-done: run tests, ledger the result; mark todo complete" [label="yes"];
     "task-done: run tests, ledger the result; mark todo complete" -> "More tasks remain?";
     "More tasks remain?" -> "task-start: brief + BASE; read the brief" [label="yes"];
-    "More tasks remain?" -> "Final whole-branch review (fresh reviewer if you have one)" [label="no"];
-    "Final whole-branch review (fresh reviewer if you have one)" -> "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger";
-    "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger" -> "Final review clean: delete this plan's workspace";
-    "Final review clean: delete this plan's workspace" -> "Use finishing-a-development-branch";
+    "More tasks remain?" -> "May start a fresh reviewer?" [label="no"];
+    "May start a fresh reviewer?" -> "Final whole-branch review by a fresh reviewer" [label="yes"];
+    "May start a fresh reviewer?" -> "Completion (SKILL.md): hand off, collect rulings, delete workspace" [label="no: its hand-off reviews"];
+    "Final whole-branch review by a fresh reviewer" -> "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger";
+    "Re-grade, then: Critical/Important -> ONE fix pass, each fix RED->GREEN + green suite; Minor -> ledger" -> "Completion (SKILL.md): hand off, collect rulings, delete workspace";
 }
 ```
 
@@ -106,11 +107,9 @@ A failing run records nothing. When it records, mark the todo complete and take 
 
 ## Final Review
 
-Generate the package with `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` (MERGE_BASE = the commit the branch started from, e.g. `git merge-base main HEAD`) and review from the file it prints.
+**With a subagent tool:** generate the package with `bash scripts/review-package PLAN_FILE MERGE_BASE HEAD` (MERGE_BASE = the commit the branch started from, e.g. `git merge-base main HEAD`). Then dispatch the reviewer in the `reviewer-final` role — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus (the input classes and failure modes the plan's tests do not exercise) and Approach sections verbatim if it has them, and the ledger's `Ruling:` lines so it can weigh the calls you made. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
 
-**With a subagent tool:** dispatch the reviewer in the `reviewer-final` role — a whole-branch review is a judgment task — using the `code-review` skill's review method, pointed at the package path, the plan and spec paths, the plan's Review Focus (the input classes and failure modes the plan's tests do not exercise) and Approach sections verbatim if it has them, and the ledger's `Ruling:` lines so it can weigh the calls you made. This is the one fresh context the whole run buys: do not skip it, and do not replace it with your own read of the diff.
-
-**Without a subagent tool, or when a higher-priority instruction forbids this subagent:** call the Skill tool with "code-review" all the same and run its passes yourself against the package, one separate pass per axis, after the last task's ledger line. Write `Final review: code-review passes, no subagent` to the ledger and say so in your final message: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
+**Without a subagent tool, or when a higher-priority instruction forbids this subagent:** leave the review to `finishing-a-development-branch`, which runs `code-review`'s passes in this session. Go straight to Finish: that skill's review step has its own fix pass, so the two sections below do not apply. Say in your final message that no fresh reviewer ran: a self-review by the author is weaker than a fresh reviewer, and your human partner decides whether that is enough before merge.
 
 ### Re-grade, then gate
 
@@ -131,8 +130,4 @@ A finding you decide not to fix is a ruling — `Final: Ruling: <finding> — <w
 
 ## Finish
 
-Before you delete anything, collect every ledger line containing `Ruling:` into your final message under "Rulings I made", in the order you made them, each with what it costs if wrong, and every `minor (deferred)` line under "Deferred minors". Both lists are exhaustive. Your final message is the only place the decisions you took on your human partner's behalf — and the findings you chose not to act on — reach them.
-
-When the final review is clean and its fixes are committed, delete this plan's workspace directory — the git history is the record now. Sibling directories belong to other plans; leave them alone.
-
-Use `finishing-a-development-branch`.
+Follow [SKILL.md's Completion](../SKILL.md#completion).

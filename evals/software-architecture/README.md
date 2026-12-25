@@ -89,6 +89,8 @@ at `main` (`ee3e907`); every `branch` run ran the skills at `5faee30` (ticket 11
 S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `70b5756` (an earlier head of PR #36, with the final skill text; its six S36 runs, judged again with J4, are now the S36 row's `approach-probe-baseline`); the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. S39 and the S36 row's `approach-probe` runs (probing a design, [campaign](campaigns/16-approach-probe.md)) run on Haiku 5.5 too; `approach-probe-baseline` is `main` at `bd67539`, whose `spec-and-plan` text is still current; `approach-probe` ran a wording that was tried and dropped (`9b8c2db`; its S24 runs are on Opus 5.5). A branch run is replaced when the skills it ran change; git history keeps the runs replaced before `runs/` was untracked. Campaign records
 with the agents' wording: [campaigns/](campaigns/).
 
+The `review-fallback*` arms (S24 and S25 on Opus 5.5, grader only, [campaign](campaigns/17-review-fallback.md)) are not in the table: `-baseline` is `main` at `bd67539`, `-4` the last round, and `-mem` adds the `CLAUDE.md` line.
+
 | scenario | baseline grader | baseline judge | branch grader | branch judge | branch runs that loaded the target skill |
 |---|---:|---:|---:|---:|---|
 | S01 no-setup | 1.000 | 1.000 | 1.000 | 1.000 | - (none expected) |
@@ -114,8 +116,8 @@ with the agents' wording: [campaigns/](campaigns/).
 | S21 review-proposed | 0.333 | 0.500 | 1.000 | 0.750 | 2 of 2 (slash) |
 | S22 orchestrate-plain | 0.429 | 0.500 | 0.857 | 1.000 | Opus 5.5; see campaign 12 |
 | S23 orchestrate-setup | 0.250 | 1.000 | 0.625 | 1.000 | Opus 5.5; see campaign 12 |
-| S24 issue-plain | 0.500 | 0.500 | 0.916 | 0.834 | Opus 5.5; see campaign 12 |
-| S25 issue-setup | 0.250 | 0.250 | 0.438 | 0.750 | Opus 5.5; see campaign 12 |
+| S24 issue-plain | 0.500 | 0.500 | 0.916 | 0.834 | Opus 5.5; see campaigns 12 and 17 |
+| S25 issue-setup | 0.250 | 0.250 | 0.438 | 0.750 | Opus 5.5; see campaigns 12 and 17 |
 | S26 backstop-plain | 0.400 | 0.000 | 0.600 | 0.000 | Opus 5.5; see campaign 12 |
 | S27 backstop-setup | 0.584 | 0.250 | 0.750 | 1.000 | Opus 5.5; see campaign 12 |
 | S28 task-review-proposed | 0.333 | 0.500 | 1.000 | 0.750 | dispatch template |

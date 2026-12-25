@@ -51,7 +51,7 @@ Done when the base is confirmed and every accepted ADR the branch implements car
 
 ## Step 4: Review the Branch
 
-Skip this step only when this session holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
+Skip this step only when this session or the plan's ledger holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
 
 Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When you have no subagent tool, or your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
 
@@ -100,6 +100,8 @@ Which option?
 Present the menu as written and wait. Every option comes from the list above; discarding is not on it.
 
 **A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names `Blocked by: ADR-NNNN`, and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
+
+**A paused task holds the merge.** When the plan's ledger still has a `Paused:` line, the branch is unfinished: open the menu with that instead of "Implementation complete", and name the tasks that wait and the question they wait for. Leave out the local merge, and open a PR only as a draft (`--draft`) that names the same.
 
 ## Step 6: Execute the Choice
 
