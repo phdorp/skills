@@ -70,7 +70,7 @@ class LaunchGate(unittest.TestCase):
     def assert_issue_denied(self, result):
         reason = denied(result)
         self.assertIsNotNone(reason, result)
-        for needle in ("session", "launch prompt", "one after another"):
+        for needle in ("session", "launch prompt", "one after another", "`verbatim`"):
             self.assertIn(needle, reason)
 
     def test_denies_issue_hand_out_to_role_subagent(self):
@@ -92,79 +92,78 @@ class LaunchGate(unittest.TestCase):
     def test_denies_issue_hand_out_naming_agent_field(self):  # OpenCode 2's subagent tool
         self.assert_issue_denied(gate("Task", {"agent": "implementer", "prompt": PROCEDURAL}))
 
-    def test_allows_transcribing_an_approved_adr_with_issue_references(self):
-        prompt = (
-            "Write the approved ADR verbatim to docs/adr/0037-verification.md:\n\n"
-            "```markdown\n"
-            "## Decision\n\n"
-            "The cross-model check from #122 may be implemented later.\n"
-            "```\n\n"
-            "Apply the two reciprocal ADR links and report the changed files."
-        )
-        self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}), (0, None))
+    def record(self, prompt):
+        return gate("Task", {"agent": "implementer-light", "prompt": prompt})
 
-    def test_allows_transcribing_an_approved_glossary_entry_with_issue_references(self):
-        prompt = (
-            "Copy the approved glossary entry verbatim into GLOSSARY.md:\n"
-            "```markdown\n"
-            "**Adapter** — an implementation of the protocol from #122.\n"
-            "```"
-        )
-        self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}), (0, None))
-
-    def test_allows_posting_an_approved_comment_with_issue_references(self):
-        comment = (
-            "```\n"
-            "## Resolution\n\n"
-            "The cross-model check from #122 may be implemented later.\n"
-            "```\n\n"
-            "2. Report the resulting state of the issue."
-        )
-        for directive in (
-            "1. Post this comment on issue #91 and then close it:\n",
-            "1. Post the approved resolution comment on issue #91:\n",
+    def test_allows_recording_text_in_a_verbatim_fence_however_it_is_introduced(self):
+        for intro, content in (
+            ("Record the approved ADR verbatim in docs/adr/0037-verification.md:",
+             "The cross-model check from #122 may be implemented later."),
+            ("Add this glossary entry to GLOSSARY.md.",
+             "**Adapter**: an implementation of the protocol from #122."),
+            ("Append this line to the Decisions so far section of map issue #88:",
+             "- #91: build the adapter against the protocol."),
+            ("Post the resolution comment on #91:",
+             "We will implement the check from #122 later."),
         ):
-            with self.subTest(directive=directive):
-                prompt = directive + comment
-                self.assertEqual(gate("Task", {"agent": "implementer-light", "prompt": prompt}),
-                                 (0, None))
+            with self.subTest(intro=intro):
+                prompt = f"{intro}\n\n```markdown verbatim\n{content}\n```\n\nReport the files."
+                self.assertEqual(self.record(prompt), (0, None))
 
-    def test_denies_issue_hand_out_given_as_fenced_instructions(self):
-        prompt = "Follow these instructions:\n```markdown\nImplement issue #91.\n```"
-        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+    def test_allows_recording_comment_close_and_map_line_together(self):
+        prompt = ("1. Post this on issue #91.\n"
+                  "```verbatim\n## Resolution\n\nImplement the check from #122 later.\n```\n"
+                  "2. Close issue #91.\n"
+                  "3. Add this to the map, issue #88.\n"
+                  "```verbatim\n- #91: fix the frame at the boundary.\n```\n")
+        self.assertEqual(self.record(prompt), (0, None))
 
-    def test_denies_issue_hand_out_introduced_as_an_implementation_to_write(self):
-        prompt = (
-            "Write the following implementation exactly:\n"
-            "```\nImplement issue #91 and open a PR.\n```"
-        )
-        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+    def test_allows_each_form_of_a_verbatim_fence(self):
+        task = "Implement issue #91."
+        for name, fenced in (
+            ("tilde", f"~~~verbatim\n{task}\n~~~"),
+            ("label among other words", f"``` text verbatim title\n{task}\n```"),
+            ("indented three spaces", f"   ```verbatim\n{task}\n   ```"),
+            ("longer closer, trailing blanks", f"```verbatim\n{task}\n````  "),
+            ("CRLF", f"```verbatim\r\n{task}\r\n```\r\n"),
+            ("shorter inner fence", f"````verbatim\n```\nx\n```\n{task}\n````"),
+            ("shorter inner tildes", f"~~~~verbatim\n~~~\nx\n~~~\n{task}\n~~~~"),
+            ("backtick in a tilde fence's info", f"~~~verbatim `x`\n{task}\n~~~"),
+        ):
+            with self.subTest(name):
+                self.assertEqual(self.record(f"Save this file.\n{fenced}"), (0, None))
 
-    def test_keeps_issue_instructions_in_an_unclosed_literal_fence(self):
-        prompt = (
-            "Write the approved ADR below verbatim:\n"
-            "````markdown\nImplement issue #91 and open a PR.\n```"
-        )
-        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
+    def test_denies_assignments_outside_a_complete_verbatim_fence(self):
+        task = "Implement issue #91."
+        for name, prompt in (
+            ("unmarked fence", f"Follow these instructions:\n```markdown\n{task}\n```"),
+            ("verbatim only in the prose",
+             f"Write the approved ADR below verbatim:\n```markdown\n{task}\n```"),
+            ("unclosed", f"````verbatim\n{task}\n```"),
+            ("unclosed, longer tilde opener", f"~~~~ verbatim\n{task}\n~~~"),
+            ("closer of the other character", f"```verbatim\n{task}\n~~~"),
+            ("closer followed by text", f"```verbatim\n{task}\n``` done"),
+            ("closer inside a line", f"```verbatim\n{task} ```"),
+            ("closer indented four spaces", f"```verbatim\n{task}\n    ```"),
+            ("opener indented four spaces", f"    ```verbatim\n{task}\n```"),
+            ("opener inside a line", f"See ```verbatim\n{task}\n```"),
+            ("two backticks", f"``verbatim\n{task}\n``"),
+            ("nonverbatim", f"```nonverbatim\n{task}\n```"),
+            ("verbatim-ish", f"```verbatim-ish\n{task}\n```"),
+            ("backtick in a backtick fence's info", f"```verbatim `x`\n{task}\n```"),
+            ("nested in an unmarked fence", f"````\n```verbatim\n{task}\n```\n````"),
+            ("nested in an unclosed fence", f"````\n```verbatim\n{task}\n```"),
+            ("before the fence", f"{task}\n```verbatim\nx\n```"),
+            ("after the fence",
+             f"```verbatim\nRefer to code-review before committing #122.\n```\n{task}"),
+            ("between two fences", f"```verbatim\nx\n```\n{task}\n```verbatim\ny\n```"),
+        ):
+            with self.subTest(name):
+                self.assert_issue_denied(self.record(prompt))
 
-    def test_denies_issue_hand_out_after_an_approved_adr(self):
-        prompt = (
-            "Write the approved ADR below verbatim:\n\n"
-            "```markdown\n"
-            "Refer to code-review before committing #122.\n"
-            "```\n\n"
-            "Implement issue #91 and send a PR."
-        )
-        self.assert_issue_denied(gate("Task", {"agent": "implementer-light", "prompt": prompt}))
-
-    def test_routes_standalone_issue_hand_out_with_skill_name_in_an_approved_comment(self):
-        task = (
-            "Implement issue #91.\n\n"
-            "Post this comment when you are done:\n"
-            "```\n"
-            "See executing-plans for the next step.\n"
-            "```"
-        )
+    def test_routes_hand_out_although_a_verbatim_fence_names_the_skill(self):
+        task = ("Implement issue #91.\n\nPost this comment when you are done:\n"
+                "```verbatim\nSee executing-plans for the next step.\n```")
         self.assertEqual(edited(gate("mcp__t3-code__delegate_task", {"task": task})),
                          {"task": task + "\n\n" + LAUNCH_LINE})
 

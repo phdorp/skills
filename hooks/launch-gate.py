@@ -15,9 +15,11 @@ reviews, read-only agents and roles, plan-task and ticket briefs, ticket merges,
 that name no issue: the skill line would send a reviewer or a plan-task implementer down the
 wrong workflow.
 
-Fenced text supplied verbatim for a document or comment is content. Classify the instructions
-around that text so its wording cannot turn a recording task into issue implementation or
-exempt a separate implementation instruction.
+A recording task carries text the subagent only copies. It marks that text with a complete
+Markdown fence whose info string has `verbatim` as a whole word (```verbatim, ```markdown
+verbatim). The hook drops such fences before classifying, so their wording neither assigns an issue
+nor exempts an assignment. Everything else is classified in full: other fences and whatever they
+contain, unclosed fences, and all text around a marked fence.
 
 It also denies an Agent dispatch that names neither a model nor a role agent from agents/: such
 a subagent runs on the session's model, whatever the work needs. Read-only agents and forks pass.
@@ -34,16 +36,16 @@ ISSUE = re.compile(r"(?i)\b(?:issues?|tickets?)\b\s*#?\d+|(?<![\w/])#\d+\b|docs/
 IMPLEMENT = re.compile(r"(?i)\b(?:implement|fix|build|resolve)(?:e?s|ed|ing|ation)?\b|\bwork(?:ing)? on\b")
 REVIEW = re.compile(r"(?i)\breview(?:er|ing)?\b")  # in a label field, or code-review in the text
 LABEL_FIELDS = ("description", "title", "role")  # what a dispatch is called, not what it is told
-LITERAL_COPY = re.compile(
-    r"(?i)[ \t]*(?:(?:[-+*]|\d+[.)])[ \t]+)?"
-    r"(?:(?:copy|transcribe|write) (?:this|the (?:approved|exact|following)) "
-    r"(?:ADR|glossary entry)\b.*\b(?:verbatim|exactly)\b(?: (?:to|into) .+)?"
-    r"|post (?:this|the (?:approved|exact|following)) (?:resolution )?comment\b.*):[ \t]*"
+# A Markdown fence, matched in document order so that a fence inside a longer one stays its content.
+# Opener: three or more backticks or tildes, indented at most three spaces; a backtick fence's info
+# string holds no backtick. Closer: at least as many of the same character. A fence left unclosed
+# runs to the end of the text and has no `closer` group.
+FENCE = re.compile(
+    r"(?m)^[ \t]{0,3}(?P<fence>(?P<marker>`|~)(?P=marker){2,})"
+    r"(?!(?<=`)[^\r\n]*`)(?P<info>[^\r\n]*)"
+    r"(?s:.*?)(?:(?P<closer>^[ \t]{0,3}(?P=fence)(?P=marker)*[ \t]*\r?$)|\Z)"
 )
-FENCED_BLOCK = re.compile(
-    r"(?m)^[ \t]{0,3}(?P<fence>(?P<marker>`|~)(?P=marker){2,})(?!(?P=marker))[^\r\n]*\r?\n"
-    r"(?s:.*?)^[ \t]{0,3}(?P=fence)(?P=marker)*[ \t]*\r?$"
-)
+COPY_LABEL = "verbatim"  # the word in a fence's info string that marks text to copy
 PLAN_TASK = re.compile(r"\bTask \d+\b")
 BRIEF_TEMPLATE = "Read your task brief first:"  # executing-plans/implementer-prompt.md, plan tasks and tickets
 MERGER_TEMPLATE = "You are merging ticket"  # executing-plans/merger-prompt.md
@@ -58,7 +60,9 @@ ISSUE_SUBAGENT_REASON = (
     "subagents, which no subagent may do (executing-plans/references/issue-sets.md). Launch a "
     "thread or a delegated task with the issue-sets launch prompt. Without a tool for that, give "
     "the maintainer one launch prompt per group to start by hand, or work the groups one after "
-    "another in this session, each as an ordinary executing-plans run.")
+    "another in this session, each as an ordinary executing-plans run. To have a subagent record "
+    "text (an ADR, glossary entry, tracker comment or map line), put only that text, never "
+    "instructions to carry out, in a fence labelled `verbatim`.")
 DENY_REASON = ("Name a role agent as subagent_type ({roles}), with any prefix your agent list shows, "
                "or pass model. Without either, the subagent runs on this session's model.")
 
@@ -75,21 +79,16 @@ def _strings(value):
             yield from _strings(v)
 
 
-def _without_literal_copies(text):
-    """Keep instructions, dropping only complete fences introduced as exact copies."""
-    parts = []
-    end = 0
-    for block in FENCED_BLOCK.finditer(text):
-        preceding = text[end:block.start()]
-        if LITERAL_COPY.fullmatch(preceding.rstrip().rsplit("\n", 1)[-1]):
-            parts.append(preceding)
-            end = block.end()
-    parts.append(text[end:])
-    return "".join(parts)
+def _without_verbatim_fences(text):
+    """The text without its complete fences labelled for copying."""
+    def keep_or_drop(fence):
+        copied = fence["closer"] is not None and COPY_LABEL in fence["info"].split()
+        return "" if copied else fence[0]
+    return FENCE.sub(keep_or_drop, text)
 
 
 def _instruction_text(unit):
-    return "\n".join(_without_literal_copies(value) for value in _strings(unit))
+    return "\n".join(_without_verbatim_fences(value) for value in _strings(unit))
 
 
 def agent_type(unit):
@@ -107,11 +106,12 @@ def read_only_roles(agents_dir):
     return roles
 
 
-def assigns_issue(unit, text):
+def assigns_issue(unit):
     """True when this dispatch assigns an issue to implement, whether or not it names the skill."""
     agent = agent_type(unit)
     if agent in READ_ONLY_AGENTS or agent.rsplit(":", 1)[-1] in read_only_roles(AGENTS_DIR):
         return False
+    text = _instruction_text(unit)
     label = " ".join(str(unit.get(field, "")) for field in LABEL_FIELDS)
     if ("code-review" in text or REVIEW.search(label) or PLAN_TASK.search(text)
             or BRIEF_TEMPLATE in text or MERGER_TEMPLATE in text):
@@ -121,8 +121,7 @@ def assigns_issue(unit, text):
 
 def hands_out_issue(unit):
     """True when this dispatch assigns an issue to implement without naming executing-plans."""
-    text = _instruction_text(unit)
-    return SKILL not in text and assigns_issue(unit, text)
+    return SKILL not in _instruction_text(unit) and assigns_issue(unit)
 
 
 def _with_launch_line(unit):
@@ -154,7 +153,7 @@ def decide(event):
     tool_input = event.get("tool_input") or {}
     if not isinstance(tool_input, dict):
         return None
-    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input, _instruction_text(tool_input)):
+    if event["tool_name"] in SUBAGENT_DISPATCH_TOOLS and assigns_issue(tool_input):
         return {"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",

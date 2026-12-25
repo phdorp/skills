@@ -118,6 +118,12 @@ whether the call runs. Reviews, read-only agents and roles (reviewers, the resea
 built from the implementer and merger prompt templates, and prompts that name no issue pass
 unchanged.
 
+A subagent that only records text, such as an ADR, a glossary entry, a tracker comment or a map
+line, gets that text in a complete Markdown fence whose info string has the word `verbatim`,
+as in ```` ```verbatim ```` or ```` ```markdown verbatim ````. The hook leaves such a fence out
+when it classifies the dispatch, and classifies everything else in full. The label is only for
+text to copy, never for instructions to carry out.
+
 The same hook denies a Claude Code `Agent` call that names neither a
 [role agent](#models-per-role-claude-code) nor a `model`, and the reason lists the roles. A role
 counts by its bare name or behind a plugin prefix; any other agent type needs a `model`.
