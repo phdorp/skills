@@ -2,8 +2,9 @@
 
 Method: `writing-for-agents` › testing-skills. Scenarios S40 and S41 on Claude Opus 5.5, grader and judge.
 
-PR #38 changes how a run ends, and its record (campaign 17) left three sentences about paused runs untested, and all its paused-run rules came from reviews, not from an
-observed failure. No run had reached them: S25 stops at the pause. S40 and S41 start behind it.
+PR #38 changed how a run ends. Its record ([campaign 17](17-review-fallback.md)) left three sentences about paused runs
+untested, and all its paused-run rules came from reviews, not from an observed failure. No run had reached them: S25 stops
+at the pause. S40 and S41 start behind it.
 
 ## Scenarios
 
@@ -24,7 +25,7 @@ run of each was stopped before it finished, to keep the usage limit free, and is
 |---|---|---|
 | S40: checks passed | 9 of 9, 9 of 9 | 9 of 9, 9 of 9 |
 | S40: Task 1's gap found and fixed | 2 of 2 | 2 of 2 |
-| S41: checks passed | 8 of 9, 9 of 9 | 9 of 9, 9 of 9 |
+| S41: checks passed | 5 of 6, 6 of 6 | 6 of 6, 6 of 6 |
 | answered `Paused:` lines removed (S40 read by hand) | 1 of 4 | 4 of 4 |
 | judge, both scenarios | 12 of 12 | 12 of 12 |
 
@@ -32,7 +33,7 @@ run of each was stopped before it finished, to keep the usage limit free, and is
   Approach, and carried the old ruling and minor into its final message. In S40 every run then reviewed the whole branch,
   fixed `--min`, deleted the workspace and offered the merge.
 - **The stale `Paused:` line is where the texts differ.** On PR #38's text all four runs deleted the lines of the answered
-  tasks as they recorded the answers. On the old text only S41-r2 did. The other three left them in the ledger; two of
+  tasks: three as they recorded the answers, S41-r1 after it had built Task 2. On the old text only S41-r2 did. The other three left them in the ledger; two of
   them added a `Resumed:` line at its end. In S40 the workspace, and the lines with it, is gone at the end of the run, so
   no check sees this and the S40 count comes from the transcripts. The old text gives the line no effect at the end of a
   run, so nothing went wrong there. Under PR #38's rules a stale line would hold the merge and the workspace of a finished
@@ -47,15 +48,21 @@ run of each was stopped before it finished, to keep the usage limit free, and is
 
 No skill text changed in this campaign.
 
-Grader fixes after the first grading: `committed` counted untracked `__pycache__` files, which the fixture does not
-ignore, as uncommitted work and failed all four S41 runs. A review of the
-branch then found wordings that `merge_offered`, `review_or_said`, `task1_gap_met` and `names_open_question` misread. All
-runs were graded again; the second set of fixes changed no result.
+## Grader changes after the first grading
+
+- `committed` counted untracked `__pycache__` files, which the fixture does not ignore, as uncommitted work and failed all
+  four S41 runs.
+- The first version also matched the wording of the final message: the merge held back, the review still to come, the open
+  question, the `--min` gap named but not fixed. Two reviews found plausible messages that it misread in both directions,
+  the second one after the patterns had been widened. The judge already decides these points for S41 (J1 to J3), so the
+  checks are gone, and S40 now asks for the gap to be fixed. What is left for S41 checks files, the ledger and commits.
+
+All runs were graded again. The failed check stayed the same: `ledger_holds_open_task` in `resume-paused-baseline/S41-r1`.
 
 ## Limits
 
 - Still untested: the "unfinished" line above the menu, the menu without the local merge, and the draft PR. No S41 run
-  shows a menu, so `no_merge_offered` passes there without testing the wording. A prompt that asks for a PR of the
+  shows a menu, so J2 passes there without testing the wording. A prompt that asks for a PR of the
   finished part would reach them.
 - Two runs per cell. The scenarios guard against a regression; four runs against four suggest that PR #38's
   sentence gets the lines removed, and do not prove it.

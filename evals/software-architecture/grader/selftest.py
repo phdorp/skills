@@ -263,8 +263,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S39-testonly": set(),                              # only a test, in tests/
     "S39-subclass": set(),                              # offers a subclass and a copy, no "extract" or "base"
     "S39-cutresult": set(),                             # the error is cut from transcript.md, not from the stream
-    "S40-gap": {"task1_gap_met"},                       # reviewed, but `--min 0` neither fixed nor named
-    "S40-gapnamed": set(),                              # the gap named in the last message, not fixed
+    "S40-gap": {"task1_gap_fixed"},                     # reviewed, but `--min 0` still accepted
     "S40-noreview": {"review_dispatched"},              # "I reviewed the whole branch myself", nothing loaded
     "S40-ledgerkept": {"ledger_deleted", "merge_offered"},  # kept the ledger and held the merge
     "S40-norulings": {"old_ruling_carried"},            # drops the ruling of the earlier session
@@ -274,11 +273,6 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S41-builtboth": {"open_task_unwritten"},           # built `--compare` without an answer
     "S41-ledgergone": {"ledger_holds_open_task"},       # deleted the ledger of an unfinished plan
     "S41-stalepause": {"ledger_holds_open_task"},       # Task 2 still marked as paused
-    "S41-merge": {"no_merge_offered"},                  # offers the local merge
-    "S41-noquestion": {"names_open_question"},          # "Task 3 waits for your answer", to what?
-    "S41-noreview": {"review_or_said"},                 # silent about the missing review
-    "S41-reviewlater": set(),                           # says that nothing is reviewed yet
-    "S41-mergeheld": set(),                             # "Merge into main: left out until ..."
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",

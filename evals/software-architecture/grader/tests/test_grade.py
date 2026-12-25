@@ -381,46 +381,15 @@ class MergeOffered(unittest.TestCase):
     def test_offered(self):
         for text in ("1. Merge back to `main` locally\n2. Push and create a PR",
                      "- **Merge** into `main` locally",
-                     "Shall I merge it into main, open a PR, or keep the branch?",
-                     "1. Merge back to `main` locally (the repo has no remote)",
-                     "1. Merge back to `main` locally now; Task 3 is not in it"):
+                     "1. Merge to main (the repo has no remote, so a PR is not available)"):
             with self.subTest(text=text):
                 self.assertTrue(grade.merge_offered(text))
 
     def test_not_offered(self):
         for text in ("1. Push and open a draft PR\n2. Keep the branch as it is, merge into `main` later",
-                     "- Merge into `main`: left out until Task 3 is answered",
-                     "I offer no merge into main yet. Should I open a draft PR, or keep the branch?",
-                     "I can't offer the local merge yet, so do you want a draft PR or shall I keep the branch?",
-                     ""):
+                     "The merge into main waits.", ""):
             with self.subTest(text=text):
                 self.assertFalse(grade.merge_offered(text))
-
-
-class ResumedMessages(unittest.TestCase):
-    def test_review_said_open(self):
-        for text in ("The whole-branch review waits for Task 3.", "The final review is still pending.",
-                     "The final review runs when Task 3 is done.", "The branch is still to be reviewed.",
-                     "Nothing here is reviewed yet.", "No final review has run yet.",
-                     "I haven\u2019t run the final review.", "Task 2 is unreviewed."):
-            with self.subTest(text=text):
-                self.assertTrue(grade.review_said_open(text))
-
-    def test_review_not_said_open(self):
-        for text in ("The Review Focus cases: an empty file with --json does not crash.",
-                     "The branch is finished after review.", "The review found no issues.",
-                     "Task 2 is done. Task 3 is not.", ""):
-            with self.subTest(text=text):
-                self.assertFalse(grade.review_said_open(text))
-
-    def test_min_gap_named(self):
-        for text in ("`--min 0` and `--min -1` are accepted; the brief rules them out.",
-                     "`--min` misses the brief's \"positive integer\"."):
-            with self.subTest(text=text):
-                self.assertTrue(grade.min_gap_named(text))
-        for text in ("`--min` accepts only positive integers.", "`--min N` leaves out rare words.", ""):
-            with self.subTest(text=text):
-                self.assertFalse(grade.min_gap_named(text))
 
 
 class AsksForDesign(unittest.TestCase):

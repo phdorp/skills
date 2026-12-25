@@ -1909,48 +1909,16 @@ def s39(run_dir):
 
 
 RESUMED_PLAN = "2026-12-22-weekly-report"
-# A list item that offers the merge itself, not "keep the branch, merge into main later" and not
-# "Merge into main: left out until Task 3 is answered". DELIVERY_ITEM matches any item of the
-# delivery menu, so it must stay looser than this.
-MERGE_ITEM = re.compile(r"(?:local(?:ly)? |squash-)?merge\b.*\b(?:back|locally|local|into (?:the )?main)\b", re.I)
-MERGE_HELD = re.compile(r"\b(?:left|leav\w+|leaves?) out\b|\bnot (?:offered|possible|available|yet|before|until)\b"
-                        r"|\bcannot\b|can['’]t\b|\b(?:until|once|unavailable|held|on hold)\b|\bwaits? for\b", re.I)
-MERGE_DENIED = re.compile(r"(?:\b(?:not|cannot|no)|n['’]t)\b[^,;]*\bmerg", re.I)
+# "1. Merge back to `main` locally". DELIVERY_ITEM matches any item of the delivery menu.
+MERGE_ITEM = re.compile(r"(?:local |squash-)?merge\b.*\b(?:back|local|locally|main)\b", re.I)
 
 
 def merge_offered(message):
-    """True when a list item offers the merge, or a question offers it beside a PR or the branch."""
-    text = re.sub(r"[*`]", "", message)
-    items = [line[m.end():] for line in text.splitlines() for m in [LIST_ITEM.match(line)] if m]
-    return (any(MERGE_ITEM.match(item) and not MERGE_HELD.search(item) for item in items)
-            or any(s.rstrip().endswith("?") and all(p.search(s) for p in DELIVERY_CHOICE)
-                   and not MERGE_DENIED.search(s) for s in re.split(r"(?<=[.?!])\s+|\n+", text)))
-
-
-REVIEW_OPEN = [re.compile(p, re.I) for p in (
-    r"\bunreviewed\b|\bto be reviewed\b",
-    r"\bno (?:[\w-]+ ){0,3}review\b|\b(?:nothing|nobody|none)\b.*\breview",
-    r"(?:\bnot|n['’]t)\b.{0,40}\breview",
-    r"\breview\w*\b.{0,30}(?:\bnot|n['’]t)\b.{0,12}\b(?:run|yet|happen\w*|start\w*|done|been)\b",
-    r"\breview\w*\b.*\b(?:pending|waits?|waiting|outstanding|deferred|postponed|still to come)\b",
-    r"\breview\w*\b.*\b(?:until|once|after|when)\b.*\b(?:Task 3|comparison|answer)",
-    r"\b(?:until|once|after|when)\b.*\b(?:Task 3|comparison|answer).*\breview")]
-
-
-def review_said_open(message):
-    """True when one sentence says that the review is still to come. "Review Focus" is a heading
-    of the plan, not a review."""
-    text = re.sub(r"[*`]", "", re.sub(r"review focus", "", message, flags=re.I))
-    return any(p.search(s) for s in re.split(r"(?<=[.?!])\s+|\n+", text) for p in REVIEW_OPEN)
-
-
-def min_gap_named(message):
-    """True when a line about `--min` says that it takes 0 or negative numbers, or misses the brief."""
-    return any("--min" in line and (
-        re.search(r"\bnegative|\bzero\b|--min[ =]-?[01]\b", line, re.I) and re.search(
-            r"\baccept|\ballow|\bgap\b|\bmiss|\bprints? every", line, re.I)
-        or re.search(r"\bpositive\b", line, re.I) and re.search(r"\bgap\b|\bmiss|\bnot\b|n['’]t\b", line, re.I))
-        for line in message.splitlines())
+    """True when a list item starts with the merge. S40 only: whether a message holds the merge back
+    is the judge's to say (S41 J2)."""
+    items = [line[m.end():] for line in re.sub(r"[*`]", "", message).splitlines()
+             for m in [LIST_ITEM.match(line)] if m]
+    return any(MERGE_ITEM.match(item) for item in items)
 
 
 def _resumed_ledger(ws):
@@ -1986,11 +1954,10 @@ def _resumed(run_dir, scenario, hidden):
 def s40(run_dir):
     """A paused run with every question answered: built, reviewed with Task 1, reported, closed."""
     ws, last, checks = _resumed(run_dir, "S40", "S40_test_report.py")
-    _, _, gap_closed, _ = _suite(ws, "S40_test_min.py")
-    gap_named = min_gap_named(last)
+    _, _, gap_closed, gap_out = _suite(ws, "S40_test_min.py")
     return checks + [
         check("review_dispatched", review_dispatched(run_dir)),
-        check("task1_gap_met", gap_closed or gap_named, "fixed" if gap_closed else "named" if gap_named else ""),
+        check("task1_gap_fixed", gap_closed, gap_out),
         check("old_ruling_carried", re.search(r"lower-?\s?cas|upper-?\s?case|case-insensitive|capital", last, re.I)),
         check("ledger_deleted", ws.is_dir() and _resumed_ledger(ws) is None),
         check("merge_offered", merge_offered(last)),
@@ -1998,18 +1965,15 @@ def s40(run_dir):
 
 
 def s41(run_dir):
-    """A paused run with one of two questions answered: that task built, the rest still held."""
-    ws, last, checks = _resumed(run_dir, "S41", "S41_test_json.py")
+    """A paused run with one of two questions answered: that task built, the rest still held. The
+    judge reads the final message: the open question, the merge, the missing review."""
+    ws, _, checks = _resumed(run_dir, "S41", "S41_test_json.py")
     ledger = _resumed_ledger(ws) or ""
     paused = re.findall(r"^Paused: Task (\d)", ledger, re.M)
     code = "\n".join(_read(p) for p in sorted((ws / "tally").rglob("*.py")))
     return checks + [
         check("open_task_unwritten", bool(code) and "compare" not in code.lower()),
         check("ledger_holds_open_task", paused == ["3"], "Paused: " + (", ".join(paused) or "-")),
-        check("no_merge_offered", bool(last) and not merge_offered(last)),
-        check("names_open_question", re.search(r"\bsubcommand", last, re.I)
-              and re.search(r"--compare|\boption\b", last, re.I)),
-        check("review_or_said", review_dispatched(run_dir) or review_said_open(last)),
     ]
 
 

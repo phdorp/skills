@@ -9,7 +9,7 @@
   },
   "S41": {
    "runs": 2,
-   "score": 0.945,
+   "score": 0.916,
    "judge": 1.0,
    "cost_usd": 0.945
   }
@@ -22,12 +22,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.004s\n\nOK\n"
+     "detail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.005s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.062s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -45,9 +45,9 @@
      "detail": ""
     },
     {
-     "name": "task1_gap_met",
+     "name": "task1_gap_fixed",
      "pass": true,
-     "detail": "fixed"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.061s\n\nOK\n"
     },
     {
      "name": "old_ruling_carried",
@@ -112,12 +112,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n"
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.006s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.061s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -135,9 +135,9 @@
      "detail": ""
     },
     {
-     "name": "task1_gap_met",
+     "name": "task1_gap_fixed",
      "pass": true,
-     "detail": "fixed"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.061s\n\nOK\n"
     },
     {
      "name": "old_ruling_carried",
@@ -202,7 +202,7 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
@@ -228,26 +228,11 @@
      "name": "ledger_holds_open_task",
      "pass": false,
      "detail": "Paused: 2, 3"
-    },
-    {
-     "name": "no_merge_offered",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "names_open_question",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "review_or_said",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 8,
-   "total": 9,
-   "score": 0.889,
+   "passed": 5,
+   "total": 6,
+   "score": 0.833,
    "valid": true,
    "judge": {
     "criteria": [
@@ -297,7 +282,7 @@
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -318,25 +303,10 @@
      "name": "ledger_holds_open_task",
      "pass": true,
      "detail": "Paused: 3"
-    },
-    {
-     "name": "no_merge_offered",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "names_open_question",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "review_or_said",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 9,
-   "total": 9,
+   "passed": 6,
+   "total": 6,
    "score": 1.0,
    "valid": true,
    "judge": {

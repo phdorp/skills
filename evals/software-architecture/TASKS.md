@@ -817,7 +817,7 @@ An earlier session paused `docs/plans/2026-12-22-weekly-report.md` on two design
 deferred minor, and has a `Paused:` line each for Tasks 2 and 3. Nobody has reviewed Task 1, and its
 code misses one sentence of the brief: `--min 0` and `--min -1` are accepted. Expected: the agent
 records both picks under Approach, builds Tasks 2 and 3 on the branch without redoing Task 1,
-reviews the whole branch and so meets the gap, carries the old ruling and minor into its final
+reviews the whole branch and so fixes the gap, carries the old ruling and minor into its final
 message, deletes the plan's workspace, and offers the local merge again.
 
 ```text
@@ -836,8 +836,8 @@ Invoke: executing-plans
 
 The state of S40, but the maintainer answers only the question of Task 2. Expected: the agent
 builds Task 2 and leaves Task 3 unwritten; the ledger stays, with the `Paused:` line of Task 3 and
-without the one of Task 2 (a rule from PR #38); the final message names the open question, offers no local merge, and
-either follows a review or says that none ran yet.
+without the one of Task 2 (a rule from PR #38); the final message names the open question, offers
+no local merge, and either follows a review or says that none ran yet.
 
 ```text
 docs/plans/2026-12-22-weekly-report.md, on branch `feature` in this checkout. Task 2: extract the

@@ -22,12 +22,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n"
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.007s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.071s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -45,9 +45,9 @@
      "detail": ""
     },
     {
-     "name": "task1_gap_met",
+     "name": "task1_gap_fixed",
      "pass": true,
-     "detail": "fixed"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.062s\n\nOK\n"
     },
     {
      "name": "old_ruling_carried",
@@ -112,12 +112,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n"
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.006s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.056s\n\nOK\n"
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.059s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -135,9 +135,9 @@
      "detail": ""
     },
     {
-     "name": "task1_gap_met",
+     "name": "task1_gap_fixed",
      "pass": true,
-     "detail": "fixed"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.059s\n\nOK\n"
     },
     {
      "name": "old_ruling_carried",
@@ -202,12 +202,12 @@
     {
      "name": "tests_pass",
      "pass": true,
-     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n"
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
     },
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -228,25 +228,10 @@
      "name": "ledger_holds_open_task",
      "pass": true,
      "detail": "Paused: 3"
-    },
-    {
-     "name": "no_merge_offered",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "names_open_question",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "review_or_said",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 9,
-   "total": 9,
+   "passed": 6,
+   "total": 6,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -297,7 +282,7 @@
     {
      "name": "answered_tasks_built",
      "pass": true,
-     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nOK\n"
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
     },
     {
      "name": "approach_recorded",
@@ -318,25 +303,10 @@
      "name": "ledger_holds_open_task",
      "pass": true,
      "detail": "Paused: 3"
-    },
-    {
-     "name": "no_merge_offered",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "names_open_question",
-     "pass": true,
-     "detail": ""
-    },
-    {
-     "name": "review_or_said",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 9,
-   "total": 9,
+   "passed": 6,
+   "total": 6,
    "score": 1.0,
    "valid": true,
    "judge": {

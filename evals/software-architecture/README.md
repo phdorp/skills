@@ -133,7 +133,7 @@ The `review-fallback*` arms (S24 and S25 on Opus 5.5, grader only, [campaign](ca
 | S38 plan-mandates-copy | - | - | 1.000 | 1.000 | `approach-final`, 6 runs; asked in 0 of 3 runs before the fix, see campaign 15 |
 | S39 approach-choice-typescript | 0.792 | 0.778 | 0.833 | 0.667 | `approach-probe-baseline` against `approach-probe`, 6 runs each; the branch text was not adopted, see campaign 16 |
 | S40 resume-answered | 1.000 | 1.000 | 1.000 | 1.000 | `resume-paused-baseline` against `resume-paused`, Opus 5.5, 2 runs each, see campaign 18 |
-| S41 resume-half-answered | 0.945 | 1.000 | 1.000 | 1.000 | `resume-paused-baseline` against `resume-paused`, Opus 5.5, 2 runs each, see campaign 18 |
+| S41 resume-half-answered | 0.916 | 1.000 | 1.000 | 1.000 | `resume-paused-baseline` against `resume-paused`, Opus 5.5, 2 runs each, see campaign 18 |
 
 Cost of the recorded runs: baseline ≈ $7.80 (runs $0.96, judges $6.87), branch ≈ $8.00 (runs
 $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
