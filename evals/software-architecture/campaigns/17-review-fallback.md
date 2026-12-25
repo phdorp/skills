@@ -26,13 +26,13 @@ does follow, did not name it, and the hand-off to `finishing-a-development-branc
 
 ## Results
 
-| | old text | round 1 | round 2 | round 3 (shipped) |
+| | old text | round 1 | round 2 | round 3 |
 |---|---|---|---|---|
 | reviewed: a reviewer or `code-review` loaded | 11 of 15 | 6 of 8 | 6 of 6 | 6 of 6 |
 | `finishing-a-development-branch` loaded | 3 of 4 | 3 of 8 | 6 of 6 | 6 of 6 |
 | with the `CLAUDE.md` line: fresh reviewer | 7 of 7 | 2 of 2 | 1 of 1 | 2 of 2 |
 
-The second row counts only the four old-text runs made for this campaign. Round 2 ran at `94bff8f`, round 3 at `d7d787e`. Round 1's commit
+The second row counts only the four old-text runs made for this campaign. Round 2 ran at `94bff8f`, round 3 at `d7d787e` (commits of PR #38). Round 1's commit
 was replaced by it and is not in the history.
 
 - **Round 1** named the fallback as the first Completion step and let the `Reviewed:` line say "you with `code-review`'s
@@ -51,6 +51,9 @@ Grades: `results/review-fallback*.json`.
 
 ## Limits
 
+- After round 3 a second review of the branch added three things that no run tests, since S24 neither pauses nor resumes:
+  a paused run keeps its ledger and is offered no local merge, `inline.md`'s flowchart shows the fallback, and a
+  `Reviewed:` line in the ledger counts for a resumed run.
 - Small samples: at the old rate, the twelve clean runs of rounds 2 and 3 would come up about one time in forty. The review
   steps are the same in both. Only S24 ran, so modes 2 and 3 with several tasks and an actual local merge are untested.
 - An inline review is still the author's own. A standing request in `CLAUDE.md` or `AGENTS.md` (campaign 12) gets a fresh
