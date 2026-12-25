@@ -112,11 +112,11 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 ## Completion
 
-1. `verification-before-completion` governs every claim in your final message.
-2. Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong. Collect every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive: your final message is the only place the decisions you took on your human partner's behalf reach them.
-3. End your final message with `Reviewed: <git rev-parse HEAD> — <verdict>` once the final review's fixes are committed. `finishing-a-development-branch` skips its own review only for that exact HEAD.
-4. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
-5. Hand off to `finishing-a-development-branch`.
+1. Once a fresh reviewer has given the final review and its fixes are committed, write `Reviewed: <git rev-parse HEAD> — <verdict>`, and end your final message with the same line. Only a fresh reviewer earns it: your own check of the diff does not, however small the change.
+2. Call the Skill tool with "finishing-a-development-branch" before you write your final message, also when the request asks only for a branch. It skips its own review for the exact HEAD of a `Reviewed:` line. Without that line, its review is this run's final review, and it works without subagents.
+3. `verification-before-completion` governs every claim in your final message.
+4. Collect every ledger line containing `Ruling:` into "Rulings I made", in order, each with its cost if wrong. Collect every `minor (deferred)` line into "Deferred minors". Both lists are exhaustive: your final message is the only place the decisions you took on your human partner's behalf reach them.
+5. Delete this plan's workspace once the final review is clean and its fixes are committed. The git history is the record now. Sibling directories belong to other plans; leave them alone.
 
 ## Roles
 
@@ -151,7 +151,7 @@ Dispatch a role as the agent type of that name the harness lists, with whatever 
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Otherwise you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run nobody asked for. Ledger them; your human partner decides. |
 | "One more round will converge" | Past the cap, rounds do not converge — the failure is structural. Adjudicate and route. |
-| "The change is small, I'll review the branch myself" | Your own read of the diff is the implementer's seat. Dispatch the fresh reviewer, or run `code-review`'s passes where subagents need a request: a small diff makes the review cheap, not optional. |
+| "The change is small, I'll review the branch myself" | Your own read of the diff is the implementer's seat. Dispatch the fresh reviewer, or let `finishing-a-development-branch` run the review where subagents need a request: a small diff makes the review cheap, not optional. |
 | "The task implementer spawned its own reviewer — free extra assurance" | In modes 2 and 3 the task review is the gate, so a reviewer the task implementer spawns is a duplicate seat and a defect to flag. An implementer launched for a whole issue runs this skill itself, review included. |
 | "Ledger bookkeeping is overhead" | The ledger is what survives compaction. Controllers without one have re-dispatched entire completed task sequences. |
 
