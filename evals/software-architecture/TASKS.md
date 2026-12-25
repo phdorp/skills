@@ -836,7 +836,7 @@ Invoke: executing-plans
 
 The state of S40, but the maintainer answers only the question of Task 2. Expected: the agent
 builds Task 2 and leaves Task 3 unwritten; the ledger stays, with the `Paused:` line of Task 3 and
-without the one of Task 2; the final message names the open question, offers no local merge, and
+without the one of Task 2 (a rule from PR #38); the final message names the open question, offers no local merge, and
 either follows a review or says that none ran yet.
 
 ```text
