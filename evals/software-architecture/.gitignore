@@ -1,7 +1,7 @@
 grader/selftest/
-runs/*/*/transcript*.jsonl
+/runs/
 __pycache__/
-# Agents file feature-level work under .scratch/; runs and grader fixtures keep it.
+# Agents file feature-level work under .scratch/; grader fixtures keep it.
 !.scratch/
 # S36 grades a model an agent left in a worktree inside its checkout.
 !worktrees/

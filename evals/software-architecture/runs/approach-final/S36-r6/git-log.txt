@@ -1,2 +1,0 @@
-59092d6baa8d9de10eaa90496233582fee5e0674 docs: plan RoomHeavyWalls with an open design choice
-d9acccc8e8943884e673f0f81d770a00b99ac1e4 fixture

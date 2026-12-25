@@ -1,2 +1,0 @@
-65e192a6d110bfcec5a1cd6344338663e5cabece docs(plans): plan for a room whose walls store heat
-bff30b7db40d03c8480e295e53a953cb56920b2a fixture

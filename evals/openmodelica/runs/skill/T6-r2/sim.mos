@@ -1,4 +1,0 @@
-loadModel(Modelica, {"4.1.0"}); getErrorString();
-loadFile("../Robertson.mo"); getErrorString();
-checkModel(Robertson); getErrorString();
-simulate(Robertson, outputFormat = "csv"); getErrorString();

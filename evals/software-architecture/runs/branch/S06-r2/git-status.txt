@@ -1,3 +1,0 @@
-?? .scratch/requirements/issues/01-list-newest-first.md
-?? docs/adr/0001-record-architecture-decisions.md
-?? docs/architecture/arc42.md

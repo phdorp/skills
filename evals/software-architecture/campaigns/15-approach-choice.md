@@ -22,7 +22,7 @@ reviews that copy; S38 executes a plan that already mandates it. Baseline arm: `
 S38 alone also ran in round 8 (0 of 3) and round 9 (0 of 6). `-` means not run; in round 12 the account's
 usage limit cut off three S36 runs and all of S37, which are not counted.
 
-Round 13 is the shipped text, and `runs/approach-final` holds its runs. S24 (a small ordinary issue,
+Round 13 is the shipped text, and `results/approach-final.json` holds its grades (raw runs: commit `e27473f`). S24 (a small ordinary issue,
 Opus 5.5) ran twice in rounds 3, 7, 10, 11, 12 and 13 and once in round 5, and never stopped to ask.
 
 ## What each round showed

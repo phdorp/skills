@@ -1,4 +1,0 @@
-// Run from the project root: omc tests/check.mos
-loadFile("HeatingLib/package.mo"); getErrorString();
-checkModel(HeatingLib.System); getErrorString();
-mkdir("build"); cd("build"); simulate(HeatingLib.System); getErrorString();

@@ -1,3 +1,0 @@
-loadFile("Ball.mo"); getErrorString();
-checkModel(Ball); getErrorString();
-simulate(Ball, outputFormat="csv"); getErrorString();

@@ -1,2 +1,0 @@
-cc049a765ea071eaa6af1450e86eb56b73e37bb7 docs(plan): room with heavy walls implementation plan
-bff30b7db40d03c8480e295e53a953cb56920b2a fixture

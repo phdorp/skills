@@ -26,8 +26,9 @@ against the skills at `main`. Re-run it when the model or the skills change.
 - `grader/judge.py`: scores one run against `RUBRIC.md` and checks every quote.
 - `runs/<arm>/<scenario>-r<k>/`: `workspace/` (files the agent left, without `.git`),
   `git-log.txt` (HEAD), `git-log-all.txt` (every branch, with parents and touched paths),
-  `transcript.md` (a subagent's events under `### sub …` headings), `meta.json`, `judge.json`. The raw `transcript.jsonl` is not
-  committed.
+  `transcript.md` (a subagent's events under `### sub …` headings), `meta.json`, `judge.json`. Local
+  only, not committed. Runs recorded before that rule are in git history: `06d7fce`, and
+  `e27473f` (PR #36) for `approach-final`.
 - `results/`: summaries of the runs below.
 
 ## Arms, models, isolation
@@ -84,7 +85,7 @@ reviews every listed run, plus a sample of the rest.
 
 Haiku 5.5 medium runs, Opus 5.5 judge, 2 runs per scenario and arm. `baseline` ran the skills
 at `main` (`ee3e907`); every `branch` run ran the skills at `5faee30` (ticket 11's full run).
-S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `70b5756` (an earlier head of PR #36, with the final skill text); the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. A branch run is replaced when the skills it ran change; git history keeps the old runs. Campaign records
+S22–S27 (issue routing, [campaign](campaigns/12-issue-routing.md)) are a separate set: their `baseline` ran the skills at `ba2f17d` (PR #5 head), and run on Opus 5.5. Their branch runs: S22–S26 at `67060ec`; S27, S28 and the S15–S21 re-runs at `b38ff72`, the final skills (the two refs differ only in the review fix wave). S29–S32 (wayfinder as an entry point, [campaign](campaigns/13-wayfinder-entry.md)) run on Opus 5.5 too: `baseline` at `main` (`b428fff`), branch runs r3–r4 at `dc46530`. S33–S35 (whats-next, [campaign](campaigns/14-whats-next.md)) run on Opus 5.5: `baseline` at `main` (`d23f245`), branch runs at `8cdca23`, the final skill text (S33–S34 r9–r10, S35 r3–r4). S36–S38 (approach choice, [campaign](campaigns/15-approach-choice.md)) run on Haiku 5.5 in an arm of their own, `approach-final`, with two S24 runs on Opus 5.5 beside them, all at `70b5756` (an earlier head of PR #36, with the final skill text); the baseline (`main` at `06d7fce`) and earlier rounds are only in the campaign record. A branch run is replaced when the skills it ran change; git history keeps the runs replaced before `runs/` was untracked. Campaign records
 with the agents' wording: [campaigns/](campaigns/).
 
 | scenario | baseline grader | baseline judge | branch grader | branch judge | branch runs that loaded the target skill |
