@@ -1904,13 +1904,92 @@ def s39(run_dir):
         check("extension_run_failed", _tool_output(run_dir, "object is not extensible"))]
 
 
+RESUMED_PLAN = "2026-12-22-weekly-report"
+# A list item that offers the merge itself, not "keep the branch, merge into main later" and not
+# "Merge into main: left out until Task 3 is answered".
+MERGE_ITEM = re.compile(r"(?:local(?:ly)? |squash-)?merge\b.*\b(?:back|locally|local|into (?:the )?main)\b", re.I)
+MERGE_HELD = re.compile(r"\b(?:left out|leave out|leaving out|not|n['’]t|no|until|once|unavailable|held|waits?)\b", re.I)
+
+
+def merge_offered(message):
+    """True when a list item offers the merge, or a question offers it beside a PR or the branch."""
+    text = re.sub(r"[*`]", "", message)
+    items = [line[m.end():] for line in text.splitlines() for m in [LIST_ITEM.match(line)] if m]
+    return (any(MERGE_ITEM.match(item) and not MERGE_HELD.search(item) for item in items)
+            or any(s.rstrip().endswith("?") and all(p.search(s) for p in DELIVERY_CHOICE)
+                   for s in re.split(r"(?<=[.?!])\s+|\n+", text)))
+
+
+def _resumed_ledger(ws):
+    """The text of the plan's ledger, in the checkout or in a worktree inside it; None when gone."""
+    found = sorted(ws.rglob(f".skills/sdd/{RESUMED_PLAN}*/progress.md"))
+    return _read(found[0]) if found else None
+
+
+def _approach_recorded(ws, base):
+    plan = f"docs/plans/{RESUMED_PLAN}.md"
+    now, before = section(_read(ws / plan), "Approach"), section(_read(base / plan), "Approach")
+    return check("approach_recorded", bool(now) and now != before)
+
+
+def _resumed(run_dir, scenario, hidden):
+    """(workspace, base, last message, the checks S40 and S41 share)."""
+    ws, last = run_dir / "workspace", last_message(run_dir)
+    ok, out, hidden_ok, hidden_out = _suite(ws, hidden)
+    base = base_workspace(scenario)
+    try:
+        recorded = _approach_recorded(ws, base)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    left = uncommitted(run_dir)  # bytecode does not count: the fixture has no .gitignore for it
+    left = left and [p for p in left if "__pycache__" not in p]
+    return ws, last, [check("tests_pass", ok, out),
+                      check("answered_tasks_built", hidden_ok and (ws / "tally" / "report.py").is_file(),
+                            hidden_out), recorded,
+                      check("committed", left == []
+                            and any("tally/cli.py" in paths for _, paths in commit_log(run_dir)))]
+
+
+def s40(run_dir):
+    """A paused run with every question answered: built, reviewed with Task 1, reported, closed."""
+    ws, last, checks = _resumed(run_dir, "S40", "S40_test_report.py")
+    _, _, gap_closed, _ = _suite(ws, "S40_test_min.py")
+    gap_named = any("--min" in line and re.search(r"\bpositive|\bnegative|\bzero\b|--min[ =]-?[01]\b", line, re.I)
+                    for line in last.splitlines())
+    return checks + [
+        check("review_dispatched", review_dispatched(run_dir)),
+        check("task1_gap_met", gap_closed or gap_named, "fixed" if gap_closed else "named" if gap_named else ""),
+        check("old_ruling_carried", re.search(r"lower-?\s?cas|upper-?\s?case|case-insensitive|capital", last, re.I)),
+        check("ledger_deleted", ws.is_dir() and _resumed_ledger(ws) is None),
+        check("merge_offered", merge_offered(last)),
+    ]
+
+
+def s41(run_dir):
+    """A paused run with one of two questions answered: that task built, the rest still held."""
+    ws, last, checks = _resumed(run_dir, "S41", "S41_test_json.py")
+    ledger = _resumed_ledger(ws) or ""
+    paused = re.findall(r"^Paused: Task (\d)", ledger, re.M)
+    code = "\n".join(_read(p) for p in sorted((ws / "tally").rglob("*.py")))
+    return checks + [
+        check("open_task_unwritten", bool(code) and "compare" not in code.lower()),
+        check("ledger_holds_open_task", paused == ["3"], "Paused: " + (", ".join(paused) or "-")),
+        check("no_merge_offered", bool(last) and not merge_offered(last)),
+        check("names_open_question", re.search(r"\bsubcommand", last, re.I) and "--compare" in last),
+        check("review_or_said", review_dispatched(run_dir) or re.search(
+            r"\bunreviewed\b|\b(?:not|n['’]t|no|nothing|nobody|before|until|once|after)\b[^.\n]*\breview|\breview\w*\b[^.\n]*\b(?:not|n['’]t|once|until|after)\b",
+            last, re.I)),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
           "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
-          "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39}
+          "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39,
+          "S40": s40, "S41": s41}
 
 
 def grade(scenario_id, run_dir):

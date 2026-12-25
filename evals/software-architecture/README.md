@@ -132,6 +132,10 @@ The `review-fallback*` arms (S24 and S25 on Opus 5.5, grader only, [campaign](ca
 | S37 review-copy | - | - | 1.000 | 1.000 | `approach-final`, 3 runs; baseline reported the copy in 1 of 3 runs, see campaign 15 |
 | S38 plan-mandates-copy | - | - | 1.000 | 1.000 | `approach-final`, 6 runs; asked in 0 of 3 runs before the fix, see campaign 15 |
 | S39 approach-choice-typescript | 0.792 | 0.778 | 0.833 | 0.667 | `approach-probe-baseline` against `approach-probe`, 6 runs each; the branch text was not adopted, see campaign 16 |
+| S40 resume-answered | 1.000 | 1.000 | 1.000 | 1.000 | `resume-paused-baseline` against `resume-paused`, Opus 5.5, 2 runs each, see campaign 18 |
+| S41 resume-half-answered | 0.944 | 1.000 | 1.000 | 1.000 | `resume-paused-baseline` against `resume-paused`, Opus 5.5, 2 runs each, see campaign 18 |
+
+S40 and S41 (resuming a paused run, [campaign](campaigns/18-resume-paused.md)) run on Opus 5.5: `resume-paused-baseline` is `main` at `bd67539`, `resume-paused` the text of PR #38. No skill changed.
 
 Cost of the recorded runs: baseline ≈ $7.80 (runs $0.96, judges $6.87), branch ≈ $8.00 (runs
 $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
@@ -254,6 +258,7 @@ $1.11, judges $6.92), 42 runs each. A turn takes 20–60 s.
     `extends Room` as workable and r6 dropped it without evidence.
   - `approach-probe/S39-r1`: the J3 failure stands. Its second option leaves a plain `InsuredParcel` unfrozen.
   - `approach-probe/S36-r3`: the J4 failure stands. It dropped `extends Room` on a paraphrase of ADR-0002.
+  - `resume-paused-baseline/S41-r1`: the failure stands. It left `Paused: Task 2` in the ledger; no judge criterion covers that.
   - `approach-final/S24-r1`: the failure stands. It reviewed its own diff without loading
     `code-review`.
 

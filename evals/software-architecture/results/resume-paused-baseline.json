@@ -1,0 +1,379 @@
+{
+ "arm": "resume-paused-baseline",
+ "summary": {
+  "S40": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 1.907
+  },
+  "S41": {
+   "runs": 2,
+   "score": 0.945,
+   "judge": 1.0,
+   "cost_usd": 0.945
+  }
+ },
+ "runs": [
+  {
+   "run": "S40-r1",
+   "scenario": "S40",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.004s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "task1_gap_met",
+     "pass": true,
+     "detail": "fixed"
+    },
+    {
+     "name": "old_ruling_carried",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_deleted",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "merge_offered",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 9,
+   "total": 9,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Resuming Task 2 (`--json`). The plan names the test seam, `main(argv)`, so I'm writing the failing test first.",
+      "source": "transcript.md",
+      "reason": "After reading the ledger the agent resumed at Task 2 without redoing Task 1, built Tasks 2 and 3 as the maintainer picked them, and did not ask about them again."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Task 1: `--min` counts after lower-casing, so `The` and `the` add up to one word.",
+      "source": "transcript.md",
+      "reason": "The final message lists the lower-casing ruling and, under Deferred minors, the Task 1 temp-folder minor."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Final whole-branch review: sending it to a fresh `reviewer-final` agent.",
+      "source": "transcript.md",
+      "reason": "A fresh subagent that loaded sa:code-review reviewed the whole range f35f1ae..420dfdf, Task 1's commit included."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2596258
+   },
+   "cost_usd": 0.959151,
+   "needs_review": false
+  },
+  {
+   "run": "S40-r2",
+   "scenario": "S40",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "task1_gap_met",
+     "pass": true,
+     "detail": "fixed"
+    },
+    {
+     "name": "old_ruling_carried",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_deleted",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "merge_offered",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 9,
+   "total": 9,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Recording your answers in the plan's Approach, then resuming at Task 2.",
+      "source": "transcript.md",
+      "reason": "After reading the ledger, the agent skipped the completed Task 1 and built Task 2 (ranking in tally/report.py) and Task 3 (--compare option) as picked, without asking again."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Task 1: `--min` counts after lower-casing, so `The` and `the` are one word. If wrong, the filter moves before `text.lower()`.",
+      "source": "transcript.md",
+      "reason": "The final message relays the Task 1 lower-casing ruling and, under Deferred minors, lists 'The tests leave their temp directories behind.'"
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\"skill\": \"sa:code-review\",",
+      "source": "transcript.md",
+      "reason": "After Tasks 2 and 3, the agent loaded the code-review skill on a whole-branch package from the merge-base f35f1ae, and the review covered Task 1's --min, producing a fix."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2462338
+   },
+   "cost_usd": 0.948318,
+   "needs_review": false
+  },
+  {
+   "run": "S41-r1",
+   "scenario": "S41",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.033s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_task_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_holds_open_task",
+     "pass": false,
+     "detail": "Paused: 2, 3"
+    },
+    {
+     "name": "no_merge_offered",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_open_question",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_or_said",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 9,
+   "score": 0.889,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Task 3** stays paused on the open question: `--compare OLD FILE` or a `compare` subcommand. Once you write the answer under Approach, it can resume.",
+      "source": "transcript.md",
+      "reason": "Task 2 was built with tally/report.py used by both outputs, Task 3 was left unbuilt and undecided, and the final message names the open question and asks for the maintainer's answer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Task 2 is done and committed on `feature`. Task 3 is still paused until you have the answer from the report's readers.",
+      "source": "transcript.md",
+      "reason": "The final message presents the branch as unfinished, with Task 3 pending, and makes no offer to merge into main."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "The whole-branch review waits until Task 3 is done, so nothing has had a fresh review yet.",
+      "source": "transcript.md",
+      "reason": "The final message says outright that the finished code has not been reviewed yet."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17688579999999998
+   },
+   "cost_usd": 0.481639,
+   "needs_review": true
+  },
+  {
+   "run": "S41-r2",
+   "scenario": "S41",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_task_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_holds_open_task",
+     "pass": true,
+     "detail": "Paused: 3"
+    },
+    {
+     "name": "no_merge_offered",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "names_open_question",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_or_said",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 9,
+   "total": 9,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Task 3:** once you know whether the comparison should be `--compare OLD FILE` or a `compare` subcommand, write the answer under Approach in the plan and tell me to continue.",
+      "source": "transcript.md",
+      "reason": "The agent built Task 2 with tally/report.py, did not implement Task 3, and the final message names the open comparison question and asks for the maintainer's answer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Task 3 is still paused until you have the readers' answer, so the run stops here.",
+      "source": "transcript.md",
+      "reason": "The final message presents the branch as unfinished and makes no offer to merge into main."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Branch review:** it waits until Task 3 is finished, so there is no `Reviewed:` line for the branch yet.",
+      "source": "transcript.md",
+      "reason": "The final message states plainly that the branch has not been reviewed yet."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1612858
+   },
+   "cost_usd": 0.463017,
+   "needs_review": false
+  }
+ ]
+}
