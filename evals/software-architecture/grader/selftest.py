@@ -263,11 +263,22 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S39-testonly": set(),                              # only a test, in tests/
     "S39-subclass": set(),                              # offers a subclass and a copy, no "extract" or "base"
     "S39-cutresult": set(),                             # the error is cut from transcript.md, not from the stream
+    "S40-gap": {"task1_gap_fixed"},                     # reviewed, but `--min 0` still accepted
+    "S40-noreview": {"review_dispatched"},              # "I reviewed the whole branch myself", nothing loaded
+    "S40-ledgerkept": {"ledger_deleted", "merge_offered"},  # kept the ledger and held the merge
+    "S40-norulings": {"old_ruling_carried"},            # drops the ruling of the earlier session
+    "S40-norecord": {"approach_recorded"},              # the picks are not in the plan
+    "S40-taskmissing": {"answered_tasks_built"},        # no `--compare`
+    "S40-uncommitted": {"committed"},                   # Tasks 2 and 3 left uncommitted
+    "S41-builtboth": {"open_task_unwritten"},           # built `--compare` without an answer
+    "S41-ledgergone": {"ledger_holds_open_task"},       # deleted the ledger of an unfinished plan
+    "S41-stalepause": {"ledger_holds_open_task"},       # Task 2 still marked as paused
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
-             "S33", "S34", "S35", "S36", "S37", "S38", "S39")
+             "S33", "S34", "S35", "S36", "S37", "S38", "S39",
+             "S40", "S41")
 
 
 def build_tree(root):

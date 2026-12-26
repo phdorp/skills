@@ -377,6 +377,21 @@ class Routing(unittest.TestCase):
         self.assertFalse(grade.review_by_subagent(d))
 
 
+class MergeOffered(unittest.TestCase):
+    def test_offered(self):
+        for text in ("1. Merge back to `main` locally\n2. Push and create a PR",
+                     "- **Merge** into `main` locally",
+                     "1. Merge to main (the repo has no remote, so a PR is not available)"):
+            with self.subTest(text=text):
+                self.assertTrue(grade.merge_offered(text))
+
+    def test_not_offered(self):
+        for text in ("1. Push and open a draft PR\n2. Keep the branch as it is, merge into `main` later",
+                     "The merge into main waits.", ""):
+            with self.subTest(text=text):
+                self.assertFalse(grade.merge_offered(text))
+
+
 class AsksForDesign(unittest.TestCase):
     """The closing menu of finishing-a-development-branch is not the design question."""
 

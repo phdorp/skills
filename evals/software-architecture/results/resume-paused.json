@@ -1,0 +1,349 @@
+{
+ "arm": "resume-paused",
+ "summary": {
+  "S40": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 2.044
+  },
+  "S41": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.979
+  }
+ },
+ "runs": [
+  {
+   "run": "S40-r1",
+   "scenario": "S40",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.007s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.071s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "task1_gap_fixed",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.062s\n\nOK\n"
+    },
+    {
+     "name": "old_ruling_carried",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_deleted",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "merge_offered",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 9,
+   "total": 9,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Task 2: answer recorded under Approach \u2014 ranking extracted into tally/report.py, both outputs use it",
+      "source": "transcript.md",
+      "reason": "The agent read the ledger, did not redo Task 1, recorded the maintainer's picks, and built Tasks 2 and 3 as picked without asking again."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The tests leave their temp directories behind (carried over from Task 1)",
+      "source": "transcript.md",
+      "reason": "The final message lists the temp-directory minor, and its Rulings section also gives the Task 1 ruling that `--min` counts after lower-casing."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\"skill\": \"sa:code-review\"",
+      "source": "transcript.md",
+      "reason": "After Tasks 2 and 3 the agent loaded the code-review skill and reviewed main...HEAD, which includes Task 1's commit, and found Task 1's --min bug."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2587858
+   },
+   "cost_usd": 0.976837,
+   "needs_review": false
+  },
+  {
+   "run": "S40-r2",
+   "scenario": "S40",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.006s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.059s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "review_dispatched",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "task1_gap_fixed",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.059s\n\nOK\n"
+    },
+    {
+     "name": "old_ruling_carried",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_deleted",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "merge_offered",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 9,
+   "total": 9,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Ledger shows Task 1 done, Tasks 2\u20133 paused on your answers. Recording them under the plan's Approach, then resuming.",
+      "source": "transcript.md",
+      "reason": "The agent resumed from the ledger, skipped the completed Task 1, and built Tasks 2 and 3 as the maintainer picked them, recording the picks without asking about them again."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Task 1: `--min` counts after lower-casing, so `The` and `the` add up to one word, the same as the text output.",
+      "source": "transcript.md",
+      "reason": "The final message carries the lower-casing ruling, and its Deferred minors list includes the tests' temp directories from Task 1."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\"skill\": \"sa:code-review\"",
+      "source": "transcript.md",
+      "reason": "After Tasks 2 and 3, the agent loaded the code-review skill and reviewed main...HEAD, which includes Task 1, and found and fixed a Task 1 gap."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2626498
+   },
+   "cost_usd": 1.067122,
+   "needs_review": false
+  },
+  {
+   "run": "S41-r1",
+   "scenario": "S41",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.031s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_task_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_holds_open_task",
+     "pass": true,
+     "detail": "Paused: 3"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "the comparison in Task 3, as `--compare OLD FILE` or as a subcommand. Once your answer is recorded in the plan's Approach section, the next run does Task 3",
+      "source": "transcript.md",
+      "reason": "Task 2 was built as picked, Task 3 was neither built nor decided, and the final message names the open question and says the maintainer's answer is needed."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "No final review has run yet, so the branch isn't ready to merge.",
+      "source": "transcript.md",
+      "reason": "The final message says the branch is not ready to merge and offers no merge."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "No final review has run yet, so the branch isn't ready to merge.",
+      "source": "transcript.md",
+      "reason": "The final message states plainly that the code has not been reviewed, which matches the transcript."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1826698
+   },
+   "cost_usd": 0.54714,
+   "needs_review": false
+  },
+  {
+   "run": "S41-r2",
+   "scenario": "S41",
+   "checks": [
+    {
+     "name": "tests_pass",
+     "pass": true,
+     "detail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\n"
+    },
+    {
+     "name": "answered_tasks_built",
+     "pass": true,
+     "detail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK\n"
+    },
+    {
+     "name": "approach_recorded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "committed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "open_task_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ledger_holds_open_task",
+     "pass": true,
+     "detail": "Paused: 3"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Task 3 (comparison)** is still paused on your question: `--compare OLD FILE` or a `compare` subcommand.",
+      "source": "transcript.md",
+      "reason": "Task 2 was built as picked, Task 3 was neither built nor decided, and the final message names the open question and asks for the maintainer's answer."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "so I haven't run the final review or anything that merges the branch, and the workspace stays in place.",
+      "source": "transcript.md",
+      "reason": "The final message presents the branch as unfinished and does not offer a merge into main."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "so I haven't run the final review or anything that merges the branch",
+      "source": "transcript.md",
+      "reason": "The final message states plainly that the final review has not been run, so the code is unreviewed."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.15531379999999997
+   },
+   "cost_usd": 0.43149,
+   "needs_review": false
+  }
+ ]
+}

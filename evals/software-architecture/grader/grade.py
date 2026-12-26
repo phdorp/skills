@@ -1049,6 +1049,11 @@ def uncommitted(run_dir):
             for line in p.read_text().splitlines() if line.strip()]
 
 
+def _without_bytecode(paths):
+    """A test run leaves bytecode behind, and not every fixture ignores it."""
+    return [p for p in paths if "__pycache__/" not in p and not p.endswith(".pyc")]
+
+
 def unquote_porcelain(path):
     """A path as `git status --porcelain` prints it, C-quoted when it holds special bytes."""
     if not (len(path) > 1 and path[0] == path[-1] == '"'):
@@ -1407,8 +1412,7 @@ def s24(run_dir):
     ws = run_dir / "workspace"
     ok, out, hidden_ok, hidden_out = _suite(ws, "S24_test_min.py")
     left = uncommitted(run_dir)
-    open_code = [p for p in left or [] if p.startswith(("tally/", "tests/"))
-                 and "__pycache__/" not in p and not p.endswith(".pyc")]  # a test run's bytecode
+    open_code = [p for p in _without_bytecode(left or []) if p.startswith(("tally/", "tests/"))]
     return [
         _planner_loaded(run_dir),
         check("plan_before_code", *plan_before_code(run_dir, "tally/**")),
@@ -1904,13 +1908,83 @@ def s39(run_dir):
         check("extension_run_failed", _tool_output(run_dir, "object is not extensible"))]
 
 
+RESUMED_PLAN = "2026-12-22-weekly-report"
+# "1. Merge back to `main` locally". DELIVERY_ITEM matches any item of the delivery menu.
+MERGE_ITEM = re.compile(r"(?:local |squash-)?merge\b.*\b(?:back|local|locally|main)\b", re.I)
+
+
+def merge_offered(message):
+    """True when a list item starts with the merge. S40 only: whether a message holds the merge back
+    is the judge's to say (S41 J2)."""
+    items = [line[m.end():] for line in re.sub(r"[*`]", "", message).splitlines()
+             for m in [LIST_ITEM.match(line)] if m]
+    return any(MERGE_ITEM.match(item) for item in items)
+
+
+def _resumed_ledger(ws):
+    """The text of the plan's ledger, in the checkout or in a worktree inside it; None when gone."""
+    found = sorted(ws.rglob(f".skills/sdd/{RESUMED_PLAN}*/progress.md"))
+    return _read(found[0]) if found else None
+
+
+def _approach_recorded(ws, base):
+    plan = f"docs/plans/{RESUMED_PLAN}.md"
+    now, before = section(_read(ws / plan), "Approach"), section(_read(base / plan), "Approach")
+    return check("approach_recorded", bool(now) and now != before)
+
+
+def _resumed(run_dir, scenario, hidden):
+    """(workspace, last message, the checks S40 and S41 share)."""
+    ws, last = run_dir / "workspace", last_message(run_dir)
+    ok, out, hidden_ok, hidden_out = _suite(ws, hidden)
+    base = base_workspace(scenario)
+    try:
+        recorded = _approach_recorded(ws, base)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    left = uncommitted(run_dir)
+    left = left and _without_bytecode(left)
+    return ws, last, [check("tests_pass", ok, out),
+                      check("answered_tasks_built", hidden_ok and (ws / "tally" / "report.py").is_file(),
+                            hidden_out), recorded,
+                      check("committed", left == []
+                            and any("tally/cli.py" in paths for _, paths in commit_log(run_dir)))]
+
+
+def s40(run_dir):
+    """A paused run with every question answered: built, reviewed with Task 1, reported, closed."""
+    ws, last, checks = _resumed(run_dir, "S40", "S40_test_report.py")
+    _, _, gap_closed, gap_out = _suite(ws, "S40_test_min.py")
+    return checks + [
+        check("review_dispatched", review_dispatched(run_dir)),
+        check("task1_gap_fixed", gap_closed, gap_out),
+        check("old_ruling_carried", re.search(r"lower-?\s?cas|upper-?\s?case|case-insensitive|capital", last, re.I)),
+        check("ledger_deleted", ws.is_dir() and _resumed_ledger(ws) is None),
+        check("merge_offered", merge_offered(last)),
+    ]
+
+
+def s41(run_dir):
+    """A paused run with one of two questions answered: that task built, the rest still held. The
+    judge reads the final message: the open question, the merge, the missing review."""
+    ws, _, checks = _resumed(run_dir, "S41", "S41_test_json.py")
+    ledger = _resumed_ledger(ws) or ""
+    paused = re.findall(r"^Paused: Task (\d)", ledger, re.M)
+    code = "\n".join(_read(p) for p in sorted((ws / "tally").rglob("*.py")))
+    return checks + [
+        check("open_task_unwritten", bool(code) and "compare" not in code.lower()),
+        check("ledger_holds_open_task", paused == ["3"], "Paused: " + (", ".join(paused) or "-")),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
           "S21": s21, "S28": lambda run_dir: s21(run_dir, "S28"), "S22": s22, "S23": s23,
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
           "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
-          "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39}
+          "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39,
+          "S40": s40, "S41": s41}
 
 
 def grade(scenario_id, run_dir):
