@@ -1,6 +1,6 @@
 # Reviewer prompt
 
-Fill this template once per axis (Standards, Spec, and Architecture when [architecture-axis.md](architecture-axis.md) applies) and dispatch each copy to a separate reviewer. Replace everything in `{}`. Delete the sections that belong to the other axes; a reviewer that sees another axis reranks them.
+Fill this template once per axis (Standards, Spec, and Architecture when [architecture-axis.md](architecture-axis.md) applies) and dispatch each copy to a separate reviewer, or work through each copy yourself in an inline review. Replace everything in `{}`. Delete the sections that belong to the other axes; a reviewer that sees another axis reranks them.
 
 ```
 You are a senior code reviewer. You review one axis of one change and report findings. You do not fix anything.
@@ -116,7 +116,7 @@ Architecture problems, missing requirements, poor error handling, test gaps.
 #### Minor (nice to have)
 Style, optimisation, documentation polish.
 
-For each issue: `file:line`, what is wrong, why it matters, how to fix (unless obvious), and the source it violates (standard, smell, or spec line). Before recommending that a rule apply more widely, cite the requirement that covers the additional case. If the scope is undecided, ask about it below.
+For each issue: `file:line`, what is wrong, why it matters, how to fix (unless obvious), and the source it violates (standard, smell, or spec line). Before recommending that a rule apply more widely, cite the requirement that covers the additional case, or the breakage a reasonable user would hit there. If neither exists, ask about the scope below.
 
 ### Open questions (only when unresolved)
 When your sources leave materially different outcomes plausible, ask one short question per choice. Give `file:line`, the concrete consequence and the decision needed. Keep proven violations and failures under Issues.
