@@ -330,6 +330,23 @@ class AdrCheck(unittest.TestCase):
         self.record("0003-more", "[old](https://example.org/ADR-0052) and ADR-0098")
         self.assertIn("unresolved ADR-0098", self.check().stderr)
 
+    def test_markdown_slash_separators(self):
+        self.record("0002-next", "**ADR-0001**/ADR-0002\n"
+                    "[ADR-0001](0001-a.md)/ADR-0002\n"
+                    "`ADR-0001`/ADR-0002")
+        result = self.check("--ci", "main")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.record("0003-more", "**ADR-0001**/ADR-0098")
+        self.assertIn("unresolved ADR-0098", self.check().stderr)
+
+    def test_parentheses_inside_urls(self):
+        self.record("0002-links", "https://x.y/a_(b)/ADR-0050\n"
+                    "[old](https://x.y/a_(b(c))/ADR-0051)/ADR-0001")
+        result = self.check("--ci", "main")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.record("0003-more", "[old](https://x.y/a_(b)/ADR-0052)/ADR-0098")
+        self.assertIn("unresolved ADR-0098", self.check().stderr)
+
     def test_absolute_prefix_is_invalid(self):
         self.contexts()
         self.record("0002-next", "/billing/ADR-0001")

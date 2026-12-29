@@ -65,15 +65,41 @@ def contexts(options, ref=None):
     return mapping
 
 
+def without_urls(body):
+    """Keep text after a Markdown link, including adjacent ADR references."""
+    start = 0
+    parts = []
+    for url in re.finditer(r"\b[a-zA-Z][\w+.-]*://", body):
+        if url.start() < start:
+            continue
+        parts.append(body[start:url.start()])
+        depth = 0
+        start = url.end()
+        while start < len(body):
+            char = body[start]
+            if char.isspace() or char in "<>]" or (char == ")" and not depth):
+                break
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+            start += 1
+    parts.append(body[start:])
+    return " ".join(parts)
+
+
 @lru_cache(maxsize=None)
 def references(blob):
     # Stop before a second ADR in a slash-separated list. Retain invalid
     # multi-part qualifiers so they cannot silently become local links.
     pattern = r"(?<![\w.-])(/?(?:(?!ADR-\d+\b)[\w.-]+/)*)ADR-(\d{4,})\b"
-    links = r"\b[a-zA-Z][\w+.-]*://[^\s<>\])]+|\bADR-\d{4,}(?:-[\w.-]+)?\.md\b"
+    filename = r"\bADR-\d{4,}(?:-[\w.-]+)?\.md\b"
     result = []
     for line, body in enumerate(git("cat-file", "blob", blob).splitlines(), 1):
-        for match in re.finditer(pattern, re.sub(links, " ", body)):
+        body = re.sub(filename, " ", without_urls(body))
+        # A slash after closing Markdown markup separates two references.
+        body = re.sub(r"(?<=[*)\]`])/", " ", body)
+        for match in re.finditer(pattern, body):
             qualifier = match[1]
             context = qualifier if qualifier.startswith("/") else qualifier.rstrip("/")
             result.append((line, match.group(), context, match[2]))
