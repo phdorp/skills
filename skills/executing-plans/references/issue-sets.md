@@ -7,7 +7,10 @@ Part of [executing-plans](../SKILL.md). Read this when the work arrives as issue
 Read the tracker doc (`docs/agents/issue-tracker.md`) and list every `ready-for-agent` issue. Set aside, each with its reason:
 
 - a `ready-for-human` issue: report it, never implement it;
-- in a project with `docs/architecture/arc42.md`, an issue whose brief or spec rests on a `proposed` ADR: it waits for the architect;
+- in arc42 or ADR readiness opt-in projects, an issue resting on a proposed ADR, unless
+  [implementation at risk](architecture-decisions.md#implementation-at-risk) covers work in it.
+  Dispatch the authorized scope and independent work, including the authorization link with the issue references. List the
+  remaining dependent tasks as waiting for the architect;
 - an issue that asks for a prototype, research or a decision: it goes to the skill it needs (`prototype`, `research`, `domain-modeling`), not through a plan.
 
 Done when every open issue is either listed or set aside with its reason.
@@ -47,7 +50,7 @@ When the implementers report back, write one report:
 
 - **Per issue:** its implementer, branch and PR, or why it has none.
 - **Set aside:** each issue and its reason, from step 1.
-- **Waiting for the architect** (in a project with `docs/architecture/arc42.md`): one entry per proposed ADR: its number, title and question; the issues and threads that wait on it; and `After you accept ADR-NNNN, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept 0015 and 0016, reject 0017: <reason>."
+- **Waiting for the architect** (in a project with `docs/architecture/arc42.md`): one entry per proposed ADR: its [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity), title and question; the issues and threads that wait on it; and `After you accept <ADR reference>, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept system/ADR-0015 and system/ADR-0016, reject billing/ADR-0017: <reason>."
 - **Waiting for the maintainer:** one entry per open design choice: the options with their costs, the implementer's recommendation, and the thread or branch to answer.
 
 Done when every issue appears in the report exactly once.

@@ -31,6 +31,11 @@ Subagent:
 
     **Ask them now.** Raise any concerns before starting work.
 
+    For an explicit at-risk task verify the linked authorization, task,
+    proposal revision and limits in your brief. Report NEEDS_DECISION if
+    any are unclear. Otherwise implement only that scope and report the
+    outstanding merge hold.
+
     **If the project has docs/architecture/arc42.md**, check the task against
     its architecture before you write code: list each choice the task makes
     that is architectural by the domain-modeling skill's "When a decision
@@ -38,7 +43,8 @@ Subagent:
     or named on the "decided centrally" list in the ADR titled "Record
     architecture decisions" (an on-disk format, a CLI option, an interface).
     Each item no accepted ADR settles is an open decision, even when the
-    brief spells out how to do it: a brief is not an accepted ADR. Draft it
+    brief spells out how to do it. For open decisions outside verified
+    scope, reuse the existing proposal or draft the missing decision
     with the domain-modeling skill as a proposed ADR and commit it alone
     (docs(adr): propose <title>). Leave the code behind it unwritten, finish
     the rest of the task, and report NEEDS_DECISION with the ADR's path.

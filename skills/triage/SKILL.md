@@ -112,8 +112,14 @@ ready, explain the specific risk and ask whether the maintainer accepts it for t
 request to move the issue leaves the blocker in place. If they already confirmed that risk and the
 move, proceed without asking again. Apply the label and record who accepted which risk, the affected
 decision and any conditions in the issue notes (supply a draft if comments are unauthorized).
-The override covers this label only. Preserve ADR status and independent execution and merge checks.
-Offer a brief if one is missing.
+Keep the spec's blocked status, dependency list and ADR status unchanged. Explain in the issue why
+the label differs from the spec. The label alone permits no blocked implementation.
+
+If the maintainer also authorizes starting work against a proposed decision, record the exact issue,
+[ADR reference](../domain-modeling/ADR-FORMAT.md#record-identity), proposal revision, permitted tasks,
+chosen approach and limits alongside the risk acceptance. Link the confirmation in the plan or handoff.
+Apply [implementation at risk](../executing-plans/references/architecture-decisions.md#implementation-at-risk)
+only within that scope. Offer a brief if one is missing.
 
 ## Needs-info template
 

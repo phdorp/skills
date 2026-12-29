@@ -1,11 +1,20 @@
 ---
 name: setup-architecture
-description: "Use when the architect sets up architecture documentation for a project: a fresh project, existing documentation, or code without documentation."
+description: "Use when setting up architecture documentation or installing, checking or upgrading ADR validation in an existing project."
 metadata:
   opencode/autoinvoke: false
 ---
 
 # Setup Architecture
+
+## Existing projects and checker maintenance
+
+For a checker request or an existing `docs/architecture/arc42.md`, go straight to
+[checker maintenance](references/adr-checks.md#maintenance) and return after reporting the result.
+Leave architecture documents, decisions and issues in place. Enter the full setup below only for
+initial setup or an explicit request to revisit the architecture.
+
+## Initial setup
 
 Setting up the architecture means writing down what the architect decides: their requirements,
 their quality goals, and the line between decisions made centrally and decisions left to
@@ -56,6 +65,8 @@ decisions made centrally, because that list decides which findings become ADRs.
      this product, and its number: the next free one in the project's ADR directory. In an
      undocumented project, say that recovering the architecture from the code waits for the
      architect's approval of this ADR.
+   - **ADR validation:** [propose the build changes](references/adr-checks.md#maintenance) as a
+     separate choice. Approval of architecture content alone leaves the build unchanged.
 3. Ask the architect to confirm or change each part.
 
 Done when the skeleton exists and your message ends with that question.
@@ -74,11 +85,11 @@ Write what they confirmed, in this order:
    project's ADR directory (`0001-record-architecture-decisions.md` in a fresh project), status
    `proposed`, its Context citing the R- and QG-IDs it serves; section 9 links it.
 
-5. [Install the ADR check](references/adr-checks.md) in the project's build and CI, including
+5. With approval for the build changes, [install the ADR check](references/adr-checks.md) in the project's build and CI, including
    the context map and a project-local copy of the checker.
 
-Done when the confirmed items are written and automatic validation is wired. Report the check
-command and verification status alongside the written decisions.
+Done when the confirmed items are written. Report the check command and verification status,
+or state that installation was deferred.
 
 In an undocumented project, end this turn by asking the architect to approve the written text
 of the "Record architecture decisions" ADR, and leave sections 2–8 and 11 empty until they do.

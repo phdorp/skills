@@ -1,6 +1,6 @@
 # Writing the PR body
 
-Use this template. In a set-up project whose branch rests on a proposed ADR, the body opens with `Blocked by: ADR-NNNN (proposed, awaiting the architect)`. Skip preambles, keep prose brief, and use the project's own vocabulary (from `GLOSSARY.md` when one exists).
+Use this template. Format the blocker using [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity), for example `billing/ADR-0003`. In a set-up project whose branch rests on a proposed ADR, the body opens with `Blocked by: <ADR reference> (proposed, awaiting the architect)`. Skip preambles, keep prose brief, and use the project's own vocabulary (from `GLOSSARY.md` when one exists).
 
 ```markdown
 ## Summary

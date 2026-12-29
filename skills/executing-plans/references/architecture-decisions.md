@@ -4,9 +4,26 @@ Part of [executing-plans](../SKILL.md). A project with `docs/architecture/arc42.
 architect, and the architecture is theirs to decide. A decision a task needs that no accepted
 ADR settles is a fifth stop: it pauses only the tasks behind it.
 
+Use [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity) for every blocker, ledger entry and resume instruction.
+
+## Implementation at risk
+
+Before dispatch, execution or resume, verify the [maintainer's authorization](../../triage/SKILL.md#quick-state-override)
+against the issue, current proposal revision, task and conditions. Check every blocking decision.
+A label, risk acknowledgment alone, stale approval or ambiguous scope leaves dependent work paused.
+A changed proposal needs renewed permission. A rejection requires the architect's direction. Keep unrelated blockers and normal design, test and review checks.
+
+For covered tasks only, link the confirmation and limits in the plan, ledger and implementer brief.
+Implement and test the authorized approach on the working branch. Keep the spec blocked, the ADR
+proposed and the review finding visible. Record the merge hold below, replacing any pause for that task only.
+`Paused: merge — waits for <ADR reference> (implementation at risk, <authorization link>)`.
+Leave every other dependent task paused. Keep the workspace, allow only a draft PR and hold
+integration until the architect accepts the matching decision. Then verify the work against the
+accepted text before clearing the merge hold.
+
 ## 1. Detect
 
-Before each task, and whenever a step makes a choice its brief does not spell out, apply
+Outside arc42, check the project’s required ADRs and recorded exceptions only. In arc42 projects, before each task and whenever a step makes a choice its brief does not spell out, apply
 [domain-modeling](../../domain-modeling/SKILL.md)'s "When a decision needs an ADR" test,
 including the list in the ADR titled "Record architecture decisions". A choice inside one
 building block is not architectural: rule on it as usual, unless it is an open design choice
@@ -15,7 +32,9 @@ building block is not architectural: rule on it as usual, unless it is an open d
 An architectural choice an `accepted` ADR settles → follow the ADR and proceed. Otherwise it is
 an open decision. The plan and the ticket do not settle it: they are not accepted ADRs.
 
-Done when every task you start has passed this test, or has its open decision.
+Apply [implementation at risk](#implementation-at-risk) before drafting or pausing. For a covered
+task follow that section and continue. For any other open decision in arc42, reuse the existing proposal
+and go to section 3, or draft a new one if needed. Outside arc42 pause unresolved dependencies and report them under the project’s own rules.
 
 ## 2. Draft
 
@@ -31,7 +50,7 @@ Done when the ADR file exists with the five Nygard fields, Links, and Status `pr
 Write one ledger line per task that depends on the decision:
 
 ```
-Paused: Task N — waits for ADR-NNNN (<the question the architect answers>)
+Paused: Task N — waits for <ADR reference> (<the question the architect answers>)
 ```
 
 Leave its code unwritten. List the ADR under **Blocked by** where the plan's Quality
@@ -53,7 +72,7 @@ line.
   requests, also open one with only the ADR. File no tracker issue: the ADR is the record. End
   with a final report that lists the ADR as proposed, the paused tasks, and what accepting it
   unblocks. Keep the worktree and ledger for the resume, and close the report with one line per
-  ADR: `After you accept ADR-NNNN, tell <this thread, or the branch name>: resume`. A pull request with only the ADR starts from the default branch; merging it accepts
+  ADR: `After you accept <ADR reference>, tell <this thread, or the branch name>: resume`. A pull request with only the ADR starts from the default branch; merging it accepts
 the ADR and closing it rejects it. When the change serves a need no `R-n` in arc42 section 1 names, add a line
   "New requirement: <need> — suggest running `add-requirements`".
 - **You are a subagent:** the architect is not yours to contact. Commit the ADR alone

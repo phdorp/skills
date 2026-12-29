@@ -17,10 +17,13 @@ Subagent:
 
     ## Steps
 
-    0. If the project has docs/architecture/arc42.md, list the ADRs the
+    0. If a ticket has an outstanding merge hold for implementation at
+       risk, report PAUSED with the decision reference and stop.
+       If the project has docs/architecture/arc42.md, list the ADRs the
        ticket's code relies on: the plan's Blocked by, the implementer's
        NEEDS_DECISION or Paused lines, the ADRs its commits add. If any has
-       Status proposed, do not merge: report PAUSED with the ADR numbers.
+       Status proposed, do not merge: report PAUSED with the ADR references,
+       qualified by context in multi-context projects.
     1. In the ticket worktree, confirm the branch contains the current
        integration tip. If the tip has moved, merge it in, then run the
        ticket's tests there. If they fail, stop: report SENT_BACK with the

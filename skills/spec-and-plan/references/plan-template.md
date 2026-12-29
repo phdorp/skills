@@ -46,15 +46,15 @@ Every task's requirements implicitly include this section.
 
 ## Quality Requirements
 
-In a set-up project only (`docs/architecture/arc42.md` exists); see [quality-requirements.md](quality-requirements.md) › In a plan. Otherwise leave it out.
+In a set-up project only (`docs/architecture/arc42.md` exists); see [quality-requirements.md](quality-requirements.md) › In a plan. Otherwise leave it out. Format all ADR references using [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity).
 
 ```markdown
 ## Quality Requirements
 
 - **Serves:** <R-n>
 - **Keeps:** <QS-n>
-- **Builds on:** <accepted ADR-nnnn>
-- **Blocked by:** <proposed ADR-nnnn, or "none">
+- **Builds on:** <accepted ADR reference>
+- **Blocked by:** <proposed ADR reference, or "none">
 ```
 
 ## Review Focus
