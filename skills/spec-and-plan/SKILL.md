@@ -55,7 +55,7 @@ Before publishing, list every decision the draft leaves open or hands to "the pl
 
 ### Publish
 
-- **Configured tracker**: create one issue with the spec body and apply the `ready-for-agent` triage label unless the user says otherwise or the spec's status says blocked. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
+- **Configured tracker**: create one issue with the spec body. Unless blocked or told otherwise, apply `ready-for-agent` after [triage's readiness check](../triage/SKILL.md#readiness-and-pauses) passes. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
 - **No tracker**: write `docs/specs/YYYY-MM-DD-<topic>-spec.md` and commit it.
 - Never close or rewrite a parent issue as part of publishing.
 
@@ -90,7 +90,7 @@ Iterate until they approve.
 ### Publish
 
 - **Local files**: one file per ticket at `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order. Never one combined file. Use [references/ticket-template.md](references/ticket-template.md).
-- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Apply `ready-for-agent` unless told otherwise.
+- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Unless told otherwise, apply `ready-for-agent` only to tickets that pass [triage's readiness check](../triage/SKILL.md#readiness-and-pauses).
 
 Work the frontier: any ticket whose blockers are done.
 

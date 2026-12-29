@@ -53,13 +53,19 @@ Before integration, account for staged, unstaged and untracked ADR and glossary 
 the intended changes when authorized. If unrelated edits remain, preserve them and verify the intended
 commit in a clean worktree. If publication waits, report the files still local.
 
-For branches changing ADRs, refresh the confirmed target and run
-`python3 <domain-modeling-dir>/scripts/check-adrs.py <target-ref> <adr-directory>`
-from the project root using the [bundled checker](../domain-modeling/scripts/check-adrs.py).
-For glossary-only work run `python3 <domain-modeling-dir>/scripts/check-adrs.py --pending-only`.
-Both commands flag pending edits. For the full check use the committed HEAD and the project's ADR directory (default `docs/adr`). Resolve duplicate numbers,
-references to missing records and concurrent allocations before integration. Preserve the target's
-number and update references to the new record. Repeat if HEAD or the target moves.
+For ADR or glossary work run the [bundled checker](../domain-modeling/scripts/check-adrs.py) from the project root.
+For ADR changes refresh the confirmed target and check the committed HEAD. For glossary-only work
+use the second command. In **both** commands supply `--directory` once per ADR directory, including
+the system directory and each context in `GLOSSARY-MAP.md`. Omitting the option selects only `docs/adr`. Set `checker` to the bundled script path and `target` to the refreshed ref.
+
+```sh
+python3 "$checker" "$target" --directory docs/adr --directory src/billing/docs/adr
+python3 "$checker" --pending-only --directory docs/adr --directory src/billing/docs/adr
+```
+
+Numbers are local to a directory. References can reach any selected directory. Report inherited
+warnings and resolve new duplicates, missing references and concurrent allocations before integration.
+Preserve the target's number and update references to the new record. Repeat if HEAD or the target moves.
 
 ## Step 4: Review the Branch
 
