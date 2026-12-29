@@ -49,10 +49,15 @@ When the branch implements an accepted ADR, add `Implemented by #n`, naming the 
 
 Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
 
+Before integration, account for staged, unstaged and untracked ADR and glossary edits. Commit only
+the intended changes when authorized. If unrelated edits remain, preserve them and verify the intended
+commit in a clean worktree. If publication waits, report the files still local.
+
 For branches changing ADRs, refresh the confirmed target and run
 `python3 <domain-modeling-dir>/scripts/check-adrs.py <target-ref> <adr-directory>`
 from the project root using the [bundled checker](../domain-modeling/scripts/check-adrs.py).
-Use the committed HEAD and the project's ADR directory (default `docs/adr`). Resolve duplicate numbers,
+For glossary-only work run `python3 <domain-modeling-dir>/scripts/check-adrs.py --pending-only`.
+Both commands flag pending edits. For the full check use the committed HEAD and the project's ADR directory (default `docs/adr`). Resolve duplicate numbers,
 references to missing records and concurrent allocations before integration. Preserve the target's
 number and update references to the new record. Repeat if HEAD or the target moves.
 

@@ -1,4 +1,4 @@
-"""Check committed ADRs from the project root against a refreshed target ref."""
+"""Check pending documentation and committed ADRs from the project root."""
 import argparse
 from collections import defaultdict
 import re
@@ -24,6 +24,15 @@ def records(ref, directory):
 
 
 def errors(target, directory):
+    pending = git("status", "--porcelain", "--untracked-files=all", "--",
+                  f":(glob){directory.rstrip('/')}/[0-9][0-9][0-9][0-9]*-*.md",
+                  ":(glob)**/GLOSSARY.md", "GLOSSARY-MAP.md")
+    if pending:
+        yield f"Uncommitted ADR or glossary changes:\n{pending.rstrip()}"
+        return
+    if target is None:
+        return
+
     base = git("merge-base", "HEAD", target).strip()
     original = records(base, directory)
     current = records("HEAD", directory)
@@ -45,7 +54,10 @@ def errors(target, directory):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("target", nargs="?", help="refreshed target ref")
+    mode.add_argument("--pending-only", action="store_true",
+                      help="check for uncommitted files without requiring an ADR tree")
     parser.add_argument("directory", nargs="?", default="docs/adr")
     args = parser.parse_args()
     try:

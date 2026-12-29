@@ -32,6 +32,41 @@ class AdrCheck(unittest.TestCase):
         return subprocess.run([sys.executable, CHECK, target, "docs/decisions"],
                               cwd=self.root, capture_output=True, text=True)
 
+    def test_untracked_then_staged_record(self):
+        (self.docs / "0001-other.md").write_text("See ADR-0038")
+        for state in ("untracked", "staged"):
+            with self.subTest(state=state):
+                if state == "staged":
+                    self.git("add", ".")
+                result = self.check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("0001-other.md", result.stderr)
+
+    def test_unstaged_record_and_glossaries(self):
+        (self.docs / "0001-base.md").write_text("changed")
+        (self.root / "GLOSSARY.md").write_text("new")
+        (self.root / "billing").mkdir()
+        (self.root / "billing/GLOSSARY.md").write_text("terms")
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        for path in ("0001-base.md", "?? GLOSSARY.md", "billing/GLOSSARY.md"):
+            self.assertIn(path, result.stderr)
+
+    def test_unrelated_changes_are_out_of_scope(self):
+        (self.root / "notes.md").write_text("personal")
+        (self.docs / "README.md").write_text("draft")
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_glossary_only_without_records(self):
+        def pending():
+            return subprocess.run([sys.executable, CHECK, "--pending-only"],
+                                  cwd=self.root, capture_output=True, text=True)
+
+        self.assertEqual(pending().returncode, 0)
+        (self.root / "GLOSSARY.md").write_text("new")
+        self.assertNotEqual(pending().returncode, 0)
+
     def test_existing_edit_and_valid_reference(self):
         self.record("0001-base", "See ADR-0002")
         self.record("0002-next", "ADR-0001")

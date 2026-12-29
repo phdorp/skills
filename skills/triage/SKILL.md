@@ -43,7 +43,7 @@ Every triaged issue should carry exactly one category role and one state role. I
 
 These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-project-workflow`.
 
-State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
+State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. For maintainer requests, follow [Quick state override](#quick-state-override). Flag unusual transitions and ask before proceeding.
 
 ## Invocation
 
@@ -90,10 +90,12 @@ When an outcome moves issues to `ready-for-agent`, end your report with: "Next: 
 
 ## Readiness and pauses
 
-Before applying `ready-for-agent`, including a quick override, read each required ADR on the refreshed
-implementation target. Match its decision and status to the brief. If missing, conflicting, superseded
-without a matching replacement, or unverifiable, keep the issue in `needs-triage` and name the blocker.
-For an explicit override, surface the discrepancy before confirmation.
+Before applying `ready-for-agent` in any project, including a quick override, verify each ADR the work
+depends on against the refreshed implementation target. Require an accepted decision that matches the
+work. Apply [domain-modeling's legacy rule](../domain-modeling/SKILL.md#status-belongs-to-the-architect)
+for existing records without Status. Follow supersession links to the current decision. A proposed,
+rejected, missing, conflicting or unverifiable decision keeps the issue in `needs-triage`. Name the
+blocker even if the brief accurately reports the status.
 
 Whenever substantive triage pauses without a brief or final disposition, update the issue or PR with
 Triage Notes before leaving, even in `needs-triage`. Include settled answers, evidence links, open
@@ -102,7 +104,7 @@ return the draft and flag it as unposted.
 
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", apply the readiness check above and honor their confirmed choice. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+If the maintainer says "move #42 to ready-for-agent", apply the readiness check above first. If blocked, report what must change and stop. Otherwise confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
 
 ## Needs-info template
 
