@@ -19,8 +19,8 @@ of the agent's installation.
 
 3. Add `python3 scripts/check-adrs.py --ci "$BASE"` to the project's normal validation job on
    pull requests and pushes. Check out the actual branch head with history through the merge base.
-   Use the target SHA on pull requests and the previous tip on pushes. For a new branch compare
-   against the default branch. For initial history use `--ci` alone (strict, no inherited warnings).
+   Use the target SHA on pull requests and the previous tip on pushes. For new branches and pushes whose previous tip is unavailable after a history rewrite,
+   compare against the default branch. On the default branch itself when that tip is missing use `--ci` alone (strict, no inherited warnings).
    On GitHub use the [workflow template](adr-checks.yml) as the job source or copy it to
    `.github/workflows/adr-checks.yml` if there is no existing validation job. For a local-only
    project wire the same command into the build's check target, using strict mode without a baseline.

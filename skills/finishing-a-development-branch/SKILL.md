@@ -55,7 +55,8 @@ For ADR or glossary work use the project's installed checker or the [bundled che
 from the project root. Run `python3 scripts/check-adrs.py <target-ref>` against the refreshed target
 and committed HEAD, or `python3 scripts/check-adrs.py --pending-only` for glossary-only work.
 Use the actual script path. Both read the [project context map](../setup-architecture/references/adr-checks.md).
-Without a map the default is `system=docs/adr`. For custom layouts without a map, pass every directory
+Compare the map to `GLOSSARY-MAP.md` and the actual ADR directories, including custom layouts.
+Register any missing contexts before checking. Without a map the default is `system=docs/adr`. For custom layouts without a map, pass every directory
 in either mode, for example `--directory system=docs/decisions --directory billing=src/billing/docs/adr`.
 
 Check [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) when resolving references.

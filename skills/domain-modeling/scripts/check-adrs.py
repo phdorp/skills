@@ -66,9 +66,12 @@ def contexts(options, ref=None):
 
 @lru_cache(maxsize=None)
 def references(blob):
-    return [(line, match.group(), match[1], match[2])
+    # Stop before a second ADR in a slash-separated list. Retain invalid
+    # multi-part qualifiers so they cannot silently become local links.
+    pattern = r"(?<![\w.-])((?:(?!ADR-\d+\b)[\w.-]+/)*)ADR-(\d{4,})\b"
+    return [(line, match.group(), match[1].rstrip("/"), match[2])
             for line, body in enumerate(git("cat-file", "blob", blob).splitlines(), 1)
-            for match in re.finditer(r"(?<![\w/-])(?:([\w.-]+)/)?ADR-(\d{4,})\b", body)]
+            for match in re.finditer(pattern, body)]
 
 
 def unresolved(snapshot, mapping):
@@ -85,6 +88,17 @@ def unresolved(snapshot, mapping):
                 reason = "ambiguous" if ambiguous else "unresolved"
                 missing[path, reason, ref].append(line)
     return missing
+
+
+def unmapped_directories(directories, ci):
+    if ci:
+        files = git("ls-tree", "-rz", "--name-only", "HEAD")
+    else:
+        files = git("ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                    "--", ":(glob)**/docs/adr/*.md")
+    found = {path.rsplit("/", 1)[0] for path in files.split("\0")
+             if re.search(r"(?:^|/)docs/adr/\d{4,}-.+\.md$", path)}
+    return sorted(found.difference(directories))
 
 
 def pending_edits(directories):
@@ -104,6 +118,8 @@ def pending_edits(directories):
 def errors(target, options, ci):
     mapping = contexts(options, "HEAD" if ci else None)
     directories = mapping.values()
+    for directory in unmapped_directories(directories, ci):
+        yield f"unmapped ADR directory: {directory}. Register it in {CONFIG}."
     if not ci:
         pending = list(pending_edits(directories))
         if pending or target is None:
@@ -139,7 +155,12 @@ def errors(target, options, ci):
     inherited = []
     if target:
         for ref, snapshot in zip((base, target), baselines):
-            previous_map = contexts(options, ref) if git("ls-tree", ref, "--", CONFIG) else mapping
+            try:
+                previous_map = contexts(options, ref) if git("ls-tree", ref, "--", CONFIG) else mapping
+            except ValueError as exc:
+                print(f"warning: invalid baseline {CONFIG} at {ref}: {exc}. Using current map.",
+                      file=sys.stderr)
+                previous_map = mapping
             inherited.append(unresolved(snapshot, previous_map))
     for (path, reason, ref), lines in unresolved(current, mapping).items():
         previous = max((len(missing.get((path, reason, ref), [])) for missing in inherited), default=0)

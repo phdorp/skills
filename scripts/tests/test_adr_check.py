@@ -245,11 +245,15 @@ class AdrCheck(unittest.TestCase):
         self.contexts()
         self.record("0002-store", "system/ADR-0001")
 
-        def run(base):
-            env = dict(os.environ, BASE=base, DEFAULT_BRANCH="main", GITHUB_REF="refs/heads/main")
+        def run(base, branch="main"):
+            env = dict(os.environ, GITHUB_EVENT_NAME="push", BASE=base, DEFAULT_BRANCH="main", GITHUB_REF=f"refs/heads/{branch}")
             return subprocess.run(["bash", "-ec", command], cwd=self.root, env=env,
                                   capture_output=True, text=True)
 
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        for branch in ("main", "topic"):
+            result = run("f" * 40, branch)
+            self.assertEqual(result.returncode, 0, result.stderr)
         for base in ("main", "0" * 40):
             result = run(base)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -257,6 +261,45 @@ class AdrCheck(unittest.TestCase):
         result = run("main")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("unresolved billing/ADR-0009", result.stderr)
+
+    def test_unmapped_context(self):
+        self.contexts()
+        self.docs = self.root / "src/shipping/docs/adr"
+        self.docs.mkdir(parents=True)
+        (self.docs / "0001-new.md").write_text("ADR-0077")
+        self.assertIn("src/shipping/docs/adr", self.configured("--pending-only").stderr)
+        self.record("0001-other", "ADR-0077")
+        for args in (("main",), ("--ci", "main")):
+            result = self.configured(*args)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("unmapped ADR directory: src/shipping/docs/adr", result.stderr)
+
+    def test_slash_separated_references(self):
+        self.record("0002-next", "ADR-0001/ADR-0002")
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.record("0003-more", "ADR-0001/ADR-0098")
+        self.assertIn("unresolved ADR-0098", self.check().stderr)
+
+    def test_path_prefix_is_not_a_context(self):
+        self.contexts()
+        self.record("0002-next", "src/billing/ADR-0001 and ../billing/ADR-0001")
+        result = self.configured("--ci", "main")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unresolved src/billing/ADR-0001", result.stderr)
+        self.assertIn("unresolved ../billing/ADR-0001", result.stderr)
+
+    def test_repair_invalid_map(self):
+        config = self.root / ".adr-contexts.json"
+        config.write_text("{")
+        self.record("0002-next", "ADR-0001")
+        self.git("branch", "-f", "main")
+        self.assertNotEqual(self.configured("--ci", "main").returncode, 0)
+        config.write_text(json.dumps({"system": "docs/decisions"}))
+        self.git("commit", "-am", "repair")
+        result = self.configured("--ci", "main")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("warning: invalid baseline", result.stderr)
 
     def test_unknown_target(self):
         self.assertNotEqual(self.check("missing").returncode, 0)
