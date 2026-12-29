@@ -4,7 +4,7 @@ The body is identical for both publication forms; only the wrapper changes.
 
 ## Local file form
 
-Choose the status using [triage’s readiness check](../../triage/SKILL.md#readiness-and-pauses).
+For an arc42 spec blocked by a proposed ADR, use the [blocked status format](quality-requirements.md#write-the-section). Otherwise choose the status using [triage’s readiness check](../../triage/SKILL.md#readiness-and-pauses).
 
 Save to `docs/specs/YYYY-MM-DD-<topic>-spec.md`. Start with a status line so a reader knows whether the spec is agreed or still moving:
 
