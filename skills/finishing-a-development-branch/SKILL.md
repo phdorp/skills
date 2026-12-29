@@ -57,7 +57,7 @@ and committed HEAD, or `python3 scripts/check-adrs.py --pending-only` for glossa
 Use the actual script path. Both read the [project context map](../setup-architecture/references/adr-checks.md).
 Compare the map to `GLOSSARY-MAP.md` and the actual ADR directories, including custom layouts.
 Register any missing contexts before checking. Without a map the default is `system=docs/adr`. For custom layouts without a map, pass every directory
-in either mode, for example `--directory system=docs/decisions --directory billing=src/billing/docs/adr`.
+in either mode. Explicit selection replaces the map and limits discovery to the listed directories, for example `--directory system=docs/decisions --directory billing=src/billing/docs/adr`.
 
 Check [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) when resolving references.
 Report inherited warnings and resolve new duplicates, missing references and concurrent allocations before integration.

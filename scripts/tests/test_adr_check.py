@@ -301,5 +301,39 @@ class AdrCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("warning: invalid baseline", result.stderr)
 
+    def test_excluded_example_trees(self):
+        self.contexts()
+        (self.root / ".adrignore").write_text("# Non-project records\nvendor/\ntests/fixtures\n")
+        for directory in ("vendor/lib", "tests/fixtures/example"):
+            self.docs = self.root / directory / "docs/adr"
+            self.docs.mkdir(parents=True)
+            self.record("0001-demo", "ADR-0099")
+        for args in (("--pending-only",), ("main",), ("--ci",)):
+            result = self.configured(*args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.docs = self.root / "vendor-tools/docs/adr"
+        self.docs.mkdir(parents=True)
+        self.record("0001-real", "ADR-0099")
+        self.assertIn("unmapped ADR directory: vendor-tools/docs/adr", self.configured("--ci").stderr)
+
+    def test_explicit_selection_limits_discovery(self):
+        self.contexts()
+        result = self.check("--pending-only")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_urls_and_markdown_filenames_are_not_references(self):
+        self.record("0002-links", "https://github.com/x/y/ADR-0050-use-x.md "
+                    "[old](../archive/ADR-0051-foo.md) <https://example.org/ADR-0052> "
+                    "ADR-0053-record.md and ADR-0001")
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.record("0003-more", "[old](https://example.org/ADR-0052) and ADR-0098")
+        self.assertIn("unresolved ADR-0098", self.check().stderr)
+
+    def test_absolute_prefix_is_invalid(self):
+        self.contexts()
+        self.record("0002-next", "/billing/ADR-0001")
+        self.assertIn("unresolved /billing/ADR-0001", self.configured("--ci").stderr)
+
     def test_unknown_target(self):
         self.assertNotEqual(self.check("missing").returncode, 0)

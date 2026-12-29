@@ -28,6 +28,7 @@ def records(ref, directories):
 
 
 CONFIG = ".adr-contexts.json"
+IGNORE = ".adrignore"
 
 
 def contexts(options, ref=None):
@@ -68,10 +69,15 @@ def contexts(options, ref=None):
 def references(blob):
     # Stop before a second ADR in a slash-separated list. Retain invalid
     # multi-part qualifiers so they cannot silently become local links.
-    pattern = r"(?<![\w.-])((?:(?!ADR-\d+\b)[\w.-]+/)*)ADR-(\d{4,})\b"
-    return [(line, match.group(), match[1].rstrip("/"), match[2])
-            for line, body in enumerate(git("cat-file", "blob", blob).splitlines(), 1)
-            for match in re.finditer(pattern, body)]
+    pattern = r"(?<![\w.-])(/?(?:(?!ADR-\d+\b)[\w.-]+/)*)ADR-(\d{4,})\b"
+    links = r"\b[a-zA-Z][\w+.-]*://[^\s<>\])]+|\bADR-\d{4,}(?:-[\w.-]+)?\.md\b"
+    result = []
+    for line, body in enumerate(git("cat-file", "blob", blob).splitlines(), 1):
+        for match in re.finditer(pattern, re.sub(links, " ", body)):
+            qualifier = match[1]
+            context = qualifier if qualifier.startswith("/") else qualifier.rstrip("/")
+            result.append((line, match.group(), context, match[2]))
+    return result
 
 
 def unresolved(snapshot, mapping):
@@ -98,13 +104,22 @@ def unmapped_directories(directories, ci):
                     "--", ":(glob)**/docs/adr/*.md")
     found = {path.rsplit("/", 1)[0] for path in files.split("\0")
              if re.search(r"(?:^|/)docs/adr/\d{4,}-.+\.md$", path)}
-    return sorted(found.difference(directories))
+    if ci:
+        exclusions = git("show", f"HEAD:{IGNORE}") if git("ls-tree", "HEAD", "--", IGNORE) else ""
+    else:
+        exclusions = Path(IGNORE).read_text() if Path(IGNORE).is_file() else ""
+    roots = {Path(line.strip()) for line in exclusions.splitlines()
+             if line.strip() and not line.lstrip().startswith("#")}
+    if any(root.is_absolute() or ".." in root.parts or root == Path(".") for root in roots):
+        raise ValueError(f"{IGNORE} expects repository-relative subdirectories")
+    return sorted(folder for folder in found.difference(directories)
+                  if not roots.intersection((Path(folder), *Path(folder).parents)))
 
 
 def pending_edits(directories):
     patterns = [f":(glob){directory}/[0-9][0-9][0-9][0-9]*-*.md" for directory in directories]
     pending = git("status", "--porcelain", "--untracked-files=all", "--",
-                  *patterns, CONFIG, ":(glob)**/GLOSSARY.md", "GLOSSARY-MAP.md")
+                  *patterns, CONFIG, IGNORE, ":(glob)**/GLOSSARY.md", "GLOSSARY-MAP.md")
     if pending:
         yield f"Uncommitted ADR or glossary changes:\n{pending.rstrip()}"
         return
@@ -118,8 +133,10 @@ def pending_edits(directories):
 def errors(target, options, ci):
     mapping = contexts(options, "HEAD" if ci else None)
     directories = mapping.values()
-    for directory in unmapped_directories(directories, ci):
-        yield f"unmapped ADR directory: {directory}. Register it in {CONFIG}."
+    if not options:
+        for directory in unmapped_directories(directories, ci):
+            yield (f"unmapped ADR directory: {directory}. Register it in {CONFIG} "
+                   f"or exclude non-project examples in {IGNORE}.")
     if not ci:
         pending = list(pending_edits(directories))
         if pending or target is None:

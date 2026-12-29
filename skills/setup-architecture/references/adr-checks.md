@@ -17,6 +17,11 @@ of the agent's installation.
    }
    ```
 
+   Discovery checks for unregistered numbered records under any `docs/adr` directory. For fixtures,
+   examples or vendored projects, commit a root `.adrignore` with one literal repository-relative
+   directory per line (for example `tests/fixtures/`). Blank lines and lines starting with `#` are
+   ignored. Exclusions affect discovery only. Registered contexts are always checked.
+
 3. Add `python3 scripts/check-adrs.py --ci "$BASE"` to the project's normal validation job on
    pull requests and pushes. Check out the actual branch head with history through the merge base.
    Use the target SHA on pull requests and the previous tip on pushes. For new branches and pushes whose previous tip is unavailable after a history rewrite,
