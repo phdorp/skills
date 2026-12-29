@@ -52,7 +52,9 @@ When the implementers report back, write one report:
 - **Set aside:** each issue and its reason, from step 1.
 - **Waiting for the architect** applies to arc42 and ADR readiness opt-in projects. Combine decisions
   from [step 1](#1-list), implementer reports and outstanding task pauses and merge holds, including
-  decisions raised during execution. Give each waiting ADR one entry with its [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity), title and question; the issues and threads that wait on it; and `After you accept <ADR reference>, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept system/ADR-0015 and system/ADR-0016, reject billing/ADR-0017: <reason>."
+  decisions raised during execution. Give each waiting decision one entry with its question and the
+  issues and threads that wait on it. For an unrecorded decision, name the owner and next step under
+  the project’s rules. For an ADR, include its [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity), title and `After you accept <ADR reference>, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept system/ADR-0015 and system/ADR-0016, reject billing/ADR-0017: <reason>."
 - **Waiting for the maintainer:** one entry per open design choice: the options with their costs, the implementer's recommendation, and the thread or branch to answer.
 
-Done when every issue appears in the report exactly once.
+Done when each issue appears once across **Per issue** and **Set aside**. Reference it again under each decision it depends on.
