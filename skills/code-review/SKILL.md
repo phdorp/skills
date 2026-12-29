@@ -97,7 +97,7 @@ Patterns, phrasing, and the GitHub thread-reply rule are in [references/receivin
 
 ### Settle open questions
 
-A reviewer's open question is work for the agent driving the change: settle each one before the fix pass. When a review is all your human partner asked for, settle it the same way, change no code, and report the outcome in place of the question.
+A reviewer's open question is work for the agent driving the change: settle each one before the fix pass. When a review is all your human partner asked for, settle it the same way, change no files, and report the outcome in place of the question; for the three routes below, report your recommendation and the route it needs.
 
 1. **Answer it** from the spec and the problem it solves, accepted ADRs, and the code's callers. Where they are silent, breakage a reasonable user would hit gets fixed, and behaviour nobody asked for gets removed.
 2. **The code differs from the answer:** the question becomes an Important finding and joins the fix pass, test-first.
@@ -107,7 +107,7 @@ A reviewer's open question is work for the agent driving the change: settle each
 Write rulings in the format of [Rulings, Not Stalls](../executing-plans/SKILL.md#rulings-not-stalls). Three cases keep their own route:
 
 - an architectural decision in a project with `docs/architecture/arc42.md` that no accepted ADR settles: [architecture-decisions.md](../executing-plans/references/architecture-decisions.md);
-- a copied block the plan leaves unsettled: an open design choice ([Continuous Execution](../executing-plans/SKILL.md#continuous-execution)). Any other question about code already written is not one;
+- a copy the plan mandates but its **Approach** does not settle: an open design choice ([Continuous Execution](../executing-plans/SKILL.md#continuous-execution)). Any other question about code already written is not one;
 - an action Continuous Execution stops for.
 
 Done when every question is a finding, a ruling, or on one of those three routes.
