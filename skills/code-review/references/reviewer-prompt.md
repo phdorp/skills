@@ -38,7 +38,7 @@ For each change that affects behaviour, explain to yourself what someone can now
 - **What justifies the change?** Compare who can do what before and after. For each new restriction, exception or opt-in, find the evidence for changing the rule. Try one case previously excluded. What exact input or setting turns the rule on, and where is that defined?
 - **Where does it take effect?** Follow a concrete case from entry to outcome, including unchanged files. Search for the old rule or format in callers, templates and reports. For a scoped identifier, try the same value in two scopes. For a new check, verify which paths run it automatically and how existing installations get it.
 
-Answer from the code and your sources before asking the maintainer. A passing test can encode the same assumption as the change.
+Answer from the code and your sources before raising a question. A passing test can encode the same assumption as the change.
 
 ## Spec  <!-- Spec axis only -->
 
@@ -119,7 +119,7 @@ Style, optimisation, documentation polish.
 For each issue: `file:line`, what is wrong, why it matters, how to fix (unless obvious), and the source it violates (standard, smell, or spec line). Before recommending that a rule apply more widely, cite the requirement that covers the additional case, or the breakage a reasonable user would hit there. If neither exists, ask about the scope below.
 
 ### Open questions (only when unresolved)
-When your sources leave materially different outcomes plausible, ask one short question per choice. Give `file:line`, the concrete consequence and the decision needed. Keep proven violations and failures under Issues.
+When your sources leave materially different outcomes plausible, ask one short question per choice. The agent that requested this review settles it and fixes the code, so give `file:line`, the concrete consequence, the answer you recommend and the change that answer needs. Keep proven violations and failures under Issues.
 
 ### Declined to judge
 One line per item set aside, with the reason, or "none".

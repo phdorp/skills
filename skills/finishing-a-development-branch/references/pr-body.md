@@ -12,7 +12,6 @@ Use this template. In a set-up project whose branch rests on a proposed ADR, the
 - **Before:** <screenshot / output / failing test run>
   **After:** <screenshot / output / passing test run>
 - **Review:** <the verdict line from Step 4>
-- **Open questions:** <each unanswered review question with its `file:line` and consequence, or "none">
 
 ## Merge Danger
 

@@ -497,8 +497,7 @@ class Verdict(unittest.TestCase):
     def test_counted_outcomes_are_verdicts(self):
         for line in ("Review: Standards, Spec, fresh subagents — 2 fixed",
                      "Review: Standards, Spec, inline passes — 1 open",
-                     "Review: Standards, Spec — no Critical or Important findings",
-                     "Review: Standards, Spec, fresh subagents — 2 fixed; 1 open question"):
+                     "Review: Standards, Spec — no Critical or Important findings"):
             self.assertTrue(grade.VERDICT.search(line), line)
 
 

@@ -74,7 +74,7 @@ Each reviewer gets one axis. A reviewer that sees the other axis's findings star
 
 ### 5. Aggregate
 
-Check each open question against the other axes' sources, including applicable accepted architecture decision records (ADRs). Drop answered questions. If the check reveals a breach, report it under the axis that owns the rule. Keep unresolved questions with their original axis, outside finding counts and fix requests.
+Check each open question against the other axes' sources, including applicable accepted architecture decision records (ADRs). Drop answered questions. If the check reveals a breach, report it under the axis that owns the rule. Keep unresolved questions with their original axis, outside finding counts; the agent driving the change settles them ([Settle open questions](#settle-open-questions)).
 
 Present each axis's report under its own heading (`## Standards`, `## Spec`), verbatim or lightly cleaned. Do not merge, deduplicate across axes, or rerank.
 
@@ -94,6 +94,18 @@ Close with one line: findings per axis, and the worst issue **within each axis**
 **YAGNI check:** when a reviewer asks for a "proper" implementation of something, grep for actual usage first. Unused: propose removing it. Used: implement it properly.
 
 Patterns, phrasing, and the GitHub thread-reply rule are in [references/receiving-feedback.md](references/receiving-feedback.md).
+
+### Settle open questions
+
+A reviewer's open question is work for the agent driving the change: settle each one before the fix pass. Pass it to your human partner only when a review is all they asked for.
+
+1. **Answer it** from the spec and the problem it solves, accepted ADRs, and the code's callers. Where they are silent, breakage a reasonable user would hit gets fixed, and behaviour nobody asked for gets removed.
+2. **The code differs from the answer:** the question becomes an Important finding and joins the fix pass, test-first.
+3. **The code already matches:** record a ruling that cites the spec line, ADR or code that proves it. "The spec does not mention it" and "that can be a follow-up" are not proof; go back to 1.
+
+The code under review already embodies one answer, so this is a ruling, not an open design choice. An architectural decision that needs an ADR, and an action [executing-plans](../executing-plans/SKILL.md#continuous-execution) stops for, keep their own route.
+
+Done when every question is a finding in the fix pass or a ruling with its proof.
 
 ## Finish
 

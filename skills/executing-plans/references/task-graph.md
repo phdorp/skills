@@ -32,7 +32,7 @@ A ticket that blocks on a decision rather than a merge gets a ruling, not a stal
 ## Review and Finish
 
 1. When every ticket is merged, run the whole-branch review over the integration branch against the spec: dispatch it with the `code-review` skill in the `reviewer-final` role, pointed at a review package (`bash scripts/review-package SPEC_OR_PLAN_FILE MERGE_BASE HEAD`), the spec, and the Approach section of every plan the tickets had.
-2. Fix every Critical and Important finding in a single subagent in the `implementer` role — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
+2. Settle the review's open questions ([Settle open questions](../../code-review/SKILL.md#settle-open-questions)), then fix every Critical and Important finding in a single subagent in the `implementer` role — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined.
 3. Re-grade the residual findings by effect, exactly as in [final-review.md](final-review.md). One fix pass, then rulings for what stands. There is no second wave.
 4. If a draft PR exists, mark it ready for review. Otherwise resolve each ticket the way the tracker closes work and report the integration branch.
 5. Remove every implementer worktree (`git worktree remove`, `git worktree prune`), then follow [SKILL.md's Completion](../SKILL.md#completion): its hand-off covers the merge into the main line.

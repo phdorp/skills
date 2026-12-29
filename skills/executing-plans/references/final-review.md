@@ -8,7 +8,9 @@ Dispatch the `reviewer-final` role, using the `code-review` skill's review metho
 
 ## One Fix Wave
 
-If the review returns findings, dispatch ONE fix subagent in the `implementer` role with the complete findings list — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined. Each fix is verified by TDD: the failing test first, then the fix, then the suite.
+Settle the review's open questions first ([Settle open questions](../../code-review/SKILL.md#settle-open-questions)); those the code gets wrong join the findings list.
+
+If that leaves findings, dispatch ONE fix subagent in the `implementer` role with the complete findings list — not one fixer per finding. Per-finding fixers each rebuild context and re-run suites; a real session's final fix wave cost more than all its tasks combined. Each fix is verified by TDD: the failing test first, then the fix, then the suite.
 
 Then run exactly one scoped re-review of the fix wave: `bash scripts/review-package PLAN_FILE FIX_BASE HEAD` over the fix range, with [../re-review-prompt.md](../re-review-prompt.md).
 
