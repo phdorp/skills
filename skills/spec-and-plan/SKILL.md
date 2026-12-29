@@ -90,7 +90,7 @@ Iterate until they approve.
 ### Publish tickets
 
 - **Local files**: one file per ticket at `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order. Never one combined file. Use [references/ticket-template.md](references/ticket-template.md).
-- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Unless told otherwise, apply `ready-for-agent` only to tickets that pass [triage's readiness check](../triage/SKILL.md#readiness-and-pauses).
+- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Run [triage's readiness check](../triage/SKILL.md#readiness-and-pauses) for each ticket. Apply `ready-for-agent` only to tickets that pass. Omit the label if asked.
 
 Work the frontier: any ticket whose blockers are done.
 
