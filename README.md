@@ -278,7 +278,7 @@ steps 0, 1 and 7; from step 2 on, each skill hands off to the next, and you answ
 | 6 | The tasks are done and the suite passes (`executing-plans` hands off) | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Runs the tests, reviews the branch, offers merge, PR or keep, and cleans up the worktree | A merge, a PR with the review verdict in its body, or a preserved branch |
 | 7 | You call it after a session that had friction | [`retro`](skills/retro/SKILL.md) _(user-invoked)_ | Finds where the session went wrong and ranks fixes backed by evidence from it | Improvements to skills, checks and steering files for next time |
 
-Not every change needs every step. A one-line change skips step 2. An idea too big for
+Not every change needs every step. For one-line changes, check [when to skip step 2](skills/spec-and-plan/SKILL.md#when-to-skip). An idea too big for
 one session starts with [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_, which maps
 its open decisions before step 2.
 

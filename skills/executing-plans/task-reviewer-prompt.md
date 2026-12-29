@@ -128,9 +128,9 @@ Subagent:
     checks: ADR conformance (quote the Decision sentence a change breaks)
     and open decisions (a change that relies on a proposed ADR is a finding,
     neither conformant nor a breach). Leave every ADR as it is; the
-    architect decides. Use [record identity](../domain-modeling/ADR-FORMAT.md#record-identity)
-    for every ADR citation. Include the context in multi-context projects
-    (for example billing/ADR-0003). Without arc42, skip this part.
+    architect decides. In multi-context projects, use the context name from
+    .adr-contexts.json for every ADR citation (for example billing/ADR-0003).
+    Report missing mappings by path. Without arc42, skip this part.
 
     Point at evidence: file:line references for every finding and for any
     check you would otherwise answer with a bare "yes."

@@ -57,7 +57,7 @@ Smell baseline (Fowler, _Refactoring_ ch. 3). Each entry is *what it is* → *ho
 
 ## Architecture  <!-- Architecture axis only -->
 
-Sources (arc42 sections 1, 8 and 10; the ADRs with their statuses):
+Sources (arc42 sections 1, 8 and 10; the ADRs with their identities and statuses):
 
 {ARCHITECTURE_SOURCES}
 
@@ -83,7 +83,7 @@ Spec axis:
 
 Architecture axis:
 
-- Cite every decision using [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity). In multi-context projects include the context, for example `billing/ADR-0003`, including for open decisions and traceability.
+- Use the supplied ADR identities for every citation, including open decisions and traceability. In multi-context projects keep the context name from `.adr-contexts.json`, as in `billing/ADR-0003`. Report missing mappings by path.
 - Each accepted ADR whose area the change falls in: does the diff keep its Decision? Quote the Decision sentence it breaks.
 - Each section 8 rule: does every new or changed code path follow it? Cite `arc42 §8: <rule>`.
 - Each quality scenario (`QS-n`) whose stimulus or response the change bears on: name it, say how the change affects it, and whether its measure still holds.

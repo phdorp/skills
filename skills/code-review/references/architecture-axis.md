@@ -13,7 +13,10 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
 - **arc42 section 10:** the quality scenarios (`QS-n`), each with its stimulus, response and
   measure.
-- **ADRs:** every ADR in the directory that section 9 links, with its status.
+- **ADRs:** collect every ADR from all directories in `.adr-contexts.json` and any additional
+  directories linked from arc42 section 9. Paste each record with its
+  [identity](../../domain-modeling/ADR-FORMAT.md#record-identity) and status. In multi-context
+  projects, flag missing mappings with the record path instead of guessing a context name.
   - Accepted, and so a rule: Status `accepted <date>`, `accepted (legacy)`, or no Status at all
     (a legacy ADR, as `domain-modeling` reads it).
   - Not a rule: `proposed` (an open decision) and `rejected`. A `superseded` ADR is replaced by
@@ -22,7 +25,7 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
 ADRs, arc42 and other architecture notes are Architecture's sources here, not Standards'.
 
 Done when: you hold the section 1 IDs, the section 8 rules, the section 10 scenarios and the
-list of ADRs with their statuses.
+ADRs from every context with their identities and statuses.
 
 ## 2. Checks
 
