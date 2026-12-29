@@ -7,8 +7,9 @@ Part of [executing-plans](../SKILL.md). Read this when the work arrives as issue
 Read the tracker doc (`docs/agents/issue-tracker.md`) and list every `ready-for-agent` issue. Set aside, each with its reason:
 
 - a `ready-for-human` issue: report it, never implement it;
-- in a project with `docs/architecture/arc42.md`, an issue resting on a proposed ADR, even after a
-  tracker override. Set aside only dependent tasks if independent work can proceed;
+- in a project with `docs/architecture/arc42.md`, an issue that fails
+  [triage’s ADR readiness check](../../triage/SKILL.md#readiness-and-pauses), even if labeled ready.
+  Set aside only dependent tasks if independent work can proceed;
 - an issue that asks for a prototype, research or a decision: it goes to the skill it needs (`prototype`, `research`, `domain-modeling`), not through a plan.
 
 Done when every open issue is either listed or set aside with its reason.

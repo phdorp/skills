@@ -28,9 +28,9 @@ text, so a scenario's measure stays there.
 
 A proposed ADR is an open decision: list it under **Blocked by**, and say so in your final
 message. While **Blocked by** lists an ADR, the spec's status line reads
-`Status: blocked (<ADR reference>)`, and the tracker defaults to blocked. A
-[maintainer override](../../triage/SKILL.md#quick-state-override) changes the issue label only.
-Keep the spec status and **Blocked by** intact. Dependent tasks stay paused. The spec builds on the decision once the architect accepts the ADR.
+`Status: blocked (<ADR reference>)`. Apply [triage’s readiness check](../../triage/SKILL.md#readiness-and-pauses)
+to the tracker. Dependent tasks stay paused. Move the decision to **Builds on** when the architect
+accepts the ADR.
 
 ## In a plan
 

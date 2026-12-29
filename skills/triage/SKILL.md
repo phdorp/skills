@@ -90,14 +90,20 @@ When an outcome moves issues to `ready-for-agent`, end your report with: "Next: 
 
 ## Readiness and pauses
 
-Apply the ADR readiness check only when `docs/architecture/arc42.md` exists. Elsewhere use the ordinary brief and blocker criteria without an extra ADR gate.
+The **maintainer** manages tracker states and priorities. The **architect** accepts or rejects
+[written architectural decisions](../domain-modeling/SKILL.md#status-belongs-to-the-architect).
+One person can hold both roles. Asking for a label or accepting a risk never approves an ADR.
 
-Where enabled, before applying `ready-for-agent`, verify each required ADR on the refreshed target
-using [context-qualified references](../domain-modeling/ADR-FORMAT.md#record-identity). Require an accepted decision that matches the
-work. Apply [domain-modeling's legacy rule](../domain-modeling/SKILL.md#status-belongs-to-the-architect)
-for existing records without Status. Follow supersession links to the current decision. A proposed,
-rejected, missing, conflicting or unverifiable decision defaults to `needs-triage` unless the maintainer [overrides](#quick-state-override). Name the
-blocker even if the brief accurately reports the status.
+Apply the ADR readiness check only when `docs/architecture/arc42.md` exists. Elsewhere use the
+ordinary brief and blocker criteria. In arc42 projects, before applying or retaining
+`ready-for-agent`, verify that each required decision is accepted on the refreshed target branch.
+Use [context-qualified references](../domain-modeling/ADR-FORMAT.md#record-identity), follow
+supersession links, and apply the [legacy rule](../domain-modeling/SKILL.md#status-belongs-to-the-architect) for records without Status.
+
+If a required decision is proposed, rejected, missing, conflicting or unverifiable, use
+`needs-triage` instead of `ready-for-agent`. Name the blocker and who can resolve it. This
+also applies to direct requests. Even after the architect approves the written ADR, recheck
+the target for the accepted decision before marking the work ready.
 
 Whenever substantive triage pauses without a brief or final disposition, update the issue or PR with
 Triage Notes before leaving, even in `needs-triage`. Include settled answers, evidence links, open
@@ -106,15 +112,12 @@ return the draft and flag it as unposted.
 
 ## Quick state override
 
-For a direct role change, skip grilling and confirm the intended actions. Before marking blocked work
-ready, explain the specific risk and ask whether the maintainer accepts it for this issue. A bare
-request to move the issue leaves the blocker in place. If they already confirmed that risk and the
-move, proceed without asking again. Apply the label and record who accepted which risk, the affected
-decision and any conditions in the issue notes (supply a draft if comments are unauthorized).
-Keep the spec's blocked status, dependency list and ADR status unchanged. Explain in the issue why
-the label differs from the spec. The override changes only the tracker label. In arc42 projects,
-[dependent tasks stay paused](../executing-plans/references/architecture-decisions.md#3-pause-and-continue)
-until the architect accepts the decision. Offer a brief if one is missing.
+For a direct state change, skip grilling and confirm the intended actions. For any state except
+`ready-for-agent`, apply the request directly. For `ready-for-agent`, first run [Readiness and pauses](#readiness-and-pauses). If the
+ADR check fails, follow its blocked outcome and stop. For other blockers, explain the specific
+risk and obtain the maintainer's acceptance for this issue before marking it ready. Record who
+accepted which risk and any conditions in the issue notes (supply a draft if comments are
+unauthorized). Reuse an existing confirmation for the same risk and move. Offer a brief if missing.
 
 ## Needs-info template
 

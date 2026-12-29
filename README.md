@@ -338,8 +338,10 @@ feature issue cites it or when you ask for it.
 ### What waits on you
 
 Every ADR an agent writes starts as `proposed`, and agents treat it as an open decision. Only
-the tasks behind it pause. A maintainer can [override the tracker label](skills/triage/SKILL.md#quick-state-override).
-Dependent work still waits for the architect's acceptance. Use the full
+the tasks behind it pause. The maintainer manages the tracker and the architect
+approves decisions. One person can do both, but a label request never approves a decision.
+[Readiness](skills/triage/SKILL.md#readiness-and-pauses) requires accepted decisions on the target branch.
+Use the full
 [record identity](skills/domain-modeling/ADR-FORMAT.md#record-identity) in multi-context projects.
 
 - **Where open decisions show up:** each skill's final report; an ADR-only pull request per

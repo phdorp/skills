@@ -17,8 +17,7 @@ building block is not architectural: rule on it as usual, unless it is an open d
 An architectural choice an `accepted` ADR settles → follow the ADR and proceed. Otherwise it is
 an open decision. The plan and the ticket do not settle it: they are not accepted ADRs.
 
-A tracker override or the maintainer's risk acceptance leaves this decision open. Reuse an
-existing proposal and go to section 3, or draft the missing record in section 2.
+Reuse an existing proposal and go to section 3, or draft the missing record in section 2.
 
 ## 2. Draft
 
