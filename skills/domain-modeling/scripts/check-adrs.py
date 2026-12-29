@@ -2,6 +2,8 @@
 import argparse
 from collections import defaultdict
 from functools import lru_cache
+import json
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -25,28 +27,70 @@ def records(ref, directories):
     return result
 
 
+CONFIG = ".adr-contexts.json"
+
+
+def contexts(options, ref=None):
+    if options:
+        mapping = {}
+        for option in options:
+            name, sep, path = option.partition("=")
+            if not sep:
+                path = name.rstrip("/")
+                name = "system"
+                if mapping:
+                    folder = Path(path)
+                    name = folder.parent.parent.name or folder.name
+            if name in mapping:
+                raise ValueError(f"duplicate context {name}")
+            mapping[name] = path.rstrip("/")
+    elif ref and git("ls-tree", ref, "--", CONFIG):
+        mapping = json.loads(git("show", f"{ref}:{CONFIG}"))
+    elif not ref and Path(CONFIG).is_file():
+        mapping = json.loads(Path(CONFIG).read_text())
+    else:
+        mapping = {"system": "docs/adr"}
+    if not isinstance(mapping, dict) or not mapping:
+        raise ValueError("expected a nonempty context map")
+    for name, path in mapping.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+            raise ValueError(f"invalid context name {name}")
+        if (not isinstance(path, str) or not path or Path(path).is_absolute()
+                or ".." in Path(path).parts or str(Path(path)) != path
+                or any(c in path for c in "*?[]\\") or path == "."):
+            raise ValueError(f"invalid directory for {name}")
+    if len(set(mapping.values())) != len(mapping):
+        raise ValueError("each directory needs a unique context")
+    return mapping
+
+
 @lru_cache(maxsize=None)
 def references(blob):
-    return [(line, ref)
+    return [(line, match.group(), match[1], match[2])
             for line, body in enumerate(git("cat-file", "blob", blob).splitlines(), 1)
-            for ref in re.findall(r"\bADR-(\d{4,})\b", body)]
+            for match in re.finditer(r"(?<![\w/-])(?:([\w.-]+)/)?ADR-(\d{4,})\b", body)]
 
 
-def unresolved(snapshot):
-    numbers = {number for _, number in snapshot}
+def unresolved(snapshot, mapping):
     missing = defaultdict(list)
-    for paths in snapshot.values():
+    for (directory, _), paths in snapshot.items():
         for path, blob in paths.items():
-            for line, ref in references(blob):
-                if ref not in numbers:
-                    missing[path, ref].append(line)
+            for line, ref, context, number in references(blob):
+                dest = mapping.get(context) if context else directory
+                matches = snapshot.get((dest, number), {})
+                if len(matches) == 1:
+                    continue
+                ambiguous = len(matches) > 1 or (
+                    not context and sum(n == number for _, n in snapshot) > 1)
+                reason = "ambiguous" if ambiguous else "unresolved"
+                missing[path, reason, ref].append(line)
     return missing
 
 
-def errors(target, directories):
+def pending_edits(directories):
     patterns = [f":(glob){directory}/[0-9][0-9][0-9][0-9]*-*.md" for directory in directories]
     pending = git("status", "--porcelain", "--untracked-files=all", "--",
-                  *patterns, ":(glob)**/GLOSSARY.md", "GLOSSARY-MAP.md")
+                  *patterns, CONFIG, ":(glob)**/GLOSSARY.md", "GLOSSARY-MAP.md")
     if pending:
         yield f"Uncommitted ADR or glossary changes:\n{pending.rstrip()}"
         return
@@ -55,16 +99,30 @@ def errors(target, directories):
     for directory, pattern in zip(directories, patterns):
         if not git("ls-files", "--", pattern):
             print(f"warning: no numbered ADRs in {directory}. Verify the path.", file=sys.stderr)
-    if target is None:
-        return
 
-    base = git("merge-base", "HEAD", target).strip()
-    original = records(base, directories)
+
+def errors(target, options, ci):
+    mapping = contexts(options, "HEAD" if ci else None)
+    directories = mapping.values()
+    if not ci:
+        pending = list(pending_edits(directories))
+        if pending or target is None:
+            yield from pending
+            return
     current = records("HEAD", directories)
+    if ci:
+        for directory in directories:
+            if not any(d == directory for d, _ in current):
+                print(f"warning: no numbered ADRs in {directory}. Verify the path.", file=sys.stderr)
     if not current:
         yield "No numbered ADRs in HEAD. Check the selected directories."
         return
-    upstream = records(target, directories)
+    original = {}
+    upstream = {}
+    if target:
+        base = git("merge-base", "HEAD", target).strip()
+        original = records(base, directories)
+        upstream = records(target, directories)
     baselines = (original, upstream)
     for key, paths in current.items():
         _, number = key
@@ -78,11 +136,15 @@ def errors(target, directories):
             yield f"ADR-{number} already on {target}: {', '.join(upstream[key])}"
 
     # Compare counts per source and destination so moving a line doesn't create a finding.
-    inherited = [unresolved(snapshot) for snapshot in baselines]
-    for (path, ref), lines in unresolved(current).items():
-        previous = max(len(missing.get((path, ref), [])) for missing in inherited)
+    inherited = []
+    if target:
+        for ref, snapshot in zip((base, target), baselines):
+            previous_map = contexts(options, ref) if git("ls-tree", ref, "--", CONFIG) else mapping
+            inherited.append(unresolved(snapshot, previous_map))
+    for (path, reason, ref), lines in unresolved(current, mapping).items():
+        previous = max((len(missing.get((path, reason, ref), [])) for missing in inherited), default=0)
         for index, line in enumerate(lines):
-            message = f"unresolved ADR-{ref} at {path}:{line}"
+            message = f"{reason} {ref} at {path}:{line}"
             if index < previous:
                 print(f"warning: {message}", file=sys.stderr)
             else:
@@ -91,15 +153,18 @@ def errors(target, directories):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("target", nargs="?", help="refreshed target ref")
-    mode.add_argument("--pending-only", action="store_true",
-                      help="check for uncommitted files without requiring an ADR tree")
-    parser.add_argument("--directory", action="append", help="repeat for each ADR directory (default docs/adr)")
+    parser.add_argument("target", nargs="?", help="refreshed target ref")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pending-only", action="store_true", help="check for uncommitted files only")
+    mode.add_argument("--ci", action="store_true", help="check committed files only, strict without a target")
+    parser.add_argument("--directory", action="append", help="repeat [context=]path to override the project map")
     args = parser.parse_args()
+    if args.pending_only and args.target or not (args.target or args.pending_only or args.ci):
+        parser.error("provide a target, --pending-only or --ci")
     try:
-        directories = [path.rstrip("/") for path in args.directory or ["docs/adr"]]
-        problems = list(errors(args.target, directories))
+        problems = list(errors(args.target, args.directory, args.ci))
+    except ValueError as exc:
+        sys.exit(f"Invalid ADR configuration: {exc}")
     except subprocess.CalledProcessError:
         sys.exit("Cannot check ADRs. Verify the target ref and shared Git history.")
     if problems:

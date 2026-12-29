@@ -51,18 +51,15 @@ Before integration, account for staged, unstaged and untracked ADR and glossary 
 the intended changes when authorized. If unrelated edits remain, preserve them and verify the intended
 commit in a clean worktree. If publication waits, report the files still local.
 
-For ADR or glossary work run the [bundled checker](../domain-modeling/scripts/check-adrs.py) from the project root.
-For ADR changes refresh the confirmed target and check the committed HEAD. For glossary-only work
-use the second command. In **both** commands supply `--directory` once per ADR directory, including
-the system directory and each context in `GLOSSARY-MAP.md`. Omitting the option selects only `docs/adr`. Set `checker` to the bundled script path and `target` to the refreshed ref.
+For ADR or glossary work use the project's installed checker or the [bundled checker](../domain-modeling/scripts/check-adrs.py)
+from the project root. Run `python3 scripts/check-adrs.py <target-ref>` against the refreshed target
+and committed HEAD, or `python3 scripts/check-adrs.py --pending-only` for glossary-only work.
+Use the actual script path. Both read the [project context map](../setup-architecture/references/adr-checks.md).
+Without a map the default is `system=docs/adr`. For custom layouts without a map, pass every directory
+in either mode, for example `--directory system=docs/decisions --directory billing=src/billing/docs/adr`.
 
-```sh
-python3 "$checker" "$target" --directory docs/adr --directory src/billing/docs/adr
-python3 "$checker" --pending-only --directory docs/adr --directory src/billing/docs/adr
-```
-
-Numbers are local to a directory. References can reach any selected directory. Report inherited
-warnings and resolve new duplicates, missing references and concurrent allocations before integration.
+Check [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) when resolving references.
+Report inherited warnings and resolve new duplicates, missing references and concurrent allocations before integration.
 Preserve the target's number and update references to the new record. Repeat if HEAD or the target moves.
 
 Verify each empty directory warning against the project's layout. A new context may have no ADRs yet.

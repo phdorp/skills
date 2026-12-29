@@ -74,7 +74,11 @@ Write what they confirmed, in this order:
    project's ADR directory (`0001-record-architecture-decisions.md` in a fresh project), status
    `proposed`, its Context citing the R- and QG-IDs it serves; section 9 links it.
 
-Done when every confirmed item is written and nothing unconfirmed is.
+5. [Install the ADR check](references/adr-checks.md) in the project's build and CI, including
+   the context map and a project-local copy of the checker.
+
+Done when the confirmed items are written and automatic validation is wired. Report the check
+command and verification status alongside the written decisions.
 
 In an undocumented project, end this turn by asking the architect to approve the written text
 of the "Record architecture decisions" ADR, and leave sections 2–8 and 11 empty until they do.

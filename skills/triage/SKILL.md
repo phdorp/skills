@@ -77,7 +77,7 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "design-dialogue" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.
 
 5. **Apply the outcome:**
-   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)). In a project with `docs/architecture/arc42.md`, an issue that needs a decision no accepted ADR settles stays out of `ready-for-agent`: draft the decision as a proposed ADR with `domain-modeling`, keep the issue in `needs-triage`, and name the ADR in your report.
+   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)). Apply [Readiness and pauses](#readiness-and-pauses) first. In an arc42 project, draft any missing architectural decision with `domain-modeling` and name the proposed ADR in your report.
    - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
    - `needs-info`: post triage notes (template below).
    - For `wontfix`, close the issue, with the comment depending on *why*:
@@ -90,11 +90,14 @@ When an outcome moves issues to `ready-for-agent`, end your report with: "Next: 
 
 ## Readiness and pauses
 
-Before applying `ready-for-agent` in any project, including a quick override, verify each ADR the work
-depends on against the refreshed implementation target. Require an accepted decision that matches the
+Apply the ADR check only in projects with `docs/architecture/arc42.md` or an explicit project rule
+requiring ADR readiness. Elsewhere use the ordinary brief and blocker criteria without an extra ADR gate.
+
+Where enabled, before applying `ready-for-agent`, verify each required ADR on the refreshed target
+using [context-qualified references](../domain-modeling/ADR-FORMAT.md#record-identity). Require an accepted decision that matches the
 work. Apply [domain-modeling's legacy rule](../domain-modeling/SKILL.md#status-belongs-to-the-architect)
 for existing records without Status. Follow supersession links to the current decision. A proposed,
-rejected, missing, conflicting or unverifiable decision keeps the issue in `needs-triage`. Name the
+rejected, missing, conflicting or unverifiable decision defaults to `needs-triage` unless the maintainer [overrides](#quick-state-override). Name the
 blocker even if the brief accurately reports the status.
 
 Whenever substantive triage pauses without a brief or final disposition, update the issue or PR with
@@ -104,7 +107,13 @@ return the draft and flag it as unposted.
 
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", apply the readiness check above first. If blocked, report what must change and stop. Otherwise confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+For a direct role change, skip grilling and confirm the intended actions. Before marking blocked work
+ready, explain the specific risk and ask whether the maintainer accepts it for this issue. A bare
+request to move the issue leaves the blocker in place. If they already confirmed that risk and the
+move, proceed without asking again. Apply the label and record who accepted which risk, the affected
+decision and any conditions in the issue notes (supply a draft if comments are unauthorized).
+The override covers this label only. Preserve ADR status and independent execution and merge checks.
+Offer a brief if one is missing.
 
 ## Needs-info template
 

@@ -1,8 +1,13 @@
+import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import yaml
 
 CHECK = Path(__file__).resolve().parents[2] / "skills/domain-modeling/scripts/check-adrs.py"
 
@@ -112,11 +117,11 @@ class AdrCheck(unittest.TestCase):
                 self.assertIn("0003-local.md", result.stderr)
 
     def test_context_numbers_and_references(self):
-        self.record("0002-system", "See ADR-0003")
+        self.record("0002-system", "See billing/ADR-0003")
         context = "src/billing/docs/adr"
         self.docs = self.root / context
         self.docs.mkdir(parents=True)
-        self.record("0001-local", "Extends ADR-0002")
+        self.record("0001-local", "Extends system/ADR-0002")
         self.record("0003-local", "See ADR-0001")
         result = self.check("main", "--directory", context)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -164,6 +169,94 @@ class AdrCheck(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("warning: no numbered ADRs in src/missing/docs/adr", result.stderr)
                 self.assertNotIn("docs/decisions", result.stderr)
+
+    def configured(self, *args):
+        return subprocess.run([sys.executable, CHECK, *args], cwd=self.root,
+                              capture_output=True, text=True)
+
+    def contexts(self):
+        (self.root / ".adr-contexts.json").write_text(json.dumps({
+            "system": "docs/decisions", "billing": "src/billing/docs/adr",
+            "store": "src/store/docs/adr"}))
+        self.docs = self.root / "src/billing/docs/adr"
+        self.docs.mkdir(parents=True)
+        self.record("0001-local", "Extends system/ADR-0001")
+        self.docs = self.root / "src/store/docs/adr"
+        self.docs.mkdir(parents=True)
+
+    def test_qualified_and_local_refs(self):
+        self.contexts()
+        self.record("0002-store", "ADR-0002, billing/ADR-0001 and system/ADR-0001")
+        result = self.configured("main")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_ambiguous_and_wrong_context(self):
+        self.contexts()
+        self.record("0002-store", "ADR-0001, missing/ADR-0001, billing/ADR-0002")
+        result = self.configured("main")
+        self.assertNotEqual(result.returncode, 0)
+        for error in ("ambiguous ADR-0001", "unresolved missing/ADR-0001",
+                      "unresolved billing/ADR-0002"):
+            self.assertIn(error, result.stderr)
+
+    def test_no_implicit_cross_context_fallback(self):
+        self.contexts()
+        self.record("0002-store", "local")
+        self.docs = self.root / "docs/decisions"
+        self.record("0003-new", "See ADR-0002")
+        self.assertIn("unresolved ADR-0002", self.configured("main").stderr)
+
+    def test_ci_checks_committed_contexts(self):
+        self.contexts()
+        self.record("0002-store", "Extends billing/ADR-0001")
+        (self.docs / "0003-pending.md").write_text("pending")
+        result = self.configured("--ci", "main")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("0003-pending", self.configured("--pending-only").stderr)
+        self.record("0004-other", "store/ADR-0099")
+        for args in (("--ci", "main"), ("--ci",)):
+            result = self.configured(*args)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("unresolved store/ADR-0099", result.stderr)
+
+    def test_invalid_context_map(self):
+        for mapping in ({"system": "docs/decisions", "other": "docs/decisions"},
+                        {"system": "../outside"}, {}):
+            (self.root / ".adr-contexts.json").write_text(json.dumps(mapping))
+            self.assertIn("Invalid", self.configured("main").stderr)
+
+    def test_context_rename_breaking_a_reference(self):
+        self.contexts()
+        self.record("0002-store", "billing/ADR-0001")
+        self.git("branch", "-f", "main")
+        config = self.root / ".adr-contexts.json"
+        config.write_text(config.read_text().replace('"billing"', '"payments"'))
+        self.git("commit", "-am", "rename context")
+        result = self.configured("--ci", "main")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unresolved billing/ADR-0001", result.stderr)
+
+    def test_installed_workflow(self):
+        workflow = CHECK.parents[2] / "setup-architecture/references/adr-checks.yml"
+        job = yaml.safe_load(workflow.read_text())["jobs"]["decisions"]
+        command = job["steps"][-1]["run"]
+        (self.root / "scripts").mkdir()
+        shutil.copy(CHECK, self.root / "scripts/check-adrs.py")
+        self.contexts()
+        self.record("0002-store", "system/ADR-0001")
+
+        def run(base):
+            env = dict(os.environ, BASE=base, DEFAULT_BRANCH="main", GITHUB_REF="refs/heads/main")
+            return subprocess.run(["bash", "-ec", command], cwd=self.root, env=env,
+                                  capture_output=True, text=True)
+
+        for base in ("main", "0" * 40):
+            result = run(base)
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.record("0003-new", "billing/ADR-0009")
+        result = run("main")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unresolved billing/ADR-0009", result.stderr)
 
     def test_unknown_target(self):
         self.assertNotEqual(self.check("missing").returncode, 0)
