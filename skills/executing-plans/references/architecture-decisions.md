@@ -16,7 +16,7 @@ A changed proposal needs renewed permission. A rejection requires the architect'
 For covered tasks only, link the confirmation and limits in the plan, ledger and implementer brief.
 Implement and test the authorized approach on the working branch. Keep the spec blocked, the ADR
 proposed and the review finding visible. Record the merge hold below, replacing any pause for that task only.
-`Paused: merge — waits for <ADR reference> (implementation at risk, <authorization link>)`.
+`Paused: merge of <task or ticket> — waits for <ADR reference> (implementation at risk, <authorization link>)`.
 Leave every other dependent task paused. Keep the workspace, allow only a draft PR and hold
 integration until the architect accepts the matching decision. Then verify the work against the
 accepted text before clearing the merge hold.

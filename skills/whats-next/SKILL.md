@@ -23,7 +23,8 @@ unread.
   well as a map's, reading "map order" as the spec's issue order. With no tracker doc, read what
   the repo shows (`docs/issues/`, `.scratch/`) and say the recommendation rests on that reading.
 - **Forge.** Use the CLI the tracker doc names. Read the open and draft PRs, the issues each one
-  closes, whether each is ready to merge, and any body that names `Blocked by: ADR-nnnn`.
+  closes, whether each is ready to merge, and any body that names `Blocked by: <ADR reference>`. Resolve the full
+  [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) when matching decisions.
 - **ADRs.** Find the ADRs whose Status is `proposed`, in the format
   [domain-modeling's ADR format](../domain-modeling/ADR-FORMAT.md) defines. An ADR with no Status
   counts as accepted. For each proposed ADR, note the question it asks and the issues, PRs and

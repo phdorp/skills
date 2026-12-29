@@ -9,10 +9,22 @@ metadata:
 
 ## Existing projects and checker maintenance
 
-For a checker request or an existing `docs/architecture/arc42.md`, go straight to
-[checker maintenance](references/adr-checks.md#maintenance) and return after reporting the result.
-Leave architecture documents, decisions and issues in place. Enter the full setup below only for
-initial setup or an explicit request to revisit the architecture.
+For a checker-only request, run [checker maintenance](references/adr-checks.md#maintenance)
+and return. Otherwise inspect the prior proposal, confirmations, arc42 and the "Record architecture
+decisions" ADR. The first turn creates `docs/architecture/arc42.md` before anything is confirmed.
+
+- **Setup in progress:** retain the original project situation across sessions. Resume the
+  [proposal](#2-first-turn-skeleton-and-proposal) or, on confirmation, [write the confirmed items](#3-after-the-architect-confirms).
+  Reuse completed rows, issues and records. If the proposal is unavailable, recover it from the
+  handoff or ask for the missing details before treating anything as confirmed.
+- **Recovery pending in an originally undocumented project:** on approval of the written central
+  ADR, start [recovery](references/recovery.md). If already accepted, retain its date and resume
+  the first unfinished recovery step.
+- **Completed setup:** when the confirmed requirements and goals are recorded, the central ADR
+  is accepted and any recovery is complete, run checker maintenance unless the architect requests
+  architecture changes.
+- **Initial setup or an explicit revisit:** follow the steps below. Treat pre-existing architecture
+  documentation from outside this workflow as documented. Preserve populated sections.
 
 ## Initial setup
 
@@ -39,9 +51,9 @@ decisions made centrally, because that list decides which findings become ADRs.
 
 ## 2. First turn: skeleton and proposal
 
-1. Write `docs/architecture/arc42.md` from [references/arc42-skeleton.md](references/arc42-skeleton.md):
+1. For a new document, write `docs/architecture/arc42.md` from [references/arc42-skeleton.md](references/arc42-skeleton.md):
    all twelve section headings, the empty tables of sections 1, 5 and 10, and the links of
-   sections 9 and 12. In a documented project, each section whose content already lives in
+   sections 9 and 12. For existing arc42, fill only missing structure. In a documented project, each section whose content already lives in
    another document links to it (references/arc42-skeleton.md › Existing documents). This is
    the only file this turn writes: existing documents and ADRs stay as they are.
 2. Send the architect one message with your proposal:

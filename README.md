@@ -338,14 +338,16 @@ feature issue cites it or when you ask for it.
 ### What waits on you
 
 Every ADR an agent writes starts as `proposed`, and agents treat it as an open decision. Only
-the tasks behind it pause; everything else is still built, tested and reviewed.
+the tasks behind it pause. A [scoped authorization](skills/executing-plans/references/architecture-decisions.md#implementation-at-risk)
+can permit implementation while the merge stays blocked. Use the full
+[record identity](skills/domain-modeling/ADR-FORMAT.md#record-identity) in multi-context projects.
 
 - **Where open decisions show up:** each skill's final report; an ADR-only pull request per
-  decision; a draft PR whose body names `Blocked by: ADR-nnnn`; and, after step 4, one list from
+  decision; a draft PR whose body names `Blocked by: billing/ADR-0003`; and, after step 4, one list from
   the orchestrator with every waiting ADR, the question it asks, and the threads that wait on it.
 - **Accept or reject:** approve the ADR's written text in the conversation, or merge its
-  ADR-only PR (closing it rejects). One message can settle several: "accept 0015 and 0016,
-  reject 0017: <reason>". Confirming a proposal or stating a direction does not accept an ADR.
+  ADR-only PR (closing it rejects). One message can settle several decisions, for example
+  "accept system/ADR-0015 and billing/ADR-0016, reject billing/ADR-0017 (reason)". Confirming a proposal or stating a direction does not accept an ADR.
 - **Resume:** each waiting ADR is reported with the thread or branch behind it and the line to
   send it ("resume"). A paused task picks up once its ADR reads `accepted`. A rejected ADR needs
   your direction instead.
