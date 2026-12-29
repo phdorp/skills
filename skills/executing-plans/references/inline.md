@@ -115,6 +115,8 @@ A failing run records nothing. When it records, mark the todo complete and take 
 
 The reviewer's severity labels are advice; the gate is yours. Its "declined to judge" list is yours too: every line there is a ruling you make and ledger, exactly like a plan conflict.
 
+Settle its open questions too ([Settle open questions](../../code-review/SKILL.md#settle-open-questions)).
+
 Re-grade first, by effect: a finding's grade is what a reasonable person using this software gets if it ships, not whether the spec names the input that triggers it. A reviewer who set a finding at Minor because the spec was silent has graded the spec, not the effect.
 
 - **Critical and Important** enter the fix pass.

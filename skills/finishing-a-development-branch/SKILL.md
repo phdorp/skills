@@ -55,7 +55,7 @@ Skip this step only when this session or the plan's ledger holds `Reviewed: <sha
 
 Call the Skill tool with "code-review" and review `<base>...HEAD` against the issue or spec, with fresh subagents, one per axis. When you have no subagent tool, or your harness lets you start subagents only on request and nobody asked, load `code-review` all the same and run its passes yourself, one per axis: it holds the passes and their report. A read of the diff without it is a self-check, not this step.
 
-Fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings go into your report. Keep the verdict line for the PR body:
+Settle the review's open questions ([Settle open questions](../code-review/SKILL.md#settle-open-questions)), then fix Critical and Important findings in one pass, each fix test-first, then re-run Step 1's suite. Minor findings and rulings go into your report. Keep the verdict line for the PR body:
 
 ```
 Review: <axes>, <fresh subagents | inline passes> — <no Critical or Important findings | N fixed | N open>
