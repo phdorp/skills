@@ -47,8 +47,6 @@ The base is whatever this work forked from — usually named in the plan, the co
 
 When the branch implements an accepted ADR, add `Implemented by #n`, naming the issue this branch implements, to that ADR's Links ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)) and commit it on this branch; the line lands when the change merges.
 
-Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
-
 Before integration, account for staged, unstaged and untracked ADR and glossary edits. Commit only
 the intended changes when authorized. If unrelated edits remain, preserve them and verify the intended
 commit in a clean worktree. If publication waits, report the files still local.
@@ -66,6 +64,11 @@ python3 "$checker" --pending-only --directory docs/adr --directory src/billing/d
 Numbers are local to a directory. References can reach any selected directory. Report inherited
 warnings and resolve new duplicates, missing references and concurrent allocations before integration.
 Preserve the target's number and update references to the new record. Repeat if HEAD or the target moves.
+
+Verify each empty directory warning against the project's layout. A new context may have no ADRs yet.
+
+Done when the base is confirmed, each required `Implemented by #n` line is committed, all pending
+documentation edits are accounted for and the checker passes for ADR or glossary work.
 
 ## Step 4: Review the Branch
 

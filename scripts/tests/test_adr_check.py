@@ -157,5 +157,13 @@ class AdrCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("warning: unresolved ADR-0038", result.stderr)
 
+    def test_empty_context_warns_alongside_populated_directory(self):
+        for mode in ("main", "--pending-only"):
+            with self.subTest(mode=mode):
+                result = self.check(mode, "--directory", "src/missing/docs/adr")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("warning: no numbered ADRs in src/missing/docs/adr", result.stderr)
+                self.assertNotIn("docs/decisions", result.stderr)
+
     def test_unknown_target(self):
         self.assertNotEqual(self.check("missing").returncode, 0)

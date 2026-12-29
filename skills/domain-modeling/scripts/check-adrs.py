@@ -50,6 +50,11 @@ def errors(target, directories):
     if pending:
         yield f"Uncommitted ADR or glossary changes:\n{pending.rstrip()}"
         return
+    # A glossary-only project may have no HEAD yet. After the pending check,
+    # the index and HEAD agree for the selected records.
+    for directory, pattern in zip(directories, patterns):
+        if not git("ls-files", "--", pattern):
+            print(f"warning: no numbered ADRs in {directory}. Verify the path.", file=sys.stderr)
     if target is None:
         return
 

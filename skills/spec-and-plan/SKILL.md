@@ -53,7 +53,7 @@ Use [references/spec-template.md](references/spec-template.md). The shape:
 
 Before publishing, list every decision the draft leaves open or hands to "the plan" or "the implementer". Ask each as a numbered question in a round, in the [design-dialogue](../design-dialogue/SKILL.md) format with your recommendation, and write the answers into the spec. A decision stays open in the published spec only when the user explicitly chose to defer it; say so in Further Notes, with who settles it and when. Publish when this list is empty.
 
-### Publish
+### Publish the spec
 
 - **Configured tracker**: create one issue with the spec body. Unless blocked or told otherwise, apply `ready-for-agent` after [triage's readiness check](../triage/SKILL.md#readiness-and-pauses) passes. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
 - **No tracker**: write `docs/specs/YYYY-MM-DD-<topic>-spec.md` and commit it.
@@ -87,7 +87,7 @@ Present the breakdown as a numbered list. For each ticket show title, blocked by
 
 Iterate until they approve.
 
-### Publish
+### Publish tickets
 
 - **Local files**: one file per ticket at `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order. Never one combined file. Use [references/ticket-template.md](references/ticket-template.md).
 - **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Unless told otherwise, apply `ready-for-agent` only to tickets that pass [triage's readiness check](../triage/SKILL.md#readiness-and-pauses).
