@@ -84,13 +84,25 @@ Show counts and a one-line summary per item. Let the maintainer pick.
      - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones).
      - **Rejected (bug)**: give a polite explanation, then close.
      - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from a comment, then close ([OUT-OF-SCOPE.md](OUT-OF-SCOPE.md)).
-   - `needs-triage`: apply the role. Optional comment if there's partial progress.
+   - `needs-triage`: apply the role. Use the pause rule below.
 
 When an outcome moves issues to `ready-for-agent`, end your report with: "Next: `executing-plans` for the ready set."
 
+## Readiness and pauses
+
+Before applying `ready-for-agent`, including a quick override, read each required ADR on the refreshed
+implementation target. Match its decision and status to the brief. If missing, conflicting, superseded
+without a matching replacement, or unverifiable, keep the issue in `needs-triage` and name the blocker.
+For an explicit override, surface the discrepancy before confirmation.
+
+Whenever substantive triage pauses without a brief or final disposition, update the issue or PR with
+Triage Notes before leaving, even in `needs-triage`. Include settled answers, evidence links, open
+questions and who acts next. Adapt the template below to the owner. If posting lacks authorization,
+return the draft and flag it as unposted.
+
 ## Quick state override
 
-If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
+If the maintainer says "move #42 to ready-for-agent", apply the readiness check above and honor their confirmed choice. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling. If moving to `ready-for-agent` without a grilling session, ask whether they want to write an agent brief.
 
 ## Needs-info template
 

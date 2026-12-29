@@ -20,7 +20,7 @@ The next agent starts with none of this conversation. Everything it needs must b
 - **Next action.** The first concrete step, with the command or file path. Not "continue the refactor".
 - **Decisions and why.** Choices already made, and the alternatives rejected. This is what stops the next agent relitigating them.
 - **Open questions.** Anything waiting on a person, with who and what.
-- **Artifacts, by reference.** Spec, plan, ADR, issue URL, branch name, commit SHAs, worktree path, failing test command, logs, screenshots. Give absolute paths or URLs.
+- **Artifacts, by reference.** Spec, plan, ADR, issue URL, branch name, commit SHAs, worktree path, failing test command, logs, screenshots. Give absolute paths or URLs. For changed files verify how far the current edits reached. Name the worktree for local edits, branch and SHA for commits, remote ref for pushes, PR URL for an open review, or target and merge SHA for merged work. Flag any edits newer than the linked artifact and say what remains.
 - **Environment facts.** How to run tests, build, and lint; ports; env var names (never values); services that must be running.
 - **Suggested skills.** Name the skills the next agent should load and when: [systematic-debugging](../systematic-debugging/SKILL.md) for the failing parser test, [test-driven-development](../test-driven-development/SKILL.md) before the next fix, [code-review](../code-review/SKILL.md) before merge.
 

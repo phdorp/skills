@@ -49,6 +49,13 @@ When the branch implements an accepted ADR, add `Implemented by #n`, naming the 
 
 Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
 
+For branches changing ADRs, refresh the confirmed target and run
+`python3 <domain-modeling-dir>/scripts/check-adrs.py <target-ref> <adr-directory>`
+from the project root using the [bundled checker](../domain-modeling/scripts/check-adrs.py).
+Use the committed HEAD and the project's ADR directory (default `docs/adr`). Resolve duplicate numbers,
+references to missing records and concurrent allocations before integration. Preserve the target's
+number and update references to the new record. Repeat if HEAD or the target moves.
+
 ## Step 4: Review the Branch
 
 Skip this step only when this session or the plan's ledger holds `Reviewed: <sha> — <verdict>` from `executing-plans` and `<sha>` equals `git rev-parse HEAD`. Every other case runs it, including a HEAD that moved after that review.
