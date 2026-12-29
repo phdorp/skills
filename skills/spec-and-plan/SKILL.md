@@ -13,7 +13,7 @@ Turn an agreed design into three artifacts, in order. Produce only the ones the 
 | **Tickets** | In what order, in what slices, and what blocks what? | The work spans more than one sitting or more than one agent, or you need to track progress |
 | **Plan** | Exactly which files, names, signatures, and tests? | A multi-step implementation is about to start |
 
-Spec first, then tickets, then a plan per ticket or per coherent group. A spec can go straight to a plan when the work is one slice. A one-line change needs neither.
+Spec first, then tickets, then a plan per ticket or per coherent group. A spec can go straight to a plan when the work is one slice. For a one-line change, see [When to skip](#when-to-skip).
 
 Read `docs/agents/issue-tracker.md` if it exists; it says where this repo publishes. If the repo has no tracker configuration, run [setup-project-workflow](../setup-project-workflow/SKILL.md) or use the local forms below.
 
@@ -176,7 +176,7 @@ Wait for approval, then invoke [executing-plans](../executing-plans/SKILL.md). I
 
 ## When to skip
 
-- **One-line change**: no spec, no tickets, no plan. Do it and say what you did.
+- **One-line change**: skip the spec, tickets and plan unless `docs/architecture/arc42.md` exists and the change depends on an [open architectural decision](../executing-plans/references/architecture-decisions.md#1-detect). In that case follow the normal planning and pause rules.
 - **One slice, one sitting, one agent**: the spec may be enough. Skip tickets.
 - **Design still unsettled**: go back to [design-dialogue](../design-dialogue/SKILL.md). Do not speculate in the spec.
 

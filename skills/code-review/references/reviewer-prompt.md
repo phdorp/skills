@@ -83,7 +83,8 @@ Spec axis:
 
 Architecture axis:
 
-- Each accepted ADR whose area the change falls in: does the diff keep its Decision? Cite `ADR-NNNN` and quote the Decision sentence it breaks.
+- Cite every decision using [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity). In multi-context projects include the context, for example `billing/ADR-0003`, including for open decisions and traceability.
+- Each accepted ADR whose area the change falls in: does the diff keep its Decision? Quote the Decision sentence it breaks.
 - Each section 8 rule: does every new or changed code path follow it? Cite `arc42 §8: <rule>`.
 - Each quality scenario (`QS-n`) whose stimulus or response the change bears on: name it, say how the change affects it, and whether its measure still holds.
 - Traceability: an accepted ADR the change adds or relies on whose Context names no `R-n`, `QG-n` or `QS-n` is a finding. Legacy ADRs (`accepted (legacy)` or no Status) are exempt.

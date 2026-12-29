@@ -30,7 +30,7 @@ A proposed ADR is an open decision: list it under **Blocked by**, and say so in 
 message. While **Blocked by** lists an ADR, the spec's status line reads
 `Status: blocked (<ADR reference>)`, and the tracker defaults to blocked. A
 [maintainer override](../../triage/SKILL.md#quick-state-override) changes the issue label only.
-Keep the spec status and **Blocked by** intact and link any implementation permission from the plan. The spec builds on the decision once the architect accepts the ADR.
+Keep the spec status and **Blocked by** intact. Dependent tasks stay paused. The spec builds on the decision once the architect accepts the ADR.
 
 ## In a plan
 
@@ -45,9 +45,7 @@ decisions", to each choice the plan makes:
 - An accepted ADR settles it: list that ADR under **Builds on**.
 - Otherwise it is an open decision. Reuse an existing proposal. If none exists, draft it with `domain-modeling` as a `proposed` ADR, commit
   it alone (`docs(adr): propose <title>`). List the proposal under **Blocked by**, and head each task that
-  rests on it `Waits on <ADR reference>`. For a task with verified
-  [implementation permission](../../executing-plans/references/architecture-decisions.md#implementation-at-risk)
-  instead write `Implementation at risk — <ADR reference>, <authorization link>, <limits>`.
+  rests on it `Waits on <ADR reference>`.
 
 Plan the tasks that do not rest on it as usual. Who decides, and how the run pauses, is in
 [architecture-decisions.md](../../executing-plans/references/architecture-decisions.md).

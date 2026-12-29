@@ -17,9 +17,7 @@ Subagent:
 
     ## Steps
 
-    0. If a ticket has an outstanding merge hold for implementation at
-       risk, report PAUSED with the decision reference and stop.
-       If the project has docs/architecture/arc42.md, list the ADRs the
+    0. If the project has docs/architecture/arc42.md, list the ADRs the
        ticket's code relies on: the plan's Blocked by, the implementer's
        NEEDS_DECISION or Paused lines, the ADRs its commits add. If any has
        Status proposed, do not merge: report PAUSED with the ADR references,

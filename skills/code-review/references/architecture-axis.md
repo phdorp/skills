@@ -45,11 +45,14 @@ scenario has a verdict, and each ADR the change adds or relies on has a traceabi
 
 ## 3. Report
 
+Use [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity) in every ADR citation, including traceability and open decisions.
+For example, distinguish `billing/ADR-0003` from `system/ADR-0003` in a multi-context project.
+
 Each finding gives:
 
 1. The location: `file:line`.
-2. The source: `ADR-NNNN` and the Decision sentence, `arc42 §8: <rule>`, `QS-n`, or
-   `traceability: ADR-NNNN`.
+2. The source: `<ADR reference>` and the Decision sentence, `arc42 §8: <rule>`, `QS-n`, or
+   `traceability: <ADR reference>`.
 3. The evidence: the quoted hunk.
 4. The fix: one sentence.
 

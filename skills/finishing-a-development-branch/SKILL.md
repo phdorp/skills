@@ -118,7 +118,7 @@ Which option?
 
 Present the menu as written and wait. Every option comes from the list above; discarding is not on it.
 
-**A proposed ADR holds the branch.** In an arc42 project or for [implementation at risk](../executing-plans/references/architecture-decisions.md#implementation-at-risk), when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names the [qualified blocker](references/pr-body.md), and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
+**A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names the [qualified blocker](references/pr-body.md), and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
 
 **A paused task holds the merge.** When the plan's ledger still has a `Paused:` line, the branch is unfinished: open the menu with that instead of "Implementation complete", and name the tasks that wait and the question they wait for. Leave out the local merge, and open a PR only as a draft (`--draft`) that names the same.
 

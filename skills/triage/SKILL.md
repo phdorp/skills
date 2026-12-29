@@ -90,8 +90,7 @@ When an outcome moves issues to `ready-for-agent`, end your report with: "Next: 
 
 ## Readiness and pauses
 
-Apply the ADR check only in projects with `docs/architecture/arc42.md` or an explicit project rule
-requiring ADR readiness. Elsewhere use the ordinary brief and blocker criteria without an extra ADR gate.
+Apply the ADR readiness check only when `docs/architecture/arc42.md` exists. Elsewhere use the ordinary brief and blocker criteria without an extra ADR gate.
 
 Where enabled, before applying `ready-for-agent`, verify each required ADR on the refreshed target
 using [context-qualified references](../domain-modeling/ADR-FORMAT.md#record-identity). Require an accepted decision that matches the
@@ -113,13 +112,9 @@ request to move the issue leaves the blocker in place. If they already confirmed
 move, proceed without asking again. Apply the label and record who accepted which risk, the affected
 decision and any conditions in the issue notes (supply a draft if comments are unauthorized).
 Keep the spec's blocked status, dependency list and ADR status unchanged. Explain in the issue why
-the label differs from the spec. The label alone permits no blocked implementation.
-
-If the maintainer also authorizes starting work against a proposed decision, record the exact issue,
-[ADR reference](../domain-modeling/ADR-FORMAT.md#record-identity), proposal revision, permitted tasks,
-chosen approach and limits alongside the risk acceptance. Link the confirmation in the plan or handoff.
-Apply [implementation at risk](../executing-plans/references/architecture-decisions.md#implementation-at-risk)
-only within that scope. Offer a brief if one is missing.
+the label differs from the spec. The override changes only the tracker label. In arc42 projects,
+[dependent tasks stay paused](../executing-plans/references/architecture-decisions.md#3-pause-and-continue)
+until the architect accepts the decision. Offer a brief if one is missing.
 
 ## Needs-info template
 
