@@ -85,7 +85,7 @@ Close with one line: findings per axis, and the worst issue **within each axis**
 **Core principle:** verify before implementing; technical correctness over social comfort.
 
 1. **Read** the whole review without reacting.
-2. **Restate** each item in your own words. If any item is unclear, stop and ask before implementing anything — items are often related, and partial understanding produces the wrong fix.
+2. **Restate** each item in your own words. If you cannot tell what an item means, stop and ask before implementing anything (an open question is clear: [settle it](#settle-open-questions)) — items are often related, and partial understanding produces the wrong fix.
 3. **Verify** each claim against the codebase: read the callers, run the failing case, grep for usage. The reviewer may be guessing.
 4. **Evaluate** whether the suggestion is right for *this* codebase. External reviewers get extra skepticism. If it conflicts with a decision your human partner already made, raise it with them rather than silently overriding either side.
 5. **Respond** technically: state what you changed, or push back with evidence. No gratitude, no "you're absolutely right", no agreement before verification.
@@ -97,15 +97,20 @@ Patterns, phrasing, and the GitHub thread-reply rule are in [references/receivin
 
 ### Settle open questions
 
-A reviewer's open question is work for the agent driving the change: settle each one before the fix pass. Pass it to your human partner only when a review is all they asked for.
+A reviewer's open question is work for the agent driving the change: settle each one before the fix pass. When a review is all your human partner asked for, settle it the same way, change no code, and report the outcome in place of the question.
 
 1. **Answer it** from the spec and the problem it solves, accepted ADRs, and the code's callers. Where they are silent, breakage a reasonable user would hit gets fixed, and behaviour nobody asked for gets removed.
 2. **The code differs from the answer:** the question becomes an Important finding and joins the fix pass, test-first.
-3. **The code already matches:** record a ruling that cites the spec line, ADR or code that proves it. "The spec does not mention it" and "that can be a follow-up" are not proof; go back to 1.
+3. **The code already matches:** record a ruling that cites the spec line, ADR or code that proves it. "The spec does not mention it" and "that can be a follow-up" are not proof.
+4. **Step 1 finds no answer, no breakage and no unrequested behaviour:** rule by judgment and state what it costs if wrong.
 
-The code under review already embodies one answer, so this is a ruling, not an open design choice. An architectural decision that needs an ADR, and an action [executing-plans](../executing-plans/SKILL.md#continuous-execution) stops for, keep their own route.
+Write rulings in the format of [Rulings, Not Stalls](../executing-plans/SKILL.md#rulings-not-stalls). Three cases keep their own route:
 
-Done when every question is a finding in the fix pass or a ruling with its proof.
+- an architectural decision in a project with `docs/architecture/arc42.md` that no accepted ADR settles: [architecture-decisions.md](../executing-plans/references/architecture-decisions.md);
+- a copied block the plan leaves unsettled: an open design choice ([Continuous Execution](../executing-plans/SKILL.md#continuous-execution)). Any other question about code already written is not one;
+- an action Continuous Execution stops for.
+
+Done when every question is a finding, a ruling, or on one of those three routes.
 
 ## Finish
 
