@@ -64,7 +64,7 @@ Search the repo for every file that documents how code should be written. `CODIN
 
 When you may start subagents here, issue one call per axis together, in the foreground, and aggregate what they return. Each axis reviewer takes the `reviewer-final` role for a whole-branch review and `reviewer` otherwise, dispatched per [executing-plans' Roles](../executing-plans/SKILL.md#roles). When you have no subagent tool, or your harness allows subagents only on request and none was made, do one separate pass per axis and keep the notes apart.
 
-Give each reviewer the filled prompt from [references/reviewer-prompt.md](references/reviewer-prompt.md) with:
+Use [references/reviewer-prompt.md](references/reviewer-prompt.md) for each pass, including inline reviews. Keep **Trace the change** in every copy and supply:
 
 - the same diff command and commit list;
 - that axis's sources only — standards files and the smell baseline for Standards, the spec path or contents for Spec;
@@ -73,6 +73,8 @@ Give each reviewer the filled prompt from [references/reviewer-prompt.md](refere
 Each reviewer gets one axis. A reviewer that sees the other axis's findings starts reranking them, which is exactly what the separation prevents.
 
 ### 5. Aggregate
+
+Check each open question against the other axes' sources, including applicable accepted architecture decision records (ADRs). Drop answered questions. If the check reveals a breach, report it under the axis that owns the rule. Keep unresolved questions with their original axis, outside finding counts and fix requests.
 
 Present each axis's report under its own heading (`## Standards`, `## Spec`), verbatim or lightly cleaned. Do not merge, deduplicate across axes, or rerank.
 
