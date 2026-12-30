@@ -123,6 +123,10 @@ Fix dispatch rules, the round cap, and the breaker live in [references/fix-loop.
 
 Dispatch a role as the agent type of that name the harness lists, with whatever prefix it shows; where none is listed, a general-purpose agent on the role's tier. Name the role on every dispatch: an omitted role silently inherits your session's model — often the most capable and most expensive — which defeats the whole section.
 
+Start every `reviewer` and `reviewer-final` brief with the following instruction so project overrides and general-purpose agents receive it too. If the reviewer has no skill tool, include the path to [the skill](../code-review/SKILL.md).
+
+> Invoke the `code-review` skill first. If you cannot load it, report BLOCKED without a verdict.
+
 | Role | Tier | Access | Use |
 |------|------|--------|-----|
 | `implementer-light` | cheapest | edits: yes; subagents: no; shell: any | transcription tasks (the plan text contains the complete code to write); mechanical tasks (1-2 files, complete spec); the merger |

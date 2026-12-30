@@ -5,6 +5,8 @@ description: Use when requesting, performing, or receiving review of a branch, P
 
 # Code Review
 
+**Dispatched as a reviewer?** Apply the checks that fit your brief, within its scope and report format. Use the supplied inputs and do the work yourself. A single axis, fix round or design check stays scoped to that assignment. Leave dispatch, aggregation and fixes to the caller.
+
 One loop with three phases: **request** a review, **perform** it on separate axes, **receive** the findings and act on them.
 
 ## The axes
