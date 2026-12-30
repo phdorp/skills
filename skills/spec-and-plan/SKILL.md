@@ -55,7 +55,7 @@ Before publishing, list every decision the draft leaves open or hands to "the pl
 
 ### Publish the spec
 
-- **Configured tracker**: create one issue with the spec body. Unless blocked or told otherwise, apply `ready-for-agent` after [triage's readiness check](../triage/SKILL.md#readiness-and-pauses) passes. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
+- **Configured tracker**: create one issue with the spec body. Run [triage's readiness check](../triage/SKILL.md#readiness-and-pauses). Apply `ready-for-agent` only if the spec is unblocked and passes the check. Omit the label if asked. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
 - **No tracker**: write `docs/specs/YYYY-MM-DD-<topic>-spec.md` and commit it.
 - Never close or rewrite a parent issue as part of publishing.
 
