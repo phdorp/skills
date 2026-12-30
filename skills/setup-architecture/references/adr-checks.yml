@@ -1,0 +1,25 @@
+name: Check architecture decisions
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check committed ADRs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="origin/$DEFAULT_BRANCH"
+            if [ "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH" ]; then
+              exec python3 scripts/check-adrs.py --ci
+            fi
+          fi
+          python3 scripts/check-adrs.py --ci "$BASE"

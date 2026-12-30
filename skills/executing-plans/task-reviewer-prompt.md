@@ -128,7 +128,9 @@ Subagent:
     checks: ADR conformance (quote the Decision sentence a change breaks)
     and open decisions (a change that relies on a proposed ADR is a finding,
     neither conformant nor a breach). Leave every ADR as it is; the
-    architect decides. Without that file, skip this part.
+    architect decides. In multi-context projects, use the context name from
+    .adr-contexts.json for every ADR citation (for example billing/ADR-0003).
+    Report missing mappings by path. Without arc42, skip this part.
 
     Point at evidence: file:line references for every finding and for any
     check you would otherwise answer with a bare "yes."
@@ -171,8 +173,8 @@ Subagent:
 
     ### Architecture (set-up project only)
 
-    - ✅ Conforms to the accepted ADRs | ❌ ADR-NNNN: [the Decision sentence
-      broken, file:line] | ⚠️ Open decision: ADR-NNNN is proposed and the
+    - ✅ Conforms to the accepted ADRs | ❌ <ADR reference>: [the Decision sentence
+      broken, file:line] | ⚠️ Open decision: <ADR reference> is proposed and the
       change relies on it, file:line
 
     ### Strengths

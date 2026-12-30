@@ -6,6 +6,8 @@ One ticket per file, or one ticket per issue. Never combine several tickets in o
 
 ## Local file form
 
+Choose the status using [triage’s readiness check](../../triage/SKILL.md#readiness-and-pauses).
+
 Path: `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first).
 
 ```markdown
@@ -15,7 +17,7 @@ Path: `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependen
 
 **Blocked by:** <numbers/titles of the tickets that gate this one, or "None (can start immediately)">
 
-**Status:** ready-for-agent
+**Status:** <current status>
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
@@ -24,7 +26,7 @@ Path: `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependen
 ## Tracker issue form
 
 - **Title**: `<Ticket title>`
-- **Labels**: `ready-for-agent` unless instructed otherwise.
+- **Labels** follow the [ticket publication rule](../SKILL.md#publish-tickets).
 - **Parent**: the source spec or parent issue, when there is one.
 - **Blocking**: the platform's native blocking relationship where it has one; otherwise write the blockers in the body and omit the section when native edges carry them.
 

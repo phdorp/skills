@@ -1,11 +1,32 @@
 ---
 name: setup-architecture
-description: "Use when the architect sets up architecture documentation for a project: a fresh project, existing documentation, or code without documentation."
+description: "Use when setting up architecture documentation or installing, checking or upgrading ADR validation in an existing project."
 metadata:
   opencode/autoinvoke: false
 ---
 
 # Setup Architecture
+
+## Existing projects and checker maintenance
+
+For a checker-only request, run [checker maintenance](references/adr-checks.md#maintenance)
+and return. Otherwise inspect the prior proposal, confirmations, arc42 and the "Record architecture
+decisions" ADR. The first turn creates `docs/architecture/arc42.md` before anything is confirmed.
+
+- **Setup in progress:** retain the original project situation across sessions. Resume the
+  [proposal](#2-first-turn-skeleton-and-proposal) or, on confirmation, [write the confirmed items](#3-after-the-architect-confirms).
+  Reuse completed rows, issues and records. If the proposal is unavailable, recover it from the
+  handoff or ask for the missing details before treating anything as confirmed.
+- **Recovery pending in an originally undocumented project:** on approval of the written central
+  ADR, start [recovery](references/recovery.md). If already accepted, retain its date and resume
+  the first unfinished recovery step.
+- **Completed setup:** when the confirmed requirements and goals are recorded, the central ADR
+  is accepted and any recovery is complete, run checker maintenance unless the architect requests
+  architecture changes.
+- **Initial setup or an explicit revisit:** follow the steps below. Treat pre-existing architecture
+  documentation from outside this workflow as documented. Preserve populated sections.
+
+## Initial setup
 
 Setting up the architecture means writing down what the architect decides: their requirements,
 their quality goals, and the line between decisions made centrally and decisions left to
@@ -30,9 +51,9 @@ decisions made centrally, because that list decides which findings become ADRs.
 
 ## 2. First turn: skeleton and proposal
 
-1. Write `docs/architecture/arc42.md` from [references/arc42-skeleton.md](references/arc42-skeleton.md):
+1. For a new document, write `docs/architecture/arc42.md` from [references/arc42-skeleton.md](references/arc42-skeleton.md):
    all twelve section headings, the empty tables of sections 1, 5 and 10, and the links of
-   sections 9 and 12. In a documented project, each section whose content already lives in
+   sections 9 and 12. For existing arc42, fill only missing structure. In a documented project, each section whose content already lives in
    another document links to it (references/arc42-skeleton.md › Existing documents). This is
    the only file this turn writes: existing documents and ADRs stay as they are.
 2. Send the architect one message with your proposal:
@@ -56,6 +77,8 @@ decisions made centrally, because that list decides which findings become ADRs.
      this product, and its number: the next free one in the project's ADR directory. In an
      undocumented project, say that recovering the architecture from the code waits for the
      architect's approval of this ADR.
+   - **ADR validation:** [propose the build changes](references/adr-checks.md#maintenance) as a
+     separate choice. Approval of architecture content alone leaves the build unchanged.
 3. Ask the architect to confirm or change each part.
 
 Done when the skeleton exists and your message ends with that question.
@@ -74,7 +97,11 @@ Write what they confirmed, in this order:
    project's ADR directory (`0001-record-architecture-decisions.md` in a fresh project), status
    `proposed`, its Context citing the R- and QG-IDs it serves; section 9 links it.
 
-Done when every confirmed item is written and nothing unconfirmed is.
+5. With approval for the build changes, [install the ADR check](references/adr-checks.md) in the project's build and CI, including
+   the context map and a project-local copy of the checker.
+
+Done when the confirmed items are written. Report the check command and verification status,
+or state that installation was deferred.
 
 In an undocumented project, end this turn by asking the architect to approve the written text
 of the "Record architecture decisions" ADR, and leave sections 2–8 and 11 empty until they do.

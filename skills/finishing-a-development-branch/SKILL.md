@@ -47,7 +47,26 @@ The base is whatever this work forked from — usually named in the plan, the co
 
 When the branch implements an accepted ADR, add `Implemented by #n`, naming the issue this branch implements, to that ADR's Links ([ADR-FORMAT.md](../domain-modeling/ADR-FORMAT.md)) and commit it on this branch; the line lands when the change merges.
 
-Done when the base is confirmed and every accepted ADR the branch implements carries its `Implemented by #n` line in a commit on this branch.
+Before integration, account for staged, unstaged and untracked ADR and glossary edits. Commit only
+the intended changes when authorized. If unrelated edits remain, preserve them and verify the intended
+commit in a clean worktree. If publication waits, report the files still local.
+
+For ADR or glossary work use the project's installed checker or the [bundled checker](../domain-modeling/scripts/check-adrs.py)
+from the project root. Run `python3 scripts/check-adrs.py <target-ref>` against the refreshed target
+and committed HEAD, or `python3 scripts/check-adrs.py --pending-only` for glossary-only work.
+Use the actual script path. Both read the [project context map](../setup-architecture/references/adr-checks.md).
+Compare the map to `GLOSSARY-MAP.md` and the actual ADR directories, including custom layouts.
+Register any missing contexts before checking. Without a map the default is `system=docs/adr`. For custom layouts without a map, pass every directory
+in either mode. Explicit selection replaces the map and limits discovery to the listed directories, for example `--directory system=docs/decisions --directory billing=src/billing/docs/adr`.
+
+Check [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) when resolving references.
+Report inherited warnings and resolve new duplicates, missing references and concurrent allocations before integration.
+Preserve the target's number and update references to the new record. Repeat if HEAD or the target moves.
+
+Verify each empty directory warning against the project's layout. A new context may have no ADRs yet.
+
+Done when the base is confirmed, each required `Implemented by #n` line is committed, all pending
+documentation edits are accounted for and the checker passes for ADR or glossary work.
 
 ## Step 4: Review the Branch
 
@@ -99,7 +118,7 @@ Which option?
 
 Present the menu as written and wait. Every option comes from the list above; discarding is not on it.
 
-**A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names `Blocked by: ADR-NNNN`, and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
+**A proposed ADR holds the branch.** In a project with `docs/architecture/arc42.md`, when the branch adds an ADR whose Status is `proposed`, or relies on one (the plan's **Blocked by**, or an open-decision finding in Step 4's Architecture section): leave out the local merge. A PR opens as a draft (`--draft`) whose body names the [qualified blocker](references/pr-body.md), and the ADR goes in its own ADR-only PR, as `executing-plans`' [architecture-decisions.md](../executing-plans/references/architecture-decisions.md) says. The ADR's Status stays as it is: only the architect changes it.
 
 **A paused task holds the merge.** When the plan's ledger still has a `Paused:` line, the branch is unfinished: open the menu with that instead of "Implementation complete", and name the tasks that wait and the question they wait for. Leave out the local merge, and open a PR only as a draft (`--draft`) that names the same.
 

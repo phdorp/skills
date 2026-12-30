@@ -107,6 +107,17 @@ Context cites the requirement and quality-goal IDs that already exist (`R-n`, `Q
 in arc42 section 1 and 10). A requirement the architect has not confirmed is named in words and
 listed in your report for them.
 
+### Publication and follow-up
+
+When concluding a decision-only issue, account for each remaining implementation or migration.
+Link the covering ticket, propose a scoped follow-up if none exists, or record the maintainer's explicit deferral.
+
+After editing ADRs or the glossary, report acceptance and publication separately. At the end of the enclosing task,
+route unpublished changes through [finishing-a-development-branch](../finishing-a-development-branch/SKILL.md)
+once, even for docs alone. For an existing PR, verify it includes the edits. If publication waits,
+record the [artifact state](../handoff/SKILL.md), branch, commit if any and next action on the originating
+issue when authorized, otherwise supply the note in your report.
+
 End your report with the ADRs that wait for the architect, each with its number, title, and
 the question they answer by approving it.
 

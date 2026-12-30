@@ -10,6 +10,10 @@ and every ADR with its status.
 
 ## Write the section
 
+Use [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity) in every spec and plan field, status and task heading.
+For example, in a multi-context project write `Status: blocked (billing/ADR-0003)` and
+`Builds on: system/ADR-0003` even when the numbers coincide.
+
 Add this section to the spec after Testing Decisions. Cite by ID; arc42 and the ADRs hold the
 text, so a scenario's measure stays there.
 
@@ -18,14 +22,15 @@ text, so a scenario's measure stays there.
 
 - **Serves:** <R-n, the parent requirements>
 - **Keeps:** <QS-n, the quality scenarios the work must still meet>
-- **Builds on:** <ADR-nnnn, the accepted ADRs it relies on>
-- **Blocked by:** <ADR-nnnn, each proposed ADR that settles a decision the work needs>
+- **Builds on:** <ADR reference, the accepted ADRs it relies on>
+- **Blocked by:** <ADR reference, each proposed ADR that settles a decision the work needs>
 ```
 
 A proposed ADR is an open decision: list it under **Blocked by**, and say so in your final
 message. While **Blocked by** lists an ADR, the spec's status line reads
-`Status: blocked (ADR-nnnn)`, and a tracker issue gets the blocked marking instead of
-`ready-for-agent`. The spec builds on the decision once the architect accepts the ADR.
+`Status: blocked (<ADR reference>)`. Apply [triage’s readiness check](../../triage/SKILL.md#readiness-and-pauses)
+to the tracker. Dependent tasks stay paused. Move the decision to **Builds on** when the architect
+accepts the ADR.
 
 ## In a plan
 
@@ -38,9 +43,9 @@ decision needs an ADR" test, including the list in the ADR titled "Record archit
 decisions", to each choice the plan makes:
 
 - An accepted ADR settles it: list that ADR under **Builds on**.
-- Otherwise it is an open decision. Draft it with `domain-modeling` as a `proposed` ADR, commit
-  it alone (`docs(adr): propose <title>`), list it under **Blocked by**, and head each task that
-  rests on it `Waits on ADR-nnnn`.
+- Otherwise it is an open decision. Reuse an existing proposal. If none exists, draft it with `domain-modeling` as a `proposed` ADR, commit
+  it alone (`docs(adr): propose <title>`). List the proposal under **Blocked by**, and head each task that
+  rests on it `Waits on <ADR reference>`.
 
 Plan the tasks that do not rest on it as usual. Who decides, and how the run pauses, is in
 [architecture-decisions.md](../../executing-plans/references/architecture-decisions.md).

@@ -269,7 +269,7 @@ steps 0, 1 and 7; from step 2 on, each skill hands off to the next, and you answ
 
 | Step | Starts when | Skill | What it does | What comes out |
 |---|---|---|---|---|
-| 0 | You call it, once per project, if you want the [architecture workflow](#working-with-an-architecture). Optional. | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Asks you about requirements and quality goals, or recovers them from existing docs or code | arc42 with ranked requirements and quality goals |
+| 0 | You call it for setup or ADR check maintenance if you want the [architecture workflow](#working-with-an-architecture). Optional. | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Asks you about requirements and quality goals, or recovers them from existing docs or code | arc42 with ranked requirements and quality goals |
 | 1 | You have an idea but *what* to build is still open: "brainstorm", "grill me", "help me think this through", or any vague request | [`design-dialogue`](skills/design-dialogue/SKILL.md) | Asks one question at a time, works through the open decisions in rounds, then lays out two or three approaches | A design doc you approved; nothing is built before it |
 | 2 | You approved the design, or you say "write a spec" or "plan this out" | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Writes the spec, splits it into tickets with blocking edges, and plans each ticket task by task | A spec, a ticket graph, and a plan |
 | 3 | Implementation is about to start (`executing-plans` calls it) | [`using-git-worktrees`](skills/using-git-worktrees/SKILL.md) | Creates or checks a separate worktree and runs the suite there | An isolated workspace with a clean baseline |
@@ -278,7 +278,7 @@ steps 0, 1 and 7; from step 2 on, each skill hands off to the next, and you answ
 | 6 | The tasks are done and the suite passes (`executing-plans` hands off) | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Runs the tests, reviews the branch, offers merge, PR or keep, and cleans up the worktree | A merge, a PR with the review verdict in its body, or a preserved branch |
 | 7 | You call it after a session that had friction | [`retro`](skills/retro/SKILL.md) _(user-invoked)_ | Finds where the session went wrong and ranks fixes backed by evidence from it | Improvements to skills, checks and steering files for next time |
 
-Not every change needs every step. A one-line change skips step 2. An idea too big for
+Not every change needs every step. For one-line changes, check [when to skip step 2](skills/spec-and-plan/SKILL.md#when-to-skip). An idea too big for
 one session starts with [`wayfinder`](skills/wayfinder/SKILL.md) _(user-invoked)_, which maps
 its open decisions before step 2.
 
@@ -298,9 +298,9 @@ to the next, and you answer its questions and rule on what it proposes.
 
 | Step | Starts when | Skill | What it does | What comes out |
 |---|---|---|---|---|
-| 1 | You call it, once per project | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Detects a fresh, documented or undocumented project, proposes requirements and quality goals, and writes down the ones you confirm | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
+| 1 | You call it for setup or ADR check maintenance | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Detects a fresh, documented or undocumented project, proposes requirements and quality goals, and writes down the ones you confirm | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
 | 2 | You call it with each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | Checks each requirement for duplicates and conflicts with the R-list, goals, constraints and ADRs, then proposes an outcome for you to confirm | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
-| 3 | You call it on new issues | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | Grills a vague issue into shape with `design-dialogue`; drafts a proposed ADR for a decision no accepted ADR settles | An agent brief and `ready-for-agent`, or a reason it waits; you choose each issue's state |
+| 3 | You call it on new issues | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | Grills a vague issue into shape with `design-dialogue`; drafts a proposed ADR for a decision no accepted ADR settles | You choose the state subject to the [readiness check](skills/triage/SKILL.md#readiness-and-pauses). You get an agent brief or the reason the issue waits. |
 | 4 | You say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | Groups the ready issues and launches one implementer session (thread or delegated task, never a subagent) per group, with a prompt that names `executing-plans` and asks for review subagents | One implementer per group; tickets with blocking edges on one integration branch |
 | 5 | An implementer gets an issue without a plan | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Plans the issue against the current code, arc42 and the ADRs | A plan per issue: what it serves, keeps, builds on, and is blocked by |
 | 6 | The plan is committed | `executing-plans` | Builds each task test-first and reviews it; pauses only the tasks behind an open decision | Tasks done and reviewed; a task behind an open decision waits until you rule on it |
@@ -338,14 +338,18 @@ feature issue cites it or when you ask for it.
 ### What waits on you
 
 Every ADR an agent writes starts as `proposed`, and agents treat it as an open decision. Only
-the tasks behind it pause; everything else is still built, tested and reviewed.
+the tasks behind it pause. The maintainer manages the tracker and the architect
+approves decisions. One person can do both, but a label request never approves a decision.
+[Readiness](skills/triage/SKILL.md#readiness-and-pauses) requires accepted decisions on the target branch.
+Use the full
+[record identity](skills/domain-modeling/ADR-FORMAT.md#record-identity) in multi-context projects.
 
 - **Where open decisions show up:** each skill's final report; an ADR-only pull request per
-  decision; a draft PR whose body names `Blocked by: ADR-nnnn`; and, after step 4, one list from
+  decision; a draft PR whose body names `Blocked by: billing/ADR-0003`; and, after step 4, one list from
   the orchestrator with every waiting ADR, the question it asks, and the threads that wait on it.
 - **Accept or reject:** approve the ADR's written text in the conversation, or merge its
-  ADR-only PR (closing it rejects). One message can settle several: "accept 0015 and 0016,
-  reject 0017: <reason>". Confirming a proposal or stating a direction does not accept an ADR.
+  ADR-only PR (closing it rejects). One message can settle several decisions, for example
+  "accept system/ADR-0015 and billing/ADR-0016, reject billing/ADR-0017 (reason)". Confirming a proposal or stating a direction does not accept an ADR.
 - **Resume:** each waiting ADR is reported with the thread or branch behind it and the line to
   send it ("resume"). A paused task picks up once its ADR reads `accepted`. A rejected ADR needs
   your direction instead.
@@ -372,7 +376,7 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
 - **[domain-modeling](skills/domain-modeling/SKILL.md)** - Build and sharpen the project's
   glossary and ADRs as decisions crystallise.
 - **[setup-architecture](skills/setup-architecture/SKILL.md)** _(user-invoked)_ - Set up a
-  project's arc42 document, requirements, quality goals and "made centrally" ADR with the architect.
+  project's arc42 document, requirements, quality goals and "made centrally" ADR with the architect. Run it again to audit or upgrade project ADR checks without repeating setup.
 - **[quality-requirements](skills/quality-requirements/SKILL.md)** - Rank requirements and
   derive ISO/IEC 25010 quality goals and scenarios, each confirmed by the architect.
 - **[add-requirements](skills/add-requirements/SKILL.md)** _(user-invoked)_ - Check new
@@ -458,7 +462,7 @@ typing the skill's name; they just cannot be reached by the agent. Reach for one
 | Skill | Purpose |
 |---|---|
 | [`wayfinder`](skills/wayfinder/SKILL.md) | Map work too large for one session as decision tickets on the issue tracker and resolve them one at a time. |
-| [`setup-architecture`](skills/setup-architecture/SKILL.md) | Set up architecture documentation for a project: a fresh project, existing documentation, or code without documentation. |
+| [`setup-architecture`](skills/setup-architecture/SKILL.md) | Set up architecture documentation or maintain ADR validation in an existing project. |
 | [`add-requirements`](skills/add-requirements/SKILL.md) | Bring new requirements into a project that has an architecture (`docs/architecture/arc42.md`). |
 | [`triage`](skills/triage/SKILL.md) | Move incoming issues and external PRs through triage into agent-ready briefs, or close them with a reason. |
 | [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Scan a codebase for deepening opportunities, report them visually, then work through the chosen one. |

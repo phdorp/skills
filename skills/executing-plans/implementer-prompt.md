@@ -38,7 +38,7 @@ Subagent:
     or named on the "decided centrally" list in the ADR titled "Record
     architecture decisions" (an on-disk format, a CLI option, an interface).
     Each item no accepted ADR settles is an open decision, even when the
-    brief spells out how to do it: a brief is not an accepted ADR. Draft it
+    brief spells out how to do it. Reuse the existing proposal or draft the missing decision
     with the domain-modeling skill as a proposed ADR and commit it alone
     (docs(adr): propose <title>). Leave the code behind it unwritten, finish
     the rest of the task, and report NEEDS_DECISION with the ADR's path.

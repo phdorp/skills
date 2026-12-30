@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup Architecture"
-  short_description: "Set up arc42 requirements and quality goals"
+  short_description: "Set up architecture or maintain ADR checks"
 policy:
   allow_implicit_invocation: false

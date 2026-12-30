@@ -13,7 +13,7 @@ Turn an agreed design into three artifacts, in order. Produce only the ones the 
 | **Tickets** | In what order, in what slices, and what blocks what? | The work spans more than one sitting or more than one agent, or you need to track progress |
 | **Plan** | Exactly which files, names, signatures, and tests? | A multi-step implementation is about to start |
 
-Spec first, then tickets, then a plan per ticket or per coherent group. A spec can go straight to a plan when the work is one slice. A one-line change needs neither.
+Spec first, then tickets, then a plan per ticket or per coherent group. A spec can go straight to a plan when the work is one slice. For a one-line change, see [When to skip](#when-to-skip).
 
 Read `docs/agents/issue-tracker.md` if it exists; it says where this repo publishes. If the repo has no tracker configuration, run [setup-project-workflow](../setup-project-workflow/SKILL.md) or use the local forms below.
 
@@ -53,9 +53,9 @@ Use [references/spec-template.md](references/spec-template.md). The shape:
 
 Before publishing, list every decision the draft leaves open or hands to "the plan" or "the implementer". Ask each as a numbered question in a round, in the [design-dialogue](../design-dialogue/SKILL.md) format with your recommendation, and write the answers into the spec. A decision stays open in the published spec only when the user explicitly chose to defer it; say so in Further Notes, with who settles it and when. Publish when this list is empty.
 
-### Publish
+### Publish the spec
 
-- **Configured tracker**: create one issue with the spec body and apply the `ready-for-agent` triage label unless the user says otherwise or the spec's status says blocked. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
+- **Configured tracker**: create one issue with the spec body. Run [triage's readiness check](../triage/SKILL.md#readiness-and-pauses). Apply `ready-for-agent` only if the spec is unblocked and passes the check. Omit the label if asked. If the source was an existing issue, publish as its sub-issue or follow the tracker doc.
 - **No tracker**: write `docs/specs/YYYY-MM-DD-<topic>-spec.md` and commit it.
 - Never close or rewrite a parent issue as part of publishing.
 
@@ -87,10 +87,10 @@ Present the breakdown as a numbered list. For each ticket show title, blocked by
 
 Iterate until they approve.
 
-### Publish
+### Publish tickets
 
 - **Local files**: one file per ticket at `.scratch/<feature>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order. Never one combined file. Use [references/ticket-template.md](references/ticket-template.md).
-- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Apply `ready-for-agent` unless told otherwise.
+- **Tracker**: one issue per ticket, created in dependency order so blockers have real IDs. Use the platform's native blocking relationship where it has one, otherwise list blockers as text. If the source was an issue, make each ticket its sub-issue. Run [triage's readiness check](../triage/SKILL.md#readiness-and-pauses) for each ticket. Apply `ready-for-agent` only to tickets that pass. Omit the label if asked.
 
 Work the frontier: any ticket whose blockers are done.
 
@@ -176,7 +176,7 @@ Wait for approval, then invoke [executing-plans](../executing-plans/SKILL.md). I
 
 ## When to skip
 
-- **One-line change**: no spec, no tickets, no plan. Do it and say what you did.
+- **One-line change**: skip the spec, tickets and plan unless `docs/architecture/arc42.md` exists and the change depends on an [open architectural decision](../executing-plans/references/architecture-decisions.md#1-detect). In that case follow the normal planning and pause rules.
 - **One slice, one sitting, one agent**: the spec may be enough. Skip tickets.
 - **Design still unsettled**: go back to [design-dialogue](../design-dialogue/SKILL.md). Do not speculate in the spec.
 

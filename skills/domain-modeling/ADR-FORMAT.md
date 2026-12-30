@@ -6,6 +6,17 @@ existing number. That directory is the one where the project already keeps its A
 are; a new ADR goes beside them. When and with which status to write one:
 [SKILL.md](./SKILL.md#architectural-decisions).
 
+## Record identity
+
+Number records independently in each directory. In an ADR, `ADR-0002` means the current context's
+record. Qualify every cross-context reference, including mirror links, with its stable context name,
+for example `system/ADR-0002` or `billing/ADR-0002`. Outside an ADR use qualified names in multi-context
+projects. Resolve names with the project's `.adr-contexts.json` ([setup](../setup-architecture/references/adr-checks.md)).
+Register each new ADR directory in that map in the same commit as its first record.
+A number missing locally never falls back to another folder. For legacy references with multiple
+possible destinations, confirm the intended record from its title and decision before qualifying it.
+If intent is unclear, surface the ambiguity to the architect.
+
 ## Template
 
 Nygard's five fields plus `Links`, all required:

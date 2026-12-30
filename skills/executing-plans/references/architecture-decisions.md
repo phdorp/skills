@@ -4,6 +4,8 @@ Part of [executing-plans](../SKILL.md). A project with `docs/architecture/arc42.
 architect, and the architecture is theirs to decide. A decision a task needs that no accepted
 ADR settles is a fifth stop: it pauses only the tasks behind it.
 
+Use [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity) for every blocker, ledger entry and resume instruction.
+
 ## 1. Detect
 
 Before each task, and whenever a step makes a choice its brief does not spell out, apply
@@ -15,7 +17,7 @@ building block is not architectural: rule on it as usual, unless it is an open d
 An architectural choice an `accepted` ADR settles → follow the ADR and proceed. Otherwise it is
 an open decision. The plan and the ticket do not settle it: they are not accepted ADRs.
 
-Done when every task you start has passed this test, or has its open decision.
+Reuse an existing proposal and go to section 3, or draft the missing record in section 2.
 
 ## 2. Draft
 
@@ -31,7 +33,7 @@ Done when the ADR file exists with the five Nygard fields, Links, and Status `pr
 Write one ledger line per task that depends on the decision:
 
 ```
-Paused: Task N — waits for ADR-NNNN (<the question the architect answers>)
+Paused: Task N — waits for <ADR reference> (<the question the architect answers>)
 ```
 
 Leave its code unwritten. List the ADR under **Blocked by** where the plan's Quality
@@ -53,7 +55,7 @@ line.
   requests, also open one with only the ADR. File no tracker issue: the ADR is the record. End
   with a final report that lists the ADR as proposed, the paused tasks, and what accepting it
   unblocks. Keep the worktree and ledger for the resume, and close the report with one line per
-  ADR: `After you accept ADR-NNNN, tell <this thread, or the branch name>: resume`. A pull request with only the ADR starts from the default branch; merging it accepts
+  ADR: `After you accept <ADR reference>, tell <this thread, or the branch name>: resume`. A pull request with only the ADR starts from the default branch; merging it accepts
 the ADR and closing it rejects it. When the change serves a need no `R-n` in arc42 section 1 names, add a line
   "New requirement: <need> — suggest running `add-requirements`".
 - **You are a subagent:** the architect is not yours to contact. Commit the ADR alone

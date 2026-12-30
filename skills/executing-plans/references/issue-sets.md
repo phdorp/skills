@@ -7,7 +7,9 @@ Part of [executing-plans](../SKILL.md). Read this when the work arrives as issue
 Read the tracker doc (`docs/agents/issue-tracker.md`) and list every `ready-for-agent` issue. Set aside, each with its reason:
 
 - a `ready-for-human` issue: report it, never implement it;
-- in a project with `docs/architecture/arc42.md`, an issue whose brief or spec rests on a `proposed` ADR: it waits for the architect;
+- in a project with `docs/architecture/arc42.md`, an issue that fails
+  [triage’s ADR readiness check](../../triage/SKILL.md#readiness-and-pauses), even if labeled ready.
+  Set aside only dependent tasks if independent work can proceed;
 - an issue that asks for a prototype, research or a decision: it goes to the skill it needs (`prototype`, `research`, `domain-modeling`), not through a plan.
 
 Done when every open issue is either listed or set aside with its reason.
@@ -47,7 +49,11 @@ When the implementers report back, write one report:
 
 - **Per issue:** its implementer, branch and PR, or why it has none.
 - **Set aside:** each issue and its reason, from step 1.
-- **Waiting for the architect** (in a project with `docs/architecture/arc42.md`): one entry per proposed ADR: its number, title and question; the issues and threads that wait on it; and `After you accept ADR-NNNN, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept 0015 and 0016, reject 0017: <reason>."
+- **Waiting for the architect** applies when `docs/architecture/arc42.md` exists. Combine decisions
+  from [step 1](#1-list), implementer reports and outstanding task pauses, including
+  decisions raised during execution. Give each waiting decision one entry with its question and the
+  issues and threads that wait on it. For an unrecorded decision, name the owner and next step under
+  the project’s rules. For an ADR, include its [record identity](../../domain-modeling/ADR-FORMAT.md#record-identity), title and `After you accept <ADR reference>, tell <thread or branch>: resume`. Close the list with: "One message can settle several: accept system/ADR-0015 and system/ADR-0016, reject billing/ADR-0017: <reason>."
 - **Waiting for the maintainer:** one entry per open design choice: the options with their costs, the implementer's recommendation, and the thread or branch to answer.
 
-Done when every issue appears in the report exactly once.
+Done when each issue appears once across **Per issue** and **Set aside**. Reference it again under each decision it depends on.
