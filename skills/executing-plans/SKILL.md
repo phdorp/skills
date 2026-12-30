@@ -99,7 +99,9 @@ A wrong ruling costs rework your human partner can see and undo; a session parke
 
 **Mode 1** buys one fresh whole-branch review at the end. **Mode 2** buys a task review (spec compliance and code quality) after every task, plus the whole-branch review. **Mode 3** buys a merger check per merge plus the whole-branch review. Implementer self-review never replaces a review seat.
 
-Per-task review is a task-scoped gate: missing requirements, extra features, misunderstood requirements, then code quality and test honesty. Never skip it, and never accept a report missing either verdict. When the reviewer reports "cannot verify from diff", you resolve each item yourself — you hold the cross-task context it lacks — and treat a confirmed gap as a failed spec review.
+For each initial task or whole-branch review, keep **Trace the change** and **Open questions** from the [code-review prompt](../code-review/references/reviewer-prompt.md) in the dispatch, even with a custom report format. Use the [task template](task-reviewer-prompt.md) for high-risk tasks assigned to `reviewer-final` too.
+
+Per-task review covers missing, extra or misunderstood requirements, then code quality and test honesty. Require both verdicts. Resolve [missing evidence](references/cannot-verify.md) and [settle open questions](../code-review/SKILL.md#settle-open-questions) before deciding whether to fix or complete a task, even on an approval with zero findings.
 
 Sort findings by effect before acting: a finding's grade is what a reasonable person using this software gets if it ships, not whether the spec names the trigger. Then:
 

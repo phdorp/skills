@@ -5,7 +5,9 @@ description: Use when requesting, performing, or receiving review of a branch, P
 
 # Code Review
 
-**Dispatched as a reviewer?** Apply the checks that fit your brief, within its scope and report format. Use the supplied inputs and do the work yourself. A single axis, fix round or design check stays scoped to that assignment. Leave dispatch, aggregation and fixes to the caller.
+**Dispatched as a reviewer?** Use the supplied inputs and do the work yourself. Follow the brief's scope and report format. Leave dispatch, aggregation and fixes to the caller.
+
+For initial code reviews, including a single axis or high-risk task, apply **Trace the change** and **Open questions** from the [reviewer prompt](references/reviewer-prompt.md). Read those sections if the brief omits them. Even a findings-only format gets a separate **Open questions** section for unresolved choices. Scoped re-reviews and design checks keep their own checks and format.
 
 One loop with three phases: **request** a review, **perform** it on separate axes, **receive** the findings and act on them.
 
@@ -29,9 +31,9 @@ Request review when it is mandatory: after each task in subagent-driven executio
    ```
 2. **Craft the context.** Fill [references/reviewer-prompt.md](references/reviewer-prompt.md). Hand the reviewer the diff command, the commit list, the spec, and the standards sources. Never hand it your session history: the reviewer judges the work product, not your reasoning.
 3. **Confirm the range is real** before dispatching: `git rev-parse` both SHAs, and check the diff is non-empty. A bad ref or empty diff should fail here, not inside a subagent.
-4. **Act on findings by severity**: Critical immediately, Important before continuing, Minor noted for later. Push back with evidence when the reviewer is wrong, not with deference.
+4. [Settle open questions](#settle-open-questions), then address Critical findings immediately and Important findings before continuing. Note Minor findings for later. Push back with evidence when the reviewer is wrong.
 
-Where you may start subagents (step 4 says when), reviewing the diff yourself instead of dispatching a reviewer is a false economy: the diff and its evaluation consume the context you need to keep driving the work. Dispatch, and let only the findings come back.
+Where you may start subagents ([Run the axes in parallel](#4-run-the-axes-in-parallel)), dispatch the review so the diff stays out of your working context.
 
 ## Performing the review
 
@@ -66,7 +68,7 @@ Search the repo for every file that documents how code should be written. `CODIN
 
 When you may start subagents here, issue one call per axis together, in the foreground, and aggregate what they return. Each axis reviewer takes the `reviewer-final` role for a whole-branch review and `reviewer` otherwise, dispatched per [executing-plans' Roles](../executing-plans/SKILL.md#roles). When you have no subagent tool, or your harness allows subagents only on request and none was made, do one separate pass per axis and keep the notes apart.
 
-Use [references/reviewer-prompt.md](references/reviewer-prompt.md) for each pass, including inline reviews. Keep **Trace the change** in every copy and supply:
+Use [references/reviewer-prompt.md](references/reviewer-prompt.md) for each pass, including inline reviews. Keep **Trace the change** and **Open questions** in every copy, even with a custom report format. Supply:
 
 - the same diff command and commit list;
 - that axis's sources only — standards files and the smell baseline for Standards, the spec path or contents for Spec;
@@ -125,7 +127,7 @@ Done when every question is a finding, a ruling, or on one of those three routes
 
 | Excuse | Reality |
 |---|---|
-| "I'll review the diff inline instead of dispatching" | Where you may start subagents, the diff and its evaluation consume the context you need to keep working. Dispatch; only findings come back. Where you may not, run the passes inline as step 4 says. |
+| "I'll review the diff inline instead of dispatching" | Follow [Run the axes in parallel](#4-run-the-axes-in-parallel) for dispatch and inline passes. |
 | "It's a simple change, skip review" | Simple changes cause outages. Mandatory means mandatory. |
 | "The reviewer needs my session history" | Crafted context only. History anchors the reviewer to your reasoning instead of the work. |
 | "The reviewer suggested it, so it must be right" | Verify against the codebase first. Reviewers lack context and can be wrong. |

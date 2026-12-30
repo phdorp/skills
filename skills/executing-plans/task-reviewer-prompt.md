@@ -32,18 +32,19 @@ Subagent:
     **Diff file:** [DIFF_FILE]
 
     Read the diff file once — it contains the commit list, a stat summary,
-    and the full diff with surrounding context, and it is your view of the
-    change. The diff's context lines ARE the changed files: do not Read a
-    changed file separately unless a hunk you must judge is cut off
-    mid-function — and say so in your report. Do not re-run git commands.
+    and the full diff with surrounding context. Read additional lines
+    only where a trace needs context outside the hunks. Do not re-run
+    git commands.
     If the diff file is missing, fetch the diff yourself:
     `git diff --stat [BASE_SHA]..[HEAD_SHA]` and `git diff [BASE_SHA]..[HEAD_SHA]`.
-    Do not crawl the broader codebase. Inspect code outside the diff only
-    to evaluate a concrete risk you can name — one focused check per named
-    risk, and name both the risk and what you checked in your report.
-    Cross-cutting changes are legitimate named risks: if the diff changes
-    lock ordering, a function or API contract, or shared mutable state,
-    checking the call sites is the right method.
+
+    ## Trace the change
+
+    [TRACE_THE_CHANGE]
+
+    Keep each trace scoped to the task. Follow the affected path through
+    unchanged code as far as needed to check the promise. Name the risk
+    and what you checked in your report.
 
     Your review is read-only on this checkout. Do not mutate the working
     tree, the index, HEAD, or branch state in any way.
@@ -102,9 +103,8 @@ Subagent:
     touches is a Missing finding, no matter how clean the rest of the batch
     looks.
 
-    If a requirement cannot be verified from this diff alone (it lives in
-    unchanged code or spans tasks), report it as a ⚠️ item instead of
-    broadening your search.
+    Use ⚠️ only when the trace still lacks evidence, such as a dependency
+    on another task. An unresolved choice goes under Open questions.
 
     ## Part 2: Code Quality
 
@@ -136,9 +136,8 @@ Subagent:
     check you would otherwise answer with a bare "yes."
 
     Your final message is the report itself: begin directly with the
-    spec-compliance verdict. Every line is a verdict, a finding with
-    file:line, or a check you ran — no preamble, no process narration, no
-    closing summary.
+    spec-compliance verdict. Include verdicts, findings, open questions
+    and checks you ran. Skip the preamble and process narration.
 
     ## Calibration
 
@@ -167,8 +166,8 @@ Subagent:
 
     - ✅ Spec compliant | ❌ Issues found: [what's missing/extra/misunderstood,
       with file:line references]
-    - ⚠️ Cannot verify from diff: [requirements you could not verify from the
-      diff alone, and what the controller should check — report alongside the
+    - ⚠️ Cannot verify from diff: [what you checked, what evidence is
+      missing and what the controller should check — report alongside the
       ✅/❌ verdict for everything you could verify]
 
     ### Architecture (set-up project only)
@@ -189,6 +188,10 @@ Subagent:
     For each issue: file:line, what's wrong, why it matters, how to fix
     (if not obvious).
 
+    ### Open questions (only when unresolved)
+
+    [OPEN_QUESTIONS]
+
     ### Assessment
 
     **Task quality:** [Approved | Needs fixes]
@@ -197,6 +200,7 @@ Subagent:
 ```
 
 **Placeholders:**
+- `[TRACE_THE_CHANGE]` and `[OPEN_QUESTIONS]` — paste the bodies of **Trace the change** and **Open questions** from the [code-review prompt](../code-review/references/reviewer-prompt.md), including for a high-risk task assigned to `reviewer-final`.
 - `[BRIEF_FILE]` — REQUIRED: the task brief (`bash scripts/task-brief PLAN_FILE N` prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from the plan's Global Constraints section or the spec: exact values, formats, and stated relationships between components (not process rules — those are already in this template)
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed report to
@@ -204,4 +208,4 @@ Subagent:
 - `[HEAD_SHA]` — current commit
 - `[DIFF_FILE]` — REQUIRED: the path `bash scripts/review-package PLAN_FILE BASE HEAD` printed; the package never enters the controller's context
 
-**Reviewer returns:** spec compliance verdict (✅/❌/⚠️), architecture verdict (set-up project), strengths, issues (Critical/Important/Minor), task quality verdict.
+**Reviewer returns:** spec compliance verdict (✅/❌/⚠️), architecture verdict (set-up project), strengths, issues (Critical/Important/Minor), any open questions, task quality verdict.

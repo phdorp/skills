@@ -17,6 +17,7 @@ digraph subagent {
         "Answer questions, provide context" [shape=box];
         "Implementer implements, tests, commits, self-reviews" [shape=box];
         "Generate review package, dispatch task reviewer (../task-reviewer-prompt.md)" [shape=box];
+        "Resolve missing evidence and settle open questions" [shape=box];
         "Spec compliant and quality approved?" [shape=diamond];
         "Fix loop: read fix-loop.md before every round" [shape=box];
         "Append completion to ledger, mark todo complete" [shape=box];
@@ -33,7 +34,8 @@ digraph subagent {
     "Answer questions, provide context" -> "Implementer implements, tests, commits, self-reviews";
     "Implementer asks questions?" -> "Implementer implements, tests, commits, self-reviews" [label="no"];
     "Implementer implements, tests, commits, self-reviews" -> "Generate review package, dispatch task reviewer (../task-reviewer-prompt.md)";
-    "Generate review package, dispatch task reviewer (../task-reviewer-prompt.md)" -> "Spec compliant and quality approved?";
+    "Generate review package, dispatch task reviewer (../task-reviewer-prompt.md)" -> "Resolve missing evidence and settle open questions";
+    "Resolve missing evidence and settle open questions" -> "Spec compliant and quality approved?";
     "Spec compliant and quality approved?" -> "Append completion to ledger, mark todo complete" [label="yes"];
     "Spec compliant and quality approved?" -> "Fix loop: read fix-loop.md before every round" [label="no"];
     "Fix loop: read fix-loop.md before every round" -> "Append completion to ledger, mark todo complete" [label="addressed, or parked at the cap"];
@@ -94,7 +96,7 @@ Per-task review is a task-scoped gate; the broad review happens once, at the end
 - **Do not ask for tests the implementer already ran** on the same code; the report carries that evidence.
 - **Do not pre-judge.** Never instruct a reviewer to ignore or not flag an issue, and never label something "at most Minor". If you believe a finding is a false positive, let it be raised and adjudicate in the fix loop. If your prompt contains "do not flag", "don't treat X as a defect", or "the plan chose", stop — you are pre-judging, usually to spare yourself a loop.
 
-Template: [../task-reviewer-prompt.md](../task-reviewer-prompt.md). "Cannot verify from diff" items: read [cannot-verify.md](cannot-verify.md) before marking the task complete.
+Fill the [task template](../task-reviewer-prompt.md) for either reviewer role. Apply [Review](../SKILL.md#review) to missing evidence and open questions before entering the fix loop or recording completion.
 
 ### 4. The fix loop
 
