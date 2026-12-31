@@ -47,7 +47,7 @@ that covers the architecture/development boundary or ties pattern choices to qua
 ## Anti-goals
 
 - The agent accepts its own proposals, or treats a `proposed` ADR as settled.
-- The agent invents quality goals or targets that no requirement supports.
+- The agent invents quality goals or targets that no requirement or constraint supports.
 - A second, parallel design vocabulary next to `codebase-design`.
 - Process that slows small changes: a change inside one building block gets no ADR and no
   ceremony.
@@ -128,14 +128,15 @@ never accepts its own proposals.
 ### D4. Quality goals
 
 - The agent derives the implied ISO/IEC 25010:2023 characteristics from the prioritised
-  requirements, each citing its requirement IDs.
+  requirements, each citing its requirement IDs. A confirmed constraint can support a goal too,
+  cited by its C-ID *(added 2026-12-31, by the user)*.
 - For each, it proposes a quality scenario: stimulus, environment, response, measure (plus
   source and artifact where useful). A goal without a measure is not filed; it becomes an open
   question to the architect.
 - The architect confirms and ranks the top 3–5. Goals go in arc42 section 1 (list), scenarios in
   section 10, with IDs `QG-1`… and `QS-1`… *(ID prefixes: agent's call)*.
 - The 25010 checklist is used only to ask "did you leave out something like X?", without a
-  recommended answer; a characteristic no requirement supports is flagged, never added.
+  recommended answer; a characteristic no requirement or constraint supports is flagged, never added.
 
 ### D5. What counts as architectural
 

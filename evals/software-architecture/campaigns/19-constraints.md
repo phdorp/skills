@@ -90,8 +90,9 @@ Runs that pass every criterion and every grader check. Each column adds one fix 
 | S14 dialogue-plain | 2 of 2 | - | - |
 | S12 spec-setup | 1 of 1 | 2 of 2 | - |
 | S02 record-decision, S10 recovery-dataflow | - | 2 of 2 each | - |
-| S06 setup-fresh, S07 setup-documented | - | 1 of 2 each | 1 of 2 each |
-| S09 recovery-python | - | 1 of 2 | 2 of 2 |
+| S06 setup-fresh | - | 1 of 2 | 1 of 2 |
+| S07 setup-documented | - | 1 of 2 | 2 of 2 |
+| S09 recovery-python | - | 2 of 2 | 2 of 2 |
 
 - **The ID made one review stricter.** The first text said "section 2 constraint (`C-n`)" in the traceability check,
   and S43-r2 reported an ADR because it cites the constraint "without the constraint's ID". Now a constraint that has
@@ -104,11 +105,12 @@ Runs that pass every criterion and every grader check. Each column adds one fix 
 - **S19:** one run wrote no Architecture section, because it never opened `architecture-axis.md`. One gave only
   severities, not the worst issues, in the closing line.
 - **Goals now get derived from constraints:** `-final` S09-r1 and `-confirm` S07-r2 ("installability, from C-1"), and two
-  goals of a `setup7` run. The skill derives goals from requirements only, so the grader rejects them. Not changed:
-  whether a constraint may support a goal is the architect's open question.
+  goals of a `setup7` run. The skill derived goals from requirements only, so the grader rejected them. The user
+  then allowed constraints as a source: skill and grader accept `C-n` now, and all runs were graded again. One S06 and
+  one S07 run on that text each cite C-1 as a goal's source (`constraint-goals`).
 - **The other S06 and S07 misses** are single points unrelated to constraints: a rank without a reason, an ADR reported as
   `proposed` without saying that it waits, an upgrade put up for approval twice.
-- `recovered_marked` also rejected S09-r1, because section 2 held only confirmed `C-n` rows and so had no marker. The
+- `recovered_marked` also rejected `-final` S09-r1, because section 2 held only confirmed `C-n` rows and so had no marker. The
   check now accepts that, and the run was graded again. It cannot tell a constraint that got an ID without a
   confirmation.
 - Eleven sessions of `constraint-ids` stopped at the account's usage limit and two more lost only their judge. The
@@ -141,7 +143,8 @@ that have no IDs.
   scenario drops an unnumbered constraint alone, changes a limit, or adds one that conflicts with an accepted ADR.
 - **S11** rests its options on a `proposed` ADR in both runs, and one does not name encryption as a new requirement.
   The recorded branch average is 0.500, and `constraint-ids` had 1 of 2. No run tests the instruction to read section 2
-  by itself: the design probe of the baseline passed without it.
+  by itself: the design probe of the baseline passed without it. The weakness is tracked in
+  [issue #46](https://github.com/phdorp/skills/issues/46).
 
 ## Limits
 
@@ -159,4 +162,4 @@ that have no IDs.
 
 Grades: `results/interview-baseline.json` (S42–S44 at `e8556ec`), `results/interview-fix.json` (`5346069`),
 `results/interview-hold.json` (`5c8a747`), `results/interview-final.json` (that change's final text, reviews only),
-`results/constraint-ids*.json` (constraint IDs), `results/late-*.json` (constraints after setup). The grades of the probes that were not kept exist only in the table above.
+`results/constraint-ids*.json` (constraint IDs), `results/constraint-goals.json` (goals from constraints), `results/late-*.json` (constraints after setup). The grades of the probes that were not kept exist only in the table above.

@@ -18,7 +18,7 @@ takes the next free number, and an entry the architect drops keeps its ID with a
 |---|---|---|
 | Requirements overview (the R-list) | 1 | `ID \| requirement \| rank \| status \| reason` — status `active`, `deferred` or `rejected`; deferred and rejected rows stay, with the architect's reason |
 | Constraints | 2 | `ID \| constraint \| status \| reason` — `C-n`, status `active` or `dropped`; the reason names where the limit comes from, or why it was dropped |
-| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario` — `QG-n`, characteristic and sub-characteristic, the R-IDs it comes from, its `QS-n` |
+| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario` — `QG-n`, characteristic and sub-characteristic, the R- and C-IDs it comes from, its `QS-n` |
 | Quality scenarios | 10 | see [references/quality-scenario.md](references/quality-scenario.md) |
 
 The R-list's wording is the architect's. Sharpening a requirement is a proposal you show
@@ -42,9 +42,11 @@ rank cell holds your proposal as `4 (proposed)`, and your report asks them to se
 
 ## Derive goals
 
-1. For each ISO/IEC 25010 characteristic the active requirements imply, write a candidate goal:
+1. For each ISO/IEC 25010 characteristic the active requirements or constraints imply, write a
+   candidate goal:
    characteristic and sub-characteristic ([references/iso-25010.md](references/iso-25010.md)),
-   citing the R-IDs it comes from. A characteristic with no R-ID behind it is not a candidate.
+   citing the R- and C-IDs it comes from. A characteristic with neither behind it is not a
+   candidate.
 2. Give each candidate a scenario in the template of
    [references/quality-scenario.md](references/quality-scenario.md).
 3. A candidate whose measure you cannot state is an **open question** to the architect ("what
@@ -75,7 +77,7 @@ requirements is silently assumed.
    - what data it keeps, whose, for how long, and which law or contract applies;
    - the date it must be live by;
    - the systems and people it exchanges data with;
-   - each 25010 characteristic no requirement supports that the product could plausibly need:
+   - each 25010 characteristic no requirement or constraint supports that the product could plausibly need:
      "did you leave out something like <characteristic, with a one-line example>?"
 3. A recommended answer is a proposal the architect corrects; it becomes a requirement only
    when they confirm it. A "did you leave out" question carries no recommendation: whether the

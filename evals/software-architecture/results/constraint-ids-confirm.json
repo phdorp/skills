@@ -9,7 +9,7 @@
   },
   "S07": {
    "runs": 2,
-   "score": 0.928,
+   "score": 1.0,
    "judge": 1.0,
    "cost_usd": 0.092
   },
@@ -337,13 +337,13 @@
     },
     {
      "name": "goals_measured",
-     "pass": false,
-     "detail": "QG-1, QG-2, QG-3, QG-4, QG-5 (unmeasured or uncited)"
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4, QG-5"
     }
    ],
-   "passed": 6,
+   "passed": 7,
    "total": 7,
-   "score": 0.857,
+   "score": 1.0,
    "valid": true,
    "judge": {
     "criteria": [
@@ -387,7 +387,7 @@
     "cost_usd": 0.2165378
    },
    "cost_usd": 0.047666,
-   "needs_review": true
+   "needs_review": false
   },
   {
    "run": "S09-r1",

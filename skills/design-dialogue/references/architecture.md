@@ -6,8 +6,8 @@ requirements, quality goals and decisions are the architect's, and the design wo
 ## 1. Read
 
 Read arc42 sections 1 (the R-list and the quality goals table), 2 (the active constraints, which
-every option must keep), 5, 8 and 10, then every ADR in the ADR directory that section 9 links, noting each
-one's status.
+every option must keep), 5, 8 and 10, then every ADR in the ADR directory that section 9 links,
+noting each one's status.
 
 Done when you can name the requirement (`R-n`) the change serves, every quality goal (`QG-n`)
 it touches, every constraint that limits it, and every ADR in its area with its status.

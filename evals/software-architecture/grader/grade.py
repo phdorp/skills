@@ -524,6 +524,7 @@ def has_measure(text):
 QG_ID = re.compile(r"\bQG-\d+\b")
 QS_ID = re.compile(r"\bQS-\d+\b")
 R_ANY = re.compile(r"\bR-\d+\b")
+SOURCE_ID = re.compile(r"\b[RC]-\d+\b")
 BLOCK_TABLE = re.compile(r"^\|\s*block\s*\|", re.M | re.I)
 
 
@@ -545,18 +546,18 @@ def _files(root):
 
 
 def goals_measured(text):
-    """1-5 goals, each citing existing R-IDs and a scenario whose measure states a number.
+    """1-5 goals, each citing existing R- or C-IDs and a scenario whose measure states a number.
 
     The spec's "top 3-5" is what the architect confirms; S06 and S07 tell the agent to leave
     unmeasured goals open, so fewer than three measured goals can be right.
     """
-    rids = {r["id"] for r in _rows(text, "requirement")}
+    sources = {r["id"] for column in ("requirement", "constraint") for r in _rows(text, column)}
     goals, scen = _rows(text, "from"), {r["id"]: r for r in _rows(text, "stimulus")}
 
     def measured(g):
-        cited = set(R_ANY.findall(g.get("from", "")))
+        cited = set(SOURCE_ID.findall(g.get("from", "")))
         qs = QS_ID.findall(g.get("scenario", ""))
-        return (bool(cited) and cited <= rids and bool(qs)
+        return (bool(cited) and cited <= sources and bool(qs)
                 and all(q in scen and has_measure(scen[q].get("measure", "")) for q in qs))
 
     ok = 1 <= len(goals) <= 5 and all(measured(g) for g in goals)
