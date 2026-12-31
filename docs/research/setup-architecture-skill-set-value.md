@@ -13,6 +13,9 @@ for its context*. It does not repeat the earlier note's literature.
 claim I could not check. Sources are numbered and listed at the end. Scratch files lived in a
 `mktemp -d` directory outside the repository.
 
+The measurements describe the skills as they were in November 2026: §2 and §3 before the
+interview (`5faee30`, `ba2f17d`), §5 up to `b219ab3`. Later changes were not measured.
+
 ## Verdict: conditional, and the conditions mostly hold
 
 The skill set is **likely beneficial**, and the "large skill sets hurt" finding is mostly not
@@ -20,7 +23,7 @@ about this kind of skill. Since this note was first written, a benchmark with hi
 requirements ([§5](#5-measured-hidden-requirements-and-the-code-built-from-them)) has measured
 what the earlier version could not. As committed at `ba2f17d`, the set **found fewer of the
 architect's unstated requirements than Matt Pocock's `grill-me`**. After it adopted grill-me's
-interview, it found all of them in every run, and code built from its documents matched
+interview, it recorded 11 or 12 of the 12 in every run (all 12 in the last two iterations), and code built from its documents matched
 grill-me's. Three conditions apply:
 
 1. **It costs little when idle.** Outside a set-up project, the whole set costs **112 tokens**
@@ -209,7 +212,7 @@ approximate.
   tables and a `proposed` ADR gate are heavy for a weekend tool. The research note's premise
   that "the human is the architect" [10] is the condition under which this pays off. Without an
   architect, the set's main effect is to make the agent wait.
-- **The quality claim is untested.** No eval measures defect rates, maintainability or
+- **The quality claim is untested** beyond §5's single product. No eval measures defect rates, maintainability or
   conformance of later code to the recorded architecture. The earlier note's literature [10 §6]
   supports "agent drafts, human decides" for ADR quality. That is evidence for the *process*, not
   for better software.
@@ -228,8 +231,10 @@ fresh Haiku 5.5 agent **without skills** then built the product from the documen
 |---|---|---|---|---|---|
 | `setup-architecture` at `ba2f17d` | 16, 7 | 8, 3 | 5, 3 | 19, 15 | 8, 6 |
 | upstream `grill-me` | 24, 19 | 12, 9 | 11, 8 | 23, 23 | 8, 8 |
-| `setup-architecture` with the interview (iteration 3) | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
-| final skills (gap questions without a recommendation) | 24, 24 | 12, 12 | 5, 3 | – | – |
+| with the interview, iteration 1 | 24, 24, 22 | 12, 12, 11 | 3, 5, 5 | 23, 20 | 7, 8 |
+| iteration 2 (asks scale) | 23, 24, 23 | 11, 12, 11 | 3, 3, 6 | – | – |
+| iteration 3 (records figures and ruled-out qualities) | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
+| last benchmarked skills (gap questions without a recommendation) | 24, 24 | 12, 12 | 5, 3 | – | – |
 
 What it shows:
 
@@ -240,12 +245,13 @@ What it shows:
   the first version do?") brought out most of the list.
 - **Requirements found decide the code.** The build from the 3-of-12 documents scored 15/24.
   With no maintainer constraint recorded, it came out in Node.js, and the Monday report and
-  expiry warnings were missing. Builds from complete documents scored 22–23. The builder fills
+  expiry warnings were missing. Builds from complete documents scored 20–23. The builder fills
   gaps with plausible defaults (grill-me's 9-of-12 documents still gave 23), but it cannot
   invent a constraint like "Python only".
-- **Code quality did not separate the arms** once requirements were complete. All final builds
-  scored 8/10, and every build's tests passed. The set adds no measurable code quality beyond the
-  requirements it finds, but it needs fewer architect turns than grill-me (3–4 vs 8–11), and it
+- **Code quality did not separate the arms** once requirements were complete: those builds
+  scored 7–8 out of 10. Their own tests were reported passing, but that output was not kept and
+  the code judge ran none. The set adds no measurable code quality beyond the
+  requirements it finds, but it needs fewer architect turns than grill-me (3–6 vs 8–11), and it
   leaves technology choices to ADRs (one grill-me run recommended Flask and SQLite, and the
   architect simply accepted).
 

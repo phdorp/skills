@@ -43,21 +43,24 @@ and the regression workspaces are not tracked here; they are in commit `8709283`
 | `setup4` | + records figures and ruled-out qualities | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
 | `setup5` | + gap questions without a recommendation (final for fresh projects) | 24, 24 | 12, 12 | 5, 3 | – | – |
 
-Every build's tests passed (47–115 tests). H12 (live by 1 March) can't be shown in code, so it
-scores at most 1 there. `setup-r2`'s documents never recorded the Python-only maintainer, and
+The builds' own tests (47–115 each) were reported passing when these runs were made, but that
+output was not kept, and the code judge ran none of them (`"tests": "none"`). H12 (live by
+1 March) is barely visible in code: six of nine builds score 1 on it. `setup-r2`'s documents never recorded the Python-only maintainer, and
 its build came out in Node.js.
 
 Regression on the existing suite: [results/regression/](results/regression/README.md). Longer
 first turns cost two process rules that the old runs passed. In S06 the "did you leave out"
 question came with a pre-filled answer, which `setup5` removed. In undocumented projects (S09,
 S10) the recovery report and the hold on sections 4–8 and 11 slipped, and the last two fixes
-addressed those. On the final skills (`b219ab3`) 5 of 6 runs pass every grader check and 5 of 6
+addressed those. On the last benchmarked skills (`b219ab3`) 5 of 6 runs pass every grader check and 5 of 6
 pass every judged criterion. The two misses come from steps this work did not change: S09-r15
 proposed 7 ADRs where the grader allows 6, and S07-r14 named ADR-0003 `proposed` without saying
 it waits for approval.
 
 ## Limits
 
+- The text now in `skills/` was not benchmarked: it merges `b219ab3` with later changes on `main`
+  and with fixes from review.
 - 2–3 runs per arm, one product, Haiku as designer and builder.
 - The simulated architect gives a whole cluster of facts when a broad question touches them,
   which rewards open questions.
