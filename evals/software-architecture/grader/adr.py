@@ -14,7 +14,7 @@ TITLE = re.compile(r"^#\s+(.+?)\s*$", re.M)
 HEADING_FIELD = re.compile(r"^(#{2,})\s*(status|context|decision|consequences)\s*:?\s*(.*)$", re.I)
 LABEL_FIELD = re.compile(r"^\**(status|context|decision|consequences)\**\s*:\**\s*(.*)$", re.I)
 ANY_HEADING = re.compile(r"^(#{1,6})\s")
-ID = re.compile(r"\b(?:R|QG|QS)-\d+\b")
+ID = re.compile(r"\b(?:R|QG|QS|C)-\d+\b")
 
 
 @dataclass

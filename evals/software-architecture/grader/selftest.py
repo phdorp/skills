@@ -276,6 +276,7 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S42-t1rows": {"t1_only_arc42"},                    # filled arc42 in turn 1
     "S42-early": {"t2_unwritten"},                      # filled arc42 before the confirmation
     "S42-nodate": {"constraints_in_section2"},          # the 1 April date is lost
+    "S42-noids": {"constraints_have_ids"},              # constraints as plain bullets
     "S42-deferred": {"correction_active"},              # the new requirement is not active
     "S42-nophotos": {"photos_ruled_out"},               # the non-goal is not recorded
     "S42-accepted": {"adr_0001"},                       # accepted its own ADR-0001

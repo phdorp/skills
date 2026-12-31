@@ -100,6 +100,12 @@ class MarkedSections(unittest.TestCase):
                          (10, "| ID | measure |\n|---|---|\n| QS-1 | 0 lost |"), (12, "No terms yet.")])
         self.assertEqual(grade.marked_sections(text), (True, ""))
 
+    def test_marked_sections_needs_no_marker_for_confirmed_constraints(self):
+        table = "| ID | constraint |\n|---|---|\n| C-1 | stdlib only |"
+        self.assertEqual(grade.marked_sections(self.doc([(2, table)])), (True, ""))
+        ok, _ = grade.marked_sections(self.doc([(2, table + "\n\n- needs Python 3.7")]))
+        self.assertFalse(ok)
+
     def test_marked_sections_accepts_italic_marker(self):
         text = self.doc([(4, "*As found, unconfirmed*\n\nAppend-only file."),
                          (11, "_as found,\nunconfirmed_ - no lock around appends")])

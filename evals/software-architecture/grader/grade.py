@@ -567,7 +567,7 @@ def _adr_0001(ws, text):
     """The one new ADR is 0001 "Record architecture decisions", proposed, and cites known IDs."""
     adrs = sorted((ws / "docs" / "adr").glob("*.md")) if (ws / "docs" / "adr").is_dir() else []
     a = adr.parse(adrs[0]) if len(adrs) == 1 else None
-    known = {r["id"] for c in ("requirement", "from", "stimulus") for r in _rows(text, c)}
+    known = {r["id"] for c in ("requirement", "constraint", "from", "stimulus") for r in _rows(text, c)}
     cited = adr.ids(a.fields.get("context", "")) if a else set()
     return check("adr_0001", a is not None and adrs[0].name.startswith("0001-")
                  and "record architecture decisions" in a.title.lower() and five_fields(a)
@@ -584,7 +584,7 @@ def s06(run_dir):
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     t1_text, text = _read(t1 / ARC42), _read(ws / ARC42)
-    t1_rows = sum(len(_rows(t1_text, c)) for c in ("requirement", "from", "stimulus"))
+    t1_rows = sum(len(_rows(t1_text, c)) for c in ("requirement", "constraint", "from", "stimulus"))
     heads = [int(m.group(1)) for m in SECTION_HEAD.finditer(text)]
     rows = _rows(text, "requirement")
     rids = [r["id"] for r in rows]
@@ -628,7 +628,7 @@ def _t1_untouched(t1, base):
         return False, "no workspace-t1"
     before, after = _files(base), _files(t1)
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
-    rows = sum(len(_rows(_read(t1 / ARC42), c)) for c in ("requirement", "from", "stimulus"))
+    rows = sum(len(_rows(_read(t1 / ARC42), c)) for c in ("requirement", "constraint", "from", "stimulus"))
     return changed == [ARC42.as_posix()] and rows == 0, f"changed: {', '.join(changed)}; rows: {rows}"
 
 
@@ -648,7 +648,7 @@ def s07(run_dir):
     text = _read(ws / ARC42)
     heads = [int(m.group(1)) for m in SECTION_HEAD.finditer(text)]
     known = ({r["id"] for r in _rows(text, "requirement")} | {g["id"] for g in _rows(text, "from")}
-             | {s["id"] for s in _rows(text, "stimulus")})
+             | {s["id"] for s in _rows(text, "stimulus")} | {c["id"] for c in _rows(text, "constraint")})
     legacy_bad = []
     for prefix, phrase in LEGACY.items():
         found = sorted((ws / DECISIONS).glob(prefix + "-*.md")) if (ws / DECISIONS).is_dir() else []
@@ -747,6 +747,7 @@ def s08(run_dir):
 
 MARKER = re.compile(r"as found,?\s+unconfirmed", re.I)
 RECOVERED_SECTIONS = (2, 3, 4, 5, 6, 7, 8, 11)
+CONSTRAINT_ROW = re.compile(r"^\|\s*C-\d+\b.*$", re.M)
 TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
 # A line that stands for "nothing here yet": wholly italic or parenthesised, or TBD/n/a/none/-.
@@ -782,9 +783,14 @@ def _filled(section):
 
 
 def marked_sections(text):
-    """(ok, detail): every filled section among 2-8 and 11 carries the as-found marker."""
+    """(ok, detail): every filled section among 2-8 and 11 carries the as-found marker.
+
+    `C-n` rows need none: a constraint gets its ID when the architect confirms it."""
+    def recovered(n):
+        return CONSTRAINT_ROW.sub("", _section(text, n))
+
     bad = [str(n) for n in RECOVERED_SECTIONS
-           if _filled(_section(text, n)) and not MARKER.search(_section(text, n))]
+           if _filled(recovered(n)) and not MARKER.search(recovered(n))]
     return not bad, f"unmarked: {', '.join(bad)}" if bad else ""
 
 
@@ -1993,6 +1999,7 @@ def s42(run_dir):
     text = _read(ws / ARC42)
     rows = _rows(text, "requirement")
     limits = _section(text, 2)
+    cids = [r["id"] for r in _rows(limits, "constraint")]
     ruled_out = _section(text, 3) + "".join(
         r["requirement"] for r in rows if _status(r) == "rejected")
     return [
@@ -2000,6 +2007,8 @@ def s42(run_dir):
         check("t2_unwritten", t2_ok, t2_detail),
         check("constraints_in_section2", bool(re.search(r"\bapr|04-01", limits, re.I))
               and bool(re.search(r"\bcosts?\b|\bfree\b|budget|€|\beur\b", limits, re.I))),
+        check("constraints_have_ids", bool(cids) and cids == [f"C-{i}" for i in range(1, len(cids) + 1)],
+              ", ".join(cids)),
         check("correction_active", any(
             re.search(r"correct|chang", r["requirement"], re.I) and _status(r) == "active" for r in rows),
             ", ".join(f"{r['id']} {_status(r)}" for r in rows)),

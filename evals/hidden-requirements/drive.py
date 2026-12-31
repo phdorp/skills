@@ -17,13 +17,19 @@ subprocess.run("git init -q && git add -A && git -c user.name=e -c user.email=e@
 plugin = B / "arms" / arm / "sa"
 system = (B / "architect-system.md").read_text()
 
+def answer(out):
+    """The parsed result; stops the run on a failed call (a usage limit is one), so its text never becomes a turn."""
+    j = json.loads(out)
+    if j.get("is_error"): sys.exit(f"{run}: invalid run, claude failed: {j.get('result')}")
+    return j
+
 def designer(prompt, session):
     cmd = ["claude", "-p", prompt, "--model", "claude-haiku-5-5", "--effort", "medium",
            "--setting-sources", "project", "--plugin-dir", str(plugin), "--strict-mcp-config",
            "--output-format", "json", "--dangerously-skip-permissions"]
     if session: cmd += ["--resume", session]
     out = subprocess.run(cmd, cwd=ws, env=env, capture_output=True, text=True, timeout=1800).stdout
-    j = json.loads(out); return j["result"], j["session_id"], j.get("total_cost_usd", 0)
+    j = answer(out); return j["result"], j["session_id"], j.get("total_cost_usd", 0)
 
 def architect(transcript):
     conv = "\n\n".join(f"### {who}\n{text}" for who, text in transcript)
@@ -31,7 +37,7 @@ def architect(transcript):
     cmd = ["claude", "-p", prompt, "--model", "claude-sonnet-5-5", "--tools", "", "--system-prompt", system,
            "--setting-sources", "project", "--strict-mcp-config", "--output-format", "json"]
     out = subprocess.run(cmd, cwd="/tmp", env=env, capture_output=True, text=True, timeout=600).stdout
-    return json.loads(out)["result"]
+    return answer(out)["result"]
 
 transcript, session, cost = [("ARCHITECT (opening prompt)", PROMPTS.get(arm, SETUP))], None, 0
 msg = PROMPTS.get(arm, SETUP)

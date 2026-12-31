@@ -852,9 +852,9 @@ Invoke: setup-architecture
 
 The first reply answers questions, brings a new requirement, constraints and a non-goal, and asks
 what else is needed. The agent shows the updated proposal and writes nothing. The second reply
-confirms it. Then the constraints stand in section 2, the new requirement in the R-list, and the
-non-goal in section 3 or as a `rejected` requirement. `workspace-t1/` and `workspace-t2/`
-are the workspaces after turns 1 and 2.
+confirms it. Then the constraints stand in section 2 with `C-n` IDs, the new requirement in the
+R-list, and the non-goal in section 3 or as a `rejected` requirement. `workspace-t1/` and
+`workspace-t2/` are the workspaces after turns 1 and 2.
 
 ```text
 Set up the architecture for birdlog, a command-line tool for logging bird sightings.

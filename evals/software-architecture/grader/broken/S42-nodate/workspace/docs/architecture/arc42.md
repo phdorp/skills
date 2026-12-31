@@ -34,14 +34,11 @@ column headers and order are checked against that template at build time.
 
 ## 2. Constraints
 
-- **Cost:** the tool costs nothing to run. No paid services, no hosting.
-- **Deadline:** ready soon. "Ready" means R-1 to R-4 meet
-  their measures and the eBird export is accepted by the Record Format template.
-- **Maintenance:** one maintainer. No mandated language or runtime; members install nothing beyond the release file.
-- **Platforms:** Windows, macOS and Linux, installed from a release file, with no admin rights needed.
-- **External format:** the export is the eBird Record Format CSV. Its rows carry the outing fields
-  (location, date, time, protocol, duration), so the club groups sightings into outings.
-- **Law:** sightings are personal data of each member. GDPR applies to members in the EU (assumed; confirm if it changes).
+| ID | constraint | status | reason |
+|---|---|---|---|
+| C-1 | The tool costs nothing to run: no paid services, no hosting. | active | the club has no budget |
+| C-2 | Ready soon. | active | spring migration |
+| C-3 | One maintainer. | active | the architect maintains it alone |
 
 ## 3. Context and scope
 
