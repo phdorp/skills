@@ -137,6 +137,7 @@ with what waits for it: work on any decision on its list.
 |---|---|
 | "Set up the architecture means scaffold the code" | Setup writes the architecture documents. Code is ordinary work after the "Record architecture decisions" ADR is accepted. |
 | "The architect gave the requirements, so I'll write the R-list now" | The triage is a proposal until they confirm it. Turn one writes the skeleton only. |
+| "They called the triage fine, so I'll write that part now and ask the rest" | While a question is open, the next message is the updated proposal. Everything is written together, once they confirm it. |
 | "The README's architecture section belongs in arc42, I'll move it over" | Link it from the arc42 section. The README stays as it is. |
 | "I'll pick the storage engine now so the docs are complete" | Storage is a decision made centrally: it goes on the "Record architecture decisions" list and gets its own ADR later. |
 | "They said 'confirmed', so the new ADR is accepted" | They confirmed your proposals. The ADR is `proposed` until they approve its written text. |
