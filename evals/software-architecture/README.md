@@ -27,7 +27,8 @@ against the skills at `main`. Re-run it when the model or the skills change.
 - `runs/<arm>/<scenario>-r<k>/`: `workspace/` (files the agent left, without `.git`),
   `git-log.txt` (HEAD), `git-log-all.txt` (every branch, with parents and touched paths),
   `transcript.md` (a subagent's events under `### sub …` headings), `meta.json`, `judge.json`. Local
-  only, not committed. Runs recorded before that rule are in git history: `06d7fce`, and
+  only, not committed; [Raw benchmark runs](../../AGENTS.md#raw-benchmark-runs) says where they are
+  collected. Runs recorded before that rule are in git history: `06d7fce`, and
   `e27473f` (PR #36) for `approach-final`.
 - `results/`: summaries of the runs below.
 
