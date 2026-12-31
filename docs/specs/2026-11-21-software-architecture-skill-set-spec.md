@@ -42,7 +42,7 @@ method, with the human as the only one who decides architecture:
 
 Setup
 
-1. As an architect starting a fresh project, I want the agent to create `docs/architecture/arc42.md` with sections 1, 5, 9 and 10 started and the rest present but empty, so that documentation grows with the project.
+1. As an architect starting a fresh project, I want the agent to create `docs/architecture/arc42.md` with sections 1, 2, 5, 9 and 10 started and the rest present but empty, so that documentation grows with the project.
 2. As an architect, I want to give my requirements in my own words and have the agent sharpen the wording and assign `R-n` IDs, so that each requirement can be referenced.
 3. As an architect, I want the agent to triage my first requirements so that only system-level ones enter arc42 section 1 and feature-level detail goes to the issue tracker, so that section 1 stays architectural.
 4. As an architect, I want the agent to propose a ranking with a one-line reason each, point out conflicts, and ask pairwise tie-breakers, so that I can set the final order quickly.
@@ -64,12 +64,12 @@ Adding requirements
 17. As an architect, I want to run `add-requirements` with new requirements and have each checked for duplicates against the R-list and against deferred and rejected requirements.
 18. As an architect, I want each new requirement checked for consistency with existing ones, with the conflicting requirement named.
 19. As an architect, I want each checked against the project direction (arc42 section 1 goals and stakeholders, top quality goals, section 2 constraints, accepted ADRs), with the conflicting item named.
-20. As an architect, I want the agent to propose one of four outcomes per requirement (system-level, feature-level, deferred, rejected) for me to confirm, so that triage is fast but mine.
+20. As an architect, I want the agent to propose an outcome per requirement (system-level, feature-level, deferred, rejected, or a constraint added or dropped) for me to confirm, so that triage is fast but mine.
 21. As an architect, I want a confirmed system-level requirement to get the next R-ID, be re-ranked, and be checked against the quality goals, so that the goals stay current.
 22. As an architect, I want a conflict with an accepted ADR to produce a proposed superseding ADR and pause work in that area.
 23. As an architect, I want feature-level requirements to go to the tracker or a spec citing their parent R-ID, and continue through the existing `triage` skill.
 24. As an architect, I want deferred and rejected requirements to stay in the R-list with status `deferred` or `rejected`, a one-line reason, and their R-ID, so that the duplicate check reads one table and an ID never changes meaning.
-25. As an architect, I want the agent never to drop or rewrite a requirement on its own.
+25. As an architect, I want the agent never to drop or rewrite a requirement or constraint on its own.
 26. As an architect, when the agent notices a new requirement in a design conversation or during implementation, I want it to suggest `add-requirements` rather than run it.
 27. As an architect, I want `add-requirements` in a project without arc42 to offer setup first.
 
@@ -91,7 +91,7 @@ Implementation
 38. As an architect, I want an unattended run in a repo with a pull-request remote to also open a PR containing only the ADR, where merging means accepted and closing means rejected.
 39. As an architect, I want a subagent to return a proposed ADR to the agent that started it rather than contact me.
 40. As an architect, I want no tracker issue for a proposed ADR, so that each decision lives in one place.
-41. As an architect, I want specs to carry a Quality Requirements section linking the scenarios and ADRs they rely on, and never rely on a proposed ADR.
+41. As an architect, I want specs to carry a Quality Requirements section linking the scenarios, constraints and ADRs they rely on, and never rely on a proposed ADR.
 
 Review and vocabulary
 
@@ -135,14 +135,14 @@ Scope and safety
 - **`design-dialogue`** — after setup only: reads arc42 and ADRs while looking before asking, asks
   which quality goals a change touches, offers structural choices per D7, suggests
   `add-requirements` for new system-level requirements.
-- **`spec-and-plan`** — spec template gains "Quality Requirements" (scenario IDs and ADRs the work
+- **`spec-and-plan`** — spec template gains "Quality Requirements" (scenario and constraint IDs and ADRs the work
   relies on, cited, not copied; parent R-IDs). A spec may not rely on a proposed ADR.
 - **`executing-plans`** — an architectural decision met mid-task is **not a Ruling**: it becomes a
   proposed ADR through `domain-modeling`, its dependent tasks pause, independent tasks continue,
   and the architect is asked at once; unattended runs follow D17. This is a fifth stop condition
   scoped to the dependent tasks, not a halt of the run.
-- **`code-review`** — Architecture axis with its own sources (accepted ADRs, arc42 section 8, the
-  quality scenarios) and its own report section; the smell baseline gains Long Method and Large
+- **`code-review`** — Architecture axis with its own sources (accepted ADRs, confirmed arc42 section 2
+  constraints and section 8 rules, the quality scenarios) and its own report section; the smell baseline gains Long Method and Large
   Class and marks OO-only smells.
 - **`codebase-design`** — paradigm mappings in the body; principles, GoF patterns, anti-patterns
   as reference files adapted from the seminar summary.
@@ -157,7 +157,8 @@ Every changed skill except `domain-modeling` gates its architecture behaviour on
 
 - `docs/architecture/arc42.md` with all 12 section headings; section 1 holds the R-list as a
   table (ID, requirement, rank, status `active | deferred | rejected`, reason), stakeholders and
-  top goals; section 10 holds QS scenarios; section 9 links to `docs/adr/`; section 12 links to
+  top goals; section 2 holds the constraints (ID, constraint, status `active | dropped`,
+  reason); section 10 holds QS scenarios; section 9 links to `docs/adr/`; section 12 links to
   `GLOSSARY.md`.
 - `docs/adr/NNNN-slug.md` in Nygard form; one titled "Record architecture decisions".
 - Unconfirmed recovered content carries the marker *as found, unconfirmed*.

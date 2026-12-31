@@ -61,8 +61,8 @@ For example, distinguish `billing/ADR-0003` from `system/ADR-0003` in a multi-co
 Each finding gives:
 
 1. The location: `file:line`.
-2. The source: `<ADR reference>` and the Decision sentence, `C-n: <constraint>`,
-   `arc42 §8: <rule>`, `QS-n`, or `traceability: <ADR reference>`.
+2. The source: `<ADR reference>` and the Decision sentence, `C-n: <constraint>`
+   (`arc42 §2: <constraint>` when it has no ID), `arc42 §8: <rule>`, `QS-n`, or `traceability: <ADR reference>`.
 3. The evidence: the quoted hunk.
 4. The fix: one sentence.
 

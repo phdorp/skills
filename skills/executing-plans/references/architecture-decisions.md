@@ -22,8 +22,8 @@ Reuse an existing proposal and go to section 3, or draft the missing record in s
 ## 2. Draft
 
 Call the Skill tool with "domain-modeling" and write the decision as the next ADR in the ADR
-directory, Status `proposed`, its Context citing the requirement and quality-goal IDs that
-exist. Write the options the plan implies, and put the one you recommend in Decision, marked
+directory, Status `proposed`, its Context citing the IDs it serves as `domain-modeling`
+describes. Write the options the plan implies, and put the one you recommend in Decision, marked
 "Recommended, awaiting the architect"; the architect chooses.
 
 Done when the ADR file exists with the five Nygard fields, Links, and Status `proposed`.

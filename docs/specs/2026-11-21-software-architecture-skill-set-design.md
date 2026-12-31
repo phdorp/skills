@@ -185,7 +185,7 @@ agent's call)*.
 ### D10. Documents and locations
 
 - arc42 in `docs/architecture/arc42.md`, one file; split per section only when it grows too big.
-- Start with sections 1, 10, 9 and 5; others are filled when needed.
+- Start with sections 1, 2, 10, 9 and 5; others are filled when needed.
 - Section 9 links to `docs/adr/`; section 12 links to the existing `GLOSSARY.md` instead of
   repeating it.
 - A repo with several contexts (`GLOSSARY-MAP.md`) has one system-wide arc42 and one "made
@@ -249,7 +249,7 @@ Paradigm choice is per project or building block, and is itself a D7 decision.
 |---|---|
 | `domain-modeling` | ADR format (D6), trigger rule (D5), approval protocol, traceability field, supersede and reject. Remains the one owner of ADRs. |
 | `design-dialogue` | Asks which quality goals a change touches; when a request brings a new system-level requirement, suggests the architect run `add-requirements`; structural choices follow D7; reads arc42 and ADRs in "look before you ask". |
-| `spec-and-plan` | Spec template gains a "Quality Requirements" section linking the scenarios and ADRs; specs may not rely on proposed ADRs. |
+| `spec-and-plan` | Spec template gains a "Quality Requirements" section linking the scenarios, constraints and ADRs; specs may not rely on proposed ADRs. |
 | `executing-plans` | Detects architectural decisions mid-task, drafts a proposed ADR via `domain-modeling`, pauses dependent tasks, continues independent ones (D8); unattended runs follow D17. |
 | `code-review` | Architecture axis and smell baseline (D12). |
 | `codebase-design` | Paradigm-neutral vocabulary, principles, patterns (D13). |
@@ -303,7 +303,7 @@ For each new requirement the agent:
 3. **Checks the project direction**: the goals and stakeholders in arc42 section 1, the top
    quality goals, the constraints in section 2, and the accepted ADRs. Conflicts are reported
    with the conflicting item named. The agent never drops or rewrites a requirement on its own.
-4. **Triages** it into one of four outcomes, which the agent proposes and the architect
+4. **Triages** it into one of these outcomes, which the agent proposes and the architect
    confirms:
    - *System-level*: gets the next R-ID, is re-ranked, and is checked against quality goals and
      accepted ADRs using the `quality-requirements` procedures. A conflict with an accepted ADR
@@ -312,6 +312,9 @@ For each new requirement the agent:
      citing its parent R-ID, and from there through the existing `triage` skill.
    - *Deferred*: recorded with a reason.
    - *Rejected*: recorded with a reason.
+   - *Constraint* *(added 2026-12-31)*: a limit set from outside gets the next C-ID in arc42
+     section 2 instead of an R-list row. A constraint that no longer holds keeps its row with
+     status `dropped`, and the agent names the ADRs, goals and requirements that rest on it.
 
 Where deferred and rejected requirements are recorded is left to the builder, as long as it is
 one place that `add-requirements` checks for duplicates.

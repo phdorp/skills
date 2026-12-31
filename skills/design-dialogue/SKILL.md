@@ -45,7 +45,7 @@ Territory to cover, never read out as a script: what kind of thing this is and w
 
 Model the design as a tree. Every decision branches into the decisions that hang off it: choosing an auth model unblocks session storage; choosing a storage engine unblocks the migration shape.
 
-Work the tree in rounds: read [references/question-rounds.md](references/question-rounds.md) before the first one, and format every question as it shows. Settled decisions reshape the tree: they push the frontier (the questions you can ask now) outward and unblock the ones that depended on them.
+Work the tree in rounds: read [references/question-rounds.md](references/question-rounds.md) before the first one, and format every question as it shows. Each settled decision unblocks the questions that hang off it.
 
 **Facts are your job; decisions are the user's.** When a question needs a fact from the environment, dispatch an explorer subagent to find it. Do not ask the user what you can look up. Do not block the whole round on it: the exploration is an unsettled prerequisite, so only the downstream questions wait; ask the rest of the frontier now.
 

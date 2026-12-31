@@ -37,7 +37,8 @@ output connectors or signals, and a shared parameter or constant two blocks read
 
 In sections 2 and 3, the constraints and out-of-scope items the architect confirmed at setup
 stay first, without the marker; what you found follows under it. A constraint you found gets
-its `C-n` row when the architect confirms it.
+its `C-n` row when the architect confirms it, in this session or later through
+[add-requirements](../../add-requirements/SKILL.md).
 
 The marker stays until the architect confirms that section. A section the code says nothing
 about stays empty. Sections 1, 9, 10 and 12 hold what the architect confirmed and carry no marker.
@@ -49,7 +50,7 @@ confirmed does.
 
 For each decision on the accepted list that the code has already made, write one ADR in the
 project's ADR directory, next free number, status `proposed`. Its Context says the decision was
-found in the code, names where, and cites the R- and QG-IDs it serves; its Decision states what
+found in the code, names where, and cites the R-, QG- and C-IDs it serves; its Decision states what
 the code does. A decision off the list (an algorithm inside one block, a helper, a test layout,
 the form of an equation) goes into arc42 only.
 

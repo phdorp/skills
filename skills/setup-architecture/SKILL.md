@@ -114,10 +114,10 @@ Write what they confirmed, in this order:
    batch.
 5. The "Record architecture decisions" ADR from the template, as the next free number in the
    project's ADR directory (`0001-record-architecture-decisions.md` in a fresh project), status
-   `proposed`, its Context citing the R- and QG-IDs it serves; section 9 links it.
+   `proposed`, its Context citing the R-, QG- and C-IDs it serves; section 9 links it.
 
-6. With approval for the build changes, [install the ADR check](references/adr-checks.md) in the project's build and CI, including
-   the context map and a project-local copy of the checker.
+6. With approval for the build changes, [install the ADR check](references/adr-checks.md) in the
+   project's build and CI, including the context map and a project-local copy of the checker.
 
 Done when the confirmed items are written. Report the check command and verification status,
 or state that installation was deferred.

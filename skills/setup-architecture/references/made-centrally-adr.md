@@ -14,7 +14,7 @@ proposed
 ## Context
 
 The architect decides the architecture; contributors and agents build it. <One sentence on
-what this product needs from that line, citing the R- and QG-IDs it serves, e.g. "Sightings
+what this product needs from that line, citing the R-, QG- and C-IDs it serves, e.g. "Sightings
 must survive crashes (R-2, QG-1) and work everywhere with only Python (R-3, QG-2)".>
 
 ## Decision
