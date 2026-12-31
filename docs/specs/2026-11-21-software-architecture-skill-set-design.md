@@ -112,7 +112,14 @@ never accepts its own proposals.
   the architecture. The triage from D18 applies to the first requirements at setup too, so
   feature-level detail goes to the issue tracker from the start.
 - Specs cite the parent R-ID; they never copy the requirement.
-- The architect writes or dictates them; the agent sharpens the wording.
+- The architect writes or dictates them; the agent sharpens the wording. *(Changed 2026-12-31, by
+  the user.)* At setup the agent also interviews the architect in rounds about what they did not
+  write down, with a recommended answer per question. A recommendation the architect accepts, a
+  plain "yes" included, becomes a requirement; nothing is written before they confirm the updated
+  proposal. Evidence: `evals/hidden-requirements/`.
+- Constraints (budget, dates, law, mandated technology) go in arc42 section 2 with IDs `C-1`,
+  `C-2`, …, status `active` or `dropped` *(added 2026-12-31, by the user, so that later threads can
+  refer to them)*. A constraint is set from outside: it is not ranked, and it is not a decision.
 - Prioritisation: the agent proposes a ranking with a one-line reason each, points out conflicts
   between requirements, and breaks ties with pairwise questions ("if only one of R-3 and R-7 can
   be fully met, which?"). The architect sets the final order. No scoring scheme (MoSCoW etc.)
@@ -127,8 +134,8 @@ never accepts its own proposals.
   question to the architect.
 - The architect confirms and ranks the top 3–5. Goals go in arc42 section 1 (list), scenarios in
   section 10, with IDs `QG-1`… and `QS-1`… *(ID prefixes: agent's call)*.
-- The 25010 checklist is used only to ask "did you leave out something like X?"; a
-  characteristic no requirement supports is flagged, never added.
+- The 25010 checklist is used only to ask "did you leave out something like X?", without a
+  recommended answer; a characteristic no requirement supports is flagged, never added.
 
 ### D5. What counts as architectural
 
@@ -147,7 +154,7 @@ never accepts its own proposals.
 - Nygard format, all five fields required: Title, Status, Context, Decision, Consequences.
   Replaces the one-paragraph template in `domain-modeling/ADR-FORMAT.md`. Files stay
   `docs/adr/NNNN-slug.md`.
-- Context names the requirement and quality-goal IDs the decision serves.
+- Context names the requirement, quality-goal and constraint IDs the decision serves.
 - Status values: `proposed`, `accepted`, `rejected`, `superseded by ADR-NNNN`.
 - Only the architect accepts. The agent may change `proposed` to `accepted` only after explicit
   approval in the conversation, and records the date.
@@ -196,9 +203,10 @@ it.
 ### D12. Code review
 
 `code-review` gains a third axis, **Architecture**, next to Standards and Spec. It checks
-conformance to accepted ADRs, the crosscutting rules in arc42 section 8, the quality scenarios
-the change touches, and traceability (an accepted ADR naming no requirement or quality goal is a
-finding). The Standards smell baseline gains Long Method and Large Class.
+conformance to accepted ADRs, the constraints in arc42 section 2, the crosscutting rules in
+section 8, the quality scenarios the change touches, and traceability (an accepted ADR naming no
+requirement, quality goal or constraint is a finding). What recovery found in the code is no rule
+until the architect confirms it. The Standards smell baseline gains Long Method and Large Class.
 
 ### D13. One vocabulary
 

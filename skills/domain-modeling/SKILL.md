@@ -103,8 +103,8 @@ Edit only the ADRs the architect's instruction names, plus the ADR an accepted A
 and the Links of any ADR another record ties to ([ADR-FORMAT.md](./ADR-FORMAT.md)). When a decision affects another accepted
 ADR, name it in the new ADR's Consequences and in your report. ADRs are never deleted.
 
-Context cites the requirement and quality-goal IDs that already exist (`R-n`, `QG-n`, `QS-n`
-in arc42 section 1 and 10). A requirement the architect has not confirmed is named in words and
+Context cites the requirement, quality-goal and constraint IDs that already exist (`R-n`, `QG-n`,
+`QS-n`, `C-n` in arc42 sections 1, 2 and 10). A requirement the architect has not confirmed is named in words and
 listed in your report for them.
 
 ### Publication and follow-up

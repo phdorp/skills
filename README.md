@@ -329,6 +329,8 @@ Without it, a thread you start by hand reviews with `code-review`'s inline passe
   *Serves*.
 - **`QG-n` / `QS-n`**: a quality goal and its measurable scenario. Plans list the scenarios they
   must keep; the review checks them.
+- **`C-n`**: a constraint you confirmed (budget, date, law, mandated technology). Plans list the
+  ones they must keep; the review checks them, and an ADR can cite one as its reason.
 - **`ADR-nnnn`**: an architecture decision. Plans list the accepted ones they *build on* and the
   proposed ones they are *blocked by*; the review quotes the decision a change breaks.
 

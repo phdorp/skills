@@ -36,7 +36,8 @@ output connectors or signals, and a shared parameter or constant two blocks read
 ```
 
 In sections 2 and 3, the constraints and out-of-scope items the architect confirmed at setup
-stay first, without the marker; what you found follows under it.
+stay first, without the marker; what you found follows under it. A constraint you found gets
+its `C-n` row when the architect confirms it.
 
 The marker stays until the architect confirms that section. A section the code says nothing
 about stays empty. Sections 1, 9, 10 and 12 hold what the architect confirmed and carry no marker.

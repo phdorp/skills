@@ -5,8 +5,8 @@ spec says which of its requirements, quality scenarios and decisions the work re
 
 ## Read
 
-The R-list and quality goals in arc42 section 1, the quality scenarios (`QS-n`) in section 10,
-and every ADR with its status.
+The R-list and quality goals in arc42 section 1, the constraints (`C-n`) in section 2, the quality
+scenarios (`QS-n`) in section 10, and every ADR with its status.
 
 ## Write the section
 
@@ -21,7 +21,7 @@ text, so a scenario's measure stays there.
 ### Quality Requirements
 
 - **Serves:** <R-n, the parent requirements>
-- **Keeps:** <QS-n, the quality scenarios the work must still meet>
+- **Keeps:** <QS-n and C-n, the quality scenarios and constraints the work must still meet>
 - **Builds on:** <ADR reference, the accepted ADRs it relies on>
 - **Blocked by:** <ADR reference, each proposed ADR that settles a decision the work needs>
 ```

@@ -54,7 +54,7 @@ decisions made centrally, because that list decides which findings become ADRs.
 ## 2. First turn: skeleton and proposal
 
 1. For a new document, write `docs/architecture/arc42.md` from [references/arc42-skeleton.md](references/arc42-skeleton.md):
-   all twelve section headings, the empty tables of sections 1, 5 and 10, and the links of
+   all twelve section headings, the empty tables of sections 1, 2, 5 and 10, and the links of
    sections 9 and 12. For existing arc42, fill only missing structure. In a documented project, each section whose content already lives in
    another document links to it (references/arc42-skeleton.md › Existing documents). This is
    the only file this turn writes: existing documents and ADRs stay as they are.
@@ -93,8 +93,8 @@ Done when the skeleton exists and your message ends with that question.
 While the architect's reply leaves questions open, opens new ones, or adds a need whose triage
 and rank they have not seen, your next message is the proposal again, updated for their answers:
 each new need triaged, the rank and goal candidates adjusted, the constraints, out-of-scope items
-and stakeholders you heard, and the next round.
-Write no file in these turns.
+and stakeholders you heard, and the next round. End it by asking them to confirm or change the
+updated proposal and to answer the round. Write no file in these turns.
 
 Done when the frontier is empty or the architect says nothing is missing, and they have
 confirmed the proposal as last updated.
@@ -103,8 +103,9 @@ confirmed the proposal as last updated.
 
 Write what they confirmed, in this order:
 
-1. The stakeholders (section 1), the constraints (section 2), the out-of-scope items
-   (section 3), and the figures and ruled-out characteristics where the interview sorted them.
+1. The stakeholders (section 1), the constraints as `C-1` upwards (section 2), the
+   out-of-scope items (section 3), and the figures and ruled-out characteristics where the
+   interview sorted them.
 2. The R-list rows, `R-1` upwards in the confirmed order, and an issue for each feature-level
    requirement, as in [add-requirements](../add-requirements/SKILL.md) step 3.
 3. The confirmed goals and scenarios as `QG-n` (section 1) and `QS-n` (section 10). A goal

@@ -45,19 +45,7 @@ Territory to cover, never read out as a script: what kind of thing this is and w
 
 Model the design as a tree. Every decision branches into the decisions that hang off it: choosing an auth model unblocks session storage; choosing a storage engine unblocks the migration shape.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled: what you can ask now without guessing at an answer you have not heard. Ask the whole frontier in one round, then wait.
-
-Format a round:
-
-```
-❓ **Q1** - **<question title>**: <question body, including choices when useful>
-
-➡️ <your recommended answer>
-```
-
-Word each question so "yes" accepts the recommendation. Number them.
-
-Answers reshape the tree. Settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open belongs to a later round.
+Work the tree in rounds: read [references/question-rounds.md](references/question-rounds.md) before the first one, and format every question as it shows. Settled decisions reshape the tree: they push the frontier (the questions you can ask now) outward and unblock the ones that depended on them.
 
 **Facts are your job; decisions are the user's.** When a question needs a fact from the environment, dispatch an explorer subagent to find it. Do not ask the user what you can look up. Do not block the whole round on it: the exploration is an unsettled prerequisite, so only the downstream questions wait; ask the rest of the frontier now.
 

@@ -10,7 +10,8 @@ architecture.
 Collect these before dispatching; the Architecture reviewer gets them and nothing else.
 
 - **arc42 section 1:** the requirement IDs (`R-n`) and quality goal IDs (`QG-n`).
-- **arc42 section 2:** every constraint, verbatim.
+- **arc42 section 2:** every constraint (`C-n`) that is not `dropped`, verbatim. One without an ID
+  counts too; cite it by its text.
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
 - **arc42 section 10:** the quality scenarios (`QS-n`), each with its stimulus, response and
   measure.
@@ -42,8 +43,9 @@ The reviewer checks the diff against each source:
   the change keep its measure? Name the scenario and say how the change affects it, even when
   the measure still holds.
 - **Traceability:** an accepted ADR that the change adds or relies on, whose Context names no
-  `R-n`, `QG-n`, `QS-n` or section 2 constraint, is a finding: nobody can tell what it
-  serves. A legacy ADR (`accepted (legacy)` or no Status) is exempt.
+  `R-n`, `QG-n`, `QS-n` or section 2 constraint, is a finding: nobody can tell what it serves.
+  A constraint that has no `C-n` in section 2 counts when the Context states it in words. A legacy
+  ADR (`accepted (legacy)` or no Status) is exempt.
 - **Open decisions:** a change that relies on a `proposed` ADR is a finding: it depends on an
   open decision. It neither conforms to nor breaks that ADR.
 
@@ -59,7 +61,7 @@ For example, distinguish `billing/ADR-0003` from `system/ADR-0003` in a multi-co
 Each finding gives:
 
 1. The location: `file:line`.
-2. The source: `<ADR reference>` and the Decision sentence, `arc42 §2: <constraint>`,
+2. The source: `<ADR reference>` and the Decision sentence, `C-n: <constraint>`,
    `arc42 §8: <rule>`, `QS-n`, or `traceability: <ADR reference>`.
 3. The evidence: the quoted hunk.
 4. The fix: one sentence.

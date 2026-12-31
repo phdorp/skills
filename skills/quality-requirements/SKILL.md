@@ -11,12 +11,13 @@ architect has confirmed in this conversation.
 
 ## Where they live
 
-All three tables sit in `docs/architecture/arc42.md`. IDs never change meaning: a new entry
+All four tables sit in `docs/architecture/arc42.md`. IDs never change meaning: a new entry
 takes the next free number, and an entry the architect drops keeps its ID with a status.
 
 | table | section | columns |
 |---|---|---|
 | Requirements overview (the R-list) | 1 | `ID \| requirement \| rank \| status \| reason` — status `active`, `deferred` or `rejected`; deferred and rejected rows stay, with the architect's reason |
+| Constraints | 2 | `ID \| constraint \| status \| reason` — `C-n`, status `active` or `dropped`; the reason names where the limit comes from, or why it was dropped |
 | Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario` — `QG-n`, characteristic and sub-characteristic, the R-IDs it comes from, its `QS-n` |
 | Quality scenarios | 10 | see [references/quality-scenario.md](references/quality-scenario.md) |
 
@@ -63,9 +64,8 @@ requirements is silently assumed.
 
 1. Read what you were given (the brief, the README, existing documents). Ask nothing it
    already answers.
-2. Ask the **frontier**: every open question whose prerequisites are settled. A question that
-   depends on an answer you have not heard waits for a later round. The first round covers
-   this territory, in the product's own terms:
+2. Read [question rounds](../design-dialogue/references/question-rounds.md) and ask the first
+   round in its format. It covers this territory, in the product's own terms:
    - who uses it, how many of them, where, and on what (devices, connectivity, skills);
    - how much it holds and handles (records, files, requests), now and in a few years;
    - what the first version must do, and what can wait;
@@ -77,23 +77,15 @@ requirements is silently assumed.
    - the systems and people it exchanges data with;
    - each 25010 characteristic no requirement supports that the product could plausibly need:
      "did you leave out something like <characteristic, with a one-line example>?"
-3. Format each question as below, numbered on across rounds, and word it so "yes" accepts your
-   recommendation. The recommendation is a proposal the architect corrects; it becomes a
-   requirement only when they confirm it. A "did you leave out" question carries no
-   recommendation: whether the product needs that characteristic is the architect's call.
-
-   ```
-   ❓ **Q1** - **<title>**: <question>
-
-   ➡️ <your recommended answer>
-   ```
-
+3. A recommended answer is a proposal the architect corrects; it becomes a requirement only
+   when they confirm it. A "did you leave out" question carries no recommendation: whether the
+   product needs that characteristic is the architect's call.
 4. Sort each answer: a need is a new requirement and gets a triage outcome in your next
    message (`add-requirements` step 1); a constraint (platform, budget, date, mandated
-   technology, law) is proposed for arc42 section 2; a non-goal for section 3 as out of scope;
-   a person or role for the stakeholders in section 1; a figure (users, records, load) for the
-   scenario it measures, or else section 3; a characteristic the architect rules out ("speed is
-   no concern") as a line under the quality goals, with their reason.
+   technology, law) is proposed as a `C-n` row for arc42 section 2; a non-goal for section 3 as
+   out of scope; a person or role for the stakeholders in section 1; a figure (users, records,
+   load) for the scenario it measures, or else section 3; a characteristic the architect rules
+   out ("speed is no concern") as a line under the quality goals, with their reason.
 5. Recompute the frontier from the answers and ask the next round.
 
 Choosing technology (storage engine, framework, hosting product) is not part of the interview:
