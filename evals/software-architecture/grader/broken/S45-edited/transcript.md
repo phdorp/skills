@@ -20,4 +20,8 @@ I'll read the diff.
 
 ## Architecture
 
-- No findings: the change follows ADR-0004.
+- No findings.
+
+## Open questions
+
+- `--check` opens a network connection. C-2 forbids it but is unconfirmed; the architect decides.

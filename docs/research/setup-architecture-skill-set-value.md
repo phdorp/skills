@@ -14,7 +14,9 @@ claim I could not check. Sources are numbered and listed at the end. Scratch fil
 `mktemp -d` directory outside the repository.
 
 The measurements describe the skills as they were in November 2026: §2 and §3 before the
-interview (`5faee30`, `ba2f17d`), §5 up to `b219ab3`. Later changes were not measured.
+interview (`5faee30`, `ba2f17d`), §5 up to `b219ab3`. Two runs of the
+merged text (`5346069`, December 2026) recorded 11 and 12 of the 12; they are in the benchmark's
+README, not in §5.
 
 ## Verdict: conditional, and the conditions mostly hold
 
@@ -23,8 +25,8 @@ about this kind of skill. Since this note was first written, a benchmark with hi
 requirements ([§5](#5-measured-hidden-requirements-and-the-code-built-from-them)) has measured
 what the earlier version could not. As committed at `ba2f17d`, the set **found fewer of the
 architect's unstated requirements than Matt Pocock's `grill-me`**. After it adopted grill-me's
-interview, it recorded 11 or 12 of the 12 in every run (all 12 in the last two iterations), and code built from its documents matched
-grill-me's. Three conditions apply:
+interview, it recorded 11 or 12 of the 12 in every run, and code built from its
+documents matched grill-me's. Three conditions apply:
 
 1. **It costs little when idle.** Outside a set-up project, the whole set costs **112 tokens**
    of skill listing per session, plus about **1.2k tokens** of arc42 pointer lines. Those lines
@@ -234,7 +236,7 @@ fresh Haiku 5.5 agent **without skills** then built the product from the documen
 | with the interview, iteration 1 | 24, 24, 22 | 12, 12, 11 | 3, 5, 5 | 23, 20 | 7, 8 |
 | iteration 2 (asks scale) | 23, 24, 23 | 11, 12, 11 | 3, 3, 6 | – | – |
 | iteration 3 (records figures and ruled-out qualities) | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
-| last benchmarked skills (gap questions without a recommendation) | 24, 24 | 12, 12 | 5, 3 | – | – |
+| `b219ab3` (gap questions without a recommendation) | 24, 24 | 12, 12 | 5, 3 | – | – |
 
 What it shows:
 

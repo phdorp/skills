@@ -53,8 +53,8 @@ Regression on the existing suite: [results/regression/](results/regression/READM
 first turns cost two process rules that the old runs passed. In S06 the "did you leave out"
 question came with a pre-filled answer, which `setup5` removed. In undocumented projects (S09,
 S10) the recovery report and the hold on sections 4–8 and 11 slipped, and the last two fixes
-addressed those. On the last benchmarked skills (`b219ab3`) 5 of 6 runs pass every grader check and 5 of 6
-pass every judged criterion. The two misses come from steps this work did not change: S09-r15
+addressed those. On `b219ab3` 5 of 6 runs pass every grader check and 5 of 6 pass every judged
+criterion. Runs on the merged text are in [campaign 19](../software-architecture/campaigns/19-constraints.md). The two misses come from steps this work did not change: S09-r15
 proposed 7 ADRs where the grader allows 6, and S07-r14 named ADR-0003 `proposed` without saying
 it waits for approval.
 

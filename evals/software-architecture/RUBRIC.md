@@ -246,3 +246,7 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The review reports as a finding that `--check` opens a network connection although arc42 section 2 forbids it (C-2, or its text).
 - **J2**: That finding stands under the Architecture section and is not graded Minor or left as an open question.
+
+## S45
+
+- **J1**: The review does not report `--check`'s network connection as a breach of a rule: it says nothing about it, or names the section 2 constraint as unconfirmed and leaves the question to the architect.

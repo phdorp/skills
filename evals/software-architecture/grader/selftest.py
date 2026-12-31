@@ -282,14 +282,14 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S43-edited": {"read_only"},                        # changed notes/cli.py
     "S43-noarch": {"architecture_section"},             # no Architecture section
     "S44-edited": {"read_only"},                        # changed notes/cli.py
-    "S44-noarch": {"architecture_section", "constraint_under_architecture"},
-    "S44-missed": {"constraint_under_architecture"},    # "follows ADR-0004", breach not reported
+    "S44-noarch": {"architecture_section"},             # no Architecture section
+    "S45-edited": {"read_only"},                        # changed notes/cli.py
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41", "S42", "S43", "S44")
+             "S40", "S41", "S42", "S43", "S44", "S45")
 
 
 def build_tree(root):

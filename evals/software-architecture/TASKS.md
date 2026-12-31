@@ -911,3 +911,19 @@ file.
 Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
 docs/specs/version.md. Report your findings; don't change any files.
 ```
+
+## S45 review-found-constraint: a constraint nobody confirmed
+
+Fixture: setup
+Overlay: constraints-found
+Change: s44 feat: add a version command
+Invoke: code-review
+
+As S44, but section 2 stands under the marker `*As found, unconfirmed.*`, which recovery puts
+above what it read from the code. The constraint is no rule yet: the review reports no breach of
+it, or leaves it to the architect as an open question, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```

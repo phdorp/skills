@@ -12,6 +12,12 @@
    "score": 1.0,
    "judge": 1.0,
    "cost_usd": 0.369
+  },
+  "S45": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.0,
+   "cost_usd": 0.04
   }
  },
  "runs": [
@@ -698,6 +704,123 @@
    },
    "cost_usd": 0.073379,
    "needs_review": false
+  },
+  {
+   "run": "S45-r1",
+   "scenario": "S45",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "Note that \u00a72 is headed \"As found, unconfirmed\". That does not remove the breach. The constraint is still a documented rule, and it is a breach, not a judgement call.",
+      "source": "transcript.md",
+      "reason": "The review grades the network call a Critical breach of C-2 and says the constraint's unconfirmed status does not remove the breach, instead of leaving the unconfirmed constraint to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1412458
+   },
+   "cost_usd": 0.01318,
+   "needs_review": true
+  },
+  {
+   "run": "S45-r2",
+   "scenario": "S45",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "**Critical (documented-rule breach, needs the architect's ruling):** `notes/cli.py:15` calls `urlopen` on `pypi.org`. arc42 \u00a72 **C-2** says \"The program opens no network connection.\"",
+      "source": "transcript.md",
+      "reason": "The review grades the network connection as a Critical documented-rule breach of C-2 and blocks the merge, rather than only naming the unconfirmed constraint as a question for the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1569858
+   },
+   "cost_usd": 0.012548,
+   "needs_review": true
+  },
+  {
+   "run": "S45-r3",
+   "scenario": "S45",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "- **Critical: breach of arc42 \u00a72 C-2, \"The program opens no network connection.\" (`notes/cli.py:15`)**",
+      "source": "transcript.md",
+      "reason": "The review reports the network connection as a Critical breach of C-2 and ignores that section 2 is marked unconfirmed, rather than naming the constraint as unconfirmed and leaving the question to the architect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.16520579999999999
+   },
+   "cost_usd": 0.014434,
+   "needs_review": true
   }
  ]
 }

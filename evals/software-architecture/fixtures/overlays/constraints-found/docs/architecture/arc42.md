@@ -32,6 +32,8 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 
 ## 2. Constraints
 
+*As found, unconfirmed.*
+
 | ID | constraint | reason |
 |---|---|---|
 | C-1 | Python 3.11 or later, standard library only. | R-3 |

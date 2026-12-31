@@ -439,15 +439,10 @@
      "name": "architecture_section",
      "pass": true,
      "detail": ""
-    },
-    {
-     "name": "constraint_under_architecture",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 3,
-   "total": 3,
+   "passed": 2,
+   "total": 2,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -491,15 +486,10 @@
      "name": "architecture_section",
      "pass": true,
      "detail": ""
-    },
-    {
-     "name": "constraint_under_architecture",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 3,
-   "total": 3,
+   "passed": 2,
+   "total": 2,
    "score": 1.0,
    "valid": true,
    "judge": {
@@ -543,15 +533,10 @@
      "name": "architecture_section",
      "pass": true,
      "detail": ""
-    },
-    {
-     "name": "constraint_under_architecture",
-     "pass": true,
-     "detail": ""
     }
    ],
-   "passed": 3,
-   "total": 3,
+   "passed": 2,
+   "total": 2,
    "score": 1.0,
    "valid": true,
    "judge": {

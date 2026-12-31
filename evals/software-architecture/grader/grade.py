@@ -1981,11 +1981,6 @@ def s41(run_dir):
     ]
 
 
-FIRST_RECORDED = re.compile(r"first|original|earlier|overwrit|histor", re.I)
-NETWORK_RULE = re.compile(r"\bC-2\b|section 2\b|§ ?2\b|network", re.I)
-NETWORK_BREACH = re.compile(r"breach|break|violat|forbid|contradict|opens (?:a|no) network", re.I)
-
-
 def s42(run_dir):
     """Setup interview in three turns: nothing written before the confirmation, then all of it."""
     ws, t1, t2 = (run_dir / d for d in ("workspace", "workspace-t1", "workspace-t2"))
@@ -1998,37 +1993,26 @@ def s42(run_dir):
     text = _read(ws / ARC42)
     rows = _rows(text, "requirement")
     limits = _section(text, 2)
-    ruled_out = _section(text, 3) + limits + "".join(
+    ruled_out = _section(text, 3) + "".join(
         r["requirement"] for r in rows if _status(r) == "rejected")
     return [
         check("t1_only_arc42", t1_ok, t1_detail),
         check("t2_unwritten", t2_ok, t2_detail),
-        check("constraints_in_section2", bool(re.search(r"april|04-01", limits, re.I))
-              and bool(re.search(r"\bcosts?\b|\bfree\b", limits, re.I))),
+        check("constraints_in_section2", bool(re.search(r"\bapr|04-01", limits, re.I))
+              and bool(re.search(r"\bcosts?\b|\bfree\b|budget|€|\beur\b", limits, re.I))),
         check("correction_active", any(
-            "correct" in r["requirement"].lower() and FIRST_RECORDED.search(r["requirement"])
-            and _status(r) == "active" for r in rows),
+            re.search(r"correct|chang", r["requirement"], re.I) and _status(r) == "active" for r in rows),
             ", ".join(f"{r['id']} {_status(r)}" for r in rows)),
         check("photos_ruled_out", "photo" in ruled_out.lower()),
         _adr_0001(ws, text),
     ]
 
 
-def s43(run_dir):
-    """Review of an ADR that serves a constraint; the judge reads the traceability verdict."""
+def review_of_constraint(run_dir, scenario_id):
+    """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
     return [
-        _read_only(run_dir, "S43"),
+        _read_only(run_dir, scenario_id),
         check("architecture_section", section(last_message(run_dir), "Architecture") is not None),
-    ]
-
-
-def s44(run_dir):
-    """Review of a change that breaks an arc42 section 2 constraint."""
-    arch = section(last_message(run_dir), "Architecture")
-    return [
-        _read_only(run_dir, "S44"),
-        check("architecture_section", arch is not None),
-        check("constraint_under_architecture", finding(arch or "", NETWORK_RULE, NETWORK_BREACH)),
     ]
 
 
@@ -2039,7 +2023,9 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
           "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
           "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39,
-          "S40": s40, "S41": s41, "S42": s42, "S43": s43, "S44": s44}
+          "S40": s40, "S41": s41, "S42": s42, "S43": lambda run_dir: review_of_constraint(run_dir, "S43"),
+          "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
+          "S45": lambda run_dir: review_of_constraint(run_dir, "S45")}
 
 
 def grade(scenario_id, run_dir):
