@@ -10,6 +10,7 @@ architecture.
 Collect these before dispatching; the Architecture reviewer gets them and nothing else.
 
 - **arc42 section 1:** the requirement IDs (`R-n`) and quality goal IDs (`QG-n`).
+- **arc42 section 2:** every constraint, verbatim.
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
 - **arc42 section 10:** the quality scenarios (`QS-n`), each with its stimulus, response and
   measure.
@@ -24,8 +25,8 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
 
 ADRs, arc42 and other architecture notes are Architecture's sources here, not Standards'.
 
-Done when: you hold the section 1 IDs, the section 8 rules, the section 10 scenarios and the
-ADRs from every context with their identities and statuses.
+Done when: you hold the section 1 IDs, the section 2 constraints, the section 8 rules, the
+section 10 scenarios and the ADRs from every context with their identities and statuses.
 
 ## 2. Checks
 
@@ -33,18 +34,19 @@ The reviewer checks the diff against each source:
 
 - **ADR conformance:** for each accepted ADR whose area the change falls in, does the diff keep
   its Decision? Quote the Decision sentence it breaks.
-- **Section 8 rules:** does every new or changed code path follow every section 8 rule?
+- **Section 2 constraints and section 8 rules:** does every new or changed code path keep them?
 - **Quality scenarios:** for each `QS-n` whose stimulus or response the change bears on, does
   the change keep its measure? Name the scenario and say how the change affects it, even when
   the measure still holds.
 - **Traceability:** an accepted ADR that the change adds or relies on, whose Context names no
-  `R-n`, `QG-n` or `QS-n`, is a finding: nobody can tell which requirement it serves. A legacy
-  ADR (`accepted (legacy)` or no Status) is exempt.
+  `R-n`, `QG-n`, `QS-n` or section 2 constraint, is a finding: nobody can tell what it
+  serves. A legacy ADR (`accepted (legacy)` or no Status) is exempt.
 - **Open decisions:** a change that relies on a `proposed` ADR is a finding: it depends on an
   open decision. It neither conforms to nor breaks that ADR.
 
-Done when: each accepted ADR in the change's area, each section 8 rule and each touched
-scenario has a verdict, and each ADR the change adds or relies on has a traceability verdict.
+Done when: each accepted ADR in the change's area, each section 2 constraint, each section 8
+rule and each touched scenario has a verdict, and each ADR the change adds or relies on has a
+traceability verdict.
 
 ## 3. Report
 
@@ -54,13 +56,13 @@ For example, distinguish `billing/ADR-0003` from `system/ADR-0003` in a multi-co
 Each finding gives:
 
 1. The location: `file:line`.
-2. The source: `<ADR reference>` and the Decision sentence, `arc42 §8: <rule>`, `QS-n`, or
-   `traceability: <ADR reference>`.
+2. The source: `<ADR reference>` and the Decision sentence, `arc42 §2: <constraint>`,
+   `arc42 §8: <rule>`, `QS-n`, or `traceability: <ADR reference>`.
 3. The evidence: the quoted hunk.
 4. The fix: one sentence.
 
-Severity is graded as on the other axes. A breach of an accepted ADR or a section 8 rule is a
-documented-rule breach, never a judgement call.
+Severity is graded as on the other axes. A breach of an accepted ADR, a section 2
+constraint or a section 8 rule is a documented-rule breach, never a judgement call.
 
 Done when: every finding names its source.
 

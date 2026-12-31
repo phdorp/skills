@@ -104,8 +104,9 @@ and the Links of any ADR another record ties to ([ADR-FORMAT.md](./ADR-FORMAT.md
 ADR, name it in the new ADR's Consequences and in your report. ADRs are never deleted.
 
 Context cites the requirement and quality-goal IDs that already exist (`R-n`, `QG-n`, `QS-n`
-in arc42 section 1 and 10). A requirement the architect has not confirmed is named in words and
-listed in your report for them.
+in arc42 section 1 and 10), and any arc42 section 2 constraint that
+drives the decision. A requirement the architect has not confirmed is named in words and listed in
+your report for them.
 
 ### Publication and follow-up
 

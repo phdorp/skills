@@ -64,11 +64,11 @@ Smell baseline (Fowler, _Refactoring_ ch. 3). Each entry is *what it is* → *ho
 
 ## Architecture  <!-- Architecture axis only -->
 
-Sources (arc42 sections 1, 8 and 10; the ADRs with their identities and statuses):
+Sources (arc42 sections 1, 2, 8 and 10; the ADRs with their identities and statuses):
 
 {ARCHITECTURE_SOURCES}
 
-An ADR is a rule when its Status is `accepted <date>`, `accepted (legacy)` or missing (legacy). A `proposed` or `rejected` ADR is not a rule. A breach of an accepted ADR or a section 8 rule is a documented-rule breach, not a judgement call.
+An ADR is a rule when its Status is `accepted <date>`, `accepted (legacy)` or missing (legacy). A `proposed` or `rejected` ADR is not a rule. A breach of an accepted ADR, a section 2 constraint or a section 8 rule is a documented-rule breach, not a judgement call.
 
 ## Declined to judge
 
@@ -92,9 +92,9 @@ Architecture axis:
 
 - Use the supplied ADR identities for every citation, including open decisions and traceability. In multi-context projects keep the context name from `.adr-contexts.json`, as in `billing/ADR-0003`. Report missing mappings by path.
 - Each accepted ADR whose area the change falls in: does the diff keep its Decision? Quote the Decision sentence it breaks.
-- Each section 8 rule: does every new or changed code path follow it? Cite `arc42 §8: <rule>`.
+- Each section 2 constraint and section 8 rule: does every new or changed code path keep it? Cite `arc42 §2: <constraint>` or `arc42 §8: <rule>`.
 - Each quality scenario (`QS-n`) whose stimulus or response the change bears on: name it, say how the change affects it, and whether its measure still holds.
-- Traceability: an accepted ADR the change adds or relies on whose Context names no `R-n`, `QG-n` or `QS-n` is a finding. Legacy ADRs (`accepted (legacy)` or no Status) are exempt.
+- Traceability: an accepted ADR the change adds or relies on whose Context names no `R-n`, `QG-n`, `QS-n` or section 2 constraint is a finding. Legacy ADRs (`accepted (legacy)` or no Status) are exempt.
 - A change that relies on a `proposed` ADR depends on an open decision: report that.
 
 ## Calibration
