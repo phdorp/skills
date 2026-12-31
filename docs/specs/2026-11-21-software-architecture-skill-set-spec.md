@@ -46,7 +46,7 @@ Setup
 2. As an architect, I want to give my requirements in my own words and have the agent sharpen the wording and assign `R-n` IDs, so that each requirement can be referenced.
 3. As an architect, I want the agent to triage my first requirements so that only system-level ones enter arc42 section 1 and feature-level detail goes to the issue tracker, so that section 1 stays architectural.
 4. As an architect, I want the agent to propose a ranking with a one-line reason each, point out conflicts, and ask pairwise tie-breakers, so that I can set the final order quickly.
-5. As an architect, I want the agent to derive the ISO/IEC 25010 characteristics my requirements and constraints imply, each citing their IDs, so that quality goals come from my requirements and not from a checklist.
+5. As an architect, I want the agent to derive the ISO/IEC 25010 characteristics my requirements and constraints imply, each citing their IDs, so that quality goals come from my requirements and constraints and not from a checklist.
 6. As an architect, I want every proposed quality goal to come with a scenario (stimulus, environment, response, measure), so that it can be tested.
 7. As an architect, I want a goal without a measure to come back to me as an open question rather than be filed, so that nothing unverifiable enters the document.
 8. As an architect, I want the agent to interview me in rounds about what I did not write down (users, scale, scope, non-goals, platform, budget, maintainers, data and law, deadline, interfaces), with a recommended answer per question, until nothing is open, and to write nothing before I confirm the updated proposal. For characteristics no requirement or constraint supports it asks "did you leave out something like X?" without a recommendation and never adds them itself, so that I keep control of the goals. Constraints I confirm go in arc42 section 2 with `C-n` IDs, so that later work can refer to them.
@@ -118,9 +118,9 @@ Scope and safety
   References: arc42 skeleton in our own words with links to arc42.org and docs.arc42.org;
   recovery procedure; "made centrally" ADR template with the default list.
 - **`quality-requirements`** — model-invoked. Owns ranking (proposal, conflicts, pairwise
-  tie-breakers), deriving 25010:2023 characteristics with requirement-ID citations, scenario
+  tie-breakers), deriving 25010:2023 characteristics with requirement- and constraint-ID citations, scenario
   writing with the "no measure → open question" rule, the interview in rounds, and the goal-impact check
-  used after a new requirement. References: 25010:2023 table adapted from the seminar summary;
+  used after a new requirement or constraint. References: 25010:2023 table adapted from the seminar summary;
   scenario template.
 - **`add-requirements`** — user-invoked. Owns the four checks and the triage (D18),
   calls `quality-requirements` for re-ranking and goal impact, hands feature-level items to the

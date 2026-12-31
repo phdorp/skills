@@ -314,7 +314,8 @@ For each new requirement the agent:
    - *Deferred*: recorded with a reason.
    - *Rejected*: recorded with a reason.
    - *Constraint* *(added 2026-12-31)*: a limit set from outside gets the next C-ID in arc42
-     section 2 instead of an R-list row. A constraint that no longer holds keeps its row with
+     section 2 instead of an R-list row, and is checked against the quality goals. One that binds
+     again after being dropped gets a new row. A constraint that no longer holds keeps its row with
      status `dropped`, and the agent names the ADRs, goals and requirements that rest on it.
 
 Where deferred and rejected requirements are recorded is left to the builder, as long as it is

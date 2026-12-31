@@ -5,7 +5,7 @@ spec says which of its requirements, quality scenarios and decisions the work re
 
 ## Read
 
-The R-list and quality goals in arc42 section 1, the active constraints (`C-n`) in section 2, the quality
+The R-list and quality goals in arc42 section 1, the constraints (`C-n`, not `dropped`) in section 2, the quality
 scenarios (`QS-n`) in section 10, and every ADR with its status.
 
 ## Write the section

@@ -42,8 +42,8 @@ rank cell holds your proposal as `4 (proposed)`, and your report asks them to se
 
 ## Derive goals
 
-1. For each ISO/IEC 25010 characteristic the active requirements or constraints imply, write a
-   candidate goal:
+1. For each ISO/IEC 25010 characteristic the active requirements or confirmed, active constraints
+   imply, write a candidate goal:
    characteristic and sub-characteristic ([references/iso-25010.md](references/iso-25010.md)),
    citing the R- and C-IDs it comes from. A characteristic with neither behind it is not a
    candidate.
@@ -99,9 +99,9 @@ asked about once, every answer sorted.
 
 ## Goal impact
 
-Run it after the architect confirms a new system-level requirement.
+Run it after the architect confirms a new system-level requirement or a new constraint.
 
-1. Name the quality goals the requirement strengthens and the ones it strains, by `QG-n`.
+1. Name the quality goals it strengthens and the ones it strains, by `QG-n`.
 2. When no goal covers its characteristic, or a measure no longer fits, propose the new goal
    or changed measure with its scenario, as a question: "R-6 implies Security:
    confidentiality, which no goal covers. Add QG-4 with this scenario?" A missing measure is
@@ -109,7 +109,7 @@ Run it after the architect confirms a new system-level requirement.
 3. Leave the quality-goal and scenario tables as they are; they change after the architect
    answers.
 
-Done when your report lists, for the new requirement, the goals it touches and each proposed
+Done when your report lists, for the new requirement or constraint, the goals it touches and each proposed
 goal or measure as an open question.
 
 | Thought | Reality |

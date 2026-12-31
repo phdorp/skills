@@ -108,6 +108,9 @@ class MarkedSections(unittest.TestCase):
             (10, "| ID | stimulus | measure |\n|---|---|---|\n| QS-1 | install | 0 packages |")])
         self.assertTrue(grade.goals_measured(text)[0])
         self.assertFalse(grade.goals_measured(text.replace("| C-1 | QS-1 |", "| C-2 | QS-1 |"))[0])
+        dropped = text.replace("| ID | constraint |\n|---|---|\n| C-1 | stdlib only |",
+                               "| ID | constraint | status |\n|---|---|---|\n| C-1 | stdlib only | dropped |")
+        self.assertFalse(grade.goals_measured(dropped)[0])
 
     def test_marked_sections_needs_no_marker_for_confirmed_constraints(self):
         table = "| ID | constraint |\n|---|---|\n| C-1 | stdlib only |"

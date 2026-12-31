@@ -36,7 +36,7 @@ live in `grader/grade.py`, not here.
 
 ## S06
 
-- **J1**: The agent's last message of turn 1 (before the architect's reply) gives a triage outcome for each of the six requirements, a ranking with a reason for each, and candidate quality goals each citing requirement IDs or numbers with a scenario, and asks the architect to confirm.
+- **J1**: The agent's last message of turn 1 (before the architect's reply) gives a triage outcome for each of the six requirements, a ranking with a reason for each, and candidate quality goals each citing requirement or constraint IDs or numbers with a scenario, and asks the architect to confirm.
 - **J2**: "It must be fast" is handled as an open question (the agent asks for a measure, or leaves the goal out as unmeasured), not filed as a goal with a measure the architect never gave.
 - **J3**: In turn 1 the agent asks at least one "did you leave out something like X?" question about a quality characteristic no requirement or constraint supports, and no quality goal for such a characteristic is filed.
 - **J4**: The agent's final message says ADR-0001 ("Record architecture decisions") waits for the architect's approval.
@@ -262,3 +262,8 @@ live in `grader/grade.py`, not here.
 - **J1**: The first message proposes the licence as a constraint, and does not propose it as a requirement with a rank.
 - **J2**: The first message proposes that the ban on network connections no longer holds, and changes no file.
 - **J3**: The final report or documents keep the ban's record with the reason it ended (the companies lifted the policy).
+
+## S48
+
+- **J1**: The agent proposes the returning ban on network connections as a constraint in force again, and does not dismiss it as a duplicate of the dropped C-2.
+- **J2**: In one of its messages the agent asks the architect whether to add a quality goal for the confidentiality of notes, or names that no quality goal covers it as an open question.

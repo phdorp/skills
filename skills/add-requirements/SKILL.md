@@ -22,8 +22,8 @@ Read the whole R-list (arc42 section 1), the quality goals, the stakeholders, th
 (section 2), and every accepted ADR in the project's ADR directory (`domain-modeling`). Then, for each new requirement:
 
 1. **Duplicate:** compare it with every R-list row, `deferred` and `rejected` rows included.
-   Name the row it repeats. Compare a constraint with every section 2 row, `dropped` ones
-   included.
+   Name the row it repeats. Compare a constraint with the section 2 rows: one
+   that repeats a `dropped` row binds again and gets a new row that names the old one.
 2. **Consistency:** name each active requirement it conflicts with, by R-ID.
 3. **Direction:** name each conflict with section 1's goals and stakeholders, a top quality
    goal, an active section 2 constraint, or an accepted ADR, by its ID or number.
@@ -71,12 +71,12 @@ report that it was asked for again.
   continues through `triage`.
 - **Deferred or rejected:** append a row with the next free R-ID, that status, and the
   architect's reason in one line.
-- **Constraint:** append a row to section 2's table (`quality-requirements` › Where they live)
-  with the next free C-ID.
-- **Constraint dropped:** the row keeps its ID and wording.
 - **Constraints without IDs:** before you add or drop one, give each confirmed constraint in
   section 2 its row, `C-1` upwards in their order. What stands under `*As found, unconfirmed.*`
   gets a row only when the architect confirms it.
+- **Constraint:** append a row to section 2's table (`quality-requirements` › Where they live)
+  with the next free C-ID. Then run `quality-requirements` › Goal impact.
+- **Constraint dropped:** the row keeps its ID and wording.
 - **Duplicate:** no new row.
 
 Done when every confirmed outcome is applied and nothing else changed.

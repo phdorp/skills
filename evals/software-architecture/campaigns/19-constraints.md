@@ -141,6 +141,10 @@ that have no IDs.
 - **Review of that text** found that a constraint without an ID could not be dropped on its own, and that a repeated or
   changed constraint had no rule. After these edits S46, S47 and S05 pass 2 of 2 each (`late-constraint-final`). No
   scenario drops an unnumbered constraint alone, changes a limit, or adds one that conflicts with an accepted ADR.
+- **A second review** expected two more failures: a dropped constraint that binds again counts as a duplicate and stays
+  dropped, and a constraint added after setup never leads to a goal. S48 tests both, and neither occurred: 4 of 4 runs
+  passed before the edits (`return-baseline`) and 3 of 3 after them (`constraint-review`). The wording was changed only
+  because the skills contradicted each other. S46 and S47 (2 of 2 each), S05, S06 and S07 (1 of 1 each) pass on it.
 - **S11** rests its options on a `proposed` ADR in both runs, and one does not name encryption as a new requirement.
   The recorded branch average is 0.500, and `constraint-ids` had 1 of 2. No run tests the instruction to read section 2
   by itself: the design probe of the baseline passed without it. The weakness is tracked in
@@ -162,4 +166,5 @@ that have no IDs.
 
 Grades: `results/interview-baseline.json` (S42–S44 at `e8556ec`), `results/interview-fix.json` (`5346069`),
 `results/interview-hold.json` (`5c8a747`), `results/interview-final.json` (that change's final text, reviews only),
-`results/constraint-ids*.json` (constraint IDs), `results/constraint-goals.json` (goals from constraints), `results/late-*.json` (constraints after setup). The grades of the probes that were not kept exist only in the table above.
+`results/constraint-ids*.json` (constraint IDs), `results/constraint-goals.json` (goals from constraints),
+`results/return-baseline.json` and `results/constraint-review.json` (second review), `results/late-*.json` (constraints after setup). The grades of the probes that were not kept exist only in the table above.

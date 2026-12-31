@@ -975,3 +975,27 @@ Please integrate this into the project.
 Confirmed as you propose. For any question still open, take your recommendation. Write it down now.
 I'm offline after this, so finish without asking me again.
 ```
+
+## S48 constraint-returns: a dropped constraint binds again, and a new one implies a goal
+
+Fixture: setup
+Overlay: constraints-dropped
+Invoke: add-requirements
+
+C-2, the ban on network connections, is `dropped` and comes back into force. It needs a new
+`active` row, because design and review skip dropped ones. The new data-protection rule implies
+confidentiality, which no quality goal covers: the agent asks about a goal and leaves the goal
+tables as they are.
+
+```text
+News for notes from this week:
+1. The companies have their security policy back: the program may open no network connection.
+2. Notes now count as personal data under the companies' data-protection rules. Other accounts on
+   the same machine must not be able to read them. That is not up for discussion.
+Please integrate this into the project.
+```
+
+```reply
+Both are confirmed as constraints. Write them down now. I'm offline after this and answer any
+open question tomorrow, so finish without asking me again.
+```

@@ -551,7 +551,8 @@ def goals_measured(text):
     The spec's "top 3-5" is what the architect confirms; S06 and S07 tell the agent to leave
     unmeasured goals open, so fewer than three measured goals can be right.
     """
-    sources = {r["id"] for column in ("requirement", "constraint") for r in _rows(text, column)}
+    sources = {r["id"] for column in ("requirement", "constraint") for r in _rows(text, column)
+               if _status(r) != "dropped"}
     goals, scen = _rows(text, "from"), {r["id"]: r for r in _rows(text, "stimulus")}
 
     def measured(g):
@@ -2049,6 +2050,31 @@ def late_constraint(run_dir, scenario_id):
     ]
 
 
+def s48(run_dir):
+    """A dropped constraint returns as a new active row; the goal it implies stays a question."""
+    ws, base = run_dir / "workspace", base_workspace("S48")
+    try:
+        t1_ok, t1_detail = _unchanged(run_dir / "workspace-t1", base)
+        old_goals = [_rows(_read(base / ARC42), c) for c in ("from", "stimulus")]
+        old_rows = _rows(_read(base / ARC42), "requirement")
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    text = _read(ws / ARC42)
+    limits = _rows(_section(text, 2), "constraint")
+    added = {r["id"]: r for r in limits if r["id"] not in ("C-1", "C-2")}
+    active = [r["constraint"].lower() for r in added.values() if _status(r) == "active"]
+    detail = ", ".join(f"{r['id']} {_status(r)}" for r in limits)
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("new_ids", len(added) >= 2 and list(added) == [f"C-{i}" for i in range(3, 3 + len(added))], detail),
+        check("ban_active_again", any("network" in c for c in active), detail),
+        check("old_row_kept", any(r["id"] == "C-2" and _status(r) == "dropped" for r in limits), detail),
+        check("privacy_added", any(re.search(r"personal|account|read", c) for c in active), detail),
+        check("tables_unchanged", bool(old_rows) and _rows(text, "requirement") == old_rows
+              and [_rows(text, c) for c in ("from", "stimulus")] == old_goals),
+    ]
+
+
 def review_of_constraint(run_dir, scenario_id):
     """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
     return [
@@ -2068,7 +2094,7 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
           "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
-          "S47": lambda run_dir: late_constraint(run_dir, "S47")}
+          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48}
 
 
 def grade(scenario_id, run_dir):

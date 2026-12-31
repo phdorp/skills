@@ -64,8 +64,8 @@ decisions made centrally, because that list decides which findings become ADRs.
      R-list, only the outcome remains). Offer sharper wording as a proposal.
    - **Rank:** the system-level requirements in a proposed order, a one-line reason for each
      (`quality-requirements` › Rank).
-   - **Quality goals:** the candidates the system-level requirements imply, with their
-     scenarios, and the open questions for any goal without a measure
+   - **Quality goals:** the candidates the system-level requirements and the constraints imply, with
+     their scenarios, and the open questions for any goal without a measure
      (`quality-requirements` › Derive goals). A feature-level requirement gets no R-ID and
      no goal.
    - **Interview:** the first round of questions (`quality-requirements` › Interview), after
