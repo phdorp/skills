@@ -41,7 +41,8 @@ and the regression workspaces are not tracked here; they are in commit `8709283`
 | `setup2` | + Interview in rounds | 24, 24, 22 | 12, 12, 11 | 3, 5, 5 | 23, 20 | 7, 8 |
 | `setup3` | + asks scale | 23, 24, 23 | 11, 12, 11 | 3, 3, 6 | – | – |
 | `setup4` | + records figures and ruled-out qualities | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
-| `setup5` | + gap questions without a recommendation (final for fresh projects) | 24, 24 | 12, 12 | 5, 3 | – | – |
+| `setup5` | + gap questions without a recommendation (last November text) | 24, 24 | 12, 12 | 5, 3 | – | – |
+| `setup6` | `5346069`: merged with later `main` and review fixes | 23, 24 | 11, 12 | 4, 3 | – | – |
 
 The builds' own tests (47–115 each) were reported passing when these runs were made, but that
 output was not kept, and the code judge ran none of them (`"tests": "none"`). H12 (live by
@@ -59,8 +60,9 @@ it waits for approval.
 
 ## Limits
 
-- The text now in `skills/` was not benchmarked: it merges `b219ab3` with later changes on `main`
-  and with fixes from review.
+- `setup6` (2026-12-31) has two design runs and no code stage, and
+  `setup-architecture` gained one table row after it (`5c8a747`). Its one miss is H7 in r1: the
+  documents never say that performance is not a concern.
 - 2–3 runs per arm, one product, Haiku as designer and builder.
 - The simulated architect gives a whole cluster of facts when a broad question touches them,
   which rewards open questions.

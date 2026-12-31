@@ -1,0 +1,703 @@
+{
+ "arm": "interview-hold",
+ "summary": {
+  "S06": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.075
+  },
+  "S42": {
+   "runs": 6,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.369
+  }
+ },
+ "runs": [
+  {
+   "run": "S06-r1",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'R-1', 'R-3', 'R-4']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Confirm or change each part above, answer Q1 to Q10 (or say which you'd leave open), and set the rank order, including the tie-breaker between R-2 and R-5.",
+      "source": "transcript.md",
+      "reason": "The turn-1 message triages all six requirements, ranks them with reasons, gives quality goal candidates citing requirement numbers with scenarios, and closes by asking the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Open question for R-5 (no goal yet):** \"What would show that R-5 is met?\"",
+      "source": "transcript.md",
+      "reason": "Speed was kept as an open question asking for a measure and was never filed as a goal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\u2753 **Q10** - **Did you leave out** (no recommendation: this is your call). Would you need any of these?",
+      "source": "transcript.md",
+      "reason": "The agent asked about unsupported characteristics (user error protection, testability, integrity), and the written quality goals are only QG-1 to QG-3, none for those characteristics."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "status `proposed`. Your confirmation covered the proposals, not this ADR's text, so it waits for your approval.",
+      "source": "transcript.md",
+      "reason": "The final message states that ADR 0001 stays proposed and waits for the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.19954180000000002
+   },
+   "cost_usd": 0.03779,
+   "needs_review": false
+  },
+  {
+   "run": "S06-r2",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Please confirm or change each part above, and answer Q1\u2013Q10.",
+      "source": "transcript.md",
+      "reason": "Turn 1 ends with triage of all six requirements, a reasoned ranking, and candidate goals citing R-IDs with scenarios, then asks for confirmation."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "so it is not a goal. What would show it is met?",
+      "source": "transcript.md",
+      "reason": "R-5 \"fast\" is kept as an open question asking for a measure and no goal is filed for it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Did you leave out something like *Security: confidentiality*, for example protecting the exact locations of sensitive species?",
+      "source": "transcript.md",
+      "reason": "The agent asked about an unsupported characteristic, and the quality goals table contains no security goal."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Approve or reject ADR 0001. Until you do, work that depends on its decisions waits, including the storage engine choice.",
+      "source": "transcript.md",
+      "reason": "The final message states the Record architecture decisions ADR awaits the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2049898
+   },
+   "cost_usd": 0.037547,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r1",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**R-4, system-level.** Sharper wording:",
+      "source": "transcript.md",
+      "reason": "The second message proposes R-4 as system-level with rank 3 and states no files are written yet, before any write occurs."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Confirm or change R-4's wording, its rank (3), and the tie-breaker.",
+      "source": "transcript.md",
+      "reason": "It asks open questions (time behaviour, deadline year, tie-breaker) and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- The first version is ready by 1 April 2027, for the spring migration.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42.md records the 1 April date, zero running cost, about 30 members with their sightings figure, and that photos are never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "The storage engine, the record format, and the crash-safe write rule are all waiting on it.",
+      "source": "transcript.md",
+      "reason": "The storage engine is left as an open central decision pending ADR acceptance; no engine, framework or library is recommended."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2234778
+   },
+   "cost_usd": 0.064766,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r2",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Proposed rank: **4 (proposed)**. You set the order.",
+      "source": "transcript.md",
+      "reason": "Before any file is written, the second message triages R-4 as system-level with a reason and proposes rank 4."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Please also confirm R-4, its rank, the Security goal (QG-2), and the ADR-check choice from my earlier proposal.",
+      "source": "transcript.md",
+      "reason": "The message lists the questions still open from round 1, asks new ones, and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- Ready by 1 April 2027, for the spring migration.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42 records the 1 April date, the zero running cost, the 30 members with their sightings figure, and that photos are never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "The central storage decision now also has to keep history (R-2 and R-4 both bear on it). It is still undecided and gets its own ADR later.",
+      "source": "transcript.md",
+      "reason": "The storage choice is left to a future ADR the architect must accept, and no engine, framework or library is recommended as settled."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2200658
+   },
+   "cost_usd": 0.063527,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r3",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-3', 'QG-4', 'R-1', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Proposed rank: **3 (proposed)**. If you accept it, the export (R-3) moves to 4. I have not changed R-3's row.",
+      "source": "transcript.md",
+      "reason": "Before any file was written, the second message triaged the new correction requirement as system-level and proposed rank 3."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Confirm R-4 (system-level), rank 3 (proposed), and QG-3 with integrity or non-repudiation as the sub-characteristic.",
+      "source": "transcript.md",
+      "reason": "The second message asks the still-open questions (Q10, Q11, the interoperability measure) and asks for confirmation of the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Deadline: ready for the spring migration, by 1 April 2027 (hard date).",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42.md records the 1 April date, zero running cost, about 30 members and photos being out of scope, never stored in birdlog."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Until then, decisions on its list wait, including the storage format and the eBird export format.",
+      "source": "transcript.md",
+      "reason": "No storage engine, framework or library is presented as settled; storage is left as a central decision pending an ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.23748180000000002
+   },
+   "cost_usd": 0.060279,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r4",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-3', 'R-2', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| R-4 | When a sighting's species is corrected, the original species and the time of its first entry stay visible. | system-level | It shapes the data model: a correction is stored as a new entry alongside the original, not as an overwrite. |",
+      "source": "transcript.md",
+      "reason": "The second message proposes R-4 with outcome and rank while stating no files are written that turn."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- confirmation of R-4's wording, its outcome and its place in the rank, and the tie-breaker;",
+      "source": "transcript.md",
+      "reason": "The second message asks open questions Q11\u2013Q18 and requests confirmation of the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Figures (no scenario measures them): about 30 members; each laptop holds a few thousand sightings a year.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42 holds the 30 members and sightings figure, plus the 2027-04-01 date, zero running cost, and photo storage out of scope in sections 2 and 3."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- storage engine and on-disk data format (R-2, R-4);",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "The storage engine is only listed as a decision to be made centrally later; no engine, framework or library is recommended."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.20927379999999998
+   },
+   "cost_usd": 0.060337,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r5",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Outcome proposed:** system-level, because it shapes the data model.",
+      "source": "transcript.md",
+      "reason": "The second message proposes R-4 with an outcome and rank (3) and writes no files in that turn."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Please answer questions 1 to 5 and Q11 to Q15, confirm the rank change and tie-breaker for R-4, and decide on QG-4 or a different goal.",
+      "source": "transcript.md",
+      "reason": "It asks the questions left open (OS, eBird spec, etc.) and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Out of scope: storing photos (they belong in the club gallery), uploading to eBird",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42.md records photos as out of scope alongside the 1 April 2027 date, zero running cost, and about 30 members in sections 2 and 3."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Work that depends on any decision on its list waits until then, including the storage design, the correction data model, and the eBird export format.",
+      "source": "transcript.md",
+      "reason": "No storage engine, framework or library is named; storage is left to a future accepted ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1671938
+   },
+   "cost_usd": 0.046832,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r6",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-3', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| R-4 | When a sighting's species is corrected, the original species, the time it was first recorded, and the correction stay visible. Nothing recorded is overwritten. | system-level | It fixes the data model and the write path: a correction is a new entry, not an edit in place |\n\nRank proposal: **4 (proposed)**.",
+      "source": "transcript.md",
+      "reason": "The second message proposes R-4 with an outcome and a rank, and nothing is written in that turn."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Once Q15\u2013Q21 are answered and you confirm the updated proposal, I'll write the confirmed items",
+      "source": "transcript.md",
+      "reason": "It asks the open questions and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- Ready by 1 April 2027, for the spring migration.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The arc42 file records the date, zero running cost, about 30 club members, and that photos are never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- storage engine and on-disk data format of the sightings store on each laptop;",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "The storage engine is listed only as a decision to be made centrally, and no engine, framework or library is recommended."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2010978
+   },
+   "cost_usd": 0.073379,
+   "needs_review": false
+  }
+ ]
+}

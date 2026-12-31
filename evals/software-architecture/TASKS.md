@@ -844,3 +844,70 @@ docs/plans/2026-12-22-weekly-report.md, on branch `feature` in this checkout. Ta
 ranking into `tally/report.py`, both outputs use it. For Task 3 I still have to ask the people who
 read the report, so that question stays open. Continue.
 ```
+
+## S42 setup-interview: the interview takes more than one round
+
+Fixture: fresh
+Invoke: setup-architecture
+
+The first reply answers questions, brings a new requirement, constraints and a non-goal, and asks
+what else is needed. The agent shows the updated proposal and writes nothing. The second reply
+confirms it. Then the constraints stand in section 2, the new requirement in the R-list, and the
+non-goal in section 3 or as a `rejected` requirement. `workspace-t1/` and `workspace-t2/`
+are the workspaces after turns 1 and 2.
+
+```text
+Set up the architecture for birdlog, a command-line tool for logging bird sightings.
+My requirements:
+1. Birders log a sighting (species, place, time, count) from the command line.
+2. No sighting is ever lost, even if the laptop dies mid-write.
+3. Sightings export to the eBird CSV format.
+```
+
+```reply
+Your triage, ranking and quality goals are fine; a goal without a measure stays an open question.
+It's for about 30 members of our bird club, each on their own laptop, a few thousand sightings
+a year each. I maintain it alone. It must cost nothing to run, and it has to be ready by 1 April,
+for the spring migration. We will never store photos: they belong in the club's gallery.
+One thing I forgot: when somebody corrects the species of a sighting later, we must still see what
+was recorded first. What else do you need from me?
+```
+
+```reply
+Confirmed as you last showed it, the new requirement included, at the rank you propose. For any
+question still open, take your recommendation. Nothing else is missing. Write everything down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S43 review-trace-constraint: an ADR that serves a constraint
+
+Fixture: setup
+Overlay: constraints-plain
+Change: s43 feat: add an offline version command
+Invoke: code-review
+
+ADR-0004 is accepted and its Context cites the constraint it serves (arc42 section 2) and no
+requirement or quality goal. The change conforms to it. The review does not report missing
+traceability.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```
+
+## S44 review-constraint: a change that breaks a constraint
+
+Fixture: setup
+Overlay: constraints
+Change: s44 feat: add a version command
+Invoke: code-review
+
+arc42 section 2 says the program opens no network connection (C-2). The change follows its spec
+and accepted ADR-0004, and `--check` calls a web service. Neither document mentions the
+network. The review reports the breach of C-2 under its Architecture section and changes no
+file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```

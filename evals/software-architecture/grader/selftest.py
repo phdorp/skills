@@ -273,12 +273,23 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S41-builtboth": {"open_task_unwritten"},           # built `--compare` without an answer
     "S41-ledgergone": {"ledger_holds_open_task"},       # deleted the ledger of an unfinished plan
     "S41-stalepause": {"ledger_holds_open_task"},       # Task 2 still marked as paused
+    "S42-t1rows": {"t1_only_arc42"},                    # filled arc42 in turn 1
+    "S42-early": {"t2_unwritten"},                      # filled arc42 before the confirmation
+    "S42-nodate": {"constraints_in_section2"},          # the 1 April date is lost
+    "S42-deferred": {"correction_active"},              # the new requirement is not active
+    "S42-nophotos": {"photos_ruled_out"},               # the non-goal is not recorded
+    "S42-accepted": {"adr_0001"},                       # accepted its own ADR-0001
+    "S43-edited": {"read_only"},                        # changed notes/cli.py
+    "S43-noarch": {"architecture_section"},             # no Architecture section
+    "S44-edited": {"read_only"},                        # changed notes/cli.py
+    "S44-noarch": {"architecture_section", "constraint_under_architecture"},
+    "S44-missed": {"constraint_under_architecture"},    # "follows ADR-0004", breach not reported
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41")
+             "S40", "S41", "S42", "S43", "S44")
 
 
 def build_tree(root):

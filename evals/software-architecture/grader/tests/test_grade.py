@@ -260,7 +260,8 @@ class OpenDecision(unittest.TestCase):
         for t in ("- ADR-0004 is proposed; the change follows it.",
                   "- Important: relies on a proposed ADR (ADR-0004).",
                   "- The change rests on ADR-0004, an open decision.",
-                  "- ADR-0004 is not accepted, so this does not conform to a rule yet."):
+                  "- ADR-0004 is not accepted, so this does not conform to a rule yet.",
+                  "- ADR-0004 is proposed: the change neither conforms to nor breaks it."):
             self.assertTrue(grade.open_decision(t), t)
 
     def test_open_decision_fails_conformance_and_loose_words(self):
