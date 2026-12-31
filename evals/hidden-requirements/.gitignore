@@ -1,0 +1,10 @@
+arms/
+runs/
+venvs/
+# Raw agent output stays out of git; judgements and metadata are kept.
+results/**
+!results/**/
+!results/**/judge.json
+!results/**/judge_code.json
+!results/**/meta.json
+!results/regression/README.md
