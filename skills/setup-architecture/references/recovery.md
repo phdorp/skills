@@ -29,7 +29,7 @@ Fill sections 2–8 and 11 of `docs/architecture/arc42.md` with what the code sh
 gets one row per block in its table. For dataflow code, the table is
 `| block | responsibility | in | out | may use |`: `in` and `out` name the block's input and
 output connectors or signals, and a shared parameter or constant two blocks read is a row's
-`may use` entry and a sentence under the table. Start each section you fill with the line:
+`may use` entry and a sentence under the table. Put this line above what you found in each section:
 
 ```markdown
 *As found, unconfirmed.*
@@ -41,7 +41,8 @@ stay first, without the marker; what you found follows under it.
 The marker stays until the architect confirms that section. A section the code says nothing
 about stays empty. Sections 1, 9, 10 and 12 hold what the architect confirmed and carry no marker.
 
-Done when every section you filled starts with the marker.
+Done when everything you found in the code stands under the marker, and nothing the architect
+confirmed does.
 
 ## 4. Propose ADRs for listed decisions
 

@@ -14,9 +14,11 @@ and return. Otherwise inspect the prior proposal, confirmations, arc42 and the "
 decisions" ADR. The first turn creates `docs/architecture/arc42.md` before anything is confirmed.
 
 - **Setup in progress:** retain the original project situation across sessions. Resume the
-  [proposal](#2-first-turn-skeleton-and-proposal) or, on confirmation, [write the confirmed items](#4-write-what-the-architect-confirmed).
-  Reuse completed rows, issues and records. If the proposal is unavailable, recover it from the
-  handoff or ask for the missing details before treating anything as confirmed.
+  [proposal](#2-first-turn-skeleton-and-proposal), the [interview](#3-interview-until-the-frontier-is-empty)
+  while questions are open or, on confirmation, [write the confirmed items](#4-write-what-the-architect-confirmed).
+  Reuse completed rows, issues and records. If the proposal or the interview's answers are
+  unavailable, recover them from the handoff or ask for the missing details before treating
+  anything as confirmed.
 - **Recovery pending in an originally undocumented project:** on approval of the written central
   ADR, start [recovery](references/recovery.md). If already accepted, retain its date and resume
   the first unfinished recovery step.
@@ -88,13 +90,13 @@ Done when the skeleton exists and your message ends with that question.
 
 ## 3. Interview until the frontier is empty
 
-While the architect's reply leaves questions open, or opens new ones, your next message is the
-proposal again, updated for their answers: each new need triaged, the rank and goal candidates
+While the architect's reply leaves questions open, opens new ones, or adds a need whose triage
+and rank they have not seen, your next message is the proposal again, updated for their answers: each new need triaged, the rank and goal candidates
 adjusted, the constraints, out-of-scope items and stakeholders you heard, and the next round.
 Write no file in these turns.
 
 Done when the frontier is empty or the architect says nothing is missing, and they have
-confirmed the proposal.
+confirmed the proposal as last updated.
 
 ## 4. Write what the architect confirmed
 

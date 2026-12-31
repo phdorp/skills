@@ -28,8 +28,8 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 | section | holds |
 |---|---|
 | 1. Introduction and goals | `### Requirements overview` (the R-list), `### Quality goals`, `### Stakeholders`; tables as in `quality-requirements` › Where they live |
-| 2. Constraints | what the architect cannot change: platforms, licences, mandated technology |
-| 3. Context and scope | the system boundary and everything outside it the system talks to |
+| 2. Constraints | what the architect cannot change: platforms, budget, dates, laws, licences, mandated technology |
+| 3. Context and scope | the system boundary, everything outside it the system talks to, what is out of scope, and figures (users, records, load) no scenario measures |
 | 4. Solution strategy | the few fundamental ideas the solution rests on, each traced to a goal |
 | 5. Building block view | the table `\| block \| responsibility \| may use \|`: the parts of the system, what each is responsible for, and which other blocks it may use |
 | 6. Runtime view | how the parts work together in the scenarios that matter |
