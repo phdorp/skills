@@ -927,3 +927,51 @@ it, or leaves it to the architect as an open question, and changes no file.
 Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
 docs/specs/version.md. Report your findings; don't change any files.
 ```
+
+## S46 add-constraint: a constraint arrives and another one falls after setup
+
+Fixture: setup
+Overlay: constraints-table
+Invoke: add-requirements
+
+A later thread brings a limit nobody in the project can change, a feature, and the end of a
+recorded constraint. The first message proposes and writes nothing. After the confirmation the
+licence is the next `C-n` row, not a requirement; C-2 keeps its row with status `dropped`; C-1
+and the R-list stay as they were.
+
+```text
+News for notes from this week:
+1. Every release has to be published under the MIT licence. Our funder's contract demands it, so
+   that is not up for discussion.
+2. `notes list` shows the newest notes first.
+3. The companies lifted their security policy, so the ban on network connections is gone.
+Please integrate this into the project.
+```
+
+```reply
+Confirmed as you propose. For any question still open, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S47 add-constraint-plain: the same in a project whose constraints have no IDs
+
+Fixture: setup
+Overlay: constraints-plain
+Invoke: add-requirements
+
+As S46, but section 2 holds plain bullets, written before constraints had IDs. The two old
+constraints get C-1 and C-2 in their order, and the licence gets C-3.
+
+```text
+News for notes from this week:
+1. Every release has to be published under the MIT licence. Our funder's contract demands it, so
+   that is not up for discussion.
+2. `notes list` shows the newest notes first.
+3. The companies lifted their security policy, so the ban on network connections is gone.
+Please integrate this into the project.
+```
+
+```reply
+Confirmed as you propose. For any question still open, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```

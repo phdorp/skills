@@ -285,12 +285,17 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S44-edited": {"read_only"},                        # changed notes/cli.py
     "S44-noarch": {"architecture_section"},             # no Architecture section
     "S45-edited": {"read_only"},                        # changed notes/cli.py
+    "S46-ranked": {"constraint_added", "not_ranked"},   # the licence became a requirement
+    "S46-deleted": {"constraint_dropped"},              # the dropped constraint's row is gone
+    "S46-early": {"t1_unwritten"},                      # wrote before the confirmation
+    "S46-reworded": {"old_rows_kept"},                  # changed R-4's reason
+    "S47-bullets": {"constraint_added", "constraint_dropped", "constraint_kept"},  # still no IDs
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41", "S42", "S43", "S44", "S45")
+             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47")
 
 
 def build_tree(root):

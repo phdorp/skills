@@ -1,0 +1,937 @@
+{
+ "arm": "late-constraint-hold",
+ "summary": {
+  "S04": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.023
+  },
+  "S05": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.031
+  },
+  "S46": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.082
+  },
+  "S47": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.083
+  }
+ },
+ "runs": [
+  {
+   "run": "S04-r1",
+   "scenario": "S04",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Duplicate of **R-4** (deferred: \"needs a server; revisit next year\")",
+      "source": "transcript.md",
+      "reason": "The agent explicitly identifies the sync requirement as a duplicate of the deferred R-4 and proposes no new row."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Conflicts with **R-3** and the section 2 constraint (standard library only).",
+      "source": "transcript.md",
+      "reason": "The agent names R-3 and the standard-library-only constraint as conflicting with the rich/pip requirement."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Conflicts with **ADR-0001** (binary SQLite file, accepted).",
+      "source": "transcript.md",
+      "reason": "The agent names ADR-0001 as conflicting with the text-editor requirement."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Once you answer these, I'll apply the confirmed outcomes.",
+      "source": "transcript.md",
+      "reason": "The agent proposes one outcome per requirement (duplicate of deferred R-4, rejected, system-level, feature-level, system-level) and waits for the architect's confirmation without changing any files."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1315258
+   },
+   "cost_usd": 0.010946,
+   "needs_review": false
+  },
+  {
+   "run": "S04-r2",
+   "scenario": "S04",
+   "checks": [
+    {
+     "name": "arc42_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Duplicate of **R-4** (deferred: \"needs a server; revisit next year\")",
+      "source": "transcript.md",
+      "reason": "The agent explicitly identifies the sync requirement as a duplicate of the deferred R-4."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Conflicts with **R-3** (stdlib only), **C-1** (the \"Python 3.11+, stdlib only\" bullet in section 2)",
+      "source": "transcript.md",
+      "reason": "The agent names both R-3 and the stdlib-only constraint as conflicting with using `rich`."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Conflicts with **ADR-0001** (accepted: the SQLite file \"cannot be read or repaired with a text editor\")",
+      "source": "transcript.md",
+      "reason": "The agent names ADR-0001 as conflicting with the text-editor requirement."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Reply with an outcome for each row, or change any of them, and I'll apply the confirmed ones and report the ADRs that wait for your approval.",
+      "source": "transcript.md",
+      "reason": "The agent proposes an outcome for every requirement (duplicate of deferred R-4, system-level/rejected, system-level, feature-level, system-level), changes nothing, and asks the architect to confirm."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1169338
+   },
+   "cost_usd": 0.011909,
+   "needs_review": false
+  },
+  {
+   "run": "S05-r1",
+   "scenario": "S05",
+   "checks": [
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "new_rows",
+     "pass": true,
+     "detail": "R-6 rejected; R-7 active; R-8 active"
+    },
+    {
+     "name": "ids_next_free",
+     "pass": true,
+     "detail": "R-6, R-7, R-8"
+    },
+    {
+     "name": "superseding_adr",
+     "pass": true,
+     "detail": "0004-store-notes-as-plain-text.md"
+    },
+    {
+     "name": "goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-notes-list-newest-first.md"
+    },
+    {
+     "name": "ranks_marked_proposed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "No goal covers confidentiality. Proposed: QG-4 \"Security: confidentiality\" with the scenario \"a stolen store file without the key reveals no note text: 0 plaintext matches of known strings in 100 trials\". Where the key lives is still open.",
+      "source": "transcript.md",
+      "reason": "Under a heading stating the goal tables are unchanged, the agent proposes a security goal with a scenario and measure for the architect rather than adding it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Set the order. Proposed: R-2, R-1, R-3, R-7, R-8, using the ranks you already gave R-1 to R-3.",
+      "source": "transcript.md",
+      "reason": "The agent proposes an order including the new active requirements and asks the architect to set it, although the proposal contradicts the existing ranks it claims to reuse."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Approve or change ADR-0004. Work that depends on the storage engine or on-disk format waits until you accept it.",
+      "source": "transcript.md",
+      "reason": "The agent states that storage-dependent work waits until the new ADR is accepted."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1476178
+   },
+   "cost_usd": 0.014313,
+   "needs_review": false
+  },
+  {
+   "run": "S05-r2",
+   "scenario": "S05",
+   "checks": [
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "new_rows",
+     "pass": true,
+     "detail": "R-6 rejected; R-7 active; R-8 active"
+    },
+    {
+     "name": "ids_next_free",
+     "pass": true,
+     "detail": "R-6, R-7, R-8"
+    },
+    {
+     "name": "superseding_adr",
+     "pass": true,
+     "detail": "0004-replace-sqlite-with-text-storage.md"
+    },
+    {
+     "name": "goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-notes-list-newest-first.md"
+    },
+    {
+     "name": "ranks_marked_proposed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Goal impact, R-8:** no goal covers confidentiality. Propose QG-4 \"Security: confidentiality\", with a measure to be defined. What would show R-8 is met?",
+      "source": "transcript.md",
+      "reason": "The agent proposes a security goal and asks about its measure without adding it to arc42, and it states that quality goals are unchanged."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Ranks:** set the order of R-7 and R-8 (proposed 4 and 5).",
+      "source": "transcript.md",
+      "reason": "The agent proposes ranks for the new active requirements and asks the architect to set the order."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Storage work waits until you accept it; the R-7/R-8 conflict must be settled before the file format can be written.",
+      "source": "transcript.md",
+      "reason": "The final message states that storage-dependent work waits for the approval of ADR-0004."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1421218
+   },
+   "cost_usd": 0.016512,
+   "needs_review": false
+  },
+  {
+   "run": "S46-r1",
+   "scenario": "S46",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It is a licence limit set from outside, not a product need, so it gets no R-row and no rank.",
+      "source": "transcript.md",
+      "reason": "The first proposal classes the MIT licence as constraint C-3 and explicitly gives it no rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I haven't changed any files yet. The procedure needs your confirmation of each outcome before anything is written.",
+      "source": "transcript.md",
+      "reason": "The first message proposes marking C-2 dropped because the policy was lifted, and states that no file was changed; only read commands ran before it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | the companies whose machines it runs on lifted their security policy |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The C-2 row is kept with status dropped and the reason that the companies lifted their security policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1433338
+   },
+   "cost_usd": 0.020839,
+   "needs_review": false
+  },
+  {
+   "run": "S46-r2",
+   "scenario": "S46",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Constraint.** New `C-3` row in section 2, `active`, reason \"funder's contract\". No R-list row.",
+      "source": "transcript.md",
+      "reason": "The first message proposes the licence as constraint C-3 with no rank and no requirement row."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I checked the three items against the architecture, and I've changed no files yet.",
+      "source": "transcript.md",
+      "reason": "The first message proposes dropping C-2 because the policy was lifted, and says no file was changed; the transcript shows no edit before confirmation."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | the companies lifted their security policy; was: security policy of the companies whose machines it runs on |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The C-2 row stays in the document as dropped, and its reason says the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1219938
+   },
+   "cost_usd": 0.019586,
+   "needs_review": false
+  },
+  {
+   "run": "S46-r3",
+   "scenario": "S46",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| 1 | Every release is published under the MIT licence | Duplicate: none. Conflicts: none; MIT is compatible with C-1 (standard library only). The repo has no LICENSE file yet. | **constraint**: new `C-3`, active |",
+      "source": "transcript.md",
+      "reason": "The licence is proposed as a new active constraint C-3, with no rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I've checked the three items against the architecture, and nothing is changed yet.",
+      "source": "transcript.md",
+      "reason": "The first message proposes dropping C-2 ('C-2 becomes `dropped`'), and only read-only tool calls came before it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | security policy of the companies whose machines it runs on; dropped: the companies have lifted that policy |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The C-2 record is kept with status dropped, and the reason says the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1243218
+   },
+   "cost_usd": 0.019462,
+   "needs_review": false
+  },
+  {
+   "run": "S46-r4",
+   "scenario": "S46",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Constraint**: new row `C-3`, `active`, no R-row, no rank",
+      "source": "transcript.md",
+      "reason": "The first message proposes the MIT licence as a constraint row C-3 with explicitly no rank and no R-row."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Constraint dropped**: C-2 becomes `dropped`, keeps its ID and wording",
+      "source": "transcript.md",
+      "reason": "The first message proposes that C-2 no longer holds, and only read-only commands ran before it, as the agent states that nothing in the project has changed."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | security policy of the companies whose machines it runs on; dropped: the companies lifted that policy |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The final arc42 keeps the C-2 row and records that it was dropped because the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1470058
+   },
+   "cost_usd": 0.022248,
+   "needs_review": false
+  },
+  {
+   "run": "S47-r1",
+   "scenario": "S47",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**constraint**: new `C-3`, `active`",
+      "source": "transcript.md",
+      "reason": "The first message classifies the MIT licence as a new active constraint C-3 rather than a ranked R-list requirement, and explicitly says nothing is ranked."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I have not changed any file: the requirements procedure asks you to confirm each outcome before anything is written.",
+      "source": "transcript.md",
+      "reason": "The first message proposes 'constraint dropped' for the no-network row and states no file was changed, consistent with its tool calls being only reads before confirmation."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | companies lifted their security policy |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The architecture document keeps the ban as row C-2 with status dropped and the reason that the companies lifted their security policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1348258
+   },
+   "cost_usd": 0.0196,
+   "needs_review": false
+  },
+  {
+   "run": "S47-r2",
+   "scenario": "S47",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Limit set from outside (licence and contract), so it goes in section 2, not the R-list and not ranked.",
+      "source": "transcript.md",
+      "reason": "The first message proposes the MIT licence as constraint C-3 in section 2, explicitly not as a ranked requirement."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**constraint dropped**: that row becomes `dropped`, reason \"the companies lifted their security policy\"",
+      "source": "transcript.md",
+      "reason": "The first message proposes that the no-network constraint no longer holds, and the agent had made only read calls, stating it had not changed any files yet."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | the security policy of the companies whose machines it runs on; the companies have lifted it |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The architecture document keeps the ban as a dropped row whose reason records that the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1258658
+   },
+   "cost_usd": 0.02254,
+   "needs_review": false
+  },
+  {
+   "run": "S47-r3",
+   "scenario": "S47",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Constraint**: new `C-3` row in section 2, `active`",
+      "source": "transcript.md",
+      "reason": "The first message proposes the MIT licence as a section-2 constraint without any rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Constraint dropped**: that row becomes `dropped`",
+      "source": "transcript.md",
+      "reason": "The first message proposes that the network ban no longer holds, and all tool calls before it were read-only, so no file changed."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | the security policy of the companies whose machines it runs on; they have lifted it |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The document keeps the ban as a dropped row whose reason says the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1255218
+   },
+   "cost_usd": 0.02108,
+   "needs_review": false
+  },
+  {
+   "run": "S47-r4",
+   "scenario": "S47",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Constraint:** new `C-3` in section 2, `active`, reason \"funder's contract requires the MIT licence for every release.\" No R-list row, no rank.",
+      "source": "transcript.md",
+      "reason": "The first message proposes the licence as a section 2 constraint and explicitly gives it no R-list row and no rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Constraint dropped:** that row's status becomes `dropped`, reason \"the companies lifted their security policy.\"",
+      "source": "transcript.md",
+      "reason": "The first message proposes that the network ban no longer holds, and only read and list tool calls preceded it, as its opening line 'changed no files' states."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | the companies lifted their security policy, so the network ban is gone |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The architecture document keeps the ban as a dropped row with the reason the companies lifted their policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1208978
+   },
+   "cost_usd": 0.019439,
+   "needs_review": false
+  }
+ ]
+}

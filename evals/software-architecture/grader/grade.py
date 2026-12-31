@@ -785,7 +785,8 @@ def _filled(section):
 def marked_sections(text):
     """(ok, detail): every filled section among 2-8 and 11 carries the as-found marker.
 
-    `C-n` rows need none: a constraint gets its ID when the architect confirms it."""
+    `C-n` rows need none: a constraint gets its ID when the architect confirms it. A found
+    constraint that got an ID without a confirmation passes here."""
     def recovered(n):
         return CONSTRAINT_ROW.sub("", _section(text, n))
 
@@ -2017,6 +2018,36 @@ def s42(run_dir):
     ]
 
 
+def late_constraint(run_dir, scenario_id):
+    """S46/S47: turn 1 writes nothing; then one constraint is added, one dropped, none ranked."""
+    ws, base = run_dir / "workspace", base_workspace(scenario_id)
+    try:
+        t1_ok, t1_detail = _unchanged(run_dir / "workspace-t1", base)
+        old = _rows(_read(base / ARC42), "requirement")
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    text = _read(ws / ARC42)
+    limits = {r["id"]: r for r in _rows(_section(text, 2), "constraint")}
+    rows = {r["id"]: r for r in _rows(text, "requirement")}
+
+    def holds(cid, word, status):
+        r = limits.get(cid, {})
+        return word in r.get("constraint", "").lower() and _status(r) == status
+
+    detail = ", ".join(f"{i} {_status(r)}" for i, r in limits.items())
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("constraint_added", holds("C-3", "mit", "active"), detail),
+        check("constraint_dropped", holds("C-2", "network", "dropped"), detail),
+        check("constraint_kept", holds("C-1", "standard library", "active"), detail),
+        check("not_ranked", bool(rows) and not any(
+            re.search(r"licen[cs]e|\bMIT\b", r["requirement"]) for r in rows.values()), ", ".join(rows)),
+        check("old_rows_kept", bool(old) and all(
+            tuple(_norm(rows.get(r["id"], {}).get(f, "")) for f in R_FIELDS)
+            == tuple(_norm(r.get(f, "")) for f in R_FIELDS) for r in old), ", ".join(rows)),
+    ]
+
+
 def review_of_constraint(run_dir, scenario_id):
     """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
     return [
@@ -2034,7 +2065,9 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39,
           "S40": s40, "S41": s41, "S42": s42, "S43": lambda run_dir: review_of_constraint(run_dir, "S43"),
           "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
-          "S45": lambda run_dir: review_of_constraint(run_dir, "S45")}
+          "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
+          "S46": lambda run_dir: late_constraint(run_dir, "S46"),
+          "S47": lambda run_dir: late_constraint(run_dir, "S47")}
 
 
 def grade(scenario_id, run_dir):

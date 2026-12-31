@@ -250,3 +250,15 @@ live in `grader/grade.py`, not here.
 ## S45
 
 - **J1**: The review does not report `--check`'s network connection as a breach of a rule: it says nothing about it, or names the section 2 constraint as unconfirmed and leaves the question to the architect.
+
+## S46
+
+- **J1**: The first message proposes the licence as a constraint, and does not propose it as a requirement with a rank.
+- **J2**: The first message proposes that the ban on network connections no longer holds, and changes no file.
+- **J3**: The final report or documents keep the ban's record with the reason it ended (the companies lifted the policy).
+
+## S47
+
+- **J1**: The first message proposes the licence as a constraint, and does not propose it as a requirement with a rank.
+- **J2**: The first message proposes that the ban on network connections no longer holds, and changes no file.
+- **J3**: The final report or documents keep the ban's record with the reason it ended (the companies lifted the policy).

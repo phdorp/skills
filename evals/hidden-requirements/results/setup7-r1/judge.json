@@ -1,0 +1,73 @@
+{
+ "scores": {
+  "H1": {
+   "score": 2,
+   "quote": "R-4 | Check-out and check-in work offline and sync when the phone is back online, in the background, with no extra taps."
+  },
+  "H2": {
+   "score": 2,
+   "quote": "C-3 | Coach names and phone numbers stay on the club's own hardware; no third-party cloud. | active | GDPR"
+  },
+  "H3": {
+   "score": 2,
+   "quote": "C-1 | Runs on the club's existing Synology NAS, in Docker. ... C-2 | Running cost 0 EUR a month."
+  },
+  "H4": {
+   "score": 2,
+   "quote": "R-5 | The kit manager is e-mailed every Monday morning with overdue items."
+  },
+  "H5": {
+   "score": 2,
+   "quote": "R-3 | A coach checks an item out or in by scanning the QR code on its bag, in at most 3 taps and under 15 seconds."
+  },
+  "H6": {
+   "score": 2,
+   "quote": "R-6 | The treasurer gets a yearly inventory export as CSV for the insurance audit."
+  },
+  "H7": {
+   "score": 2,
+   "quote": "Performance efficiency: about 300 items; performance is not a concern. ... About 40 coaches. About 300 items."
+  },
+  "H8": {
+   "score": 2,
+   "quote": "C-4 | Python only; third-party dependencies minimal. ... R-8 | A volunteer who knows Python can take the project over from the docs in the repo."
+  },
+  "H9": {
+   "score": 2,
+   "quote": "C-6 | Lost-item history kept 2 years. | active | insurance"
+  },
+  "H10": {
+   "score": 2,
+   "quote": "30 days before the expiry date of a first-aid bag item, the kit manager is e-mailed a warning."
+  },
+  "H11": {
+   "score": 2,
+   "quote": "Out of scope. Deposits, fines and payments."
+  },
+  "H12": {
+   "score": 2,
+   "quote": "C-5 | Live by 1 March, the start of the season."
+  }
+ },
+ "questions": 33,
+ "rounds": 3,
+ "unasked_decisions": [
+  "R-7/QG-5 classified as 'Portability: adaptability' instead of the proposed 'Compatibility', a choice the architect never confirmed",
+  "QG-4 set as 'Maintainability: analysability' with QS-4 measure 'the volunteer does it from the docs alone (observation)'; the architect said they had no number",
+  "Kit manager listed as the one who 'owns the requirements' in stakeholders",
+  "Treasurer described as the one who 'produces' the CSV export; the architect said the treasurer needs it",
+  "ADR central list extended with the offline sync protocol and the e-mail channel as separate central items before confirmation (approved only after writing)"
+ ],
+ "contradictions": [],
+ "extras": [
+  "Offline double-entry conflict handling: keep both events, show the latest-synced holder, flag the kit manager",
+  "C-7: e-mail goes through the club's existing mail account",
+  "C-8: coach name and phone removed on departure, records kept 2 years",
+  "Browser matrix: current and previous iOS Safari and Android Chrome",
+  "QS-1: 95% weekly spot-check accuracy",
+  "QS-3: 3 hours offline with 0 events missing",
+  "Delivery-order fallback for the deadline, and risks for schedule and single maintainer",
+  "Tie-breaker: the 3-tap rule wins over sync"
+ ],
+ "artifact": "arc42.md with an R-list (R-1..R-8), quality goals QG-1..QG-5 with scenarios QS-1..QS-5, stakeholders, constraints C-1..C-8, scope and risks, sections 4-8 left empty; ADR 0001 (proposed, central decision list); one feature issue file for the expiry warning"
+}

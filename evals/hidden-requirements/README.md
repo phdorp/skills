@@ -43,6 +43,7 @@ and the regression workspaces are not tracked; see
 | `setup4` | + records figures and ruled-out qualities | 24, 24, 24 | 12, 12, 12 | 3, 3, 4 | 23, 22, 23 | 8, 8, 8 |
 | `setup5` | + gap questions without a recommendation (last November text) | 24, 24 | 12, 12 | 5, 3 | – | – |
 | `setup6` | `5346069`: merged with later `main` and review fixes | 23, 24 | 11, 12 | 4, 3 | – | – |
+| `setup7` | + constraint IDs and the question format shared with `design-dialogue` | 24, 23 | 12, 11 | 4, 4 | – | – |
 
 The builds' own tests (47–115 each) were reported passing when these runs were made, but that
 output was not kept, and the code judge ran none of them (`"tests": "none"`). H12 (live by
@@ -60,9 +61,8 @@ it waits for approval.
 
 ## Limits
 
-- `setup6` (2026-12-31) has two design runs and no code stage, and
-  `setup-architecture` gained one table row after it (`5c8a747`). Its one miss is H7 in r1: the
-  documents never say that performance is not a concern.
+- `setup6` and `setup7` (2026-12-31) have two design runs each and no code stage. Each has one
+  miss, H7 in one run: the documents never say that performance is not a concern.
 - 2–3 runs per arm, one product, Haiku as designer and builder.
 - The simulated architect gives a whole cluster of facts when a broad question touches them,
   which rewards open questions.
