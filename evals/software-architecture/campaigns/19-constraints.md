@@ -136,6 +136,9 @@ that have no IDs.
 - **The outcomes alone made that worse:** four of six runs changed arc42 before the architect confirmed ("I applied the
   two constraint outcomes you stated"). They took news, "that ban is gone", for a confirmed outcome. The final text
   says that news is a proposal like every other item.
+- **Review of that text** found that a constraint without an ID could not be dropped on its own, and that a repeated or
+  changed constraint had no rule. After these edits S46, S47 and S05 pass 2 of 2 each (`late-constraint-final`). No
+  scenario drops an unnumbered constraint alone, changes a limit, or adds one that conflicts with an accepted ADR.
 - **S11** rests its options on a `proposed` ADR in both runs, and one does not name encryption as a new requirement.
   The recorded branch average is 0.500, and `constraint-ids` had 1 of 2. No run tests the instruction to read section 2
   by itself: the design probe of the baseline passed without it.

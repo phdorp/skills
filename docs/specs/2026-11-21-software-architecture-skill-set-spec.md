@@ -122,7 +122,7 @@ Scope and safety
   writing with the "no measure → open question" rule, the interview in rounds, and the goal-impact check
   used after a new requirement. References: 25010:2023 table adapted from the seminar summary;
   scenario template.
-- **`add-requirements`** — user-invoked. Owns the four checks and the four-way triage (D18),
+- **`add-requirements`** — user-invoked. Owns the four checks and the triage (D18),
   calls `quality-requirements` for re-ranking and goal impact, hands feature-level items to the
   tracker and `triage`. `quality-requirements` points to its triage procedure for setup.
 

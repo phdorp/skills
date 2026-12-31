@@ -22,10 +22,11 @@ Read the whole R-list (arc42 section 1), the quality goals, the stakeholders, th
 (section 2), and every accepted ADR in the project's ADR directory (`domain-modeling`). Then, for each new requirement:
 
 1. **Duplicate:** compare it with every R-list row, `deferred` and `rejected` rows included.
-   Name the row it repeats.
+   Name the row it repeats. Compare a constraint with every section 2 row, `dropped` ones
+   included.
 2. **Consistency:** name each active requirement it conflicts with, by R-ID.
 3. **Direction:** name each conflict with section 1's goals and stakeholders, a top quality
-   goal, a section 2 constraint, or an accepted ADR, by its ID or number.
+   goal, an active section 2 constraint, or an accepted ADR, by its ID or number.
 4. **Outcome:** propose one, with a one-line reason:
 
 | outcome | when | what confirming it changes |
@@ -34,8 +35,8 @@ Read the whole R-list (arc42 section 1), the quality goals, the stakeholders, th
 | feature-level | it fits inside an existing requirement | an issue citing that parent R-ID; no R-list row |
 | deferred | the architect may want it later | a new R-list row, `deferred`, with their reason |
 | rejected | it conflicts with the direction | a new R-list row, `rejected`, with their reason |
-| constraint | it is a limit set from outside (budget, date, law, licence, mandated technology), not a need of the product | a new `C-n` row in section 2, `active`; no R-list row and no rank |
-| constraint dropped | a recorded constraint no longer holds | that row's status becomes `dropped`, with their reason |
+| constraint | it is a limit set from outside (budget, date, law, licence, mandated technology), not a need of the product; also when it conflicts with the direction | a new `C-n` row in section 2, `active`; no R-list row and no rank |
+| constraint dropped | a recorded constraint no longer holds; a changed limit (a moved date) is a drop and a new row | that row's status becomes `dropped`, with their reason |
 
 A duplicate gets no outcome of its own: propose "no new row" and name the row it repeats.
 
@@ -71,11 +72,11 @@ report that it was asked for again.
 - **Deferred or rejected:** append a row with the next free R-ID, that status, and the
   architect's reason in one line.
 - **Constraint:** append a row to section 2's table (`quality-requirements` › Where they live)
-  with the next free C-ID. When section 2 holds confirmed constraints without IDs, first give
-  each its row, `C-1` upwards in their order. What stands under `*As found, unconfirmed.*` gets a
-  row only when the architect confirms it.
-- **Constraint dropped:** the row keeps its ID and wording. In your report, name the accepted
-  ADRs, goals and requirements that rest on it, and ask whether each still holds.
+  with the next free C-ID.
+- **Constraint dropped:** the row keeps its ID and wording.
+- **Constraints without IDs:** before you add or drop one, give each confirmed constraint in
+  section 2 its row, `C-1` upwards in their order. What stands under `*As found, unconfirmed.*`
+  gets a row only when the architect confirms it.
 - **Duplicate:** no new row.
 
 Done when every confirmed outcome is applied and nothing else changed.
@@ -83,7 +84,8 @@ Done when every confirmed outcome is applied and nothing else changed.
 ## 4. Report
 
 List the rows you added, the issues you filed, the ADRs you drafted, and every question still
-open for the architect: the proposed ranks to set, each goal-impact question, and each ADR
+open for the architect: the proposed ranks to set, each goal-impact question, whether each
+accepted ADR, goal and requirement that rests on a dropped constraint still holds, and each ADR
 waiting for approval together with the work that waits for it ("<the change> waits until
 you accept <ADR reference>"). Use [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) for each reference.
 

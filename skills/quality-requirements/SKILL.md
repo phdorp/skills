@@ -25,7 +25,7 @@ The R-list's wording is the architect's. Sharpening a requirement is a proposal 
 them, never an edit you make.
 
 Deciding which new requirements enter the R-list (duplicate, consistency and direction checks,
-the four outcomes) is the `add-requirements` triage; at setup the first requirements go
+the outcomes) is the `add-requirements` triage; at setup the first requirements go
 through the same triage.
 
 ## Rank
