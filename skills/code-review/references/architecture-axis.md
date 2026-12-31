@@ -23,6 +23,9 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
   - Not a rule: `proposed` (an open decision) and `rejected`. A `superseded` ADR is replaced by
     the ADR that supersedes it.
 
+Leave out of sections 2 and 8 what stands under the marker `*As found, unconfirmed.*`: recovery
+read it from the code, and it is a rule only once the architect confirms it.
+
 ADRs, arc42 and other architecture notes are Architecture's sources here, not Standards'.
 
 Done when: you hold the section 1 IDs, the section 2 constraints, the section 8 rules, the
@@ -71,8 +74,8 @@ Done when: every finding names its source.
 - Dispatch a third reviewer with the Architecture block of
   [reviewer-prompt.md](reviewer-prompt.md), together with the Standards and Spec reviewers.
   Fill `{ARCHITECTURE_SOURCES}` with the sources from step 1, pasted.
-- Give the Standards reviewer no ADR or arc42 file: a breach of an ADR or a section 8 rule is
-  reported under Architecture, not Standards.
+- Give the Standards reviewer no ADR or arc42 file: a breach of an ADR, a section 2
+  constraint or a section 8 rule is reported under Architecture, not Standards.
 - Present `## Architecture` beside `## Standards` and `## Spec`, as its own section.
 - The closing line names the findings and the worst issue for each of the three axes.
 
@@ -82,7 +85,7 @@ Done when: the report has an `## Architecture` section and the closing line cove
 
 | Thought | Reality |
 |---|---|
-| "The ADR breach is a coding-standard breach" | ADRs and section 8 rules are Architecture's sources. Report it there. |
+| "The ADR breach is a coding-standard breach" | ADRs, section 2 constraints and section 8 rules are Architecture's sources. Report it there. |
 | "The ADR is proposed, but the change follows it, so it conforms" | A proposed ADR is not a rule. Report that the change depends on an open decision. |
-| "The new ADR is accepted, so it needs no check" | Accepted ADRs are what traceability checks. Name the missing ID. |
+| "The new ADR is accepted, so it needs no check" | Accepted ADRs are what traceability checks. Report it when its Context names no ID and no constraint. |
 | "No scenario's measure broke, so there is nothing to say about quality" | Name each scenario the change touches and how; a weakened scenario is a finding. |

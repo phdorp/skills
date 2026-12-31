@@ -91,8 +91,9 @@ Done when the skeleton exists and your message ends with that question.
 ## 3. Interview until the frontier is empty
 
 While the architect's reply leaves questions open, opens new ones, or adds a need whose triage
-and rank they have not seen, your next message is the proposal again, updated for their answers: each new need triaged, the rank and goal candidates
-adjusted, the constraints, out-of-scope items and stakeholders you heard, and the next round.
+and rank they have not seen, your next message is the proposal again, updated for their answers:
+each new need triaged, the rank and goal candidates adjusted, the constraints, out-of-scope items
+and stakeholders you heard, and the next round.
 Write no file in these turns.
 
 Done when the frontier is empty or the architect says nothing is missing, and they have

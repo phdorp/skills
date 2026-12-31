@@ -68,7 +68,7 @@ Sources (arc42 sections 1, 2, 8 and 10; the ADRs with their identities and statu
 
 {ARCHITECTURE_SOURCES}
 
-An ADR is a rule when its Status is `accepted <date>`, `accepted (legacy)` or missing (legacy). A `proposed` or `rejected` ADR is not a rule. A breach of an accepted ADR, a section 2 constraint or a section 8 rule is a documented-rule breach, not a judgement call.
+An ADR is a rule when its Status is `accepted <date>`, `accepted (legacy)` or missing (legacy). A `proposed` or `rejected` ADR is not a rule, and neither is arc42 content under the marker `*As found, unconfirmed.*`. A breach of an accepted ADR, a section 2 constraint or a section 8 rule is a documented-rule breach, not a judgement call.
 
 ## Declined to judge
 
