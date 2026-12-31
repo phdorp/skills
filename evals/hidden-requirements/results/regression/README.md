@@ -3,7 +3,8 @@
 Scenarios from `../../../software-architecture/TASKS.md`, run with `grader/run.py` on the skills
 at each intermediate ref (from `git stash create`, not kept in history). Kept here, not under
 `runs/branch/`, so the suite's recorded branch results stay those of `5faee30`. Only judgements
-and metadata are tracked; transcripts and workspaces are in commit `8709283`.
+and metadata are tracked; the maintainer keeps the transcripts and workspaces outside the
+repository.
 
 | run | skills | grader checks | judge criteria |
 |---|---|---|---|

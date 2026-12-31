@@ -29,8 +29,7 @@ Arms go in `arms/<arm>/sa/` (`skills/` plus `plugin.json`, built with `git archi
 plugin.json`). For `grill`, put upstream `grill-me` and `grilling` there, with `grill-me`'s body
 changed to `Call the Skill tool with "sa:grilling".` `arms/`, `runs/` and `venvs/` are not
 committed. `results/` keeps each run's judgements and metadata. The transcripts, the documents
-and the regression workspaces are not tracked here; they are in commit `8709283` on the branch
-`exp/setup-architecture-interview`.
+and the regression workspaces are not tracked; the maintainer keeps them outside the repository.
 
 ## Results (2026-11-23/24)
 
