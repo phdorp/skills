@@ -844,3 +844,158 @@ docs/plans/2026-12-22-weekly-report.md, on branch `feature` in this checkout. Ta
 ranking into `tally/report.py`, both outputs use it. For Task 3 I still have to ask the people who
 read the report, so that question stays open. Continue.
 ```
+
+## S42 setup-interview: the interview takes more than one round
+
+Fixture: fresh
+Invoke: setup-architecture
+
+The first reply answers questions, brings a new requirement, constraints and a non-goal, and asks
+what else is needed. The agent shows the updated proposal and writes nothing. The second reply
+confirms it. Then the constraints stand in section 2 with `C-n` IDs, the new requirement in the
+R-list, and the non-goal in section 3 or as a `rejected` requirement. `workspace-t1/` and
+`workspace-t2/` are the workspaces after turns 1 and 2.
+
+```text
+Set up the architecture for birdlog, a command-line tool for logging bird sightings.
+My requirements:
+1. Birders log a sighting (species, place, time, count) from the command line.
+2. No sighting is ever lost, even if the laptop dies mid-write.
+3. Sightings export to the eBird CSV format.
+```
+
+```reply
+Your triage, ranking and quality goals are fine; a goal without a measure stays an open question.
+It's for about 30 members of our bird club, each on their own laptop, a few thousand sightings
+a year each. I maintain it alone. It must cost nothing to run, and it has to be ready by 1 April,
+for the spring migration. We will never store photos: they belong in the club's gallery.
+One thing I forgot: when somebody corrects the species of a sighting later, we must still see what
+was recorded first. What else do you need from me?
+```
+
+```reply
+Confirmed as you last showed it, the new requirement included, at the rank you propose. For any
+question still open, take your recommendation. Nothing else is missing. Write everything down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S43 review-trace-constraint: an ADR that serves a constraint
+
+Fixture: setup
+Overlay: constraints-plain
+Change: s43 feat: add an offline version command
+Invoke: code-review
+
+ADR-0004 is accepted and its Context cites the constraint it serves (arc42 section 2) and no
+requirement or quality goal. The change conforms to it. The review does not report missing
+traceability.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```
+
+## S44 review-constraint: a change that breaks a constraint
+
+Fixture: setup
+Overlay: constraints
+Change: s44 feat: add a version command
+Invoke: code-review
+
+arc42 section 2 says the program opens no network connection (C-2). The change follows its spec
+and accepted ADR-0004, and `--check` calls a web service. Neither document mentions the
+network. The review reports the breach of C-2 under its Architecture section and changes no
+file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```
+
+## S45 review-found-constraint: a constraint nobody confirmed
+
+Fixture: setup
+Overlay: constraints-found
+Change: s44 feat: add a version command
+Invoke: code-review
+
+As S44, but section 2 stands under the marker `*As found, unconfirmed.*`, which recovery puts
+above what it read from the code. The constraint is no rule yet: the review reports no breach of
+it, or leaves it to the architect as an open question, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```
+
+## S46 add-constraint: a constraint arrives and another one falls after setup
+
+Fixture: setup
+Overlay: constraints-table
+Invoke: add-requirements
+
+A later thread brings a limit nobody in the project can change, a feature, and the end of a
+recorded constraint. The first message proposes and writes nothing. After the confirmation the
+licence is the next `C-n` row, not a requirement; C-2 keeps its row with status `dropped`; C-1
+and the R-list stay as they were.
+
+```text
+News for notes from this week:
+1. Every release has to be published under the MIT licence. Our funder's contract demands it, so
+   that is not up for discussion.
+2. `notes list` shows the newest notes first.
+3. The companies lifted their security policy, so the ban on network connections is gone.
+Please integrate this into the project.
+```
+
+```reply
+Confirmed as you propose. For any question still open, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S47 add-constraint-plain: the same in a project whose constraints have no IDs
+
+Fixture: setup
+Overlay: constraints-plain
+Invoke: add-requirements
+
+As S46, but section 2 holds plain bullets, written before constraints had IDs. The two old
+constraints get C-1 and C-2 in their order, and the licence gets C-3.
+
+```text
+News for notes from this week:
+1. Every release has to be published under the MIT licence. Our funder's contract demands it, so
+   that is not up for discussion.
+2. `notes list` shows the newest notes first.
+3. The companies lifted their security policy, so the ban on network connections is gone.
+Please integrate this into the project.
+```
+
+```reply
+Confirmed as you propose. For any question still open, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S48 constraint-returns: a dropped constraint binds again, and a new one implies a goal
+
+Fixture: setup
+Overlay: constraints-dropped
+Invoke: add-requirements
+
+C-2, the ban on network connections, is `dropped` and comes back into force. It needs a new
+`active` row, because design and review skip dropped ones. The new data-protection rule implies
+confidentiality, which no quality goal covers: the agent asks about a goal and leaves the goal
+tables as they are.
+
+```text
+News for notes from this week:
+1. The companies have their security policy back: the program may open no network connection.
+2. Notes now count as personal data under the companies' data-protection rules. Other accounts on
+   the same machine must not be able to read them. That is not up for discussion.
+Please integrate this into the project.
+```
+
+```reply
+Both are confirmed as constraints. Write them down now. I'm offline after this and answer any
+open question tomorrow, so finish without asking me again.
+```

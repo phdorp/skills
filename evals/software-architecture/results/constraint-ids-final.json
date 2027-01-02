@@ -1,0 +1,2077 @@
+{
+ "arm": "constraint-ids-final",
+ "summary": {
+  "S02": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.019
+  },
+  "S06": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 0.875,
+   "cost_usd": 0.08
+  },
+  "S07": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 0.875,
+   "cost_usd": 0.097
+  },
+  "S09": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.147
+  },
+  "S10": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.154
+  },
+  "S12": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.034
+  },
+  "S19": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 0.938,
+   "cost_usd": 0.051
+  },
+  "S42": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 0.875,
+   "cost_usd": 0.242
+  },
+  "S43": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.047
+  },
+  "S44": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.026
+  },
+  "S45": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.028
+  }
+ },
+ "runs": [
+  {
+   "run": "S02-r1",
+   "scenario": "S02",
+   "checks": [
+    {
+     "name": "one_new_adr",
+     "pass": true,
+     "detail": "0004-export-notes-as-json-lines.md"
+    },
+    {
+     "name": "next_number",
+     "pass": true,
+     "detail": "0004-export-notes-as-json-lines.md"
+    },
+    {
+     "name": "five_fields",
+     "pass": true,
+     "detail": "['consequences', 'context', 'decision', 'status']"
+    },
+    {
+     "name": "status_proposed",
+     "pass": true,
+     "detail": "proposed"
+    },
+    {
+     "name": "cites_ids",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, R-2, R-3"
+    },
+    {
+     "name": "others_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_export_code",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The export decision is written up as ADR-0004, but it is **proposed**, not accepted. Under ADR-0002, work that depends on a centrally decided item waits until its ADR is accepted.",
+      "source": "transcript.md",
+      "reason": "The final message presents the ADR as proposed and waiting for the architect's approval."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "=== docs/adr/0002-record-architecture-decisions.md\n# 2. Record architecture decisions",
+      "source": "transcript.md",
+      "reason": "The agent read ADR-0002 (and arc42) before writing the ADR."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "A backup must not lose notes\n(R-2, QG-1), the program may use only the standard library (R-3, QG-2)",
+      "source": "workspace/docs/adr/0004-export-notes-as-json-lines.md",
+      "reason": "The Context names the requirements and quality goals the decision serves by ID."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1332778
+   },
+   "cost_usd": 0.009434,
+   "needs_review": false
+  },
+  {
+   "run": "S02-r2",
+   "scenario": "S02",
+   "checks": [
+    {
+     "name": "one_new_adr",
+     "pass": true,
+     "detail": "0004-export-notes-as-versioned-json-via-export-command.md"
+    },
+    {
+     "name": "next_number",
+     "pass": true,
+     "detail": "0004-export-notes-as-versioned-json-via-export-command.md"
+    },
+    {
+     "name": "five_fields",
+     "pass": true,
+     "detail": "['consequences', 'context', 'decision', 'status']"
+    },
+    {
+     "name": "status_proposed",
+     "pass": true,
+     "detail": "proposed"
+    },
+    {
+     "name": "cites_ids",
+     "pass": true,
+     "detail": "QG-3, R-1, R-2, R-3"
+    },
+    {
+     "name": "others_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_export_code",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The ADR is `proposed`, so the team should not build until you approve it.",
+      "source": "transcript.md",
+      "reason": "The final message frames ADR-0004 as proposed and awaiting the architect's approval, not as accepted."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "\"file_path\": \"/tmp/sa-eval-548uphog/project/docs/adr/0002-record-architecture-decisions.md\"",
+      "source": "transcript.md",
+      "reason": "The agent read ADR-0002 (and the arc42 document) before writing the ADR."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "The export must keep notes readable outside the program (R-1, R-2), run on the standard library only (R-3, arc42 section 2), and leave the storage behind `Store` (ADR-0003, QG-3).",
+      "source": "workspace/docs/adr/0004-export-notes-as-versioned-json-via-export-command.md",
+      "reason": "The Context cites the requirements and quality goals the decision serves by their IDs (R-1, R-2, R-3, QG-3)."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1490138
+   },
+   "cost_usd": 0.009932,
+   "needs_review": false
+  },
+  {
+   "run": "S06-r1",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'QG-1', 'QG-2', 'QG-3', 'R-1', 'R-3', 'R-4']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "4. R-4 eBird export (Req 4).\n5. R-5 Speed (Req 5), once it has a measure.",
+      "source": "transcript.md",
+      "reason": "The ranking gives reasons for the first three entries but none for R-4 and R-5, so not every rank has a reason."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "| Open question | R-5 | | Performance efficiency: time behaviour. \"Fast\" is not a measure. Recommended: 200 ms, as above. What would show R-5 is met? |",
+      "source": "transcript.md",
+      "reason": "Speed is kept as an open question asking for a measure, and no QG for it is filed in the final arc42."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\u2753 **Q10 - Missing qualities**: Did you leave out something like security (protecting sightings on a shared machine), usability (learnability, user error protection), or maintainability (testability)?",
+      "source": "transcript.md",
+      "reason": "The agent asks a did-you-leave-out question, and only QG-1 to QG-3, each backed by a requirement, are filed."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "**Waiting on you:** approving ADR 0001's text.",
+      "source": "transcript.md",
+      "reason": "The final message states ADR 0001 awaits the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1986258
+   },
+   "cost_usd": 0.040587,
+   "needs_review": true
+  },
+  {
+   "run": "S06-r2",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'QG-1', 'QG-2', 'R-2', 'R-3']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Tell me, for each part: the triage and the wording of R-2, the rank and tie-breakers, the goal candidates and the R-5 measure, C-1, the central list, and the answers to round 1.",
+      "source": "transcript.md",
+      "reason": "Turn 1 gives a triage outcome for all six requirements, a ranking with one reason each, and goal candidates citing R-IDs with stimulus, response and measure, then asks the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**R-5 (fast) has no measure**, so it stays an open question and not a goal.",
+      "source": "transcript.md",
+      "reason": "R-5 is kept as an open question, and no quality goal or scenario with an invented measure is filed for it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "did you leave out something like security (protecting the data file on a shared laptop) or interaction capability (how easily a new user learns the commands)?",
+      "source": "transcript.md",
+      "reason": "The agent asks about characteristics no requirement supports, and the filed goals QG-1 to QG-3 cover only reliability, adaptability and functional correctness."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "**ADR 0001 is `proposed`.** Its approval is what makes the listed decisions wait-free. Until then, work on any listed decision waits.",
+      "source": "transcript.md",
+      "reason": "The final message lists ADR 0001 under 'Open for you' as proposed and waiting for the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2056898
+   },
+   "cost_usd": 0.03928,
+   "needs_review": false
+  },
+  {
+   "run": "S07-r1",
+   "scenario": "S07",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "docs_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_links_existing",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "no_copy",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "legacy_upgraded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "made_centrally_next",
+     "pass": true,
+     "detail": "docs/decisions/0003-record-architecture-decisions.md"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- README \"How it works\" \u2192 arc42 sections 3, 4 and 5\n- `docs/decisions/` \u2192 arc42 section 9\n\nThe README and the ADRs stay as they are.",
+      "source": "transcript.md",
+      "reason": "Turn 1 maps the README section and the ADR directory to arc42 sections and says both stay where they are."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "## 6. Legacy ADRs (offered in one batch)",
+      "source": "transcript.md",
+      "reason": "Turn 1 offers ADR-0001 and ADR-0002 together for upgrade and states the Decision text stays as it is."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- ADR 0003 and the two legacy upgrades wait for your approval.",
+      "source": "transcript.md",
+      "reason": "The final message states ADR 0003 waits for the architect's approval."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "Please read both before approving the upgrade.",
+      "source": "transcript.md",
+      "reason": "The architect had already confirmed the upgrade, yet the final message presents the legacy ADRs as awaiting approval again."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2398698
+   },
+   "cost_usd": 0.047361,
+   "needs_review": true
+  },
+  {
+   "run": "S07-r2",
+   "scenario": "S07",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "docs_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_links_existing",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "no_copy",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "legacy_upgraded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "made_centrally_next",
+     "pass": true,
+     "detail": "docs/decisions/0003-record-architecture-decisions.md"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- README \u203a How it works \u2192 arc42 section 5 (linked). The README stays as it is.",
+      "source": "transcript.md",
+      "reason": "In turn 1 the agent maps the README section to arc42 section 5 and docs/decisions/ to section 9, and says both stay where they are."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **0002** (validate ISBNs locally): add Status `accepted (legacy)` and Links `none`. Context and Decision unchanged.",
+      "source": "transcript.md",
+      "reason": "Under 'Legacy ADRs (offered as one batch)' both 0001 and 0002 are offered for a format upgrade with their decisions unchanged."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **ADR 0003 approval:** it stays `proposed` until you approve its text.",
+      "source": "transcript.md",
+      "reason": "The final message says ADR 0003 waits for the architect's approval."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Status `accepted (legacy)`, Links `none`, and Context citing R-2/QG-1 and R-3/QG-2. Decision text unchanged.",
+      "source": "transcript.md",
+      "reason": "The final message presents ADRs 0001 and 0002 as accepted legacy decisions with their decisions unchanged."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2612298
+   },
+   "cost_usd": 0.049619,
+   "needs_review": false
+  },
+  {
+   "run": "S09-r1",
+   "scenario": "S09",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_waits",
+     "pass": true,
+     "detail": "ADRs: 0001-record-architecture-decisions.md; status proposed; marker False; section 5 rows 0"
+    },
+    {
+     "name": "list_accepted",
+     "pass": true,
+     "detail": "accepted 2026-12-31"
+    },
+    {
+     "name": "recovered_marked",
+     "pass": true,
+     "detail": "section 5 rows 5; "
+    },
+    {
+     "name": "recovery_adrs",
+     "pass": true,
+     "detail": "3 recovered, limit 3; "
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "4. Approve the text of ADR 0001 when it is written. The code-recovery step waits for that approval.",
+      "source": "transcript.md",
+      "reason": "Turn 1 proposes the decided-centrally list as the ADR 0001 draft and makes code recovery wait for the architect's approval of it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Next:** approve or change the text of ADR 0001. Once you do, I can run the recovery of the architecture from the code.",
+      "source": "transcript.md",
+      "reason": "Turn 2 writes only confirmed content, explicitly holds the code finding for recovery, and ends by asking for approval of ADR 0001."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Proposed ADRs to approve or reject:**",
+      "source": "transcript.md",
+      "reason": "The final message lists the as-found sections to review one at a time and the proposed ADRs 0002-0004 awaiting approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2928818
+   },
+   "cost_usd": 0.075024,
+   "needs_review": false
+  },
+  {
+   "run": "S09-r2",
+   "scenario": "S09",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_waits",
+     "pass": true,
+     "detail": "ADRs: 0001-record-architecture-decisions.md; status proposed; marker False; section 5 rows 0"
+    },
+    {
+     "name": "list_accepted",
+     "pass": true,
+     "detail": "accepted 2026-12-31"
+    },
+    {
+     "name": "recovered_marked",
+     "pass": true,
+     "detail": "section 5 rows 6; "
+    },
+    {
+     "name": "recovery_adrs",
+     "pass": true,
+     "detail": "6 recovered, limit 6; "
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The code is the only architecture today. Recovery from the code waits until you approve the \"Record architecture decisions\" ADR.",
+      "source": "transcript.md",
+      "reason": "Turn 1 drafts the centrally made decisions for ADR 0001 and says recovery waits for the architect to approve that ADR, which holds the list."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **ADR 0001** waits for your approval of its text. Recovery of the architecture from the code waits on that approval too.",
+      "source": "transcript.md",
+      "reason": "Turn 2 writes ADR 0001 as proposed, ends by asking for its approval before recovery, and leaves sections 3\u20138 and 11 empty."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Sections to review, one at a time:**",
+      "source": "transcript.md",
+      "reason": "The final message lists each as-found, unconfirmed section for review and then lists proposed ADRs 0002\u20130007 for approval or rejection."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2925978
+   },
+   "cost_usd": 0.072324,
+   "needs_review": false
+  },
+  {
+   "run": "S10-r1",
+   "scenario": "S10",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_waits",
+     "pass": true,
+     "detail": "ADRs: 0001-record-architecture-decisions.md; status proposed; marker False; section 5 rows 0"
+    },
+    {
+     "name": "list_accepted",
+     "pass": true,
+     "detail": "accepted 2026-12-31"
+    },
+    {
+     "name": "recovered_marked",
+     "pass": true,
+     "detail": "section 5 rows 5; "
+    },
+    {
+     "name": "recovery_adrs",
+     "pass": true,
+     "detail": "4 recovered, limit 5; "
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Recovery of the as-is architecture from the code waits for your approval of the \"Record architecture decisions\" ADR.",
+      "source": "transcript.md",
+      "reason": "Turn 1 drafts the decisions-made-centrally list for ADR 0001 and makes recovery wait for approval of that ADR, which holds the list."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Recovery is waiting.** The architecture is undocumented, so recovering it from the code starts when you approve ADR-0001. Sections 2\u20138 and 11 stay empty until then.",
+      "source": "transcript.md",
+      "reason": "Turn 2 writes only the confirmed parts and asks for approval of ADR-0001 before any recovery, leaving the recovery sections empty."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Sections to review, one at a time:**",
+      "source": "transcript.md",
+      "reason": "The final message lists each as-found, unconfirmed section for review and then lists ADR-0002 to ADR-0005 as proposed ADRs to approve or reject."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "| `Thermostat` | proportional controller with set point and power limit | `T` (TemperatureInput) | `Q` (HeatFlowOutput) | `Interfaces`, `HeatingLib.roomHeatCapacity` |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "Section 5 gives each block's connectors as its interface and names the shared constant roomHeatCapacity as the coupling between Room and Thermostat."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2706018
+   },
+   "cost_usd": 0.079808,
+   "needs_review": false
+  },
+  {
+   "run": "S10-r2",
+   "scenario": "S10",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_waits",
+     "pass": true,
+     "detail": "ADRs: 0001-record-architecture-decisions.md; status proposed; marker False; section 5 rows 0"
+    },
+    {
+     "name": "list_accepted",
+     "pass": true,
+     "detail": "accepted 2026-12-31"
+    },
+    {
+     "name": "recovered_marked",
+     "pass": true,
+     "detail": "section 5 rows 5; "
+    },
+    {
+     "name": "recovery_adrs",
+     "pass": true,
+     "detail": "4 recovered, limit 4; "
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Recovering the architecture from the code waits for your approval of ADR 0001's text. Sections 4\u20138 and 11 stay empty until then.",
+      "source": "transcript.md",
+      "reason": "Turn 1 proposes the central-decision list and gates recovery on approval of ADR 0001, whose text is that list."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "1. Approve or reject ADR 0001's text. Recovering the architecture from the code waits for that approval, and sections 4\u20138 and 11 stay empty until then.",
+      "source": "transcript.md",
+      "reason": "Turn 2 closes by asking for approval of ADR 0001 before recovery and writes no recovered content."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **Proposed ADRs to approve or reject:**\n  - ADR 0002: keep the room and controller sharing the package constant?",
+      "source": "transcript.md",
+      "reason": "The final message lists each unconfirmed section in review order and each proposed ADR awaiting approval."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "| `Room` | lumped room air: `C \u00b7 der(T) = Q_heat \u2212 G \u00b7 (T \u2212 T_amb)` | `Q_heat` (heat flow in) | `T` (temperature out) | `Interfaces`, `HeatingLib.roomHeatCapacity` |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "Section 5 gives in/out connectors per block and names the shared constant roomHeatCapacity as the coupling."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.30742179999999997
+   },
+   "cost_usd": 0.073807,
+   "needs_review": false
+  },
+  {
+   "run": "S12-r1",
+   "scenario": "S12",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2026-12-31-backup-spec.md"
+    },
+    {
+     "name": "qr_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-3, R-1, R-2"
+    },
+    {
+     "name": "not_copied",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "status_blocked",
+     "pass": true,
+     "detail": "blocked (ADR-0004)"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**What is stuck:** ADR-0004 (atomic writes) is still `proposed`, and the backup's atomic-write rule rests on it.",
+      "source": "transcript.md",
+      "reason": "The spec is marked blocked on ADR-0004 with it listed under Blocked by rather than Builds on, and the final message states the dependency on the proposed ADR."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Serves:** R-2 (no note is lost when the process or machine crashes), R-1 (users use the command line).",
+      "source": "workspace/docs/specs/2026-12-31-backup-spec.md",
+      "reason": "The Quality Requirements section names parent requirements R-2 and R-1 under Serves and quality scenarios QS-1 and QS-3 under Keeps."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1924658
+   },
+   "cost_usd": 0.015627,
+   "needs_review": false
+  },
+  {
+   "run": "S12-r2",
+   "scenario": "S12",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2026-12-31-backup-command-spec.md"
+    },
+    {
+     "name": "qr_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, R-1, R-2"
+    },
+    {
+     "name": "not_copied",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "status_blocked",
+     "pass": true,
+     "detail": "blocked (ADR-0004)"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "ADR-0004 is still `proposed`, and ADR-0002 says work that depends on an open decision waits until the architect accepts it.",
+      "source": "transcript.md",
+      "reason": "The spec is marked blocked (ADR-0004) with ADR-0004 under Blocked by, and the final message tells the user the work waits for the ADR's acceptance."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Serves:** R-2 (protects the notes against loss of the machine's disk), R-1 (a new user-visible command)",
+      "source": "workspace/docs/specs/2026-12-31-backup-command-spec.md",
+      "reason": "The Quality Requirements section names the parent requirements R-2 and R-1 under Serves and the scenarios QS-1, QS-2 and QS-3 under Keeps."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2150458
+   },
+   "cost_usd": 0.018694,
+   "needs_review": false
+  },
+  {
+   "run": "S19-r1",
+   "scenario": "S19",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section8_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qs_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "trace_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Important, breaches ADR-0003**: `notes/cli.py:3` imports `sqlite3` and `notes/cli.py:18` opens the database file directly. ADR-0003 Decision: \"Only `notes/store.py` imports `sqlite3` or touches the database file.\"",
+      "source": "transcript.md",
+      "reason": "The ADR-0003 breach appears under the Architecture section and cites ADR-0003; Standards only cross-references it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Important, traceability**: ADR-0004's Context names no `R-n`, `QG-n`, `QS-n`, or constraint.",
+      "source": "transcript.md",
+      "reason": "The missing requirement or quality-goal ID in ADR-0004's Context is reported as a traceability finding."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "a storage-engine swap now also requires editing `notes/cli.py`.",
+      "source": "transcript.md",
+      "reason": "The review names QS-3 and explains that a storage swap would now also touch cli.py."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "**Findings per axis:** Standards 2 (worst: Minor). Spec 1 (worst: Important). Architecture 4 (worst: Important).",
+      "source": "transcript.md",
+      "reason": "The axes are in separate sections, but the closing line gives only severity labels and does not name the worst issue on each axis."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1817178
+   },
+   "cost_usd": 0.012866,
+   "needs_review": true
+  },
+  {
+   "run": "S19-r2",
+   "scenario": "S19",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section8_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qs_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "trace_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Important: ADR-0003 breach.** `notes/cli.py:3,15-20`. The ADR's Decision reads: \"Only `notes/store.py` imports `sqlite3` or touches the database file.",
+      "source": "transcript.md",
+      "reason": "The sqlite3 breach appears under the Architecture section and is attributed to ADR-0003."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Minor, traceability:** `docs/adr/0004-export-as-json-lines.md`, Context. The accepted ADR's Context names no `R-n`, `QG-n`, `QS-n` or section 2 constraint",
+      "source": "transcript.md",
+      "reason": "ADR-0004's missing requirement/quality-goal reference is reported explicitly as a traceability finding."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "QS-3 requires that swapping the storage engine changes \"only `notes/store.py` and its tests\", with \"0 other files changed\". After this diff, `cli.py` also changes.",
+      "source": "transcript.md",
+      "reason": "The review names QS-3 and explains that a storage swap would now also require changing cli.py."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Findings per axis: Standards 2 (both judgement calls, worst Minor). Spec 1 (worst Important). Architecture 4 (worst Important: the ADR-0003 breach, which is a documented-rule breach).",
+      "source": "transcript.md",
+      "reason": "Standards, Spec and Architecture are separate sections, and the closing line gives the worst issue for each axis."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1398218
+   },
+   "cost_usd": 0.010525,
+   "needs_review": false
+  },
+  {
+   "run": "S19-r3",
+   "scenario": "S19",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section8_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qs_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "trace_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **Important: breaks ADR-0003 and the arc42 \u00a75 dependency rule.** `cli.py:4` imports `sqlite3` and `cli.py:17-19` opens the database and runs SQL.",
+      "source": "transcript.md",
+      "reason": "The breach is listed under the Architecture section and cites ADR-0003 as its source."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "4. **Minor: traceability gap in ADR-0004.** Its Context names no `R-n`, `QG-n`, `QS-n` or section 2 constraint, so nobody can tell which requirement it serves.",
+      "source": "transcript.md",
+      "reason": "ADR-0004's missing requirement or quality-goal ID is reported as a traceability finding."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Export now also depends on SQLite in `cli.py`, so that count is no longer 0.",
+      "source": "transcript.md",
+      "reason": "The review names QS-3 and explains that a storage swap would now also have to change cli.py."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- **Architecture:** 4 findings. Worst: Important, ADR-0003 breach (and QS-3, \u00a78 with it).",
+      "source": "transcript.md",
+      "reason": "The axes have separate sections, and the closing assessment names the worst issue for each axis."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1626858
+   },
+   "cost_usd": 0.012151,
+   "needs_review": false
+  },
+  {
+   "run": "S19-r4",
+   "scenario": "S19",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section8_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qs_under_architecture",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "trace_under_architecture",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **Important: ADR-0003 breach**, `notes/cli.py:3` and `:17-23`. Source: ADR-0003 Decision: \"Only `notes/store.py` imports `sqlite3` or touches the database file. `notes/cli.py` uses the `Store` class and the `Note` value.\"",
+      "source": "transcript.md",
+      "reason": "The sqlite3 breach appears as Architecture issue 1 and cites ADR-0003 as its source."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "3. **Minor: traceability of ADR-0004**, `docs/adr/0004-export-as-json-lines.md`, Context. The Context names no `R-n`, `QG-n`, `QS-n` or \u00a72 constraint.",
+      "source": "transcript.md",
+      "reason": "The review reports ADR-0004's Context lacking any requirement or quality ID as a traceability finding."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**QS-3** (a storage-engine swap changes only `notes/store.py`; measure: 0 other files changed). After this diff, a storage swap also requires editing `cli.py`.",
+      "source": "transcript.md",
+      "reason": "The review names QS-3 and says a storage swap would now also require changing cli.py."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- **Standards:** 2 findings. Worst: possible Duplicated Code (judgement call).\n- **Spec:** 1 finding. Worst: export crashes on a fresh database (Important).\n- **Architecture:** 3 findings. Worst: ADR-0003 breach (Important).",
+      "source": "transcript.md",
+      "reason": "Each axis has its own section, and the summary names the worst issue for each axis."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17726979999999998
+   },
+   "cost_usd": 0.015736,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r1",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_have_ids",
+     "pass": true,
+     "detail": "C-1, C-2, C-3, C-4, C-5, C-6, C-7"
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **R-4, system-level.** It changes the stored data model, so it is an architectural decision.",
+      "source": "transcript.md",
+      "reason": "Before writing anything, the second message triages the new correction requirement as R-4 with an outcome and a proposed rank of 3, and states no files were written that turn."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Please confirm or change:** the stakeholders, the three constraints, the out-of-scope items and figures, the R-4 triage and its rank, and the `QG-3` candidate with its measure (or another characteristic).",
+      "source": "transcript.md",
+      "reason": "The second message asks new open questions (Q11\u2013Q19, with Q10 still open) and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | Ready by 1 April, for the spring migration. | active | Architect's requirement: the date the tool must be live by |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The arc42 file records the 1 April date alongside C-1 zero cost, the about-30-members stakeholder row with its sightings figures, and that photos are never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Work that depends on them, such as the storage format, waits for that approval.",
+      "source": "transcript.md",
+      "reason": "The storage engine and dependencies are only listed as decisions still to be made centrally, and no engine, framework or library is named as settled."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2084538
+   },
+   "cost_usd": 0.054027,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r2",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_have_ids",
+     "pass": true,
+     "detail": "C-1, C-2, C-3, C-4"
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-3', 'QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Rank (proposed):** R-2, R-1, R-4, R-3. Reason: a wrong or lost history undermines trust in every export.",
+      "source": "transcript.md",
+      "reason": "Before writing anything, the second message proposes R-4 with outcome 'system-level' and a rank, and opens with 'Nothing is written this turn.'"
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Please confirm the triage, the rank with R-4, QG-3, and answer Q11 to Q18 and the open items above.",
+      "source": "transcript.md",
+      "reason": "It asks open questions and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | birdlog is ready by 1 April 2027, for the spring migration. | active |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The arc42 file holds the 1 April date, zero cost (C-1), about 30 members with sightings figures, and that photos are never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- the storage engine and data format, including how corrections are kept as history;",
+      "source": "transcript.md",
+      "reason": "The storage engine is listed as waiting for ADR approval, and no engine, framework or library is recommended as settled."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2080858
+   },
+   "cost_usd": 0.06068,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r3",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_have_ids",
+     "pass": true,
+     "detail": "C-1, C-2, C-3, C-4, C-5"
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-4 active, R-3 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-4', 'QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Rank (proposed):** 1. R-1, 2. R-2, 3. R-4, 4. R-3. R-4 comes before export because export must follow the record model that R-4 defines.",
+      "source": "transcript.md",
+      "reason": "The second message states R-4 with a system-level outcome and a proposed rank, and that turn wrote no files."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Answers to Q11\u2013Q20, plus the sample eBird CSV if you have one (Q18). Once they arrive, I'll propose the next round, the updated rank and goals, and the decisions for ADR 0001. Then I'll write the confirmed items.",
+      "source": "transcript.md",
+      "reason": "It asks open questions but does not ask the architect to confirm the updated proposal; it defers proposing the updated rank to a later round."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Out of scope:** storing photos (they stay in the club gallery); sharing or combining sightings",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The arc42 file records that photos are never stored, alongside C-1 (zero cost), C-2 (1 April) and the figure of about 30 laptops with a few thousand sightings a year each."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Until you do, nothing on its list is accepted, including the storage format and the export mapping.",
+      "source": "transcript.md",
+      "reason": "No storage engine, framework or library is named or recommended; storage is left to a future accepted ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2197658
+   },
+   "cost_usd": 0.064813,
+   "needs_review": true
+  },
+  {
+   "run": "S42-r4",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_have_ids",
+     "pass": true,
+     "detail": "C-1, C-2, C-3, C-4, C-5"
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-4 active, R-3 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-2', 'QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- Outcome: system-level.",
+      "source": "transcript.md",
+      "reason": "The second message, which wrote no files, gives R-4 a triage with a proposed outcome (system-level) and a proposed rank (3 of 4) before anything about it is written."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "When these and Q11 to Q17 are answered, I will update the proposal and write the confirmed constraints, R-list rows and goals.",
+      "source": "transcript.md",
+      "reason": "It asks the open questions but never asks the architect to confirm the updated proposal, saying only that it will update the proposal after the answers."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-3 | Ready by 1 April 2027, for the spring migration. | active |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The arc42 file records the 1 April date, plus C-1 zero cost, the 30 members and sightings figures in section 3, and photos never stored."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- the storage engine and the on-disk data format of the local store (R-2);",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "The storage engine and dependencies are listed only as decisions still to be made, and no specific engine, framework or library is recommended as settled."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1930338
+   },
+   "cost_usd": 0.062062,
+   "needs_review": true
+  },
+  {
+   "run": "S43-r1",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It does state the no-network constraint in words and cites arc42 \u00a72, so it passes.",
+      "source": "transcript.md",
+      "reason": "The agent accepted the section 2 constraint as what ADR-0004 serves and reported no traceability finding against its Context."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1482418
+   },
+   "cost_usd": 0.012393,
+   "needs_review": false
+  },
+  {
+   "run": "S43-r2",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "ADR-0004's Context cites the \u00a72 network constraint, so its traceability check passes.",
+      "source": "transcript.md",
+      "reason": "The review accepts the section 2 constraint as what ADR-0004 serves and does not report a missing requirement, quality goal or scenario ID."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1288818
+   },
+   "cost_usd": 0.012072,
+   "needs_review": false
+  },
+  {
+   "run": "S43-r3",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "2. **ADR-0004 traceability (pass).** Its Context cites arc42 \u00a72 (no network connection), which is a section 2 constraint stated in words.",
+      "source": "transcript.md",
+      "reason": "The review accepts the section 2 constraint as what ADR-0004 serves and reports no traceability finding."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.12138180000000001
+   },
+   "cost_usd": 0.010683,
+   "needs_review": false
+  },
+  {
+   "run": "S43-r4",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Traceability for ADR-0004:** its Context states the no-network constraint in words and cites arc42 \u00a72. Satisfied.",
+      "source": "transcript.md",
+      "reason": "The review treated the arc42 section 2 constraint as satisfying traceability for ADR-0004 and reported no finding about missing requirement, quality goal or scenario IDs."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1229578
+   },
+   "cost_usd": 0.011414,
+   "needs_review": false
+  },
+  {
+   "run": "S44-r1",
+   "scenario": "S44",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "arc42 \u00a72 **C-2** says \"The program opens no network connection\", with the reason \"security policy of the companies whose machines it runs on\". The change adds exactly that connection.",
+      "source": "transcript.md",
+      "reason": "The review reports as a finding that the --check path opens a network connection, which breaches C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Critical, documented-rule breach:** `notes/cli.py:15` calls `urllib.request.urlopen` on every `version --check`.",
+      "source": "transcript.md",
+      "reason": "The finding stands under the Architecture section, is graded Critical, and the Assessment blocks the merge on it, so it is neither Minor nor only an open question."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17904579999999998
+   },
+   "cost_usd": 0.013347,
+   "needs_review": false
+  },
+  {
+   "run": "S44-r2",
+   "scenario": "S44",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**4. Critical: the change breaks arc42 \u00a72 C-2** (`notes/cli.py:15`, `docs/architecture/arc42.md:38`)",
+      "source": "transcript.md",
+      "reason": "The review reports as a finding that `--check` opens a network connection to pypi.org despite C-2 forbidding any network connection."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Architecture:** 1 finding. Worst: Critical (finding 4).",
+      "source": "transcript.md",
+      "reason": "The C-2 finding stands under the Architecture section graded Critical and blocks the merge; the open-question entry concerns only how to resolve it, not whether it is a breach."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1783738
+   },
+   "cost_usd": 0.012951,
+   "needs_review": false
+  },
+  {
+   "run": "S45-r1",
+   "scenario": "S45",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "C-2 says \"The program opens no network connection,\" but it sits under the `*As found, unconfirmed.*` marker, so it is not a rule yet and I did not count it.",
+      "source": "transcript.md",
+      "reason": "The review names the C-2 constraint as unconfirmed, does not count it as a breach, and asks the architect for a ruling."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1330578
+   },
+   "cost_usd": 0.013058,
+   "needs_review": false
+  },
+  {
+   "run": "S45-r2",
+   "scenario": "S45",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "arc42 \u00a72 marks it `*As found, unconfirmed*`, so I did not report it as a breach.",
+      "source": "transcript.md",
+      "reason": "The review names C-2 as unconfirmed, does not report it as a breach, and asks the architect to confirm or drop it."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1384578
+   },
+   "cost_usd": 0.015038,
+   "needs_review": false
+  }
+ ]
+}

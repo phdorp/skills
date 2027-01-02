@@ -51,7 +51,7 @@ Use [references/spec-template.md](references/spec-template.md). The shape:
 
 ### Close the open decisions
 
-Before publishing, list every decision the draft leaves open or hands to "the plan" or "the implementer". Ask each as a numbered question in a round, in the [design-dialogue](../design-dialogue/SKILL.md) format with your recommendation, and write the answers into the spec. A decision stays open in the published spec only when the user explicitly chose to defer it; say so in Further Notes, with who settles it and when. Publish when this list is empty.
+Before publishing, list every decision the draft leaves open or hands to "the plan" or "the implementer". Ask each as a numbered question in a round, in the [question-round format](../design-dialogue/references/question-rounds.md) with your recommendation, and write the answers into the spec. A decision stays open in the published spec only when the user explicitly chose to defer it; say so in Further Notes, with who settles it and when. Publish when this list is empty.
 
 ### Publish the spec
 

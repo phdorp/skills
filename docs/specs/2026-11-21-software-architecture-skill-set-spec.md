@@ -42,14 +42,14 @@ method, with the human as the only one who decides architecture:
 
 Setup
 
-1. As an architect starting a fresh project, I want the agent to create `docs/architecture/arc42.md` with sections 1, 5, 9 and 10 started and the rest present but empty, so that documentation grows with the project.
+1. As an architect starting a fresh project, I want the agent to create `docs/architecture/arc42.md` with sections 1, 2, 5, 9 and 10 started and the rest present but empty, so that documentation grows with the project.
 2. As an architect, I want to give my requirements in my own words and have the agent sharpen the wording and assign `R-n` IDs, so that each requirement can be referenced.
 3. As an architect, I want the agent to triage my first requirements so that only system-level ones enter arc42 section 1 and feature-level detail goes to the issue tracker, so that section 1 stays architectural.
 4. As an architect, I want the agent to propose a ranking with a one-line reason each, point out conflicts, and ask pairwise tie-breakers, so that I can set the final order quickly.
-5. As an architect, I want the agent to derive the ISO/IEC 25010 characteristics my requirements imply, each citing its requirement IDs, so that quality goals come from my requirements and not from a checklist.
+5. As an architect, I want the agent to derive the ISO/IEC 25010 characteristics my requirements and constraints imply, each citing their IDs, so that quality goals come from my requirements and constraints and not from a checklist.
 6. As an architect, I want every proposed quality goal to come with a scenario (stimulus, environment, response, measure), so that it can be tested.
 7. As an architect, I want a goal without a measure to come back to me as an open question rather than be filed, so that nothing unverifiable enters the document.
-8. As an architect, I want the agent to ask "did you leave out something like X?" for characteristics no requirement supports, and never add them itself, so that I keep control of the goals.
+8. As an architect, I want the agent to interview me in rounds about what I did not write down (users, scale, scope, non-goals, platform, budget, maintainers, data and law, deadline, interfaces), with a recommended answer per question, until nothing is open, and to write nothing before I confirm the updated proposal. For characteristics no requirement or constraint supports it asks "did you leave out something like X?" without a recommendation and never adds them itself, so that I keep control of the goals. Constraints I confirm go in arc42 section 2 with `C-n` IDs, so that later work can refer to them.
 9. As an architect, I want to confirm and rank the top 3–5 quality goals (`QG-n`) with their scenarios (`QS-n`) in arc42 sections 1 and 10, so that every later decision has something to trace to.
 10. As an architect, I want the agent to draft the "Record architecture decisions" ADR with a list of decisions made centrally and decisions left to building blocks, so that I can edit and accept the line between architecture and development.
 11. As an architect of an existing project with documentation in another form, I want the agent to map it onto arc42 sections where it already lives, without migrating it, so that nothing is duplicated.
@@ -64,12 +64,12 @@ Adding requirements
 17. As an architect, I want to run `add-requirements` with new requirements and have each checked for duplicates against the R-list and against deferred and rejected requirements.
 18. As an architect, I want each new requirement checked for consistency with existing ones, with the conflicting requirement named.
 19. As an architect, I want each checked against the project direction (arc42 section 1 goals and stakeholders, top quality goals, section 2 constraints, accepted ADRs), with the conflicting item named.
-20. As an architect, I want the agent to propose one of four outcomes per requirement (system-level, feature-level, deferred, rejected) for me to confirm, so that triage is fast but mine.
+20. As an architect, I want the agent to propose an outcome per requirement (system-level, feature-level, deferred, rejected, or a constraint added or dropped) for me to confirm, so that triage is fast but mine.
 21. As an architect, I want a confirmed system-level requirement to get the next R-ID, be re-ranked, and be checked against the quality goals, so that the goals stay current.
 22. As an architect, I want a conflict with an accepted ADR to produce a proposed superseding ADR and pause work in that area.
 23. As an architect, I want feature-level requirements to go to the tracker or a spec citing their parent R-ID, and continue through the existing `triage` skill.
 24. As an architect, I want deferred and rejected requirements to stay in the R-list with status `deferred` or `rejected`, a one-line reason, and their R-ID, so that the duplicate check reads one table and an ID never changes meaning.
-25. As an architect, I want the agent never to drop or rewrite a requirement on its own.
+25. As an architect, I want the agent never to drop or rewrite a requirement or constraint on its own.
 26. As an architect, when the agent notices a new requirement in a design conversation or during implementation, I want it to suggest `add-requirements` rather than run it.
 27. As an architect, I want `add-requirements` in a project without arc42 to offer setup first.
 
@@ -77,7 +77,7 @@ Decisions
 
 28. As an architect, I want the agent to treat a decision as architectural when it is expensive to change, crosses a module boundary, or is on the "made centrally" list, so that the trigger is concrete.
 29. As an architect, I want decisions inside one building block left to implementation with no ADR, so that small changes carry no ceremony.
-30. As an architect, I want every ADR in Nygard form with all five fields, Status required, and Context citing R-, QG- or QS-IDs.
+30. As an architect, I want every ADR in Nygard form with all five fields, Status required, and Context citing R-, QG-, QS- or C-IDs.
 31. As an architect, I want structural choices offered as 2–3 options, each tied to the quality goals it serves or hurts, with a recommendation, so that I decide on the grounds that matter.
 32. As an architect, I want an option that cannot be tied to a quality goal left out.
 33. As an architect, I want the agent to mark an ADR `accepted` only after my explicit approval, with the date.
@@ -91,12 +91,12 @@ Implementation
 38. As an architect, I want an unattended run in a repo with a pull-request remote to also open a PR containing only the ADR, where merging means accepted and closing means rejected.
 39. As an architect, I want a subagent to return a proposed ADR to the agent that started it rather than contact me.
 40. As an architect, I want no tracker issue for a proposed ADR, so that each decision lives in one place.
-41. As an architect, I want specs to carry a Quality Requirements section linking the scenarios and ADRs they rely on, and never rely on a proposed ADR.
+41. As an architect, I want specs to carry a Quality Requirements section linking the scenarios, constraints and ADRs they rely on, and never rely on a proposed ADR.
 
 Review and vocabulary
 
-42. As an architect, I want code review to report an Architecture axis separately from Standards and Spec, covering accepted-ADR conformance, arc42 section 8 rules, touched quality scenarios, and traceability.
-43. As an architect, I want an accepted ADR that names no requirement or quality goal reported as a finding, except legacy ADRs.
+42. As an architect, I want code review to report an Architecture axis separately from Standards and Spec, covering accepted-ADR conformance, confirmed arc42 section 2 constraints, section 8 rules, touched quality scenarios, and traceability.
+43. As an architect, I want an accepted ADR that names no requirement, quality goal or constraint reported as a finding, except legacy ADRs.
 44. As an architect, I want Long Method and Large Class in the smell baseline, and object-oriented-only smells marked "(OO)" with a dataflow counterpart where one exists.
 45. As an architect, I want one vocabulary (`codebase-design`) that maps module, interface and seam to object-oriented, imperative and dataflow code and carries the principles, patterns and anti-patterns from my seminar.
 46. As an architect, I want `improve-codebase-architecture` to tie each opportunity to a quality goal and route any accepted change through a proposed ADR.
@@ -118,11 +118,11 @@ Scope and safety
   References: arc42 skeleton in our own words with links to arc42.org and docs.arc42.org;
   recovery procedure; "made centrally" ADR template with the default list.
 - **`quality-requirements`** — model-invoked. Owns ranking (proposal, conflicts, pairwise
-  tie-breakers), deriving 25010:2023 characteristics with requirement-ID citations, scenario
-  writing with the "no measure → open question" rule, the gap question, and the goal-impact check
-  used after a new requirement. References: 25010:2023 table adapted from the seminar summary;
+  tie-breakers), deriving 25010:2023 characteristics with requirement- and constraint-ID citations, scenario
+  writing with the "no measure → open question" rule, the interview in rounds, and the goal-impact check
+  used after a new requirement or constraint. References: 25010:2023 table adapted from the seminar summary;
   scenario template.
-- **`add-requirements`** — user-invoked. Owns the four checks and the four-way triage (D18),
+- **`add-requirements`** — user-invoked. Owns the four checks and the triage (D18),
   calls `quality-requirements` for re-ranking and goal impact, hands feature-level items to the
   tracker and `triage`. `quality-requirements` points to its triage procedure for setup.
 
@@ -135,14 +135,14 @@ Scope and safety
 - **`design-dialogue`** — after setup only: reads arc42 and ADRs while looking before asking, asks
   which quality goals a change touches, offers structural choices per D7, suggests
   `add-requirements` for new system-level requirements.
-- **`spec-and-plan`** — spec template gains "Quality Requirements" (scenario IDs and ADRs the work
+- **`spec-and-plan`** — spec template gains "Quality Requirements" (scenario and constraint IDs and ADRs the work
   relies on, cited, not copied; parent R-IDs). A spec may not rely on a proposed ADR.
 - **`executing-plans`** — an architectural decision met mid-task is **not a Ruling**: it becomes a
   proposed ADR through `domain-modeling`, its dependent tasks pause, independent tasks continue,
   and the architect is asked at once; unattended runs follow D17. This is a fifth stop condition
   scoped to the dependent tasks, not a halt of the run.
-- **`code-review`** — Architecture axis with its own sources (accepted ADRs, arc42 section 8, the
-  quality scenarios) and its own report section; the smell baseline gains Long Method and Large
+- **`code-review`** — Architecture axis with its own sources (accepted ADRs, confirmed arc42 section 2
+  constraints and section 8 rules, the quality scenarios) and its own report section; the smell baseline gains Long Method and Large
   Class and marks OO-only smells.
 - **`codebase-design`** — paradigm mappings in the body; principles, GoF patterns, anti-patterns
   as reference files adapted from the seminar summary.
@@ -157,7 +157,8 @@ Every changed skill except `domain-modeling` gates its architecture behaviour on
 
 - `docs/architecture/arc42.md` with all 12 section headings; section 1 holds the R-list as a
   table (ID, requirement, rank, status `active | deferred | rejected`, reason), stakeholders and
-  top goals; section 10 holds QS scenarios; section 9 links to `docs/adr/`; section 12 links to
+  top goals; section 2 holds the constraints (ID, constraint, status `active | dropped`,
+  reason); section 10 holds QS scenarios; section 9 links to `docs/adr/`; section 12 links to
   `GLOSSARY.md`.
 - `docs/adr/NNNN-slug.md` in Nygard form; one titled "Record architecture decisions".
 - Unconfirmed recovered content carries the marker *as found, unconfirmed*.

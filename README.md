@@ -299,7 +299,7 @@ to the next, and you answer its questions and rule on what it proposes.
 | Step | Starts when | Skill | What it does | What comes out |
 |---|---|---|---|---|
 | 1 | You call it for setup or ADR check maintenance | [`setup-architecture`](skills/setup-architecture/SKILL.md) _(user-invoked)_ | Detects a fresh, documented or undocumented project, proposes requirements and quality goals, and writes down the ones you confirm | arc42 with ranked requirements (`R-n`), quality goals (`QG-n`) and scenarios (`QS-n`); the "Record architecture decisions" ADR, proposed; an issue per feature-level requirement |
-| 2 | You call it with each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | Checks each requirement for duplicates and conflicts with the R-list, goals, constraints and ADRs, then proposes an outcome for you to confirm | R-list rows, issues, superseding ADRs (proposed), each only after you confirm |
+| 2 | You call it with each batch of new requirements | [`add-requirements`](skills/add-requirements/SKILL.md) _(user-invoked)_ | Checks each requirement or constraint for duplicates and conflicts with the R-list, goals, constraints and ADRs, then proposes an outcome for you to confirm | R-list rows, `C-n` rows, issues, superseding ADRs (proposed), each only after you confirm |
 | 3 | You call it on new issues | [`triage`](skills/triage/SKILL.md) _(user-invoked)_ | Grills a vague issue into shape with `design-dialogue`; drafts a proposed ADR for a decision no accepted ADR settles | You choose the state subject to the [readiness check](skills/triage/SKILL.md#readiness-and-pauses). You get an agent brief or the reason the issue waits. |
 | 4 | You say "work the ready issues" or "open a thread per issue" | [`executing-plans`](skills/executing-plans/SKILL.md) | Groups the ready issues and launches one implementer session (thread or delegated task, never a subagent) per group, with a prompt that names `executing-plans` and asks for review subagents | One implementer per group; tickets with blocking edges on one integration branch |
 | 5 | An implementer gets an issue without a plan | [`spec-and-plan`](skills/spec-and-plan/SKILL.md) | Plans the issue against the current code, arc42 and the ADRs | A plan per issue: what it serves, keeps, builds on, and is blocked by |
@@ -329,6 +329,8 @@ Without it, a thread you start by hand reviews with `code-review`'s inline passe
   *Serves*.
 - **`QG-n` / `QS-n`**: a quality goal and its measurable scenario. Plans list the scenarios they
   must keep; the review checks them.
+- **`C-n`**: a constraint you confirmed (budget, date, law, mandated technology). Plans list the
+  ones they must keep; the review checks them, and an ADR can cite one as its reason.
 - **`ADR-nnnn`**: an architecture decision. Plans list the accepted ones they *build on* and the
   proposed ones they are *blocked by*; the review quotes the decision a change breaks.
 
@@ -377,8 +379,9 @@ again under [User-invoked skills](#user-invoked-skills) and can only be called b
   glossary and ADRs as decisions crystallise.
 - **[setup-architecture](skills/setup-architecture/SKILL.md)** _(user-invoked)_ - Set up a
   project's arc42 document, requirements, quality goals and "made centrally" ADR with the architect. Run it again to audit or upgrade project ADR checks without repeating setup.
-- **[quality-requirements](skills/quality-requirements/SKILL.md)** - Rank requirements and
-  derive ISO/IEC 25010 quality goals and scenarios, each confirmed by the architect.
+- **[quality-requirements](skills/quality-requirements/SKILL.md)** - Interview the architect
+  for requirements in rounds, rank them, and derive ISO/IEC 25010 quality goals and scenarios,
+  each confirmed by the architect.
 - **[add-requirements](skills/add-requirements/SKILL.md)** _(user-invoked)_ - Check new
   requirements against the architecture and apply the outcomes the architect confirms.
 - **[prototype](skills/prototype/SKILL.md)** - Throwaway code that answers one design question.

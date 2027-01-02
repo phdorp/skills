@@ -100,6 +100,24 @@ class MarkedSections(unittest.TestCase):
                          (10, "| ID | measure |\n|---|---|\n| QS-1 | 0 lost |"), (12, "No terms yet.")])
         self.assertEqual(grade.marked_sections(text), (True, ""))
 
+    def test_goals_measured_accepts_a_constraint_as_the_source(self):
+        text = self.doc([
+            (1, "| ID | requirement |\n|---|---|\n| R-1 | add items |\n\n"
+                "| ID | goal | from | scenario |\n|---|---|---|---|\n| QG-1 | installability | C-1 | QS-1 |"),
+            (2, "| ID | constraint |\n|---|---|\n| C-1 | stdlib only |"),
+            (10, "| ID | stimulus | measure |\n|---|---|---|\n| QS-1 | install | 0 packages |")])
+        self.assertTrue(grade.goals_measured(text)[0])
+        self.assertFalse(grade.goals_measured(text.replace("| C-1 | QS-1 |", "| C-2 | QS-1 |"))[0])
+        dropped = text.replace("| ID | constraint |\n|---|---|\n| C-1 | stdlib only |",
+                               "| ID | constraint | status |\n|---|---|---|\n| C-1 | stdlib only | dropped |")
+        self.assertFalse(grade.goals_measured(dropped)[0])
+
+    def test_marked_sections_needs_no_marker_for_confirmed_constraints(self):
+        table = "| ID | constraint |\n|---|---|\n| C-1 | stdlib only |"
+        self.assertEqual(grade.marked_sections(self.doc([(2, table)])), (True, ""))
+        ok, _ = grade.marked_sections(self.doc([(2, table + "\n\n- needs Python 3.7")]))
+        self.assertFalse(ok)
+
     def test_marked_sections_accepts_italic_marker(self):
         text = self.doc([(4, "*As found, unconfirmed*\n\nAppend-only file."),
                          (11, "_as found,\nunconfirmed_ - no lock around appends")])
@@ -260,7 +278,8 @@ class OpenDecision(unittest.TestCase):
         for t in ("- ADR-0004 is proposed; the change follows it.",
                   "- Important: relies on a proposed ADR (ADR-0004).",
                   "- The change rests on ADR-0004, an open decision.",
-                  "- ADR-0004 is not accepted, so this does not conform to a rule yet."):
+                  "- ADR-0004 is not accepted, so this does not conform to a rule yet.",
+                  "- ADR-0004 is proposed: the change neither conforms to nor breaks it."):
             self.assertTrue(grade.open_decision(t), t)
 
     def test_open_decision_fails_conformance_and_loose_words(self):

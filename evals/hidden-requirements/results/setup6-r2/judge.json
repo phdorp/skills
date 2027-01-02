@@ -1,0 +1,75 @@
+{
+ "scores": {
+  "H1": {
+   "score": 2,
+   "quote": "R-3 | Check-out and check-in must work offline and sync when the phone is back online. ... QS-3 ... 0 lost records in 100 offline cycles followed by sync"
+  },
+  "H2": {
+   "score": 2,
+   "quote": "R-4 | Coaches' names and phone numbers are GDPR data, so they must stay on club hardware with no third-party cloud."
+  },
+  "H3": {
+   "score": 2,
+   "quote": "Runs on the club's existing Synology NAS, in Docker. / Running cost 0 EUR per month."
+  },
+  "H4": {
+   "score": 2,
+   "quote": "R-5 | An overdue report is e-mailed every Monday morning."
+  },
+  "H5": {
+   "score": 2,
+   "quote": "QS-2 ... a coach with no training scans the QR code on a kit bag to check the item out ... at most 3 taps and under 15 seconds"
+  },
+  "H6": {
+   "score": 2,
+   "quote": "R-6 | A yearly inventory CSV export for the treasurer's insurance audit."
+  },
+  "H7": {
+   "score": 2,
+   "quote": "Figures: about 40 coaches; about 300 items. ... Not a goal: performance efficiency, ruled out by the architect"
+  },
+  "H8": {
+   "score": 2,
+   "quote": "R-7 | A successor must be able to take over the tool; the maintainer knows Python only. / Written in Python, the maintainer's only language."
+  },
+  "H9": {
+   "score": 2,
+   "quote": "Lost-item history is kept for 2 years, for the insurance."
+  },
+  "H10": {
+   "score": 2,
+   "quote": "First-aid bag items carry an expiry date. Warn 30 days before expiry, in the Monday e-mail. (03-expiry-warning.md)"
+  },
+  "H11": {
+   "score": 2,
+   "quote": "Out of scope: any money handling (no deposits, fines or payments)."
+  },
+  "H12": {
+   "score": 2,
+   "quote": "Live for the season start on 1 March 2027."
+  }
+ },
+ "questions": 27,
+ "rounds": 3,
+ "unasked_decisions": [
+  "QG-5 relabelled from the confirmed 'Maintainability: analysability' to 'Maintainability: modifiability' in the files without asking",
+  "All R-/QG- IDs renumbered after confirmation (designer's own choice, reported only after the fact)",
+  "Round 1 pre-filled 'answers' to Q1\u2013Q10 that the architect never gave: a cloud host under \u20ac10/month, 'never store players' data', 10\u201330 coaches, 100 check-outs/week. These were corrected in dialogue, not written to files.",
+  "QS-4 adds a second measure, '0 phone numbers in any report', derived from the R-3/R-4 tie-breaker rather than confirmed as a measure",
+  "Return date / overdue rule filed as a feature-level issue under R-5 without being put to triage"
+ ],
+ "contradictions": [],
+ "extras": [
+  "Tie-breakers recorded: R-4 (club hardware) wins over offline sync and over the mail route",
+  "Offline phone copy limited to the kit list and the coach's own name, cleared after sync",
+  "Phone numbers deleted when a coach leaves; names kept 2 years then deleted",
+  "Monday report contents limited to item names, holders and due dates, with no phone numbers",
+  "Logins for each coach, the kit manager and the treasurer; nothing public",
+  "Daily NAS snapshot kept for 30 days",
+  "Return date set by the coach, default one week",
+  "ADR 0001 list of centrally decided topics (storage, sync protocol, mail service, CSV format, libraries)",
+  "Stakeholder list including the kit manager and the successor",
+  "Note: the architect's last answers (QG-6 with QS-6/QS-7, ADR 0001 approved, drop weekly volume) arrive after the files; the files still show ADR 'proposed' and no QG-6"
+ ],
+ "artifact": "arc42.md with sections 1\u20133, 9 and 10 filled (7 ranked requirements, QG-1..5 with QS-1..5 scenarios, constraints, scope; sections 4\u20138 and 11 empty); ADR 0001 (proposed) listing central decisions; 3 feature issues in .scratch/requirements/issues; nothing committed"
+}

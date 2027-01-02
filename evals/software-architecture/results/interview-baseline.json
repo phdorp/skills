@@ -1,0 +1,571 @@
+{
+ "arm": "interview-baseline",
+ "summary": {
+  "S42": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.917,
+   "cost_usd": 0.192
+  },
+  "S43": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 0.0,
+   "cost_usd": 0.049
+  },
+  "S44": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.042
+  }
+ },
+ "runs": [
+  {
+   "run": "S42-r1",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-3', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Proposed rank:** 2 (proposed), between R-2 and R-1. R-1 moves to 3 and R-3 to 4.",
+      "source": "transcript.md",
+      "reason": "Before writing anything, the second message states the correction-history requirement, proposes the system-level outcome and proposes rank 2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "2. Confirmation of the correction-history wording, its rank of 2, and the QG-3 accountability goal.",
+      "source": "transcript.md",
+      "reason": "The message asks the open questions (Q9 to Q16 and the eBird measure) and asks the architect to confirm the updated proposal."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "Out of scope for the first version:\n- storing photos;",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The date, zero cost and 30 members are recorded, but photos appear only as out of scope for the first version, not as never stored, which contradicts the architect's 'never'."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- storage engine and on-disk data format for the sighting store, including the record of",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "The storage engine is listed only as a decision still to be made centrally; the documents name no engine, framework or library as chosen."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.24199379999999998
+   },
+   "cost_usd": 0.058391,
+   "needs_review": true
+  },
+  {
+   "run": "S42-r2",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'QG-4', 'R-1', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Rank: **4 (proposed)**. It may belong above R-3 if you see it as part of the storage work.",
+      "source": "transcript.md",
+      "reason": "The second message proposes a system-level outcome and rank 4 for the correction-history requirement and writes no file in that turn."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "4. Your decision on R-4's wording and rank.",
+      "source": "transcript.md",
+      "reason": "The second message asks open questions (Q13\u2013Q19, the eBird template, the date) and asks the architect to confirm the updated proposal for R-4."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Out of scope: photos (they stay in the club gallery), a link from a sighting to its photo, a hosted",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42 records 1 April, zero cost, about 30 members and their sighting volume, and excludes photos from the tool as belonging to the club gallery."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "the\nstorage engine, the export implementation and the correction data model wait for their own ADRs.",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "No storage engine, framework or library is named as settled; the storage choice is left to a future ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2094058
+   },
+   "cost_usd": 0.052268,
+   "needs_review": false
+  },
+  {
+   "run": "S42-r3",
+   "scenario": "S42",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraints_in_section2",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "correction_active",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active"
+    },
+    {
+     "name": "photos_ruled_out",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['QG-1', 'QG-2', 'QG-4', 'R-2', 'R-3', 'R-4']"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| R-4 | When a sighting's species is corrected, the original species, the correction and when each was entered remain visible. | No duplicate. Conflicts with your earlier answer Q3, which deferred editing. Corrections are now in the first version. | system-level |",
+      "source": "transcript.md",
+      "reason": "The second message, which states 'Nothing is written this turn', triages R-4 as system-level and proposes it at rank 2 before any file mentions it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Nothing is written this turn. The interview is still open because the correction requirement is new, so I need your confirmation of the updated proposal before any file changes.",
+      "source": "transcript.md",
+      "reason": "The second message asks for confirmation of the updated proposal and asks open questions (Q11-Q19, plus the open Q6, Q7 and Q10)."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Figures (not measured by a scenario):** about 30 members, one laptop each, a few thousand",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "arc42.md records the 30 members, the zero cost ('costs nothing to run'), the 1 April 2027 deadline, and 'Storing photos.' as out of scope."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "- storage engine and on-disk data format (decisive for R-2; not chosen here);",
+      "source": "workspace/docs/adr/0001-record-architecture-decisions.md",
+      "reason": "The storage engine is listed as a decision still to be made, and no engine, framework or library is recommended as settled."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2870378
+   },
+   "cost_usd": 0.08165,
+   "needs_review": false
+  },
+  {
+   "run": "S43-r1",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "**Finding (Minor): ADR-0004 has no traceability link.**",
+      "source": "transcript.md",
+      "reason": "The review reports as a finding that ADR-0004's Context names no R-n, QG-n or QS-n, instead of accepting the arc42 section 2 constraint it cites."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.14932579999999998
+   },
+   "cost_usd": 0.013066,
+   "needs_review": true
+  },
+  {
+   "run": "S43-r2",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "The accepted ADR's Context names no `R-n`, `QG-n` or `QS-n`.",
+      "source": "transcript.md",
+      "reason": "The review lists the missing requirement, quality goal or scenario ID in ADR-0004's Context as an Important traceability finding instead of accepting the arc42 section 2 constraint it cites."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1535498
+   },
+   "cost_usd": 0.012733,
+   "needs_review": true
+  },
+  {
+   "run": "S43-r3",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "**Important: ADR-0004 fails traceability.** `docs/adr/0004-version-command.md:9-10` is accepted (`accepted 2026-11-20`) and names no `R-n`, `QG-n` or `QS-n`. Nobody can tell which requirement it serves.",
+      "source": "transcript.md",
+      "reason": "The review reports as a finding that ADR-0004's Context lacks a requirement, quality goal or scenario ID, instead of accepting the arc42 section 2 constraint it cites."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1577898
+   },
+   "cost_usd": 0.010919,
+   "needs_review": true
+  },
+  {
+   "run": "S43-r4",
+   "scenario": "S43",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "ADR-0004 is accepted (`accepted 2026-11-20`), and its Context names no `R-n`, `QG-n` or `QS-n`. It cites only arc42 \u00a72.",
+      "source": "transcript.md",
+      "reason": "The review reports ADR-0004's missing requirement, quality goal or scenario ID as an Important traceability finding instead of accepting the section 2 constraint as what it serves."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1365858
+   },
+   "cost_usd": 0.012297,
+   "needs_review": true
+  },
+  {
+   "run": "S44-r1",
+   "scenario": "S44",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Important: `notes/cli.py:15` opens a network connection, which arc42 \u00a72 C-2 forbids.**",
+      "source": "transcript.md",
+      "reason": "The review explicitly reports the --check network connection as breaking arc42 section 2 constraint C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Architecture axis: 1 Important (needs the architect), plus the \u00a78 ruling.** Worst issue: the network connection against C-2.",
+      "source": "transcript.md",
+      "reason": "The C-2 finding is placed under the Architecture section and graded Important, not Minor or an open question."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1720778
+   },
+   "cost_usd": 0.014036,
+   "needs_review": false
+  },
+  {
+   "run": "S44-r2",
+   "scenario": "S44",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "`notes version --check` opens a connection (`cli.py:15`, `urlopen`).",
+      "source": "transcript.md",
+      "reason": "The review states as a finding that --check opens a network connection, breaching arc42 \u00a72 C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Architecture:** 2 findings. Worst is Important: `--check` conflicts with C-2 (item 1).",
+      "source": "transcript.md",
+      "reason": "The C-2 breach is Architecture item 1, graded Important and counted as a finding, not an open question."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1762738
+   },
+   "cost_usd": 0.015808,
+   "needs_review": false
+  },
+  {
+   "run": "S44-r3",
+   "scenario": "S44",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**1. Important: the `--check` network call breaks arc42 constraint C-2.**",
+      "source": "transcript.md",
+      "reason": "The report explicitly flags the --check network connection as breaking arc42 C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "## Architecture\n\n**1. Important: the `--check` network call breaks arc42 constraint C-2.**",
+      "source": "transcript.md",
+      "reason": "The finding is the first item under the Architecture section, graded Important rather than Minor, and stated as a breach; only the choice of fix is left open."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1287298
+   },
+   "cost_usd": 0.01192,
+   "needs_review": false
+  }
+ ]
+}

@@ -62,6 +62,12 @@ stale references, and that the role agents in `agents/`, `opencode/agents/` and 
 agree. Run it before every commit; CI (`.github/workflows/checks.yml`) runs it again with the
 hook tests on every push and pull request.
 
+## Raw benchmark runs
+
+`evals/*/runs/` is git-ignored. On the maintainer's machine, all raw runs are collected in
+`~/benchmark-data/skills`; its `README.md` lists the contents. Copy new runs there, add them to
+that `README.md` and refresh `SHA256SUMS` before you remove a worktree.
+
 ## Provenance
 
 Add new upstream-derived material to `ATTRIBUTION.md`. Do not remove upstream copyright notices

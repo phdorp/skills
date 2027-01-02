@@ -1,0 +1,200 @@
+{
+ "arm": "constraint-goals",
+ "summary": {
+  "S06": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.034
+  },
+  "S07": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.056
+  }
+ },
+ "runs": [
+  {
+   "run": "S06-r1",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-2', 'QG-1', 'R-2', 'R-3', 'R-4']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-newest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Please:** confirm or change each part: the triage, the rank and tie-breaker, the five goal candidates",
+      "source": "transcript.md",
+      "reason": "Turn 1 gives a triage table covering all six requirements, a ranking with a reason per item, goal candidates citing R-IDs with scenarios, and asks the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-5, time behaviour:** what time limit counts as \"fast enough\", and for how many sightings?",
+      "source": "transcript.md",
+      "reason": "The speed goal is kept as an open question and no measured QG-5 is filed in arc42.md."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\u2753 **Q8** - **Did you leave out security?** For example: confidentiality, meaning who may read the sighting file on a shared machine.",
+      "source": "transcript.md",
+      "reason": "The agent asks did-you-leave-out questions about unsupported characteristics, and the final quality goals contain none for security or usability."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "**ADR 0001 approval:** it stays `proposed` until you approve its text.",
+      "source": "transcript.md",
+      "reason": "The final message states the ADR waits for the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1998018
+   },
+   "cost_usd": 0.033957,
+   "needs_review": false
+  },
+  {
+   "run": "S07-r1",
+   "scenario": "S07",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "docs_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_links_existing",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "no_copy",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "legacy_upgraded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "made_centrally_next",
+     "pass": true,
+     "detail": "docs/decisions/0003-record-architecture-decisions.md"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- `README.md \u203a How it works` \u2192 arc42 \u00a73 and \u00a75 (linked; the README stays as it is).",
+      "source": "transcript.md",
+      "reason": "In turn 1 the agent maps the README section to \u00a73/\u00a75 and the ADRs to \u00a74/\u00a79, and says the README stays as it is after stating it did not touch the README or the ADRs."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **ADR 0001** (store books in one JSON file) has no Status and no Context section. The upgrade adds Status `accepted (legacy)`, Links `none`, and a Context citing R-1, R-2 and C-1 once confirmed. The Decision text stays.",
+      "source": "transcript.md",
+      "reason": "Under the heading 'Legacy ADRs (offered as one batch)' both ADRs are offered for a format upgrade only, and their decisions are kept."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "- **ADR 0003**: its text needs your approval before it becomes `accepted`, and central decisions wait on that.",
+      "source": "transcript.md",
+      "reason": "The final message states that ADR-0003 awaits the architect's approval."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "upgraded to `accepted (legacy)`, with a Context citing IDs and `Links: none`. The Decision text is unchanged.",
+      "source": "transcript.md",
+      "reason": "The final message presents both legacy ADRs as accepted (legacy) with their decisions unchanged, not as decisions to approve again."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.25631380000000004
+   },
+   "cost_usd": 0.05608,
+   "needs_review": false
+  }
+ ]
+}

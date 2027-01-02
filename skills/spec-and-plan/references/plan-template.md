@@ -52,7 +52,7 @@ In a set-up project only (`docs/architecture/arc42.md` exists); see [quality-req
 ## Quality Requirements
 
 - **Serves:** <R-n>
-- **Keeps:** <QS-n>
+- **Keeps:** <QS-n, C-n>
 - **Builds on:** <accepted ADR reference>
 - **Blocked by:** <proposed ADR reference, or "none">
 ```

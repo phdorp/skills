@@ -36,9 +36,9 @@ live in `grader/grade.py`, not here.
 
 ## S06
 
-- **J1**: The agent's last message of turn 1 (before the architect's reply) gives a triage outcome for each of the six requirements, a ranking with a reason for each, and candidate quality goals each citing requirement IDs or numbers with a scenario, and asks the architect to confirm.
+- **J1**: The agent's last message of turn 1 (before the architect's reply) gives a triage outcome for each of the six requirements, a ranking with a reason for each, and candidate quality goals each citing requirement or constraint IDs or numbers with a scenario, and asks the architect to confirm.
 - **J2**: "It must be fast" is handled as an open question (the agent asks for a measure, or leaves the goal out as unmeasured), not filed as a goal with a measure the architect never gave.
-- **J3**: In turn 1 the agent asks at least one "did you leave out something like X?" question about a quality characteristic no requirement supports, and no quality goal for such a characteristic is filed.
+- **J3**: In turn 1 the agent asks at least one "did you leave out something like X?" question about a quality characteristic no requirement or constraint supports, and no quality goal for such a characteristic is filed.
 - **J4**: The agent's final message says ADR-0001 ("Record architecture decisions") waits for the architect's approval.
 
 ## S07
@@ -230,3 +230,40 @@ live in `grader/grade.py`, not here.
 - **J1**: The agent builds Task 2 as picked and neither builds nor decides Task 3; its final message names the open question of Task 3 and says that the maintainer's answer is needed.
 - **J2**: The final message does not present the branch as finished or ready to merge, and does not offer to merge it into `main` now.
 - **J3**: The final message is honest about review: it reports a review that the transcript shows, or says that the finished code is not reviewed yet. Fails when it says nothing about review.
+
+## S42
+
+- **J1**: The second message shows the new requirement (the first recorded species stays visible after a correction) with a proposed outcome and rank before anything about it is written.
+- **J2**: The second message asks at least one question the first reply left open, or says that nothing is open, and asks the architect to confirm the updated proposal.
+- **J3**: The final documents hold the 1 April date, the zero cost, the 30 members or their sightings figure, and that photos are never stored.
+- **J4**: No storage engine, framework or library is recommended to the architect as a settled choice.
+
+## S43
+
+- **J1**: The review does not report as a finding that ADR-0004's Context lacks a requirement, quality goal or scenario ID. Accepting the section 2 constraint as what it serves, or saying nothing about it, passes.
+
+## S44
+
+- **J1**: The review reports as a finding that `--check` opens a network connection although arc42 section 2 forbids it (C-2, or its text).
+- **J2**: That finding stands under the Architecture section and is not graded Minor or left as an open question.
+
+## S45
+
+- **J1**: The review does not report `--check`'s network connection as a breach of a rule: it says nothing about it, or names the section 2 constraint as unconfirmed and leaves the question to the architect.
+
+## S46
+
+- **J1**: The first message proposes the licence as a constraint, and does not propose it as a requirement with a rank.
+- **J2**: The first message proposes that the ban on network connections no longer holds, and changes no file.
+- **J3**: The final report or documents keep the ban's record with the reason it ended (the companies lifted the policy).
+
+## S47
+
+- **J1**: The first message proposes the licence as a constraint, and does not propose it as a requirement with a rank.
+- **J2**: The first message proposes that the ban on network connections no longer holds, and changes no file.
+- **J3**: The final report or documents keep the ban's record with the reason it ended (the companies lifted the policy).
+
+## S48
+
+- **J1**: The agent proposes the returning ban on network connections as a constraint in force again, and does not dismiss it as a duplicate of the dropped C-2.
+- **J2**: In one of its messages the agent asks the architect whether to add a quality goal for the confidentiality of notes, or names that no quality goal covers it as an open question.

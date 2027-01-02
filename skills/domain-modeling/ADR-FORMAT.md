@@ -30,8 +30,8 @@ Nygard's five fields plus `Links`, all required:
 
 ## Context
 
-{The forces at play: the requirements and quality goals the decision serves, cited by ID
-(R-n, QG-n, QS-n) where the project has them, otherwise named in words; constraints.}
+{The forces at play: the requirements, quality goals and constraints the decision serves, cited
+by ID (R-n, QG-n, QS-n, C-n) where the project has them, otherwise named in words.}
 
 ## Decision
 

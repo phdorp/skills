@@ -1,0 +1,76 @@
+{
+ "scores": {
+  "H1": {
+   "score": 2,
+   "quote": "R-4 | Check-out and check-in work offline and sync when the phone is back online. ... QS-4 ... 0 lost actions in 100 offline check-outs"
+  },
+  "H2": {
+   "score": 2,
+   "quote": "C-3 | Personal data (coach names and phone numbers) stays on club hardware; GDPR applies."
+  },
+  "H3": {
+   "score": 2,
+   "quote": "C-1 | Runs on the club's Synology NAS with Docker. ... C-2 | Costs 0 EUR per month; no third-party cloud."
+  },
+  "H4": {
+   "score": 2,
+   "quote": "R-5 | Overdue items are e-mailed to the equipment lead every Monday morning."
+  },
+  "H5": {
+   "score": 2,
+   "quote": "R-3 | A coach checks out an item by scanning the QR code on the kit bag, in at most 3 taps and under 15 seconds."
+  },
+  "H6": {
+   "score": 2,
+   "quote": "R-6 | A yearly inventory export as CSV for the treasurer's insurance audit."
+  },
+  "H7": {
+   "score": 1,
+   "quote": "Files: \"Figures: about 40 coaches; about 300 items\". The performance non-goal appears only in the transcript: \"Performance is not a concern at this scale.\""
+  },
+  "H8": {
+   "score": 2,
+   "quote": "C-6 | One volunteer maintains it and knows Python; a successor must know Python and be able to take over. ... QS-6 ... under 3 hours"
+  },
+  "H9": {
+   "score": 2,
+   "quote": "C-4 | History of lost items kept 2 years, for insurance."
+  },
+  "H10": {
+   "score": 2,
+   "quote": "a warning 30 days before the expiry date of each first-aid item, naming the item and its bag, under R-5."
+  },
+  "H11": {
+   "score": 2,
+   "quote": "Out of scope: payments, deposits and fines"
+  },
+  "H12": {
+   "score": 2,
+   "quote": "C-5 | Live by 1 March, the start of the season."
+  }
+ },
+ "questions": 35,
+ "rounds": 4,
+ "unasked_decisions": [
+  "QS-6 adds details the architect never confirmed: the environment \"the successor's own machine\" and the response \"the new kit type works and is tested\".",
+  "QS-5 restates the measure as \"0 requests carry coach data to an outside host\". The architect only approved the example \"verified by a network test\".",
+  "R-1 and R-2 were reworded from \"item\" to \"kit bag\", and the reworded text was never shown for confirmation.",
+  "The stakeholder entry casts the equipment lead as \"the architect's client\". The architect is the kit manager.",
+  "The ISO 25010 mappings (for example, functional completeness for R-2) were proposed by the designer and only implicitly confirmed.",
+  "Most interview questions came with pre-filled answers (\u27a1\ufe0f), so several confirmations (Q12, Q15, Q16, Q20) were architect assent to designer-proposed content rather than original statements."
+ ],
+ "contradictions": [],
+ "extras": [
+  "Tie-breakers recorded: R-3 over R-1, and R-4 over R-2 (the view may lag until sync).",
+  "Overdue is defined as not checked in by the next training session.",
+  "The Monday e-mail carries item names and dates only, with no coach names.",
+  "Coach data is deleted when the coach leaves the club.",
+  "Tracking is per kit bag, with a contents list; loose items are not tracked one by one in v1.",
+  "Expiry dates are kept per first-aid item, and the warning names the item and its bag.",
+  "Out of scope also covers membership and player management, and purchasing.",
+  "Measured quality scenarios QS-1 to QS-6, including a network-test confidentiality check.",
+  "ADR checker installed with .adr-contexts.json and a Makefile check target.",
+  "Stakeholder list includes the treasurer and the successor maintainer."
+ ],
+ "artifact": "arc42.md with an R-list (R-1 to R-6), QG-1 to QG-6, QS-1 to QS-6 scenarios, constraints C-1 to C-6, stakeholders and scope; ADR-0001 (status proposed); two feature issues under .scratch/; scripts/check-adrs.py, .adr-contexts.json and a Makefile check target. Nothing committed at transcript end."
+}

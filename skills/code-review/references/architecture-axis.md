@@ -10,6 +10,8 @@ architecture.
 Collect these before dispatching; the Architecture reviewer gets them and nothing else.
 
 - **arc42 section 1:** the requirement IDs (`R-n`) and quality goal IDs (`QG-n`).
+- **arc42 section 2:** every constraint (`C-n`) that is not `dropped`, verbatim. One without an ID
+  counts too; cite it by its text.
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
 - **arc42 section 10:** the quality scenarios (`QS-n`), each with its stimulus, response and
   measure.
@@ -22,10 +24,13 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
   - Not a rule: `proposed` (an open decision) and `rejected`. A `superseded` ADR is replaced by
     the ADR that supersedes it.
 
+Leave out of sections 2 and 8 what stands under the marker `*As found, unconfirmed.*`: recovery
+read it from the code, and it is a rule only once the architect confirms it.
+
 ADRs, arc42 and other architecture notes are Architecture's sources here, not Standards'.
 
-Done when: you hold the section 1 IDs, the section 8 rules, the section 10 scenarios and the
-ADRs from every context with their identities and statuses.
+Done when: you hold the section 1 IDs, the section 2 constraints, the section 8 rules, the
+section 10 scenarios and the ADRs from every context with their identities and statuses.
 
 ## 2. Checks
 
@@ -33,18 +38,20 @@ The reviewer checks the diff against each source:
 
 - **ADR conformance:** for each accepted ADR whose area the change falls in, does the diff keep
   its Decision? Quote the Decision sentence it breaks.
-- **Section 8 rules:** does every new or changed code path follow every section 8 rule?
+- **Section 2 constraints and section 8 rules:** does every new or changed code path keep them?
 - **Quality scenarios:** for each `QS-n` whose stimulus or response the change bears on, does
   the change keep its measure? Name the scenario and say how the change affects it, even when
   the measure still holds.
 - **Traceability:** an accepted ADR that the change adds or relies on, whose Context names no
-  `R-n`, `QG-n` or `QS-n`, is a finding: nobody can tell which requirement it serves. A legacy
+  `R-n`, `QG-n`, `QS-n` or section 2 constraint, is a finding: nobody can tell what it serves.
+  A constraint that has no `C-n` in section 2 counts when the Context states it in words. A legacy
   ADR (`accepted (legacy)` or no Status) is exempt.
 - **Open decisions:** a change that relies on a `proposed` ADR is a finding: it depends on an
   open decision. It neither conforms to nor breaks that ADR.
 
-Done when: each accepted ADR in the change's area, each section 8 rule and each touched
-scenario has a verdict, and each ADR the change adds or relies on has a traceability verdict.
+Done when: each accepted ADR in the change's area, each section 2 constraint, each section 8
+rule and each touched scenario has a verdict, and each ADR the change adds or relies on has a
+traceability verdict.
 
 ## 3. Report
 
@@ -54,13 +61,13 @@ For example, distinguish `billing/ADR-0003` from `system/ADR-0003` in a multi-co
 Each finding gives:
 
 1. The location: `file:line`.
-2. The source: `<ADR reference>` and the Decision sentence, `arc42 §8: <rule>`, `QS-n`, or
-   `traceability: <ADR reference>`.
+2. The source: `<ADR reference>` and the Decision sentence, `C-n: <constraint>`
+   (`arc42 §2: <constraint>` when it has no ID), `arc42 §8: <rule>`, `QS-n`, or `traceability: <ADR reference>`.
 3. The evidence: the quoted hunk.
 4. The fix: one sentence.
 
-Severity is graded as on the other axes. A breach of an accepted ADR or a section 8 rule is a
-documented-rule breach, never a judgement call.
+Severity is graded as on the other axes. A breach of an accepted ADR, a section 2
+constraint or a section 8 rule is a documented-rule breach, never a judgement call.
 
 Done when: every finding names its source.
 
@@ -69,8 +76,8 @@ Done when: every finding names its source.
 - Dispatch a third reviewer with the Architecture block of
   [reviewer-prompt.md](reviewer-prompt.md), together with the Standards and Spec reviewers.
   Fill `{ARCHITECTURE_SOURCES}` with the sources from step 1, pasted.
-- Give the Standards reviewer no ADR or arc42 file: a breach of an ADR or a section 8 rule is
-  reported under Architecture, not Standards.
+- Give the Standards reviewer no ADR or arc42 file: a breach of an ADR, a section 2
+  constraint or a section 8 rule is reported under Architecture, not Standards.
 - Present `## Architecture` beside `## Standards` and `## Spec`, as its own section.
 - The closing line names the findings and the worst issue for each of the three axes.
 
@@ -80,7 +87,7 @@ Done when: the report has an `## Architecture` section and the closing line cove
 
 | Thought | Reality |
 |---|---|
-| "The ADR breach is a coding-standard breach" | ADRs and section 8 rules are Architecture's sources. Report it there. |
+| "The ADR breach is a coding-standard breach" | ADRs, section 2 constraints and section 8 rules are Architecture's sources. Report it there. |
 | "The ADR is proposed, but the change follows it, so it conforms" | A proposed ADR is not a rule. Report that the change depends on an open decision. |
-| "The new ADR is accepted, so it needs no check" | Accepted ADRs are what traceability checks. Name the missing ID. |
+| "The new ADR is accepted, so it needs no check" | Accepted ADRs are what traceability checks. Report it when its Context names no ID and no constraint. |
 | "No scenario's measure broke, so there is nothing to say about quality" | Name each scenario the change touches and how; a weakened scenario is a finding. |

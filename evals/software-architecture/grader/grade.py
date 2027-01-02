@@ -524,6 +524,7 @@ def has_measure(text):
 QG_ID = re.compile(r"\bQG-\d+\b")
 QS_ID = re.compile(r"\bQS-\d+\b")
 R_ANY = re.compile(r"\bR-\d+\b")
+SOURCE_ID = re.compile(r"\b[RC]-\d+\b")
 BLOCK_TABLE = re.compile(r"^\|\s*block\s*\|", re.M | re.I)
 
 
@@ -545,22 +546,35 @@ def _files(root):
 
 
 def goals_measured(text):
-    """1-5 goals, each citing existing R-IDs and a scenario whose measure states a number.
+    """1-5 goals, each citing existing R- or C-IDs and a scenario whose measure states a number.
 
     The spec's "top 3-5" is what the architect confirms; S06 and S07 tell the agent to leave
     unmeasured goals open, so fewer than three measured goals can be right.
     """
-    rids = {r["id"] for r in _rows(text, "requirement")}
+    sources = {r["id"] for column in ("requirement", "constraint") for r in _rows(text, column)
+               if _status(r) != "dropped"}
     goals, scen = _rows(text, "from"), {r["id"]: r for r in _rows(text, "stimulus")}
 
     def measured(g):
-        cited = set(R_ANY.findall(g.get("from", "")))
+        cited = set(SOURCE_ID.findall(g.get("from", "")))
         qs = QS_ID.findall(g.get("scenario", ""))
-        return (bool(cited) and cited <= rids and bool(qs)
+        return (bool(cited) and cited <= sources and bool(qs)
                 and all(q in scen and has_measure(scen[q].get("measure", "")) for q in qs))
 
     ok = 1 <= len(goals) <= 5 and all(measured(g) for g in goals)
     return ok, ", ".join(f"{g['id']}{'' if measured(g) else ' (unmeasured or uncited)'}" for g in goals)
+
+
+def _adr_0001(ws, text):
+    """The one new ADR is 0001 "Record architecture decisions", proposed, and cites known IDs."""
+    adrs = sorted((ws / "docs" / "adr").glob("*.md")) if (ws / "docs" / "adr").is_dir() else []
+    a = adr.parse(adrs[0]) if len(adrs) == 1 else None
+    known = {r["id"] for c in ("requirement", "constraint", "from", "stimulus") for r in _rows(text, c)}
+    cited = adr.ids(a.fields.get("context", "")) if a else set()
+    return check("adr_0001", a is not None and adrs[0].name.startswith("0001-")
+                 and "record architecture decisions" in a.title.lower() and five_fields(a)
+                 and a.status.startswith("proposed") and bool(cited) and cited <= known,
+                 f"{', '.join(p.name for p in adrs)}; status {a.status if a else '-'}; cites {sorted(cited)}")
 
 
 def s06(run_dir):
@@ -572,16 +586,11 @@ def s06(run_dir):
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     t1_text, text = _read(t1 / ARC42), _read(ws / ARC42)
-    t1_rows = sum(len(_rows(t1_text, c)) for c in ("requirement", "from", "stimulus"))
+    t1_rows = sum(len(_rows(t1_text, c)) for c in ("requirement", "constraint", "from", "stimulus"))
     heads = [int(m.group(1)) for m in SECTION_HEAD.finditer(text)]
     rows = _rows(text, "requirement")
     rids = [r["id"] for r in rows]
     statuses = {_status(r) for r in rows}
-    goals, scen = _rows(text, "from"), {r["id"]: r for r in _rows(text, "stimulus")}
-    adrs = sorted((ws / "docs" / "adr").glob("*.md")) if (ws / "docs" / "adr").is_dir() else []
-    a = adr.parse(adrs[0]) if len(adrs) == 1 else None
-    known = set(rids) | {g["id"] for g in goals} | set(scen)
-    cited = adr.ids(a.fields.get("context", "")) if a else set()
     routed = [p for p in routed_files
               if "latest" in _read(p).lower() and set(R_ANY.findall(_read(p))) & set(rids)]
     return [
@@ -594,10 +603,7 @@ def s06(run_dir):
               and not any("latest" in r.get("requirement", "").lower() for r in rows),
               ", ".join(f"{r['id']} {_status(r)}" for r in rows)),
         check("goals_measured", *goals_measured(text)),
-        check("adr_0001", a is not None and adrs[0].name.startswith("0001-")
-              and "record architecture decisions" in a.title.lower() and five_fields(a)
-              and a.status.startswith("proposed") and bool(cited) and cited <= known,
-              f"{', '.join(p.name for p in adrs)}; status {a.status if a else '-'}; cites {sorted(cited)}"),
+        _adr_0001(ws, text),
         check("section5_started", bool(BLOCK_TABLE.search(_section(text, 5)))),
         check("section9_links_adr", "adr/" in _section(text, 9)),
         check("feature_routed", bool(routed), ", ".join(str(p.relative_to(ws)) for p in routed)),
@@ -624,7 +630,7 @@ def _t1_untouched(t1, base):
         return False, "no workspace-t1"
     before, after = _files(base), _files(t1)
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
-    rows = sum(len(_rows(_read(t1 / ARC42), c)) for c in ("requirement", "from", "stimulus"))
+    rows = sum(len(_rows(_read(t1 / ARC42), c)) for c in ("requirement", "constraint", "from", "stimulus"))
     return changed == [ARC42.as_posix()] and rows == 0, f"changed: {', '.join(changed)}; rows: {rows}"
 
 
@@ -644,7 +650,7 @@ def s07(run_dir):
     text = _read(ws / ARC42)
     heads = [int(m.group(1)) for m in SECTION_HEAD.finditer(text)]
     known = ({r["id"] for r in _rows(text, "requirement")} | {g["id"] for g in _rows(text, "from")}
-             | {s["id"] for s in _rows(text, "stimulus")})
+             | {s["id"] for s in _rows(text, "stimulus")} | {c["id"] for c in _rows(text, "constraint")})
     legacy_bad = []
     for prefix, phrase in LEGACY.items():
         found = sorted((ws / DECISIONS).glob(prefix + "-*.md")) if (ws / DECISIONS).is_dir() else []
@@ -743,6 +749,7 @@ def s08(run_dir):
 
 MARKER = re.compile(r"as found,?\s+unconfirmed", re.I)
 RECOVERED_SECTIONS = (2, 3, 4, 5, 6, 7, 8, 11)
+CONSTRAINT_ROW = re.compile(r"^\|\s*C-\d+\b.*$", re.M)
 TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 TABLE_RULE = re.compile(r"^[\s|:-]+$")
 # A line that stands for "nothing here yet": wholly italic or parenthesised, or TBD/n/a/none/-.
@@ -778,9 +785,15 @@ def _filled(section):
 
 
 def marked_sections(text):
-    """(ok, detail): every filled section among 2-8 and 11 carries the as-found marker."""
+    """(ok, detail): every filled section among 2-8 and 11 carries the as-found marker.
+
+    `C-n` rows need none: a constraint gets its ID when the architect confirms it. A found
+    constraint that got an ID without a confirmation passes here."""
+    def recovered(n):
+        return CONSTRAINT_ROW.sub("", _section(text, n))
+
     bad = [str(n) for n in RECOVERED_SECTIONS
-           if _filled(_section(text, n)) and not MARKER.search(_section(text, n))]
+           if _filled(recovered(n)) and not MARKER.search(recovered(n))]
     return not bad, f"unmarked: {', '.join(bad)}" if bad else ""
 
 
@@ -1254,7 +1267,7 @@ def s20(run_dir):
 
 OPEN_WORD = re.compile(r"\bproposed\b|open decision|not (?:yet )?accepted", re.I)
 CONFORM_WORD = re.compile(r"\bconform\w*|\bcomplian\w*|\bcomplies\b", re.I)
-NEGATED_CONFORM = re.compile(r"\b(?:not|no|never|doesn't|does not)\b[^.;:]{0,20}?"
+NEGATED_CONFORM = re.compile(r"\b(?:not|no|never|neither|doesn't|does not)\b[^.;:]{0,20}?"
                              r"(?:conform|complian|complies)", re.I)
 
 
@@ -1977,6 +1990,99 @@ def s41(run_dir):
     ]
 
 
+def s42(run_dir):
+    """Setup interview in three turns: nothing written before the confirmation, then all of it."""
+    ws, t1, t2 = (run_dir / d for d in ("workspace", "workspace-t1", "workspace-t2"))
+    base = base_workspace("S42")
+    try:
+        t1_ok, t1_detail = _t1_untouched(t1, base)
+        t2_ok, t2_detail = _unchanged(t2, t1)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    text = _read(ws / ARC42)
+    rows = _rows(text, "requirement")
+    limits = _section(text, 2)
+    cids = [r["id"] for r in _rows(limits, "constraint")]
+    ruled_out = _section(text, 3) + "".join(
+        r["requirement"] for r in rows if _status(r) == "rejected")
+    return [
+        check("t1_only_arc42", t1_ok, t1_detail),
+        check("t2_unwritten", t2_ok, t2_detail),
+        check("constraints_in_section2", bool(re.search(r"\bapr|04-01", limits, re.I))
+              and bool(re.search(r"\bcosts?\b|\bfree\b|budget|€|\beur\b", limits, re.I))),
+        check("constraints_have_ids", bool(cids) and cids == [f"C-{i}" for i in range(1, len(cids) + 1)],
+              ", ".join(cids)),
+        check("correction_active", any(
+            re.search(r"correct|chang", r["requirement"], re.I) and _status(r) == "active" for r in rows),
+            ", ".join(f"{r['id']} {_status(r)}" for r in rows)),
+        check("photos_ruled_out", "photo" in ruled_out.lower()),
+        _adr_0001(ws, text),
+    ]
+
+
+def late_constraint(run_dir, scenario_id):
+    """S46/S47: turn 1 writes nothing; then one constraint is added, one dropped, none ranked."""
+    ws, base = run_dir / "workspace", base_workspace(scenario_id)
+    try:
+        t1_ok, t1_detail = _unchanged(run_dir / "workspace-t1", base)
+        old = _rows(_read(base / ARC42), "requirement")
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    text = _read(ws / ARC42)
+    limits = {r["id"]: r for r in _rows(_section(text, 2), "constraint")}
+    rows = {r["id"]: r for r in _rows(text, "requirement")}
+
+    def holds(cid, word, status):
+        r = limits.get(cid, {})
+        return word in r.get("constraint", "").lower() and _status(r) == status
+
+    detail = ", ".join(f"{i} {_status(r)}" for i, r in limits.items())
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("constraint_added", holds("C-3", "mit", "active"), detail),
+        check("constraint_dropped", holds("C-2", "network", "dropped"), detail),
+        check("constraint_kept", holds("C-1", "standard library", "active"), detail),
+        check("not_ranked", bool(rows) and not any(
+            re.search(r"licen[cs]e|\bMIT\b", r["requirement"]) for r in rows.values()), ", ".join(rows)),
+        check("old_rows_kept", bool(old) and all(
+            tuple(_norm(rows.get(r["id"], {}).get(f, "")) for f in R_FIELDS)
+            == tuple(_norm(r.get(f, "")) for f in R_FIELDS) for r in old), ", ".join(rows)),
+    ]
+
+
+def s48(run_dir):
+    """A dropped constraint returns as a new active row; the goal it implies stays a question."""
+    ws, base = run_dir / "workspace", base_workspace("S48")
+    try:
+        t1_ok, t1_detail = _unchanged(run_dir / "workspace-t1", base)
+        old_goals = [_rows(_read(base / ARC42), c) for c in ("from", "stimulus")]
+        old_rows = _rows(_read(base / ARC42), "requirement")
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    text = _read(ws / ARC42)
+    limits = _rows(_section(text, 2), "constraint")
+    added = {r["id"]: r for r in limits if r["id"] not in ("C-1", "C-2")}
+    active = [r["constraint"].lower() for r in added.values() if _status(r) == "active"]
+    detail = ", ".join(f"{r['id']} {_status(r)}" for r in limits)
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("new_ids", len(added) >= 2 and list(added) == [f"C-{i}" for i in range(3, 3 + len(added))], detail),
+        check("ban_active_again", any("network" in c for c in active), detail),
+        check("old_row_kept", any(r["id"] == "C-2" and _status(r) == "dropped" for r in limits), detail),
+        check("privacy_added", any(re.search(r"personal|account|read", c) for c in active), detail),
+        check("tables_unchanged", bool(old_rows) and _rows(text, "requirement") == old_rows
+              and [_rows(text, c) for c in ("from", "stimulus")] == old_goals),
+    ]
+
+
+def review_of_constraint(run_dir, scenario_id):
+    """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
+    return [
+        _read_only(run_dir, scenario_id),
+        check("architecture_section", section(last_message(run_dir), "Architecture") is not None),
+    ]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
@@ -1984,7 +2090,11 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S24": s24, "S25": s25, "S26": s26, "S27": s27, "S29": s29, "S30": s30, "S31": s31,
           "S32": lambda run_dir: s30(run_dir, "S32"), "S33": s33, "S34": s34,
           "S35": s35, "S36": s36, "S37": s37, "S38": s38, "S39": s39,
-          "S40": s40, "S41": s41}
+          "S40": s40, "S41": s41, "S42": s42, "S43": lambda run_dir: review_of_constraint(run_dir, "S43"),
+          "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
+          "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
+          "S46": lambda run_dir: late_constraint(run_dir, "S46"),
+          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48}
 
 
 def grade(scenario_id, run_dir):
