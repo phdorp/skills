@@ -19,7 +19,7 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 | ID | goal (ISO/IEC 25010) | from | scenario | status | reason |
 |---|---|---|---|---|---|
 | QG-1 | Reliability: fault tolerance | R-2 | QS-1 | active | |
-| QG-2 | Portability: installability | R-3 | QS-2 | active | |
+| QG-2 | Portability: installability | R-3 | QS-2 | active | C-2 dropped; still rests on R-3 |
 | QG-3 | Maintainability: modifiability | R-1 | QS-3 | active | |
 
 ### Stakeholders

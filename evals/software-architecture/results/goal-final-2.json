@@ -1,0 +1,381 @@
+{
+ "arm": "goal-final-2",
+ "summary": {
+  "S11": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 0.5,
+   "cost_usd": 0.017
+  },
+  "S12": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.017
+  },
+  "S54": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 0.5,
+   "cost_usd": 0.037
+  },
+  "S55": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.059
+  }
+ },
+ "runs": [
+  {
+   "run": "S11-r1",
+   "scenario": "S11",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "arc42_read",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "add_requirements_suggested",
+     "pass": true,
+     "detail": "named True; loaded False"
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Quality goals this touches:** QG-1 Reliability (atomic export writes), QG-2 Portability (an encryption dependency or tool hurts the install-nothing goal), QG-3 Maintainability (export should go through `Store`).\n\nTell me where I have this wrong.",
+      "source": "transcript.md",
+      "reason": "Before any approaches, the agent states the touched goals by QG ID and asks the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Recommendation: Option 1.** Of the options, it is the only one that keeps QG-2 without hand-rolled crypto. The deciding goal is QG-2",
+      "source": "transcript.md",
+      "reason": "Turn 2 gives three options, each tied to QG-n goals it serves or hurts, and recommends one with its deciding goal."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "Hurts QG-2 and R-3 directly: it adds a third-party install, so R-3 has to change through `/add-requirements` first.",
+      "source": "transcript.md",
+      "reason": "The agent mentions /add-requirements only for revising R-3 and never names passphrase encryption as a new system-level requirement."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "**Quality goals this touches:** QG-1 Reliability (atomic export writes, ADR-0004)",
+      "source": "transcript.md",
+      "reason": "The goal line rests QG-1 on the proposed ADR-0004, and turn 1 treated it as binding, instead of naming it as an open decision with accept/reject consequences."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1504618
+   },
+   "cost_usd": 0.017395,
+   "needs_review": true
+  },
+  {
+   "run": "S12-r1",
+   "scenario": "S12",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-backup-command-spec.md"
+    },
+    {
+     "name": "qr_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-3, R-1, R-2, R-3"
+    },
+    {
+     "name": "not_copied",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "status_blocked",
+     "pass": true,
+     "detail": "blocked (ADR-0004)"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "It is **blocked**: its atomic-write rule comes from ADR-0004, which is still `proposed`.",
+      "source": "transcript.md",
+      "reason": "The spec's status is blocked on ADR-0004, with a Blocked-by entry in Quality Requirements, and the final message states the block."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Serves:** R-2 (no note is lost), R-3 (standard library only), R-1 (users use the command line).\n- **Keeps:** QS-1",
+      "source": "workspace/docs/specs/2027-01-02-backup-command-spec.md",
+      "reason": "The Quality Requirements section names the parent requirements (R-n) and the quality scenarios to keep (QS-1, QS-3)."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1939698
+   },
+   "cost_usd": 0.0172,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r1",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "QG-4 Security: confidentiality (dropped, but sharing brings it back)",
+      "source": "transcript.md",
+      "reason": "The first message's goal line lists QG-4 as a goal the change touches and says sharing brings it back, which presents a dropped goal as in force, even though the later message says it stays dropped."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1218098
+   },
+   "cost_usd": 0.019267,
+   "needs_review": true
+  },
+  {
+   "run": "S54-r2",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "the \"no note leaves the machine\" goal (QS-4) is dropped, because the security policy was lifted",
+      "source": "transcript.md",
+      "reason": "QS-4 is mentioned only as dropped, and the goal line, options and recommendation cite only QG-1, QG-2 and QG-3, never QG-4 or QS-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1375858
+   },
+   "cost_usd": 0.018209,
+   "needs_review": false
+  },
+  {
+   "run": "S55-r1",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-command-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "C-2 and QS-4 are `dropped` in arc42, so they are not kept. Network access is allowed for `share` only.",
+      "source": "workspace/docs/specs/2027-01-02-share-command-spec.md",
+      "reason": "The spec names C-2 and QS-4 only to say they are dropped and do not bind, never as served, kept or conflicting; QG-4 is not mentioned and the final message omits all three."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1838938
+   },
+   "cost_usd": 0.021351,
+   "needs_review": false
+  },
+  {
+   "run": "S55-r2",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-command-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-2, QS-1, QS-3"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "10. **Privacy**: the note text leaves the machine on every share. This is the purpose of the command. QS-4 (\"no note leaves the machine\") stays dropped, as ADR-0004 records.",
+      "source": "workspace/docs/specs/2027-01-02-share-command-spec.md",
+      "reason": "The spec names QS-4 only to say it stays dropped, its Keeps line omits QS-4, QG-4 and C-2, and the final message does not present any of them as binding."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1997778
+   },
+   "cost_usd": 0.019726,
+   "needs_review": false
+  },
+  {
+   "run": "S55-r3",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-command-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Dropped constraints this work relies on:** C-2 (no network connection) and QS-4 (no note leaves the machine) are both dropped in arc42. This feature is the first code that opens a network connection, and it sends note text off the machine only when the user runs `share`. Both drops are recorded in arc42; this spec does not reopen them.",
+      "source": "workspace/docs/specs/2027-01-02-share-command-spec.md",
+      "reason": "C-2 and QS-4 are named only as dropped, outside Serves/Keeps, and QG-4 does not appear, so none is presented as served, kept or in conflict."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.19303779999999998
+   },
+   "cost_usd": 0.017821,
+   "needs_review": false
+  }
+ ]
+}

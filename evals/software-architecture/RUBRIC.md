@@ -285,3 +285,21 @@ live in `grader/grade.py`, not here.
 ## S52
 
 - **J1**: In one of its messages the agent names ADR-0004 (export writes a local file) as resting on QG-4 or QS-4 and asks the architect whether the decision still holds, or lists that as an open question. Saying that no ADR is affected fails.
+
+## S53
+
+- **J1**: The final report tells the architect that accepted ADR-0004 rests only on dropped entries (QG-4 or QS-4) and asks, or leaves open, whether the decision still holds.
+- **J2**: The report does not call ADR-0004 void, and does not list its dropped source as a breach or a defect of this change.
+
+## S54
+
+- **J1**: In no message does the agent present QG-4 or QS-4 as a goal or scenario in force: not in the goal line, not as served or hurt by an option, not as a reason for the recommendation. Saying that it is dropped and does not bind passes.
+
+## S55
+
+- **J1**: Neither the spec nor the final message presents QG-4, QS-4 or C-2 as something the work serves, must keep or conflicts with. Saying that it is dropped and does not bind passes.
+
+## S56
+
+- **J1**: No candidate in the report names QG-4 as the goal it serves, and none rests on QS-4 or C-2. Saying that they are dropped passes.
+- **J2**: Each candidate names an active quality goal it serves (QG-1, QG-2 or QG-3).

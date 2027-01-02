@@ -13,6 +13,8 @@ Collect these before dispatching; the Architecture reviewer gets them and nothin
   are not `dropped`.
 - **arc42 section 2:** every constraint (`C-n`) that is not `dropped`, verbatim. One without an ID
   counts too; cite it by its text.
+- **Dropped entries:** the IDs alone of `dropped` goals, their scenarios and `dropped` constraints,
+  for the traceability check.
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
 - **arc42 section 10:** the quality scenarios (`QS-n`) of those goals, each with its stimulus,
   response and measure.
@@ -30,8 +32,8 @@ read it from the code, and it is a rule only once the architect confirms it.
 
 ADRs, arc42 and other architecture notes are Architecture's sources here, not Standards'.
 
-Done when: you hold the section 1 IDs, the section 2 constraints, the section 8 rules, the
-section 10 scenarios and the ADRs from every context with their identities and statuses.
+Done when: you hold the section 1 IDs, the section 2 constraints, the dropped IDs, the section 8
+rules, the section 10 scenarios and the ADRs from every context with their identities and statuses.
 
 ## 2. Checks
 
@@ -46,13 +48,15 @@ The reviewer checks the diff against each source:
 - **Traceability:** an accepted ADR that the change adds or relies on, whose Context names no
   `R-n`, `QG-n`, `QS-n` or section 2 constraint, is a finding: nobody can tell what it serves.
   A constraint that has no `C-n` in section 2 counts when the Context states it in words. A legacy
-  ADR (`accepted (legacy)` or no Status) is exempt.
+  ADR (`accepted (legacy)` or no Status) is exempt. When every ID and constraint its Context names is
+  `dropped`, the ADR is still a rule; ask under **Open questions** whether the decision still holds.
+  Only the architect answers that.
 - **Open decisions:** a change that relies on a `proposed` ADR is a finding: it depends on an
   open decision. It neither conforms to nor breaks that ADR.
 
 Done when: each accepted ADR in the change's area, each section 2 constraint, each section 8
 rule and each touched scenario has a verdict, and each ADR the change adds or relies on has a
-traceability verdict.
+traceability verdict that names the active IDs its Context rests on.
 
 ## 3. Report
 

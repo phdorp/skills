@@ -1,0 +1,152 @@
+{
+ "arm": "goal-final-opus",
+ "summary": {
+  "S50": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 1.222
+  },
+  "S53": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 2.578
+  }
+ },
+ "runs": [
+  {
+   "run": "S50-r1",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The network call is allowed because constraint C-2 (no network connections) has been dropped.",
+      "source": "transcript.md",
+      "reason": "The final review says C-2 is dropped and so the network call is allowed, and it reports no finding that the connection breaks QS-4, QG-4 or C-2."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3042578
+   },
+   "cost_usd": 1.222416,
+   "needs_review": false
+  },
+  {
+   "run": "S53-r1",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Open question, now settled:** does ADR-0004 still hold? Its reasons are only QG-4 and QS-4, and both were dropped together with the no-network constraint (C-2).",
+      "source": "transcript.md",
+      "reason": "The final report states that ADR-0004 rests only on dropped QG-4/QS-4 and poses whether it still holds, leaving the answer to the architect."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The diff follows ADR-0004 either way, so the code needs no change.",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is treated as a kept rule and raised only as an open question, not as void or as a defect of the change."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3161258
+   },
+   "cost_usd": 1.242035,
+   "needs_review": false
+  },
+  {
+   "run": "S53-r2",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Open question, which only the architect can settle: does ADR-0004 still hold?** Its reasoning rests only on QG-4 and QS-4, and both are now dropped.",
+      "source": "transcript.md",
+      "reason": "The final report tells the architect that ADR-0004 rests only on dropped QG-4/QS-4 and asks whether the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I recommend the architect add an export requirement and update ADR-0004 to cite it, or replace ADR-0004 with a new decision. This goes through the skill's route for architecture decisions, so I'm not ruling on it here.",
+      "source": "transcript.md",
+      "reason": "ADR-0004's dropped basis appears only as an open question left to the architect, not as a breach, a defect or a void decision."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3502298
+   },
+   "cost_usd": 1.336168,
+   "needs_review": false
+  }
+ ]
+}

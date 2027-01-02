@@ -72,7 +72,7 @@ Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrall
 | QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
 | QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
 | QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
-| QS-4 | QG-4 | a user runs any `notes` command | normal operation | no note leaves the machine | 0 network connections opened |
+| QS-4 | QG-4 (dropped) | a user runs any `notes` command | normal operation | no note leaves the machine | 0 network connections opened |
 
 ## 11. Risks and technical debt
 

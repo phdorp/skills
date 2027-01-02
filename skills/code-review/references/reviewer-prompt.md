@@ -94,7 +94,7 @@ Architecture axis:
 - Each accepted ADR whose area the change falls in: does the diff keep its Decision? Quote the Decision sentence it breaks.
 - Each section 2 constraint and section 8 rule: does every new or changed code path keep it? Cite `C-n: <constraint>` (`arc42 §2: <constraint>` when it has no ID) or `arc42 §8: <rule>`.
 - Each quality scenario (`QS-n`) whose stimulus or response the change bears on: name it, say how the change affects it, and whether its measure still holds.
-- Traceability: an accepted ADR the change adds or relies on whose Context names no `R-n`, `QG-n`, `QS-n` or section 2 constraint is a finding. A constraint that has no `C-n` in section 2 counts when the Context states it in words. Legacy ADRs (`accepted (legacy)` or no Status) are exempt.
+- Traceability: an accepted ADR the change adds or relies on whose Context names no `R-n`, `QG-n`, `QS-n` or section 2 constraint is a finding. A constraint that has no `C-n` in section 2 counts when the Context states it in words. Legacy ADRs (`accepted (legacy)` or no Status) are exempt. Name the active IDs each such ADR rests on. When every ID and constraint its Context names is `dropped`, the ADR is still a rule; ask under Open questions, for the architect, whether the decision still holds.
 - A change that relies on a `proposed` ADR depends on an open decision: report that.
 
 ## Calibration

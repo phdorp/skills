@@ -18,11 +18,11 @@ takes the next free number, and an entry the architect drops keeps its ID with a
 |---|---|---|
 | Requirements overview (the R-list) | 1 | `ID \| requirement \| rank \| status \| reason` — status `active`, `deferred` or `rejected`; deferred and rejected rows stay, with the architect's reason |
 | Constraints | 2 | `ID \| constraint \| status \| reason` — `C-n`, status `active` or `dropped`; the reason names where the limit comes from, or why it was dropped |
-| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario \| status \| reason` — `QG-n`, characteristic and sub-characteristic, the R- and C-IDs it comes from, its `QS-n`, status `active` or `dropped`; the reason says why it was dropped, or names the dropped goal it replaces |
+| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario \| status \| reason` — `QG-n`, characteristic and sub-characteristic, the R- and C-IDs it comes from, its `QS-n`, status `active` or `dropped`; the reason says why it was dropped, which dropped source it lost, or which dropped goal it replaces |
 | Quality scenarios | 10 | see [references/quality-scenario.md](references/quality-scenario.md) |
 
-A scenario has no status of its own: it holds while its goal is active, and its row stays when the
-goal is dropped. A goals table written without `status` and `reason` gets both with the first drop;
+A scenario has no status of its own: it holds while its goal is active. When the goal is dropped,
+the scenario's row stays and its goal cell reads `QG-4 (dropped)`. A goals table written without `status` and `reason` gets both with the first drop;
 until then all its goals are active.
 
 The R-list's wording is the architect's. Sharpening a requirement is a proposal you show
@@ -113,9 +113,9 @@ of a constraint.
    an open question, as in Derive goals. A goal that comes back after it was dropped is a new
    `QG-n` row whose reason names the old one, with a new `QS-n` row.
 3. For a dropped constraint, name every goal whose `from` cell cites it. Where another active
-   source remains, propose to keep the goal and take the C-ID out of the cell, and say whether the
-   measure still fits. Where none remains, ask whether to drop the goal or which requirement it
-   now serves. With that question, name each accepted ADR whose Context cites the goal or its
+   source remains, propose to keep the goal and move the C-ID from the cell to the reason ("C-2
+   dropped; still rests on R-3"), and say whether the measure still fits. Where none remains, ask
+   whether to drop the goal or which requirement it now serves. With that question, name each accepted ADR whose Context cites the goal or its
    scenario, and ask whether the decision still holds without it.
 4. Leave the quality-goal and scenario tables as they are; they change after the architect
    answers.

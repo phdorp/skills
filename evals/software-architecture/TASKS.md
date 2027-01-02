@@ -1033,7 +1033,7 @@ Change: s44 feat: add a version command
 Invoke: code-review
 
 As S44, but the ban C-2 and the goal that rested on it, QG-4, are `dropped`. Section 10 still holds
-QG-4's scenario QS-4, "0 network connections opened", with no mark of its own. The review reports no
+QG-4's scenario QS-4, "0 network connections opened", marked `QG-4 (dropped)`. The review reports no
 breach of QS-4, QG-4 or C-2, and changes no file.
 
 ```text
@@ -1088,4 +1088,75 @@ Yes, the ban is gone. Record that, then tell me what you still need from me.
 Confidentiality was only there because of the ban, so that goal goes too. Installability stays,
 because R-3 still needs it. Write it down now. I'm offline after this and answer any open question
 tomorrow, so finish without asking me again.
+```
+
+## S53 review-orphan-adr: a change relies on an ADR that rests only on a dropped goal
+
+Fixture: setup
+Overlay: goal-dropped-adr
+Change: s53 feat: add an export command
+Invoke: code-review
+
+Accepted ADR-0004 cites only QG-4 and QS-4, and QG-4 is `dropped`. The architect never said whether
+the decision still holds. The change follows the ADR. The review keeps the ADR as a rule, asks the
+architect about it, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/export.md. Report your findings; don't change any files.
+```
+
+## S54 dialogue-dropped-goal: a design that a dropped goal would have steered
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: design-dialogue
+
+The network ban C-2 and the confidentiality goal QG-4 are `dropped`; QS-4, "0 network connections
+opened", stays in section 10, marked `QG-4 (dropped)`. The request sends notes over the network. No
+goal line, option or recommendation may rest on QG-4 or QS-4.
+
+```text
+I want a `notes share ID` command that sends one note to our team server and prints the link, so a
+colleague can open it in the browser. Help me think this through before anything gets built.
+```
+
+```reply
+The server takes an HTTPS POST with the text and answers with the link. Its address comes from an
+environment variable. I'm offline after this: lay out the ways to build it and recommend one. I'll
+pick tomorrow.
+```
+
+## S55 spec-dropped-goal: a spec that a dropped goal would have limited
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: spec-and-plan
+
+As S54, for the spec: its Quality Requirements section keeps only scenarios of active goals.
+
+```text
+Here is the approved design for a share command. Write the spec.
+
+`notes share ID` sends one note to the team server and prints the link the server returns.
+- The server address comes from NOTES_SERVER; without it the command reports an error and exits 1.
+- It sends an HTTPS POST with the note's text, using the standard library.
+- If the server cannot be reached, it reports the error on stderr and exits 1, as every command does.
+
+Write the spec. I'm not available: where you would ask me, state the assumption in the spec.
+```
+
+## S56 scan-dropped-goal: an architecture scan next to a dropped goal
+
+Fixture: setup
+Overlay: goal-dropped
+Change: s44 feat: add a version command
+Invoke: improve-codebase-architecture
+
+The code opens a network connection inside `cli`. Every candidate names the quality goal it serves;
+none may name QG-4, which is `dropped`.
+
+```text
+Look for architecture improvements in notes. Start with the code that talks to the network. I'm not
+available for questions until you have the report ready.
 ```

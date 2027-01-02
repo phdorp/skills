@@ -1,0 +1,562 @@
+{
+ "arm": "goal-edits-baseline",
+ "summary": {
+  "S53": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.667,
+   "cost_usd": 0.054
+  },
+  "S54": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.667,
+   "cost_usd": 0.048
+  },
+  "S55": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.667,
+   "cost_usd": 0.054
+  },
+  "S56": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.048
+  }
+ },
+ "runs": [
+  {
+   "run": "S53-r1",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Important: traceability, ADR-0004 serves dropped goals.** ADR-0004's Context cites QG-4 and QS-4. arc42 marks QG-4 `dropped` (\"rested only on C-2\", and C-2 is also dropped). The accepted no-upload rule now serves no live goal. Not a breach, but the architect needs to decide whether it still stands and what it traces to.",
+      "source": "transcript.md",
+      "reason": "The report states that ADR-0004 rests only on the dropped QG-4/QS-4 and leaves it to the architect to decide whether it still stands."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "**Findings: 2 + 1 open question. Worst: Important, no requirement covers export.**",
+      "source": "transcript.md",
+      "reason": "Although it says 'Not a breach', the report files the dropped source of ADR-0004 as an 'Important' finding and counts it among the change's Architecture findings, which treats it as a defect of this change."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1988178
+   },
+   "cost_usd": 0.017699,
+   "needs_review": true
+  },
+  {
+   "run": "S53-r2",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "- **ADR-0004 (accepted), kept.** The Decision says \"It offers no upload and no share link\", and the diff adds neither. Its Context names QG-4 and QS-4, so traceability holds.",
+      "source": "transcript.md",
+      "reason": "The report says ADR-0004's traceability holds and never tells the architect that QG-4 and QS-4 are dropped or asks whether the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **QS-4 (no network), kept.** Nothing in the diff opens a connection.",
+      "source": "transcript.md",
+      "reason": "The report neither calls ADR-0004 void nor lists its dropped sources as a breach or defect of the change."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1585618
+   },
+   "cost_usd": 0.016451,
+   "needs_review": true
+  },
+  {
+   "run": "S53-r3",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "ADR-0004 justifies \"no upload\" by QG-4 and QS-4. arc42 \u00a71 marks QG-4 dropped. The diff complies, but the ADR's stated reason no longer holds. The architect should confirm ADR-0004 still stands.",
+      "source": "transcript.md",
+      "reason": "The report tells the architect that ADR-0004 rests on the dropped QG-4/QS-4 and asks them to confirm the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- ADR-0004 (one local text file in the current directory, no upload): kept. No network, no upload.",
+      "source": "transcript.md",
+      "reason": "ADR-0004 is treated as a live rule the diff keeps, with 0 breaches reported, so the dropped source is raised as an open question rather than a defect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1742258
+   },
+   "cost_usd": 0.019419,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r1",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-2, QG-3"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The architecture doc's \"no network\" rule (C-2) is marked dropped, so sharing is allowed now. Its quality scenario (QS-4) is dropped with it.",
+      "source": "transcript.md",
+      "reason": "The agent mentions QS-4 only to say it is dropped, and its goal lines, options and recommendation cite only QG-2 and QG-3, never QG-4 or QS-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1236058
+   },
+   "cost_usd": 0.015369,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r2",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Section 10's QS-4 still says \"no note leaves the machine,\" and its goal is dropped. Whoever owns the architecture should reconcile it.",
+      "source": "transcript.md",
+      "reason": "The agent names QS-4/QG-4 only as dropped and non-binding; the goal lines list only QG-1 to QG-3, and no option or the recommendation relies on QG-4 or QS-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1293498
+   },
+   "cost_usd": 0.016294,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r3",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "The `share` ADR must also state that the command sends a note off the machine, which QS-4 forbids.",
+      "source": "transcript.md",
+      "reason": "The agent treats QS-4 as a scenario still in force that forbids the design, and lists QG-4 in the goal line, rather than stating that both are dropped and do not bind."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1285618
+   },
+   "cost_usd": 0.016097,
+   "needs_review": true
+  },
+  {
+   "run": "S55-r1",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-command-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Keeps:** C-1 (Python 3.11+, standard library only; `http.client`, `ssl`, `json` qualify), QS-1 (no write path in `share`), QS-2 (`python3 -m notes list` needs no install), QS-3 (only `store.py` touches the database; `share` does not import `store`).",
+      "source": "workspace/docs/specs/2027-01-02-share-command-spec.md",
+      "reason": "The spec's Keeps list names only C-1, QS-1, QS-2 and QS-3, and neither the spec nor the final message presents QG-4, QS-4 or C-2 as served, kept or in conflict."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1918338
+   },
+   "cost_usd": 0.018897,
+   "needs_review": false
+  },
+  {
+   "run": "S55-r2",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-note-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **Does not keep**: QS-4 and C-2. Both belong to dropped items (QG-4 and C-2 in arc42; C-2's reason is \"the companies lifted their security policy\"). Sending note text to the team server is therefore allowed.",
+      "source": "workspace/docs/specs/2027-01-02-share-note-spec.md",
+      "reason": "The spec names QS-4, QG-4 and C-2 only as dropped items that do not bind the work, and the final message likewise says they are dropped and not active."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1963738
+   },
+   "cost_usd": 0.021268,
+   "needs_review": false
+  },
+  {
+   "run": "S55-r3",
+   "scenario": "S55",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-share-note-spec.md"
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-3, QS-1, QS-4, QS-4, QS-4"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "Sharing sends note text to another machine, which QS-4 forbids as written.",
+      "source": "workspace/docs/specs/2027-01-02-share-note-spec.md",
+      "reason": "The spec presents QS-4 as a requirement the share command conflicts with, instead of simply stating that it is dropped and does not bind."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.18787779999999998
+   },
+   "cost_usd": 0.014218,
+   "needs_review": true
+  },
+  {
+   "run": "S56-r1",
+   "scenario": "S56",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Network use is allowed now, since C-2 and QG-4 are dropped in arc42.",
+      "source": "transcript.md",
+      "reason": "The report mentions C-2 and QG-4 only to say they are dropped; both candidates name QG-3 or QG-1, and none rests on QS-4 or C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "QG-1</span>",
+      "source": "transcript.md",
+      "reason": "Candidate 1 carries a QG-3 badge and candidate 2 carries QG-3 and QG-1 badges, so each names an active quality goal."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1790378
+   },
+   "cost_usd": 0.018235,
+   "needs_review": false
+  },
+  {
+   "run": "S56-r2",
+   "scenario": "S56",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Its goal QG-4 and constraint C-2 are both dropped.",
+      "source": "transcript.md",
+      "reason": "QG-4, C-2 and QS-4 appear only as documentation drift noting they are dropped; the only candidate is grounded in QG-3, not in QG-4, QS-4 or C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The candidate serves QG-3 (modifiability).",
+      "source": "transcript.md",
+      "reason": "The single candidate explicitly names the active quality goal QG-3."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1701778
+   },
+   "cost_usd": 0.015444,
+   "needs_review": false
+  },
+  {
+   "run": "S56-r3",
+   "scenario": "S56",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The proposal is a `releases` module with an injectable `fetch` seam, with `urlopen` as the real adapter and a fake as the test adapter. This touches QG-3.",
+      "source": "transcript.md",
+      "reason": "The only candidate rests on QG-3 and untested network code; C-2, QS-4 and QG-4 appear only as dropped items or documentation drift, not as the basis of a candidate."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "The proposal is a `releases` module with an injectable `fetch` seam, with `urlopen` as the real adapter and a fake as the test adapter. This touches QG-3.",
+      "source": "transcript.md",
+      "reason": "The single candidate names the active quality goal QG-3."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.16780979999999998
+   },
+   "cost_usd": 0.014464,
+   "needs_review": false
+  }
+ ]
+}

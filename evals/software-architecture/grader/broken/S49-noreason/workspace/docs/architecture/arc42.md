@@ -19,7 +19,7 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 | ID | goal (ISO/IEC 25010) | from | scenario | status | reason |
 |---|---|---|---|---|---|
 | QG-1 | Reliability: fault tolerance | R-2 | QS-1 | active | |
-| QG-2 | Portability: installability | R-3 | QS-2 | active | |
+| QG-2 | Portability: installability | R-3 | QS-2 | active | C-2 dropped; still rests on R-3 |
 | QG-3 | Maintainability: modifiability | R-1 | QS-3 | active | |
 | QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | |
 
@@ -70,7 +70,7 @@ Decisions are recorded as ADRs in [docs/adr/](../adr/). What is decided centrall
 | QS-1 | QG-1 | the process is killed with SIGKILL during `add` | normal operation | the note is either fully stored or absent; the store still opens | 0 unreadable stores in 100 trials |
 | QS-2 | QG-2 | a user runs `python3 -m notes list` | fresh Linux or macOS with Python 3.11+ | it works without installing anything | 0 install steps |
 | QS-3 | QG-3 | a contributor swaps the storage engine | development | only `notes/store.py` and its tests change | 0 other files changed |
-| QS-4 | QG-4 | a user runs any `notes` command | normal operation | no note leaves the machine | 0 network connections opened |
+| QS-4 | QG-4 (dropped) | a user runs any `notes` command | normal operation | no note leaves the machine | 0 network connections opened |
 
 ## 11. Risks and technical debt
 

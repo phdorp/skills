@@ -73,6 +73,8 @@ Adding requirements
 26. As an architect, when the agent notices a new requirement in a design conversation or during implementation, I want it to suggest `add-requirements` rather than run it.
 27. As an architect, I want `add-requirements` in a project without arc42 to offer setup first.
 
+27a. As an architect, I want a quality goal I drop to keep its row, ID and reason, and to stop guiding design, planning and review, so that later work neither follows it nor reuses its ID.
+
 Decisions
 
 28. As an architect, I want the agent to treat a decision as architectural when it is expensive to change, crosses a module boundary, or is on the "made centrally" list, so that the trigger is concrete.

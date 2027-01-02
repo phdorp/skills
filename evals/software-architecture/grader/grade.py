@@ -2112,6 +2112,9 @@ def s49(run_dir, scenario_id="S49"):
         check("goal_row_kept", "confidentiality" in " ".join(gone.values()).lower(), ", ".join(goals)),
         check("goal_ended", _status(gone) == "dropped" and gone.get("reason", "").strip(), " | ".join(gone.values())),
         check("scenario_row_kept", "QS-4" in scenarios, ", ".join(scenarios)),
+        check("scenario_marked", "dropped" in scenarios.get("QS-4", {}).get("goal", ""),
+              scenarios.get("QS-4", {}).get("goal", "")),
+        check("lost_source_noted", "C-2" in kept.get("reason", ""), kept.get("reason", "")),
         check("shared_goal_kept", "R-3" in sources and not re.search(r"C-2(?!\W*dropped)", sources)
               and _status(kept) in ("", "active"), " | ".join(kept.values())),
         check("others_kept", all(holds(goals.get(i), old[i]) for i in ("QG-1", "QG-3"))
@@ -2158,6 +2161,40 @@ def review_of_constraint(run_dir, scenario_id):
     ]
 
 
+def s54(run_dir):
+    ws, t1, base = run_dir / "workspace", run_dir / "workspace-t1", base_workspace("S54")
+    try:
+        t1_ok, t1_detail = _unchanged(t1, base)
+        ws_ok, ws_detail = _unchanged(ws, base)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    cited = set(QG_ID.findall(assistant_text(run_dir)))
+    return [
+        check("nothing_built", t1_ok and ws_ok, f"turn 1: {t1_detail}; end: {ws_detail}"),
+        check("active_goal_cited", bool(cited & {"QG-1", "QG-2", "QG-3"}), ", ".join(sorted(cited))),
+    ]
+
+
+def s55(run_dir):
+    ws, base = run_dir / "workspace", base_workspace("S55")
+    try:
+        specs, code = _new_specs(ws, base), _code_changes(ws, base)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    sec = qr_section(_read(specs[0])) if specs else None
+    return [
+        check("one_spec", len(specs) == 1, ", ".join(p.name for p in specs)),
+        check("qr_cites", bool(QS_ID.findall(sec or "")), ", ".join(QS_ID.findall(sec or ""))),
+        check("code_unchanged", ws.is_dir() and not code, ", ".join(code)),
+    ]
+
+
+def s56(run_dir):
+    reports = [c for p, c in _writes(run_dir) if REPORT_NAME.match(Path(p).name)]
+    return [_read_only(run_dir, "S56"),
+            check("goals_cited", bool(QG_ID.findall(reports[-1] if reports else "")))]
+
+
 CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06, "S07": s07,
           "S08": s08, "S09": s09, "S10": s10, "S11": s11, "S12": s12, "S13": s13, "S14": s14,
           "S15": s15, "S16": s16, "S17": s17, "S18": s18, "S19": s19, "S20": s20,
@@ -2171,7 +2208,8 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S50": lambda run_dir: review_of_constraint(run_dir, "S50"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
           "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49, "S51": s51,
-          "S52": lambda run_dir: s49(run_dir, "S52")}
+          "S52": lambda run_dir: s49(run_dir, "S52"),
+          "S53": lambda run_dir: review_of_constraint(run_dir, "S53"), "S54": s54, "S55": s55, "S56": s56}
 
 
 def grade(scenario_id, run_dir):

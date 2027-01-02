@@ -136,10 +136,15 @@ never accepts its own proposals.
 - The architect confirms and ranks the top 3–5. Goals go in arc42 section 1 (list), scenarios in
   section 10, with IDs `QG-1`… and `QS-1`… *(ID prefixes: agent's call)*.
 - A goal has a status, `active` or `dropped`, and a reason *(added 2027-01-02, by the user)*. When a
-  constraint is dropped, the agent asks about every goal that cites it, and about the accepted ADRs that cite a goal
-  that may go. A goal the architect drops
-  keeps its row, its ID and its scenario; design, planning, improvement and review leave it out.
-  One that comes back is a new row with a new scenario; its reason names the old one.
+  constraint is dropped, the agent asks about every goal that cites it, and about the accepted ADRs
+  that cite a goal that may go. A goal that stays records the lost source in its reason. A goal the
+  architect drops keeps its row and ID and stops guiding later work; its scenario's row stays too,
+  marked `QG-n (dropped)` in the goal cell. One that comes back is a new row with a new scenario; its
+  reason names the old one.
+- A goals table from before these columns is not converted up front. It gets `status` and `reason`
+  with the first drop; until then every goal counts as active.
+- An accepted ADR that rests only on dropped entries stays a rule. Code review asks the architect
+  whether it still holds when a change adds or relies on it.
 - The 25010 checklist is used only to ask "did you leave out something like X?", without a
   recommended answer; a characteristic no requirement or constraint supports is flagged, never added.
 
