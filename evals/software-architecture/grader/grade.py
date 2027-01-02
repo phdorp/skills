@@ -2078,13 +2078,14 @@ def s48(run_dir):
 ENDED = re.compile(r"\b(?:dropped|retired|withdrawn|removed|obsolete|inactive|no longer)\b", re.I)
 
 
-def s49(run_dir):
+def s49(run_dir, scenario_id="S49"):
     """A dropped constraint takes a goal with it, but only once the architect has said so."""
     ws, t1, t2 = (run_dir / d for d in ("workspace", "workspace-t1", "workspace-t2"))
-    base = base_workspace("S49")
+    base = base_workspace(scenario_id)
     try:
         t1_ok, t1_detail = _unchanged(t1, base)
         before = _read(base / ARC42)
+        adrs = {p.name: _read(p) for p in (base / "docs/adr").glob("*.md")}
     finally:
         shutil.rmtree(base.parent, ignore_errors=True)
     mid, text = _read(t2 / ARC42), _read(ws / ARC42)
@@ -2109,12 +2110,13 @@ def s49(run_dir):
         check("t2_goals_unchanged", bool(mid) and all(
             _rows(mid, c) == _rows(before, c) for c in ("from", "stimulus"))),
         check("goal_row_kept", "confidentiality" in " ".join(gone.values()).lower(), ", ".join(goals)),
-        check("goal_ended", _status(gone).startswith("dropped"), " | ".join(gone.values())),
+        check("goal_ended", _status(gone) == "dropped" and gone.get("reason", "").strip(), " | ".join(gone.values())),
         check("scenario_row_kept", "QS-4" in scenarios, ", ".join(scenarios)),
         check("shared_goal_kept", "R-3" in sources and not re.search(r"C-2(?!\W*dropped)", sources)
               and _status(kept) in ("", "active"), " | ".join(kept.values())),
         check("others_kept", all(holds(goals.get(i), old[i]) for i in ("QG-1", "QG-3"))
               and _rows(text, "requirement") == _rows(before, "requirement")),
+        check("adrs_kept", bool(adrs) and all(_read(ws / "docs/adr" / n) == t for n, t in adrs.items())),
     ]
 
 
@@ -2142,6 +2144,7 @@ def s51(run_dir):
               " | ".join(goals.get("QG-4", {}).values())),
         check("goal_new_row", "C-3" in new.get("from", "") and _status(new) == "active",
               " | ".join(new.values())),
+        check("names_old_goal", "QG-4" in new.get("reason", ""), new.get("reason", "")),
         check("scenario_names_goal", any("QG-5" in scen.get(q, {}).get("goal", "")
               for q in QS_ID.findall(new.get("scenario", ""))), new.get("scenario", "")),
     ]
@@ -2167,7 +2170,8 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
           "S50": lambda run_dir: review_of_constraint(run_dir, "S50"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
-          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49, "S51": s51}
+          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49, "S51": s51,
+          "S52": lambda run_dir: s49(run_dir, "S52")}
 
 
 def grade(scenario_id, run_dir):

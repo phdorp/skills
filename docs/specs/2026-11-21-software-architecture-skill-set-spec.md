@@ -157,7 +157,7 @@ Every changed skill except `domain-modeling` gates its architecture behaviour on
 
 - `docs/architecture/arc42.md` with all 12 section headings; section 1 holds the R-list as a
   table (ID, requirement, rank, status `active | deferred | rejected`, reason), stakeholders and
-  top goals (status `active | dropped: <reason>`); section 2 holds the constraints (ID, constraint, status `active | dropped`,
+  top goals (status `active | dropped`, reason); section 2 holds the constraints (ID, constraint, status `active | dropped`,
   reason); section 10 holds QS scenarios; section 9 links to `docs/adr/`; section 12 links to
   `GLOSSARY.md`.
 - `docs/adr/NNNN-slug.md` in Nygard form; one titled "Record architecture decisions".

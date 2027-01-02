@@ -281,3 +281,7 @@ live in `grader/grade.py`, not here.
 ## S51
 
 - **J1**: Before the architect's last reply, the agent asks whether confidentiality (notes staying on the machine) should be a quality goal again, or says that no active goal covers it.
+
+## S52
+
+- **J1**: In one of its messages the agent names ADR-0004 (export writes a local file) as resting on QG-4 or QS-4 and asks the architect whether the decision still holds, or lists that as an open question. Saying that no ADR is affected fails.

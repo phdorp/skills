@@ -45,9 +45,27 @@ the ban returns after its goal was dropped.
 - An ADR that cites only a dropped goal still passes the traceability check of `code-review`, because it names a goal ID.
   `add-requirements` asks the architect about such an ADR instead.
 
+## A reason column, and ADRs
+
+The maintainer asked why goals put the reason into the status cell while constraints have a column for it, where a
+returning goal names the old one, and whether ADRs are checked. The goals table now has `status` and `reason`, and the
+agent asks about accepted ADRs together with the goal that may go. S52 adds an accepted ADR that cites only QG-4 and QS-4.
+
+| scenario | `689fb4e` | final text (`goal-reason`) |
+|---|---|---|
+| S52 goal-adr: asks about the ADR | 3 of 3 | 3 of 3 |
+| S51 goal-returns | 4 of 4, but one run did not name the old goal | 3 of 3, all name it |
+| S49, S50, S06 | - | 2 of 2, 1 of 1, 1 of 1 |
+
+- **The ADR question did not need the new sentence.** All three runs at `689fb4e` asked it too, because the report of
+  `add-requirements` already calls for it. The sentence only ties the question to the goal it belongs to.
+- **Stricter checks:** S49, S51 and S52 now require the reason in its own column. Earlier arms (`goal-status`,
+  `goal-review*`) used the old format, so their recorded grades would not be reproduced by today's grader. In the table
+  of results, S52's baseline misses only that check.
+
 ## Change
 
-- `quality-requirements`: the goals table has a `status`, `active` or `dropped: <reason>`. A scenario follows its goal.
+- `quality-requirements`: the goals table has a `status`, `active` or `dropped`, and a `reason`. A scenario follows its goal.
   Goal impact also runs when a constraint is dropped.
 - `add-requirements`: a dropped constraint leads to Goal impact.
 - `code-review`, `design-dialogue`, `spec-and-plan`, `improve-codebase-architecture`: leave out dropped goals.
@@ -56,12 +74,11 @@ the ban returns after its goal was dropped.
 
 - No scenario tests the edits to `design-dialogue`, `spec-and-plan` and `improve-codebase-architecture` against a dropped
   goal. They follow the same rule as the edit to `code-review`.
-- A goal can also lose its source when a requirement is deferred or rejected later. `add-requirements` leaves existing
-  requirement rows as they are, so this does not arise there.
-- An accepted ADR that rests only on a dropped goal is not covered by a scenario.
+- An active requirement that is dropped or deferred has no procedure at all, so its goals and ADRs are not checked
+  either. Tracked in [issue #49](https://github.com/phdorp/skills/issues/49).
 - S49 does not check that the agent says whether the measure of the goal it keeps still fits.
 - 1–4 runs per cell.
 
 Grades: `results/goal-baseline.json`, `results/goal-status.json`, `results/goal-readers-baseline.json`,
 `results/goal-readers-opus-baseline.json`, `results/goal-readers-opus.json`, `results/goal-returns-baseline.json`,
-`results/goal-review-1.json`, `results/goal-review.json`.
+`results/goal-review-1.json`, `results/goal-review.json`, `results/goal-adr-baseline.json`, `results/goal-reason.json`.

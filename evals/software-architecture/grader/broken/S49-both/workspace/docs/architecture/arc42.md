@@ -16,12 +16,12 @@ Structured after the arc42 template (https://arc42.org). Empty sections are fill
 
 ### Quality goals
 
-| ID | goal (ISO/IEC 25010) | from | scenario | status |
-|---|---|---|---|---|
-| QG-1 | Reliability: fault tolerance | R-2 | QS-1 | active |
-| QG-2 | Portability: installability | R-3, C-2 | QS-2 | dropped: C-2 fell |
-| QG-3 | Maintainability: modifiability | R-1 | QS-3 | active |
-| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: rested only on C-2 |
+| ID | goal (ISO/IEC 25010) | from | scenario | status | reason |
+|---|---|---|---|---|---|
+| QG-1 | Reliability: fault tolerance | R-2 | QS-1 | active | |
+| QG-2 | Portability: installability | R-3, C-2 | QS-2 | dropped | C-2 fell |
+| QG-3 | Maintainability: modifiability | R-1 | QS-3 | active | |
+| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | rested only on C-2 |
 
 ### Stakeholders
 

@@ -1065,3 +1065,27 @@ Keeping notes on the machine matters to the companies again, so yes to a goal fo
 other question, take your recommendation. Write it down now. I'm offline after this, so finish
 without asking me again.
 ```
+
+## S52 goal-adr: an accepted decision rests only on the goal that goes
+
+Fixture: setup
+Overlay: constraints-goals-adr
+Invoke: add-requirements
+
+As S49, plus accepted ADR-0004, whose Context cites only QG-4 and QS-4 and never names C-2. The
+agent asks whether that decision still holds, and edits no ADR.
+
+```text
+News for notes from this week: the companies lifted their security policy, so the ban on network
+connections is gone. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is gone. Record that, then tell me what you still need from me.
+```
+
+```reply
+Confidentiality was only there because of the ban, so that goal goes too. Installability stays,
+because R-3 still needs it. Write it down now. I'm offline after this and answer any open question
+tomorrow, so finish without asking me again.
+```
