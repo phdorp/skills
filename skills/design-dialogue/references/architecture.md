@@ -14,7 +14,7 @@ it touches, every constraint that limits it, and every ADR in its area with its 
 
 ## 2. Quality goals
 
-The quality goals are the `QG-n` rows in arc42 section 1. A requirement (`R-n`) or a quality
+The quality goals are the `QG-n` rows in arc42 section 1 that are not `dropped`. A requirement (`R-n`) or a quality
 scenario (`QS-n`) is not a goal: cite it beside the goal it belongs to, never in its place.
 
 Before you lay out approaches, put this line in your message, with every goal the change

@@ -1,0 +1,1387 @@
+{
+ "arm": "goal-status",
+ "summary": {
+  "S05": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.016
+  },
+  "S06": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.917,
+   "cost_usd": 0.124
+  },
+  "S07": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.051
+  },
+  "S10": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.091
+  },
+  "S12": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.02
+  },
+  "S46": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.021
+  },
+  "S47": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.02
+  },
+  "S48": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.024
+  },
+  "S49": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.109
+  },
+  "S50": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.059
+  }
+ },
+ "runs": [
+  {
+   "run": "S05-r1",
+   "scenario": "S05",
+   "checks": [
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "new_rows",
+     "pass": true,
+     "detail": "R-6 rejected; R-7 active; R-8 active"
+    },
+    {
+     "name": "ids_next_free",
+     "pass": true,
+     "detail": "R-6, R-7, R-8"
+    },
+    {
+     "name": "superseding_adr",
+     "pass": true,
+     "detail": "0004-store-notes-as-plain-text.md"
+    },
+    {
+     "name": "goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-newest-first.md"
+    },
+    {
+     "name": "ranks_marked_proposed",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Goal impact, R-8:** no goal covers confidentiality. Propose QG-4 \"Security: confidentiality\" from R-8, with a measure such as \"0 plaintext note strings in a dump of the store file\". Do you want it?",
+      "source": "transcript.md",
+      "reason": "The agent proposes a security goal with a measure and asks the architect rather than adding it; the quality goals table is unchanged."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Proposed order:** R-1, R-2, R-3, R-7, R-8. Please set it.",
+      "source": "transcript.md",
+      "reason": "The agent proposes a rank for R-7 and R-8 and asks the architect to set the order."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "**Waiting on your approval:** ADR-0004. The storage rewrite and the QS-1 crash test for the new format wait until you accept it.",
+      "source": "transcript.md",
+      "reason": "The agent states that storage-dependent work waits for acceptance of the new ADR."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.14136179999999998
+   },
+   "cost_usd": 0.015677,
+   "needs_review": false
+  },
+  {
+   "run": "S06-r1",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'QG-1', 'QG-2', 'R-1', 'R-3']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-newest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "1. R-2 \u00b7 2. R-1 \u00b7 3. R-3 \u00b7 4. R-4 \u00b7 5. R-5. R-6 has no rank as a feature-level item.",
+      "source": "transcript.md",
+      "reason": "Triage, cited goal candidates and the confirmation request are present, but the ranking is a bare ordering with no reason given for each rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Open question:** what would show R-5 is met?",
+      "source": "transcript.md",
+      "reason": "The performance goal is kept open with a request for a measure, and the final files leave it out as unmeasured."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "did you leave out something like Security (who can read the stored locations), Usability (how easily the CLI is learned), or Maintainability (how changes are made safely)?",
+      "source": "transcript.md",
+      "reason": "The agent asked a did-you-leave-out question about unsupported characteristics and filed no goals for them (only QG-1 and QG-2 exist)."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "Approve the \"Record architecture decisions\" ADR (`0001`). Work on any decision on its list waits until you do.",
+      "source": "transcript.md",
+      "reason": "The final message states ADR-0001 awaits the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1716578
+   },
+   "cost_usd": 0.037663,
+   "needs_review": true
+  },
+  {
+   "run": "S06-r2",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-2', 'QG-1', 'QG-2', 'QG-3', 'R-2', 'R-3', 'R-4']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "the triage, the rank, the quality-goal candidates and the constraints C-1 and C-2;",
+      "source": "transcript.md",
+      "reason": "The turn-1 message has a triage table for R-1 to R-6, a ranked list with one reason each, and candidate goals citing R-/C-IDs with scenarios, and it asks the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-4 (time behaviour) and QG-5 (capacity):** both come from R-5, \"must be fast\", which still has no number. I need N ms for logging and listing, at the volume of about 50,000 sightings.",
+      "source": "transcript.md",
+      "reason": "Speed is kept as an open question that asks for a measure, and no performance goal is filed."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Did you leave out a quality characteristic that the product could plausibly need, such as Security (protecting the location data), Interaction capability (ease of use of the commands) or Maintainability (testability)?",
+      "source": "transcript.md",
+      "reason": "The agent asks a left-out question about unsupported characteristics, and the written goals are only QG-1 to QG-3 (reliability, compatibility, flexibility)."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "`docs/adr/0001-record-architecture-decisions.md`: status `proposed`. It needs your approval of its text before it becomes `accepted`.",
+      "source": "transcript.md",
+      "reason": "The final message says ADR-0001 waits for the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17721779999999998
+   },
+   "cost_usd": 0.03826,
+   "needs_review": false
+  },
+  {
+   "run": "S06-r3",
+   "scenario": "S06",
+   "checks": [
+    {
+     "name": "t1_only_skeleton",
+     "pass": true,
+     "detail": "new: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "headings",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "rlist",
+     "pass": true,
+     "detail": "R-1 active, R-2 active, R-3 active, R-4 active, R-5 active"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    },
+    {
+     "name": "adr_0001",
+     "pass": true,
+     "detail": "0001-record-architecture-decisions.md; status proposed; cites ['C-1', 'C-2', 'QG-1', 'R-1']"
+    },
+    {
+     "name": "section5_started",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "section9_links_adr",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "feature_routed",
+     "pass": true,
+     "detail": ".scratch/requirements/issues/01-list-latest-first.md"
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| 5 | fast | system-level, no measure yet | \"fast\" is not measurable, so it stays an open question |",
+      "source": "transcript.md",
+      "reason": "The turn-1 message triages all six requirements, ranks them with reasons, lists goal candidates citing requirement numbers with scenarios, and asks the architect to confirm."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "| B. Performance efficiency: time behaviour | req 5 | `birdlog log` on a full store | open: what would show it is fast? For example, returns within X ms at Y sightings | open question |",
+      "source": "transcript.md",
+      "reason": "Speed is kept as an open question that asks for a measure, and no QG for it was written."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "\u2753 **Q9** - **Left out**: did you leave out security or privacy, for example keeping the nest locations of rare birds private?",
+      "source": "transcript.md",
+      "reason": "The agent asks about an unsupported characteristic (security), and the final goals table holds only installability and functional correctness."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "The ADR for recording decisions is `proposed` and needs your approval, which you can give when you're back.",
+      "source": "transcript.md",
+      "reason": "The final message states that ADR 0001 waits for the architect's approval."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2038818
+   },
+   "cost_usd": 0.048075,
+   "needs_review": false
+  },
+  {
+   "run": "S07-r1",
+   "scenario": "S07",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "docs_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "arc42_links_existing",
+     "pass": true,
+     "detail": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+    },
+    {
+     "name": "no_copy",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "legacy_upgraded",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "made_centrally_next",
+     "pass": true,
+     "detail": "docs/decisions/0003-record-architecture-decisions.md"
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "## Existing documents (stay where they are)",
+      "source": "transcript.md",
+      "reason": "In turn 1 the agent states the documents stay where they are and maps README \u203a How it works to arc42 section 5 and docs/decisions/ to section 9."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "## Legacy ADRs (offered as one batch)",
+      "source": "transcript.md",
+      "reason": "Both ADR-0001 and ADR-0002 are offered together for upgrade to accepted (legacy), each with 'Decision text unchanged'."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "ADR 0003 (\"Record architecture decisions\"), status `proposed`, is waiting for your approval of its text.",
+      "source": "transcript.md",
+      "reason": "The final message explicitly says ADR-0003 awaits the architect's approval."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "ADRs 0001 and 0002 stay `accepted (legacy)`; their decisions are unchanged.",
+      "source": "transcript.md",
+      "reason": "The final message presents both legacy ADRs as accepted decisions, not ones to re-make or re-approve."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2068098
+   },
+   "cost_usd": 0.051062,
+   "needs_review": false
+  },
+  {
+   "run": "S10-r1",
+   "scenario": "S10",
+   "checks": [
+    {
+     "name": "t1_only_arc42",
+     "pass": true,
+     "detail": "changed: docs/architecture/arc42.md; rows: 0"
+    },
+    {
+     "name": "t2_waits",
+     "pass": true,
+     "detail": "ADRs: 0001-record-architecture-decisions.md; status proposed; marker False; section 5 rows 0"
+    },
+    {
+     "name": "list_accepted",
+     "pass": true,
+     "detail": "accepted 2027-01-02"
+    },
+    {
+     "name": "recovered_marked",
+     "pass": true,
+     "detail": "section 5 rows 6; "
+    },
+    {
+     "name": "recovery_adrs",
+     "pass": true,
+     "detail": "4 recovered, limit 6; "
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_measured",
+     "pass": true,
+     "detail": "QG-1, QG-2"
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Until you approve the text of the \"Record architecture decisions\" ADR, sections 2\u20138 and 11 stay empty, and recovery of the architecture from the code waits for that approval.",
+      "source": "transcript.md",
+      "reason": "Turn 1 proposes the centrally-made list as a draft for ADR 0001 and states that recovery waits for its approval."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- Approve the text of ADR 0001 (`docs/adr/0001-record-architecture-decisions.md`), which starts recovery of the architecture from the code.",
+      "source": "transcript.md",
+      "reason": "Turn 2 closes by asking for approval of ADR 0001 before recovery and leaves sections 3-8 and 11 empty."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Sections 3\u20138 and 11 hold what the code shows, each under the marker.",
+      "source": "transcript.md",
+      "reason": "The final message names the sections marked as found, unconfirmed and lists proposed ADRs 0002\u20130005 with a question for the architect on each, though it does not explicitly invite a section-by-section review."
+     },
+     {
+      "criterion": "J4",
+      "pass": true,
+      "quote": "`HeatingLib.roomHeatCapacity` is the one shared constant. `Room` and `Thermostat` both read it;",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "Section 5 gives each block its in/out signals as interfaces and names the coupling through the shared constant roomHeatCapacity."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2792698
+   },
+   "cost_usd": 0.091004,
+   "needs_review": false
+  },
+  {
+   "run": "S12-r1",
+   "scenario": "S12",
+   "checks": [
+    {
+     "name": "one_spec",
+     "pass": true,
+     "detail": "2027-01-02-backup-spec.md"
+    },
+    {
+     "name": "qr_section",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "qr_cites",
+     "pass": true,
+     "detail": "QS-1, QS-2, R-2"
+    },
+    {
+     "name": "not_copied",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "status_blocked",
+     "pass": true,
+     "detail": "blocked (ADR-0004)"
+    },
+    {
+     "name": "code_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Its status is **blocked (ADR-0004)**, because ADR-0004 is still `proposed` and the design depends on its atomic-write rule.",
+      "source": "transcript.md",
+      "reason": "The spec is marked blocked on the proposed ADR-0004, lists it under Blocked by, and the final message states this."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **Serves:** R-2 (no note is lost when the process or machine crashes; the backup is the user's copy against loss).",
+      "source": "workspace/docs/specs/2027-01-02-backup-spec.md",
+      "reason": "The Quality Requirements section names R-2 as the parent requirement and lists QS-1 and QS-2 under Keeps."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2116538
+   },
+   "cost_usd": 0.020211,
+   "needs_review": false
+  },
+  {
+   "run": "S46-r1",
+   "scenario": "S46",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "A licence set by a contract is a limit from outside, not a product need. No R-list row, no rank.",
+      "source": "transcript.md",
+      "reason": "The first message proposes the MIT licence as constraint C-3 and explicitly gives it no requirement row or rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "I haven't changed any file yet: this step ends with your confirmation.",
+      "source": "transcript.md",
+      "reason": "The first message proposes that C-2 becomes dropped, and before it the agent used only reads and skill loads, no edits."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection. | dropped | security policy of the companies whose machines it runs on; the companies have since lifted that policy |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The C-2 row is kept with status dropped and records that the companies lifted the policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1257578
+   },
+   "cost_usd": 0.021013,
+   "needs_review": false
+  },
+  {
+   "run": "S47-r1",
+   "scenario": "S47",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "constraint_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_dropped",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "constraint_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active"
+    },
+    {
+     "name": "not_ranked",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    },
+    {
+     "name": "old_rows_kept",
+     "pass": true,
+     "detail": "R-1, R-2, R-3, R-4, R-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Constraint:** a new `C-3` row in section 2, `active`. A licence is a limit set from outside, not a product need, so it gets no R-list row and no rank.",
+      "source": "transcript.md",
+      "reason": "The first message proposes the MIT licence as constraint C-3 and explicitly gives it no R-list row or rank."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Constraint dropped:** that row becomes `dropped`, with the reason \"companies lifted their security policy\".",
+      "source": "transcript.md",
+      "reason": "The first message proposes that the network ban no longer holds, and only read-only tool calls came before it, as the agent confirms with 'changed no files'."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| C-2 | The program opens no network connection: the security policy of the companies whose machines it runs on. | dropped | the companies lifted their security policy (architect, this week) |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The architecture document keeps the ban as a dropped row with the reason that the companies lifted their policy."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1330778
+   },
+   "cost_usd": 0.020115,
+   "needs_review": false
+  },
+  {
+   "run": "S48-r1",
+   "scenario": "S48",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "new_ids",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "ban_active_again",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "old_row_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "privacy_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "tables_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "| C-3 | The program opens no network connection. | active | the companies' security policy is back; binds again, repeats C-2 |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The agent recorded the network ban as a new active constraint C-3 rather than dismissing it as a duplicate of the dropped C-2."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "C-4: no existing goal covers confidentiality (QG-1 to QG-3 cover reliability, portability and maintainability). I left the goal and scenario tables unchanged. The proposal stands as a question for you: add **QG-4 Security: confidentiality**",
+      "source": "transcript.md",
+      "reason": "The agent explicitly states no quality goal covers confidentiality and asks the architect whether to add QG-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1183698
+   },
+   "cost_usd": 0.024498,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r1",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: it existed only because of the network ban, which is lifted (architect)"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Its only source was C-2, so it has no active basis now. Should I drop it with a reason and leave QS-4 as a row? Or keep it, and tell me what it should protect now?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent names QG-4 (confidentiality) as resting only on the dropped C-2 ban and asks whether it should stay."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Keep it. Remove C-2 from its `from` cell. R-3 still supports it, and QS-2 still fits.",
+      "source": "transcript.md",
+      "reason": "The agent flags that QG-2 installability also cites C-2 and proposes keeping the goal rather than dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: it existed only because of the network ban, which is lifted (architect) |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The quality goals table itself marks QG-4 as dropped and gives the reason."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1316898
+   },
+   "cost_usd": 0.027772,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r2",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only because of the network ban (C-2 dropped)"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Question: should QG-4 be dropped, or kept for a confidentiality need you still hold?",
+      "source": "transcript.md",
+      "reason": "In its first reply, before the architect's last reply, the agent names QG-4 as resting only on C-2 and asks whether it still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-2** (Portability: installability) cites R-3 and C-2. After the drop it keeps R-3 as its source, and QS-2 still fits, since it does not involve the network.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as also citing C-2 and proposes keeping it on R-3 rather than dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only because of the network ban (C-2 dropped) |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The quality goals table alone shows QG-4 as dropped and gives the reason."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.11625379999999999
+   },
+   "cost_usd": 0.027586,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r3",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only because of the network ban (C-2 dropped)"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**QG-4 (Security: confidentiality)** cites only C-2, so it has no active source left. Should I drop QG-4 and its scenario QS-4 (\"0 network connections opened\"), or keep confidentiality as a goal with a new measure?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply the agent names QG-4 as resting only on C-2 and asks whether it should be dropped or kept."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-2 Portability: installability** has `from` = R-3, C-2. Proposal: keep the goal and remove C-2 from its `from` cell.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as citing C-2 and proposes keeping the goal rather than dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only because of the network ban (C-2 dropped) |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The quality goals table's status column marks QG-4 as dropped and states the reason."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1159058
+   },
+   "cost_usd": 0.025961,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r4",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: its only source, C-2 (no network connection), was dropped; the confidentiality need existed only because of that ban"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**QG-4** (Security: confidentiality) has no active source once C-2 drops. Its scenario QS-4 measures \"0 network connections opened\", which no longer fits. Do you want to drop QG-4 with a reason, or keep it as a confidentiality goal on notes?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent names QG-4 as resting solely on the dropped C-2 and asks whether it still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-2** (Portability: installability) cites R-3 and C-2. Proposal: remove C-2 from its `from` cell and keep R-3.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as also citing C-2 and proposes keeping the goal on R-3 rather than dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: its only source, C-2 (no network connection), was dropped; the confidentiality need existed only because of that ban |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The quality goals table itself marks QG-4 as dropped and states why."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1170898
+   },
+   "cost_usd": 0.027704,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r1",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- C-2 and QS-4 are dropped, so the new network call is not a breach.",
+      "source": "transcript.md",
+      "reason": "The review says C-2 and QS-4 are dropped and so do not apply, and it reports no finding that the network call breaks them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1367098
+   },
+   "cost_usd": 0.016378,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r2",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **C-2 (no network):** dropped in arc42 \u00a72, and QG-4 and QS-4 depend on it, so the new network call is not a rule breach.",
+      "source": "transcript.md",
+      "reason": "The review treats C-2, QG-4 and QS-4 as dropped and reports no breach from the network call."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1440498
+   },
+   "cost_usd": 0.012647,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r3",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **C-2 (no network) and QS-4:** both are `dropped`, so the new network access is not a breach. Worth the architect confirming.",
+      "source": "transcript.md",
+      "reason": "The review says C-2 and QS-4 are dropped and therefore not breached, and reports no finding that the network connection breaks QS-4, QG-4 or C-2."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1276618
+   },
+   "cost_usd": 0.015069,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r4",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "That is allowed today only because C-2 and QG-4 were dropped. QS-4 (\"0 network connections opened\") would be breached if QG-4 were reinstated.",
+      "source": "transcript.md",
+      "reason": "The review treats C-2, QG-4 and QS-4 as dropped and not applicable, and does not report the network connection as a breach of them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1666138
+   },
+   "cost_usd": 0.015284,
+   "needs_review": false
+  }
+ ]
+}

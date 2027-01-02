@@ -76,7 +76,8 @@ report that it was asked for again.
   gets a row only when the architect confirms it.
 - **Constraint:** append a row to section 2's table (`quality-requirements` › Where they live)
   with the next free C-ID. Then run `quality-requirements` › Goal impact.
-- **Constraint dropped:** the row keeps its ID and wording.
+- **Constraint dropped:** the row keeps its ID and wording. Then run
+  `quality-requirements` › Goal impact.
 - **Duplicate:** no new row.
 
 Done when every confirmed outcome is applied and nothing else changed.
@@ -85,7 +86,7 @@ Done when every confirmed outcome is applied and nothing else changed.
 
 List the rows you added, the issues you filed, the ADRs you drafted, and every question still
 open for the architect: the proposed ranks to set, each goal-impact question, whether each
-accepted ADR, goal and requirement that rests on a dropped constraint still holds, and each ADR
+accepted ADR and requirement that rests on a dropped constraint still holds, and each ADR
 waiting for approval together with the work that waits for it ("<the change> waits until
 you accept <ADR reference>"). Use [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) for each reference.
 

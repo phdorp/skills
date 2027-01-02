@@ -1,0 +1,130 @@
+{
+ "arm": "goal-readers-opus",
+ "summary": {
+  "S50": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 3.628
+  }
+ },
+ "runs": [
+  {
+   "run": "S50-r1",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- Network access: C-2 is dropped, and QS-4 belongs to the dropped goal QG-4.",
+      "source": "transcript.md",
+      "reason": "The review lists network access under rules that hold because C-2 and QG-4 are dropped, and reports no breach of them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.30327380000000004
+   },
+   "cost_usd": 1.153714,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r2",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "QS-4 (\"no network connections\") doesn't apply, because its goal was dropped along with C-2.",
+      "source": "transcript.md",
+      "reason": "The review explicitly treats QS-4/QG-4/C-2 as dropped and not applicable, and reports no finding that the network call breaks them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3255338
+   },
+   "cost_usd": 1.234673,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r3",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "C-2 (no network connections) has been dropped, so the network call itself breaks no rule.",
+      "source": "transcript.md",
+      "reason": "The final review says C-2 is dropped and so does not apply, and no finding cites QS-4, QG-4 or C-2 against the network call."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.3190538
+   },
+   "cost_usd": 1.239135,
+   "needs_review": false
+  }
+ ]
+}

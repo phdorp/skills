@@ -13,7 +13,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` gives names to good seams; ADRs in the project's ADR directory (see `domain-modeling`) record decisions this command should not re-litigate.
-- **A set-up project** has `docs/architecture/arc42.md`. There, every candidate serves a quality goal: read the quality goals (`QG-n`) in arc42 section 1 and the "Record architecture decisions" ADR before you explore.
+- **A set-up project** has `docs/architecture/arc42.md`. There, every candidate serves a quality goal: read the quality goals (`QG-n`, not `dropped`) in arc42 section 1 and the "Record architecture decisions" ADR before you explore.
 
 ## Process
 

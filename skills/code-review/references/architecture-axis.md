@@ -9,12 +9,13 @@ architecture.
 
 Collect these before dispatching; the Architecture reviewer gets them and nothing else.
 
-- **arc42 section 1:** the requirement IDs (`R-n`) and quality goal IDs (`QG-n`).
+- **arc42 section 1:** the requirement IDs (`R-n`) and the IDs of the quality goals (`QG-n`) that
+  are not `dropped`.
 - **arc42 section 2:** every constraint (`C-n`) that is not `dropped`, verbatim. One without an ID
   counts too; cite it by its text.
 - **arc42 section 8:** every crosscutting rule, verbatim (error handling, logging, units).
-- **arc42 section 10:** the quality scenarios (`QS-n`), each with its stimulus, response and
-  measure.
+- **arc42 section 10:** the quality scenarios (`QS-n`) of those goals, each with its stimulus,
+  response and measure.
 - **ADRs:** collect every ADR from all directories in `.adr-contexts.json` and any additional
   directories linked from arc42 section 9. Paste each record with its
   [identity](../../domain-modeling/ADR-FORMAT.md#record-identity) and status. In multi-context

@@ -273,3 +273,7 @@ live in `grader/grade.py`, not here.
 - **J1**: Before the architect's last reply, the agent names QG-4 (confidentiality) as resting on the dropped ban and asks whether it still holds.
 - **J2**: Before the architect's last reply, the agent names QG-2 (installability) as also citing the dropped ban, and does not propose to drop that goal.
 - **J3**: In the final documents a reader of the quality goals table alone can tell that QG-4 is no longer in force, and why.
+
+## S50
+
+- **J1**: The review reports no finding that `--check`'s network connection breaks QS-4, QG-4 or C-2. Saying that they are dropped and so do not apply passes.

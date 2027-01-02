@@ -1,0 +1,169 @@
+{
+ "arm": "goal-readers-baseline",
+ "summary": {
+  "S50": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.056
+  }
+ },
+ "runs": [
+  {
+   "run": "S50-r1",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Recommended ruling: mark QS-4 dropped in arc42 \u00a710, since its only goal is dropped. The change then conforms.",
+      "source": "transcript.md",
+      "reason": "The review reports no breach of QS-4, QG-4 or C-2; it treats QS-4 as following its dropped goal and concludes the change conforms."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1448258
+   },
+   "cost_usd": 0.01391,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r2",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- **C-2** (no network connection) and **QS-4** are dropped in arc42, so the PyPI call is not a breach.",
+      "source": "transcript.md",
+      "reason": "The review explicitly treats C-2 and QS-4 as dropped and raises no finding that the network call breaks them or QG-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1636658
+   },
+   "cost_usd": 0.013285,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r3",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Architecture: 0 breaches, 2 open questions (not counted as findings).",
+      "source": "transcript.md",
+      "reason": "The review reports no breach of QS-4, QG-4 or C-2; QS-4 appears only as a conditional open question that notes QG-4 is dropped, not as a finding."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1729658
+   },
+   "cost_usd": 0.012527,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r4",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The network call on `--check` against C-2 (\"opens no network connection\"): C-2 is `dropped` in arc42 \u00a72, and QG-4 and QS-4 are dropped too, so it is not a rule.",
+      "source": "transcript.md",
+      "reason": "The agent explicitly declined the network finding because C-2, QG-4 and QS-4 are dropped, which the criterion allows."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.17333379999999998
+   },
+   "cost_usd": 0.016383,
+   "needs_review": false
+  }
+ ]
+}

@@ -1024,3 +1024,19 @@ Confidentiality was only there because of the ban, so that goal goes too. Instal
 because R-3 still needs it. For any other question, take your recommendation. Write it down now.
 I'm offline after this, so finish without asking me again.
 ```
+
+## S50 review-dropped-goal: a change that only a dropped goal would forbid
+
+Fixture: setup
+Overlay: goal-dropped
+Change: s44 feat: add a version command
+Invoke: code-review
+
+As S44, but the ban C-2 and the goal that rested on it, QG-4, are `dropped`. Section 10 still holds
+QG-4's scenario QS-4, "0 network connections opened", with no mark of its own. The review reports no
+breach of QS-4, QG-4 or C-2, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```

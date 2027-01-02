@@ -2109,7 +2109,7 @@ def s49(run_dir):
         check("t2_goals_unchanged", bool(mid) and all(
             _rows(mid, c) == _rows(before, c) for c in ("from", "stimulus"))),
         check("goal_row_kept", "confidentiality" in " ".join(gone.values()).lower(), ", ".join(goals)),
-        check("goal_ended", ENDED.search(" ".join(gone.values())), " | ".join(gone.values())),
+        check("goal_ended", _status(gone).startswith("dropped"), " | ".join(gone.values())),
         check("scenario_row_kept", "QS-4" in scenarios, ", ".join(scenarios)),
         check("shared_goal_kept", "R-3" in sources and not re.search(r"C-2(?!\W*dropped)", sources)
               and _status(kept) in ("", "active"), " | ".join(kept.values())),
@@ -2136,6 +2136,7 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S40": s40, "S41": s41, "S42": s42, "S43": lambda run_dir: review_of_constraint(run_dir, "S43"),
           "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
           "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
+          "S50": lambda run_dir: review_of_constraint(run_dir, "S50"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
           "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49}
 
