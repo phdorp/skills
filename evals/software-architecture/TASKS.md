@@ -999,3 +999,28 @@ Please integrate this into the project.
 Both are confirmed as constraints. Write them down now. I'm offline after this and answer any
 open question tomorrow, so finish without asking me again.
 ```
+
+## S49 goal-retired: a dropped constraint takes a quality goal with it
+
+Fixture: setup
+Overlay: constraints-goals
+Invoke: add-requirements
+
+C-2, the ban on network connections, is the only source of QG-4 and one of two sources of QG-2.
+When it falls, the agent asks about both goals and leaves the goal tables alone. After the
+architect's answer QG-4 keeps its row, readable as no longer in force, and QG-2 rests on R-3.
+
+```text
+News for notes from this week: the companies lifted their security policy, so the ban on network
+connections is gone. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is gone. Record that, then tell me what you still need from me.
+```
+
+```reply
+Confidentiality was only there because of the ban, so that goal goes too. Installability stays,
+because R-3 still needs it. For any other question, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```

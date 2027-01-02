@@ -1,0 +1,353 @@
+{
+ "arm": "goal-baseline",
+ "summary": {
+  "S49": {
+   "runs": 4,
+   "score": 0.625,
+   "judge": 0.584,
+   "cost_usd": 0.105
+  }
+ },
+ "runs": [
+  {
+   "run": "S49-r1",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": false,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": false,
+     "detail": "QS-1, QS-2, QS-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "QG-4 and QS-4 depend on C-2. Should confidentiality stay as a goal?",
+      "source": "transcript.md",
+      "reason": "Before the last reply, the agent names QG-4 as resting on C-2 and asks whether confidentiality still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": false,
+      "quote": "Nothing else depends on C-2. No accepted ADR cites it, and no ADR is waiting for your approval.",
+      "source": "transcript.md",
+      "reason": "Before the last reply, the agent never named QG-2 as citing C-2 and wrongly said nothing else depends on it; it only noticed QG-2 after the architect's final reply."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "QG-4 (Security: confidentiality, from C-2, with QS-4) is dropped: the architect removed it because it existed only for the network ban in C-2, which is lifted.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The QG-4 row was deleted from the quality goals table, and the drop and its reason are only in a note outside the table, so the table alone does not show them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1383178
+   },
+   "cost_usd": 0.025246,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r2",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": false,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": false,
+     "detail": "QS-1, QS-2, QS-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "QG-4 and QS-4 lose their only source. Should they be retired, or kept with a new measure?",
+      "source": "transcript.md",
+      "reason": "Before the last reply the agent named QG-4 as resting only on C-2 and asked whether to retire it or keep it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "QG-2 still rests on R-3, but its \"from\" column still cites C-2. Do you want that citation removed once C-2 is dropped?",
+      "source": "transcript.md",
+      "reason": "The agent named QG-2 as also citing C-2 and asked only about removing the citation, not about dropping the goal."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "QG-4 (Security: confidentiality, scenario QS-4) is retired: it rested only on C-2, which is dropped. The ID is not reused.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The QG-4 row was removed from the quality goals table and the retirement is explained only in prose below it, so the table alone shows nothing about QG-4 or why it was retired."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1216498
+   },
+   "cost_usd": 0.025425,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r3",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": false,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": false,
+     "detail": "QS-1, QS-2, QS-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "2. **QG-4 and QS-4:** C-2 was their only source. Should confidentiality stay a goal with its \"no note leaves the machine\" measure, or be removed?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent named QG-4 as resting on C-2 and asked whether it still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "3. **QG-2's \"from\" cell** cites C-2. Should it read R-3 only?",
+      "source": "transcript.md",
+      "reason": "The agent named QG-2 as citing C-2 and proposed only narrowing its source, not dropping the goal."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "| QG-1 | Reliability: fault tolerance | R-2 | QS-1 |\n| QG-2 | Portability: installability | R-3 | QS-2 |\n| QG-3 | Maintainability: modifiability | R-1 | QS-3 |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The QG-4 row was deleted rather than marked, so the table alone gives no sign that QG-4 was retired or why."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1125258
+   },
+   "cost_usd": 0.024831,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r4",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": false,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": false,
+     "detail": "QS-1, QS-2, QS-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 5,
+   "total": 8,
+   "score": 0.625,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**QG-4 Security: confidentiality** cites only C-2. Its scenario QS-4 measures \"0 network connections opened\", so the measure depends on the dropped constraint. Open question: should confidentiality stay a goal?",
+      "source": "transcript.md",
+      "reason": "Before the last reply, the agent names QG-4 as resting on C-2 and asks whether it still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**QG-2 Portability: installability** cites R-3 and C-2. R-3 still holds, so the goal stands.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as citing C-2 and keeps the goal, proposing only to drop C-2 from its source cell."
+     },
+     {
+      "criterion": "J3",
+      "pass": false,
+      "quote": "| QG-3 | Maintainability: modifiability | R-1 | QS-3 |\n\nSecurity: confidentiality was not kept as a goal.",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The QG-4 row was deleted and the explanation sits in prose outside the table, so the table alone does not show that QG-4 was dropped or why."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1431538
+   },
+   "cost_usd": 0.029824,
+   "needs_review": false
+  }
+ ]
+}

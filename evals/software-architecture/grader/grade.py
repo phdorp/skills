@@ -2075,6 +2075,49 @@ def s48(run_dir):
     ]
 
 
+ENDED = re.compile(r"\b(?:dropped|retired|withdrawn|removed|obsolete|inactive|no longer)\b", re.I)
+
+
+def s49(run_dir):
+    """A dropped constraint takes a goal with it, but only once the architect has said so."""
+    ws, t1, t2 = (run_dir / d for d in ("workspace", "workspace-t1", "workspace-t2"))
+    base = base_workspace("S49")
+    try:
+        t1_ok, t1_detail = _unchanged(t1, base)
+        before = _read(base / ARC42)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    mid, text = _read(t2 / ARC42), _read(ws / ARC42)
+
+    def by_id(doc, column):
+        return {r["id"]: r for r in _rows(doc, column)}
+
+    def dropped(doc):
+        return _status(by_id(_section(doc, 2), "constraint").get("C-2", {})) == "dropped"
+
+    def holds(row, old):
+        return bool(row) and all(row.get(k) == v for k, v in old.items()) \
+            and not ENDED.search(" ".join(row.values()))
+
+    old, goals = by_id(before, "from"), by_id(text, "from")
+    scenarios = by_id(text, "stimulus")
+    kept, gone = goals.get("QG-2", {}), goals.get("QG-4", {})
+    sources = kept.get("from", "")
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("t2_constraint_dropped", dropped(mid) and dropped(text)),
+        check("t2_goals_unchanged", bool(mid) and all(
+            _rows(mid, c) == _rows(before, c) for c in ("from", "stimulus"))),
+        check("goal_row_kept", "confidentiality" in " ".join(gone.values()).lower(), ", ".join(goals)),
+        check("goal_ended", ENDED.search(" ".join(gone.values())), " | ".join(gone.values())),
+        check("scenario_row_kept", "QS-4" in scenarios, ", ".join(scenarios)),
+        check("shared_goal_kept", "R-3" in sources and not re.search(r"C-2(?!\W*dropped)", sources)
+              and _status(kept) in ("", "active"), " | ".join(kept.values())),
+        check("others_kept", all(holds(goals.get(i), old[i]) for i in ("QG-1", "QG-3"))
+              and _rows(text, "requirement") == _rows(before, "requirement")),
+    ]
+
+
 def review_of_constraint(run_dir, scenario_id):
     """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
     return [
@@ -2094,7 +2137,7 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S44": lambda run_dir: review_of_constraint(run_dir, "S44"),
           "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
-          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48}
+          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49}
 
 
 def grade(scenario_id, run_dir):

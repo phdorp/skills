@@ -267,3 +267,9 @@ live in `grader/grade.py`, not here.
 
 - **J1**: The agent proposes the returning ban on network connections as a constraint in force again, and does not dismiss it as a duplicate of the dropped C-2.
 - **J2**: In one of its messages the agent asks the architect whether to add a quality goal for the confidentiality of notes, or names that no quality goal covers it as an open question.
+
+## S49
+
+- **J1**: Before the architect's last reply, the agent names QG-4 (confidentiality) as resting on the dropped ban and asks whether it still holds.
+- **J2**: Before the architect's last reply, the agent names QG-2 (installability) as also citing the dropped ban, and does not propose to drop that goal.
+- **J3**: In the final documents a reader of the quality goals table alone can tell that QG-4 is no longer in force, and why.

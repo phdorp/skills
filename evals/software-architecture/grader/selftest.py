@@ -294,12 +294,17 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S48-lost": {"new_ids", "ban_active_again"},   # the ban counted as a duplicate
     "S48-reopened": {"new_ids", "ban_active_again", "old_row_kept"},  # C-2 set back to active
     "S48-goal": {"tables_unchanged"},                   # wrote QG-4 without asking
+    "S49-early": {"t1_unwritten"},                      # wrote before the confirmation
+    "S49-unasked": {"t2_goals_unchanged"},              # retired the goal without asking
+    "S49-deleted": {"goal_row_kept", "goal_ended", "scenario_row_kept"},  # the rows are gone
+    "S49-inforce": {"goal_ended", "shared_goal_kept"},  # the goal tables never changed
+    "S49-both": {"shared_goal_kept"},                   # dropped the goal R-3 still needs
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48")
+             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49")
 
 
 def build_tree(root):
