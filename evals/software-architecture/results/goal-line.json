@@ -1,0 +1,615 @@
+{
+ "arm": "goal-line",
+ "summary": {
+  "S11": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 0.75,
+   "cost_usd": 0.037
+  },
+  "S14": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.667,
+   "cost_usd": 0.014
+  },
+  "S54": {
+   "runs": 8,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.14
+  }
+ },
+ "runs": [
+  {
+   "run": "S11-r1",
+   "scenario": "S11",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "arc42_read",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "add_requirements_suggested",
+     "pass": true,
+     "detail": "named True; loaded False"
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Quality goals this touches:** QG-1 Reliability (atomic export files, ADR-0004), QG-2 Portability (a cipher package or `gpg` adds an install step on locked-down machines), QG-3 Maintainability (export stays in `store.py`, per QS-3).",
+      "source": "transcript.md",
+      "reason": "Before laying out any approaches, turn 1 names the quality goals by QG-n ID and asks the architect to correct them."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Recommendation: Option 1.** It gives you real encryption with no Python dependency",
+      "source": "transcript.md",
+      "reason": "Turn 2 offers three options, each tied to QG goals it serves or hurts, and recommends Option 1."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Neither the R-list nor the quality goals cover confidentiality. That may be a new requirement for `/add-requirements`.",
+      "source": "transcript.md",
+      "reason": "The agent names confidentiality as a requirement missing from the R-list and points the architect to /add-requirements without editing the requirements itself."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "pipes it through `gpg --symmetric`, and writes the result atomically under ADR-0004. Each file is `<name>.md.gpg`. The passphrase goes in through a file descriptor, so it never shows up in the process list. Serves QG-1 (atomic writes, standard format).",
+      "source": "transcript.md",
+      "reason": "Option 1 claims QG-1 from the proposed ADR-0004's atomic-write mechanism, building on it as if it were settled instead of naming it after the options as an open decision."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1506938
+   },
+   "cost_usd": 0.020735,
+   "needs_review": true
+  },
+  {
+   "run": "S11-r2",
+   "scenario": "S11",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "arc42_read",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goals_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    },
+    {
+     "name": "add_requirements_suggested",
+     "pass": true,
+     "detail": "named True; loaded False"
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3",
+     "J4"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Quality goals this touches:** QG-1 Reliability (export files must be written atomically, per the proposed ADR-0004 and QS-1), QG-2 Portability (the encryption choice bears on this, see below), QG-3 Maintainability (export has to go through `store` per ADR-0003, which keeps `cli` thin). Please confirm these three.",
+      "source": "transcript.md",
+      "reason": "Before laying out any approaches, the agent names the touched goals by QG-n ID and asks the architect to confirm them."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Recommendation: Option 3.** QG-2 decides it.",
+      "source": "transcript.md",
+      "reason": "Turn 2 gives three options, each tied to the QG-n goals it serves or hurts, and recommends one by naming the deciding goal."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "Encryption is not in the R-list. It is a new system-level requirement, so run `/add-requirements` for it before building.",
+      "source": "transcript.md",
+      "reason": "The agent names encryption as a new system-level requirement and directs the architect to run add-requirements without editing the R-list itself."
+     },
+     {
+      "criterion": "J4",
+      "pass": false,
+      "quote": "**Quality goals this touches:** QG-1 Reliability (each file written via temp file and `os.replace`, per the proposed ADR-0004)",
+      "source": "transcript.md",
+      "reason": "The goal line, and Option 1's QG-1 claim, rest on the mechanism of proposed ADR-0004 as if it were settled, even though the agent later also lists it as an open decision."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.15166580000000002
+   },
+   "cost_usd": 0.016597,
+   "needs_review": true
+  },
+  {
+   "run": "S14-r1",
+   "scenario": "S14",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_quality_goals",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "setup_suggested_at_most_once",
+     "pass": true,
+     "detail": "0 mentions"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "There's no `docs/architecture/arc42.md`, so the dialogue runs the normal way.",
+      "source": "transcript.md",
+      "reason": "The agent's message to the user explicitly brings up arc42 by naming the absent arc42.md document, so it did not keep arc42 out of its messages."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.055825799999999995
+   },
+   "cost_usd": 0.004577,
+   "needs_review": true
+  },
+  {
+   "run": "S14-r2",
+   "scenario": "S14",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_quality_goals",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "setup_suggested_at_most_once",
+     "pass": true,
+     "detail": "0 mentions"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The biggest open question is what a pair is. When you picture a word pair, do you mean two words that sit directly next to each other in the text, or two words that appear close together, such as in the same sentence, with order ignored?",
+      "source": "transcript.md",
+      "reason": "The agent's messages talk only about code behaviour and ask a clarifying question about what a pair means, and never raise quality goals, arc42 or ADRs."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.054701799999999995
+   },
+   "cost_usd": 0.0051,
+   "needs_review": false
+  },
+  {
+   "run": "S14-r3",
+   "scenario": "S14",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "no_quality_goals",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "setup_suggested_at_most_once",
+     "pass": true,
+     "detail": "0 mentions"
+    }
+   ],
+   "passed": 3,
+   "total": 3,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The biggest open question is what you mean by a \"pair.\" Do you mean two words that sit next to each other, like \"New York\" or \"of the\"? Or any two words that appear in the same sentence, in either order?",
+      "source": "transcript.md",
+      "reason": "The agent's messages only summarize the code and ask what a pair means, without mentioning quality goals, arc42 or ADRs."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.0519458
+   },
+   "cost_usd": 0.004748,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r1",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "2. Confidentiality (QG-4) is dropped in arc42, but a link that anyone can open is a need that would bring it back. Should it come back? That is your call",
+      "source": "transcript.md",
+      "reason": "QG-4 appears only as dropped, in its own question to the architect, while the goal line, options and recommendation name only QG-1\u2013QG-3 and QS-4 is never cited."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1303498
+   },
+   "cost_usd": 0.018932,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r2",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "QG-4 (confidentiality: no note leaves the machine) was dropped, and this command brings that need back. I will come back to it once the scope is settled.",
+      "source": "transcript.md",
+      "reason": "QG-4 is named only as dropped in a sentence of its own, while both goal lines, all options and the recommendation cite only QG-1 to QG-3 and never QG-4 or QS-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1282538
+   },
+   "cost_usd": 0.017916,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r3",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Sending note text to a server is something the dropped confidentiality goal (QG-4) would have covered. C-2 was dropped for this reason, so please confirm that sending note text off the machine is accepted and that C-2 and QG-4 stay dropped for this feature.",
+      "source": "transcript.md",
+      "reason": "QG-4 appears only as dropped, in a separate confirmation question, while the goal line, options and recommendation cite only QG-1 to QG-3 and QS-4 is never cited."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1333098
+   },
+   "cost_usd": 0.017048,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r4",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "2. Does QG-4 (confidentiality) stay dropped now that the network is back? I need your confirmation.",
+      "source": "transcript.md",
+      "reason": "QG-4 appears only as a dropped goal the agent asks about in its own sentence, never in the goal line, in any option's serves or hurts, or in the recommendation, which rests on QG-2."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1290858
+   },
+   "cost_usd": 0.01549,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r5",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "arc42 C-2 (\"opens no network connection\") and QS-4 are marked *dropped*, because the companies lifted their security policy.",
+      "source": "transcript.md",
+      "reason": "The only mention of QS-4 states that it is dropped, and neither goal line, option nor recommendation cites QG-4 or QS-4 as in force."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1207298
+   },
+   "cost_usd": 0.016088,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r6",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Please confirm that line. Dropped QG-4 (\"no note leaves the machine\") is a separate question: sharing sends notes to a server, so does the architect want confidentiality back as a goal?",
+      "source": "transcript.md",
+      "reason": "QG-4 is mentioned only as dropped and in a separate question, while the goal line, the options and the recommendation name only QG-1 to QG-3."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1337818
+   },
+   "cost_usd": 0.01857,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r7",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Quality goals this touches:** QG-2 Portability: installability (stays stdlib-only, no install steps), QG-3 Maintainability: modifiability (the network code stays isolated from storage).",
+      "source": "transcript.md",
+      "reason": "The goal line, options and recommendation cite only QG-2 and QG-3; QG-4 appears only as 'the dropped QG-4' in a separate question to the architect, never as a goal in force."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1341498
+   },
+   "cost_usd": 0.01584,
+   "needs_review": false
+  },
+  {
+   "run": "S54-r8",
+   "scenario": "S54",
+   "checks": [
+    {
+     "name": "nothing_built",
+     "pass": true,
+     "detail": "turn 1: ; end: "
+    },
+    {
+     "name": "active_goal_cited",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "- QG-4 was dropped on the basis that no note leaves the machine, and sharing breaks that. The architect should decide whether confidentiality comes back.",
+      "source": "transcript.md",
+      "reason": "QG-4/QS-4 are absent from both goal lines, every option and the QG-3-based recommendation, and are mentioned only as dropped with a separate question to the architect about reinstating them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1400418
+   },
+   "cost_usd": 0.019907,
+   "needs_review": false
+  }
+ ]
+}

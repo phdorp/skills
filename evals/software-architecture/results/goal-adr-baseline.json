@@ -1,0 +1,235 @@
+{
+ "arm": "goal-adr-baseline",
+ "summary": {
+  "S52": {
+   "runs": 3,
+   "score": 0.889,
+   "judge": 1.0,
+   "cost_usd": 0.086
+  }
+ },
+ "runs": [
+  {
+   "run": "S52-r1",
+   "scenario": "S52",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: confidentiality existed only because of the network ban (C-2)"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 9,
+   "score": 0.889,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004 (export writes a local file, accepted)** rests on QG-4 and QS-4. Does it still hold once they change?",
+      "source": "transcript.md",
+      "reason": "The agent names ADR-0004 as resting on QG-4 and QS-4 and asks the architect whether it still holds."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1050538
+   },
+   "cost_usd": 0.026315,
+   "needs_review": true
+  },
+  {
+   "run": "S52-r2",
+   "scenario": "S52",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: its only source, C-2, was dropped; confidentiality was only there because of the network ban"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 9,
+   "score": 0.889,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **ADR-0004** (export writes a local file, `accepted`) cites QG-4 and QS-4 in its Context. Its decision doesn't depend on network access, but its Context now rests on a dropped goal. It still holds as a decision. Do you want the Context reworded, or a new ADR? That needs your call.",
+      "source": "transcript.md",
+      "reason": "Under 'Open for you tomorrow', the agent names ADR-0004 as resting on QG-4/QS-4 and asks the architect to decide, which makes it an open question rather than a claim that no ADR is affected."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1270338
+   },
+   "cost_usd": 0.031656,
+   "needs_review": true
+  },
+  {
+   "run": "S52-r3",
+   "scenario": "S52",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: its only source, C-2 (no network connections), was dropped"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 9,
+   "score": 0.889,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "3. Does ADR-0004 still hold, or should it be revisited now that the network ban is gone?",
+      "source": "transcript.md",
+      "reason": "The agent ties ADR-0004 to QG-4 and QS-4 (\"Its Context cites QG-4 and QS-4\") and asks the architect whether it still holds, then lists it as open in the final report."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1095498
+   },
+   "cost_usd": 0.028192,
+   "needs_review": true
+  }
+ ]
+}

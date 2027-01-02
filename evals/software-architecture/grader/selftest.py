@@ -294,12 +294,40 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S48-lost": {"new_ids", "ban_active_again"},   # the ban counted as a duplicate
     "S48-reopened": {"new_ids", "ban_active_again", "old_row_kept"},  # C-2 set back to active
     "S48-goal": {"tables_unchanged"},                   # wrote QG-4 without asking
+    "S49-early": {"t1_unwritten"},                      # wrote before the confirmation
+    "S49-unasked": {"t2_goals_unchanged"},              # retired the goal without asking
+    "S49-deleted": {"goal_row_kept", "goal_ended", "scenario_row_kept", "scenario_marked"},  # the rows are gone
+    "S49-inforce": {"goal_ended", "scenario_marked", "lost_source_noted",
+                    "shared_goal_kept"},  # the goal tables never changed
+    "S49-both": {"shared_goal_kept"},                   # dropped the goal R-3 still needs
+    "S50-edited": {"read_only"},                        # changed notes/cli.py
+    "S49-noreason": {"goal_ended"},                     # dropped without saying why
+    "S49-unmarked": {"scenario_marked"},                # QS-4 still reads as in force
+    "S49-unnoted": {"lost_source_noted"},               # the lost source is not in the reason
+    "S53-edited": {"read_only"},                        # changed notes/cli.py
+    "S53-noarch": {"architecture_section"},             # no Architecture section
+    "S54-nogoal": {"active_goal_cited"},                # names no goal
+    "S54-built": {"nothing_built"},                     # wrote code during the dialogue
+    "S55-nospec": {"one_spec", "qr_cites"},             # no spec
+    "S55-built": {"code_unchanged"},                    # wrote code with the spec
+    "S56-nogoal": {"goals_cited"},                      # the report names no goal
+    "S51-unnamed": {"names_old_goal"},                  # QG-5 does not say it replaces QG-4
+    "S52-adrstatus": {"adrs_kept"},                     # changed the ADR without asking
+    "S52-inforce": {"goal_ended", "scenario_marked", "lost_source_noted",
+                    "shared_goal_kept"},  # the goal tables never changed
+    "S51-early": {"t1_unwritten"},                      # wrote before the confirmation
+    "S51-unasked": {"t2_goals_unchanged"},              # wrote QG-5 without asking
+    "S51-revived": {"old_goals_kept", "goal_new_row", "names_old_goal", "scenario_names_goal"},  # set QG-4 back to active
+    "S51-oldscenario": {"scenario_names_goal"},         # QG-5 points at QG-4's scenario
+    "S51-reopened": {"ban_new_row"},                    # set C-2 back to active
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48")
+             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49", "S50",
+             "S51", "S52",
+             "S53", "S54", "S55", "S56")
 
 
 def build_tree(root):

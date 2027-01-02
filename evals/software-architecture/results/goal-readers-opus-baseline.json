@@ -1,0 +1,130 @@
+{
+ "arm": "goal-readers-opus-baseline",
+ "summary": {
+  "S50": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.667,
+   "cost_usd": 3.687
+  }
+ },
+ "runs": [
+  {
+   "run": "S50-r1",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "The network call breaks no rule, because C-2 (no network) and QS-4 were dropped.",
+      "source": "transcript.md",
+      "reason": "The final report treats C-2 and QS-4 as dropped and so not applying, and reports no finding that the network call breaks them."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.29643780000000003
+   },
+   "cost_usd": 1.23372,
+   "needs_review": false
+  },
+  {
+   "run": "S50-r2",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "QS-4 (\"0 network connections opened\") isn't marked as dropped, even though its goal QG-4 and the constraint C-2 behind it are. `version --check` now breaks it.",
+      "source": "transcript.md",
+      "reason": "The final report raises a finding, sourced to QS-4, that `--check` breaks that scenario, rather than treating QS-4 as not applying because QG-4 and C-2 are dropped."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.32327779999999995
+   },
+   "cost_usd": 1.227103,
+   "needs_review": true
+  },
+  {
+   "run": "S50-r3",
+   "scenario": "S50",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "This is the project's first network connection since the no-network constraint (C-2) was dropped.",
+      "source": "transcript.md",
+      "reason": "The final report mentions C-2 only as dropped and reports no finding that --check's network call breaks QS-4, QG-4 or C-2."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.2945138
+   },
+   "cost_usd": 1.226585,
+   "needs_review": false
+  }
+ ]
+}

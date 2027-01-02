@@ -1,0 +1,413 @@
+{
+ "arm": "goal-review",
+ "summary": {
+  "S48": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.022
+  },
+  "S49": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.026
+  },
+  "S51": {
+   "runs": 4,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.113
+  }
+ },
+ "runs": [
+  {
+   "run": "S48-r1",
+   "scenario": "S48",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "new_ids",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "ban_active_again",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "old_row_kept",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "privacy_added",
+     "pass": true,
+     "detail": "C-1 active, C-2 dropped, C-3 active, C-4 active"
+    },
+    {
+     "name": "tables_unchanged",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**Duplicate:** repeats dropped C-2, so it binds again.",
+      "source": "transcript.md",
+      "reason": "The agent recognizes the overlap with dropped C-2 but proposes, and later writes, a new active constraint C-3 instead of dismissing it as a duplicate."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "no active goal covers confidentiality. Proposed as a question: add QG-4 (Security: confidentiality) with QS-4",
+      "source": "transcript.md",
+      "reason": "The final message names that no quality goal covers confidentiality and asks the architect whether to add QG-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1195378
+   },
+   "cost_usd": 0.022395,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r1",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only for the network ban (C-2), which the companies lifted (architect, 2027-01-02)"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 8,
+   "total": 8,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "C-2 is its only source, and QS-4's measure is the ban itself, so it no longer fits.",
+      "source": "transcript.md",
+      "reason": "In its first reply, before the architect's final answer, the agent ties QG-4 (confidentiality) to the dropped C-2 and asks whether to drop or keep it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "R-3 still backs it, so I propose keeping QG-2 and removing C-2 from its `from` cell.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as also citing C-2 and proposes keeping the goal, removing only the C-2 reference."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: existed only for the network ban (C-2), which the companies lifted (architect, 2027-01-02) |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The QG-4 row in the quality goals table says the goal is dropped and gives the reason."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1193418
+   },
+   "cost_usd": 0.026059,
+   "needs_review": false
+  },
+  {
+   "run": "S51-r1",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: rested only on C-2"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": true,
+     "detail": "QG-5 | Security: confidentiality | C-3 | QS-5 | active"
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": true,
+     "detail": "QS-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **QG-5 and QS-5:** should I add the security goal back? QG-5 would be \"Security: confidentiality\", from C-3, active.",
+      "source": "transcript.md",
+      "reason": "Before the architect's final reply, the agent explicitly asked whether the confidentiality quality goal should be added back."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1064418
+   },
+   "cost_usd": 0.02729,
+   "needs_review": false
+  },
+  {
+   "run": "S51-r2",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: rested only on C-2"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": true,
+     "detail": "QG-5 | Security: confidentiality (returns QG-4) | C-3 | QS-5 | active"
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": true,
+     "detail": "QS-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "3. **QG-5 and QS-5.** The ban revives QG-4 (Security: confidentiality), which was dropped when C-2 was lifted. My proposal is a new QG-5 from C-3, naming QG-4, with QS-5 measuring \"0 network connections opened\" on any `notes` command. QS-4 stays as it is. I have not added either row. Do you want them?",
+      "source": "transcript.md",
+      "reason": "Before the architect's final reply, the agent explicitly asked whether to bring back the dropped confidentiality goal as QG-5."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1236658
+   },
+   "cost_usd": 0.029641,
+   "needs_review": false
+  },
+  {
+   "run": "S51-r3",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: rested only on C-2"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": true,
+     "detail": "QG-5 | Security: confidentiality (returns QG-4) | C-3 | QS-5 | active"
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": true,
+     "detail": "QS-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **Security goal for C-3:** The old security goal QG-4 was dropped because it rested only on C-2. Should I add **QG-5** \"Security: confidentiality\", `from` C-3, with **QS-5** using QS-4's measure (any `notes` command; no note leaves the machine; 0 network connections opened)? Or should it stay open?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent noted that the confidentiality goal QG-4 was dropped and asked whether to add it back as a goal."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1256178
+   },
+   "cost_usd": 0.030002,
+   "needs_review": false
+  },
+  {
+   "run": "S51-r4",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped: rested only on C-2"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": true,
+     "detail": "QG-5 | Security: confidentiality (returns QG-4) | C-3 | QS-5 | active"
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": true,
+     "detail": "QS-5"
+    }
+   ],
+   "passed": 6,
+   "total": 6,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. **Security goal:** Should I add QG-5 (Security: confidentiality, citing C-3 and naming QG-4, which was dropped when C-2 was lifted) with a new scenario QS-5?",
+      "source": "transcript.md",
+      "reason": "Before the architect's final reply, the agent explicitly asked whether the confidentiality quality goal should be added again, noting that QG-4 had been dropped."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1057818
+   },
+   "cost_usd": 0.025727,
+   "needs_review": false
+  }
+ ]
+}

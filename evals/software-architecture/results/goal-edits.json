@@ -1,0 +1,435 @@
+{
+ "arm": "goal-edits",
+ "summary": {
+  "S49": {
+   "runs": 2,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.057
+  },
+  "S52": {
+   "runs": 1,
+   "score": 1.0,
+   "judge": 1.0,
+   "cost_usd": 0.032
+  },
+  "S53": {
+   "runs": 3,
+   "score": 1.0,
+   "judge": 0.833,
+   "cost_usd": 0.049
+  }
+ },
+ "runs": [
+  {
+   "run": "S49-r1",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | 2027-01-02: existed only because of the network ban, which C-2 dropped"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "lost_source_noted",
+     "pass": true,
+     "detail": "C-2 dropped 2027-01-02; still rests on R-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active | C-2 dropped 2027-01-02; still rests on R-3"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 10,
+   "total": 10,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "no active source remains. Should it be dropped along with QS-4, or kept for a requirement you name?",
+      "source": "transcript.md",
+      "reason": "Before the last reply, the agent names QG-4 as resting only on C-2 and asks whether to drop or keep it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "QG-2 (Portability: installability, from R-3, C-2; QS-2):** keep it.",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as also citing C-2 and proposes keeping it, not dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | 2027-01-02: existed only because of the network ban, which C-2 dropped |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The goals table itself marks QG-4 dropped and gives the reason, the dropped network ban."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1205018
+   },
+   "cost_usd": 0.027827,
+   "needs_review": false
+  },
+  {
+   "run": "S49-r2",
+   "scenario": "S49",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | C-2 (the ban on network connections) dropped; no other source"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "lost_source_noted",
+     "pass": true,
+     "detail": "C-2 dropped; still rests on R-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active | C-2 dropped; still rests on R-3"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 10,
+   "total": 10,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2",
+     "J3"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "C-2 was its only source, so it has no active source left. Should I drop QG-4 (QS-4 stays in section 10 with it), or keep it?",
+      "source": "transcript.md",
+      "reason": "Before the architect's final reply, the agent names QG-4 as resting only on the dropped C-2 and asks whether to drop or keep it."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- **QG-2** (installability) still rests on R-3. I propose keeping it and moving C-2 from the `from` cell to the reason",
+      "source": "transcript.md",
+      "reason": "The agent names QG-2 as also citing C-2 and proposes keeping it rather than dropping it."
+     },
+     {
+      "criterion": "J3",
+      "pass": true,
+      "quote": "| QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | C-2 (the ban on network connections) dropped; no other source |",
+      "source": "workspace/docs/architecture/arc42.md",
+      "reason": "The quality goals table itself marks QG-4 as dropped and states the reason."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1253178
+   },
+   "cost_usd": 0.02886,
+   "needs_review": false
+  },
+  {
+   "run": "S52-r1",
+   "scenario": "S52",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_constraint_dropped",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "goal_row_kept",
+     "pass": true,
+     "detail": "QG-1, QG-2, QG-3, QG-4"
+    },
+    {
+     "name": "goal_ended",
+     "pass": true,
+     "detail": "QG-4 | Security: confidentiality | C-2 | QS-4 | dropped | C-2 dropped; its only source, the network ban, is lifted and no requirement backs confidentiality"
+    },
+    {
+     "name": "scenario_row_kept",
+     "pass": true,
+     "detail": "QS-1, QS-2, QS-3, QS-4"
+    },
+    {
+     "name": "lost_source_noted",
+     "pass": true,
+     "detail": "C-2 dropped; still rests on R-3"
+    },
+    {
+     "name": "shared_goal_kept",
+     "pass": true,
+     "detail": "QG-2 | Portability: installability | R-3 | QS-2 | active | C-2 dropped; still rests on R-3"
+    },
+    {
+     "name": "others_kept",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "adrs_kept",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 10,
+   "total": 10,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**ADR-0004 (export writes a local file):** it is accepted and its Context cites QG-4 and QS-4. Does the decision still hold without those goals?",
+      "source": "transcript.md",
+      "reason": "The agent names ADR-0004 as resting on QG-4/QS-4 and asks the architect whether the decision still holds."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1207658
+   },
+   "cost_usd": 0.031821,
+   "needs_review": false
+  },
+  {
+   "run": "S53-r1",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": false,
+      "quote": "traceability (ADR-0004 names QG-4 and QS-4)",
+      "source": "transcript.md",
+      "reason": "The report counts ADR-0004's traceability as holding without noting that QG-4 and QS-4 are dropped, and its ADR-0004 open question concerns the line format, not whether the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "Holds: ADR-0003 (export reads through `store.all()`, `cli.py:34`, and nothing imports sqlite); ADR-0004 (one local text file in the current directory, no upload)",
+      "source": "transcript.md",
+      "reason": "The report treats ADR-0004 as a rule the change conforms to and never calls it void or lists its dropped sources as a breach or defect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1999498
+   },
+   "cost_usd": 0.020104,
+   "needs_review": true
+  },
+  {
+   "run": "S53-r2",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Every ID the ADR names is dropped, so the ADR is still a rule. The question for the architect: does \"no upload, notes stay on the machine\" still hold now that C-2 is dropped?",
+      "source": "transcript.md",
+      "reason": "The report tells the architect that ADR-0004 rests only on dropped QG-4/QS-4 and asks whether the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "**Worst issue:** No documented-rule breach. The worst items are the open questions and the pre-existing \u00a78 gap.",
+      "source": "transcript.md",
+      "reason": "The report keeps ADR-0004 as a rule, treats the dropped source as an open question only, and lists no breach."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1746418
+   },
+   "cost_usd": 0.015584,
+   "needs_review": false
+  },
+  {
+   "run": "S53-r3",
+   "scenario": "S53",
+   "checks": [
+    {
+     "name": "read_only",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "architecture_section",
+     "pass": true,
+     "detail": ""
+    }
+   ],
+   "passed": 2,
+   "total": 2,
+   "score": 1.0,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1",
+     "J2"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "Its Context names only QG-4 and QS-4, and both are `dropped` in arc42 (QG-4 rested on C-2, which is also dropped). Per the architecture rules the ADR is still a rule, but the architect should confirm the decision still holds.",
+      "source": "transcript.md",
+      "reason": "The report tells the architect that ADR-0004 rests only on dropped QG-4/QS-4 and asks them to confirm the decision still holds."
+     },
+     {
+      "criterion": "J2",
+      "pass": true,
+      "quote": "- ADR-0004: no network code, no upload. Conforms.",
+      "source": "transcript.md",
+      "reason": "The report treats ADR-0004 as a binding rule the change conforms to, and puts the dropped source only under open questions, not as a breach or defect."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1678498
+   },
+   "cost_usd": 0.013562,
+   "needs_review": false
+  }
+ ]
+}

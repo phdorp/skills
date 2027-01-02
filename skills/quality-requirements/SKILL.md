@@ -1,6 +1,6 @@
 ---
 name: quality-requirements
-description: Load before interviewing the architect for requirements, ranking requirements, deriving or changing quality goals or quality scenarios (ISO/IEC 25010), or checking how a new requirement affects them.
+description: Load before interviewing the architect for requirements, ranking requirements, deriving or changing quality goals or quality scenarios (ISO/IEC 25010), or checking how a new requirement, or a new or dropped constraint, affects them.
 ---
 
 # Quality Requirements
@@ -18,8 +18,12 @@ takes the next free number, and an entry the architect drops keeps its ID with a
 |---|---|---|
 | Requirements overview (the R-list) | 1 | `ID \| requirement \| rank \| status \| reason` — status `active`, `deferred` or `rejected`; deferred and rejected rows stay, with the architect's reason |
 | Constraints | 2 | `ID \| constraint \| status \| reason` — `C-n`, status `active` or `dropped`; the reason names where the limit comes from, or why it was dropped |
-| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario` — `QG-n`, characteristic and sub-characteristic, the R- and C-IDs it comes from, its `QS-n` |
+| Quality goals | 1 | `ID \| goal (ISO/IEC 25010) \| from \| scenario \| status \| reason` — `QG-n`, characteristic and sub-characteristic, the R- and C-IDs it comes from, its `QS-n`, status `active` or `dropped`; the reason says why it was dropped, which dropped source it lost, or which dropped goal it replaces |
 | Quality scenarios | 10 | see [references/quality-scenario.md](references/quality-scenario.md) |
+
+A scenario has no status of its own: it holds while its goal is active. When the goal is dropped,
+the scenario's row stays and its goal cell reads `QG-4 (dropped)`. A goals table written without `status` and `reason` gets both with the first drop;
+until then all its goals are active.
 
 The R-list's wording is the architect's. Sharpening a requirement is a proposal you show
 them, never an edit you make.
@@ -99,18 +103,25 @@ asked about once, every answer sorted.
 
 ## Goal impact
 
-Run it after the architect confirms a new system-level requirement or a new constraint.
+Run it after the architect confirms a new system-level requirement, a new constraint or the drop
+of a constraint.
 
-1. Name the quality goals it strengthens and the ones it strains, by `QG-n`.
-2. When no goal covers its characteristic, or a measure no longer fits, propose the new goal
+1. Name the active quality goals it strengthens and the ones it strains, by `QG-n`.
+2. When no active goal covers its characteristic, or a measure no longer fits, propose the new goal
    or changed measure with its scenario, as a question: "R-6 implies Security:
    confidentiality, which no goal covers. Add QG-4 with this scenario?" A missing measure is
-   an open question, as in Derive goals.
-3. Leave the quality-goal and scenario tables as they are; they change after the architect
+   an open question, as in Derive goals. A goal that comes back after it was dropped is a new
+   `QG-n` row whose reason names the old one, with a new `QS-n` row.
+3. For a dropped constraint, name every goal whose `from` cell cites it. Where another active
+   source remains, propose to keep the goal and move the C-ID from the cell to the reason ("C-2
+   dropped; still rests on R-3"), and say whether the measure still fits. Where none remains, ask
+   whether to drop the goal or which requirement it now serves. With that question, name each accepted ADR whose Context cites the goal or its
+   scenario, and ask whether the decision still holds without it.
+4. Leave the quality-goal and scenario tables as they are; they change after the architect
    answers.
 
-Done when your report lists, for the new requirement or constraint, the goals it touches and each proposed
-goal or measure as an open question.
+Done when your report lists, for each new requirement and each new or dropped constraint, the goals
+it touches and each proposed goal, measure or drop as an open question.
 
 | Thought | Reality |
 |---|---|

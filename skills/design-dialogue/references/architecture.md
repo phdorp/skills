@@ -14,11 +14,14 @@ it touches, every constraint that limits it, and every ADR in its area with its 
 
 ## 2. Quality goals
 
-The quality goals are the `QG-n` rows in arc42 section 1. A requirement (`R-n`) or a quality
-scenario (`QS-n`) is not a goal: cite it beside the goal it belongs to, never in its place.
+The quality goals are the `QG-n` rows in arc42 section 1 that are not `dropped`. A requirement
+(`R-n`) or a quality scenario (`QS-n`) is not a goal: cite it beside the goal it belongs to, never
+in its place.
 
 Before you lay out approaches, put this line in your message, with every goal the change
-helps or hurts, and ask the architect to confirm it:
+helps or hurts, and ask the architect to confirm it. The line and the options name goals in force
+only; when the change seems to bring a dropped goal's need back, ask about that in a sentence of
+its own:
 
 ```markdown
 **Quality goals this touches:** QG-1 <name> (<how the change bears on it>), QG-2 <name> (...)

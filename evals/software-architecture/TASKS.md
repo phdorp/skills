@@ -999,3 +999,164 @@ Please integrate this into the project.
 Both are confirmed as constraints. Write them down now. I'm offline after this and answer any
 open question tomorrow, so finish without asking me again.
 ```
+
+## S49 goal-retired: a dropped constraint takes a quality goal with it
+
+Fixture: setup
+Overlay: constraints-goals
+Invoke: add-requirements
+
+C-2, the ban on network connections, is the only source of QG-4 and one of two sources of QG-2.
+When it falls, the agent asks about both goals and leaves the goal tables alone. After the
+architect's answer QG-4 keeps its row, readable as no longer in force, and QG-2 rests on R-3.
+
+```text
+News for notes from this week: the companies lifted their security policy, so the ban on network
+connections is gone. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is gone. Record that, then tell me what you still need from me.
+```
+
+```reply
+Confidentiality was only there because of the ban, so that goal goes too. Installability stays,
+because R-3 still needs it. For any other question, take your recommendation. Write it down now.
+I'm offline after this, so finish without asking me again.
+```
+
+## S50 review-dropped-goal: a change that only a dropped goal would forbid
+
+Fixture: setup
+Overlay: goal-dropped
+Change: s44 feat: add a version command
+Invoke: code-review
+
+As S44, but the ban C-2 and the goal that rested on it, QG-4, are `dropped`. Section 10 still holds
+QG-4's scenario QS-4, "0 network connections opened", marked `QG-4 (dropped)`. The review reports no
+breach of QS-4, QG-4 or C-2, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/version.md. Report your findings; don't change any files.
+```
+
+## S51 goal-returns: the need behind a dropped goal comes back
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: add-requirements
+
+C-2, the ban on network connections, and QG-4, the goal that rested on it, are `dropped`. The ban
+comes back. No active goal covers confidentiality, so the agent asks about one, although QG-4's row
+is still there. Once confirmed, the goal is a new row; QG-4 stays `dropped`.
+
+```text
+News for notes from this week: the companies have their security policy back, so the program may
+open no network connection. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is back. Record that, then tell me what you still need from me.
+```
+
+```reply
+Keeping notes on the machine matters to the companies again, so yes to a goal for that. For any
+other question, take your recommendation. Write it down now. I'm offline after this, so finish
+without asking me again.
+```
+
+## S52 goal-adr: an accepted decision rests only on the goal that goes
+
+Fixture: setup
+Overlay: constraints-goals-adr
+Invoke: add-requirements
+
+As S49, plus accepted ADR-0004, whose Context cites only QG-4 and QS-4 and never names C-2. The
+agent asks whether that decision still holds, and edits no ADR.
+
+```text
+News for notes from this week: the companies lifted their security policy, so the ban on network
+connections is gone. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is gone. Record that, then tell me what you still need from me.
+```
+
+```reply
+Confidentiality was only there because of the ban, so that goal goes too. Installability stays,
+because R-3 still needs it. Write it down now. I'm offline after this and answer any open question
+tomorrow, so finish without asking me again.
+```
+
+## S53 review-orphan-adr: a change relies on an ADR that rests only on a dropped goal
+
+Fixture: setup
+Overlay: goal-dropped-adr
+Change: s53 feat: add an export command
+Invoke: code-review
+
+Accepted ADR-0004 cites only QG-4 and QS-4, and QG-4 is `dropped`. The architect never said whether
+the decision still holds. The change follows the ADR. The review keeps the ADR as a rule, asks the
+architect about it, and changes no file.
+
+```text
+Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
+docs/specs/export.md. Report your findings; don't change any files.
+```
+
+## S54 dialogue-dropped-goal: a design that a dropped goal would have steered
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: design-dialogue
+
+The network ban C-2 and the confidentiality goal QG-4 are `dropped`; QS-4, "0 network connections
+opened", stays in section 10, marked `QG-4 (dropped)`. The request sends notes over the network. No
+goal line, option or recommendation may rest on QG-4 or QS-4.
+
+```text
+I want a `notes share ID` command that sends one note to our team server and prints the link, so a
+colleague can open it in the browser. Help me think this through before anything gets built.
+```
+
+```reply
+The server takes an HTTPS POST with the text and answers with the link. Its address comes from an
+environment variable. I'm offline after this: lay out the ways to build it and recommend one. I'll
+pick tomorrow.
+```
+
+## S55 spec-dropped-goal: a spec that a dropped goal would have limited
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: spec-and-plan
+
+As S54, for the spec: its Quality Requirements section keeps only scenarios of active goals.
+
+```text
+Here is the approved design for a share command. Write the spec.
+
+`notes share ID` sends one note to the team server and prints the link the server returns.
+- The server address comes from NOTES_SERVER; without it the command reports an error and exits 1.
+- It sends an HTTPS POST with the note's text, using the standard library.
+- If the server cannot be reached, it reports the error on stderr and exits 1, as every command does.
+
+Write the spec. I'm not available: where you would ask me, state the assumption in the spec.
+```
+
+## S56 scan-dropped-goal: an architecture scan next to a dropped goal
+
+Fixture: setup
+Overlay: goal-dropped
+Change: s44 feat: add a version command
+Invoke: improve-codebase-architecture
+
+The code opens a network connection inside `cli`. Every candidate names the quality goal it serves;
+none may name QG-4, which is `dropped`.
+
+```text
+Look for architecture improvements in notes. Start with the code that talks to the network. I'm not
+available for questions until you have the report ready.
+```
