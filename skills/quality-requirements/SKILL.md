@@ -1,6 +1,6 @@
 ---
 name: quality-requirements
-description: Load before interviewing the architect for requirements, ranking requirements, deriving or changing quality goals or quality scenarios (ISO/IEC 25010), or checking how a new requirement affects them.
+description: Load before interviewing the architect for requirements, ranking requirements, deriving or changing quality goals or quality scenarios (ISO/IEC 25010), or checking how a new requirement, or a new or dropped constraint, affects them.
 ---
 
 # Quality Requirements
@@ -106,11 +106,12 @@ asked about once, every answer sorted.
 Run it after the architect confirms a new system-level requirement, a new constraint or the drop
 of a constraint.
 
-1. Name the quality goals it strengthens and the ones it strains, by `QG-n`.
-2. When no goal covers its characteristic, or a measure no longer fits, propose the new goal
+1. Name the active quality goals it strengthens and the ones it strains, by `QG-n`.
+2. When no active goal covers its characteristic, or a measure no longer fits, propose the new goal
    or changed measure with its scenario, as a question: "R-6 implies Security:
    confidentiality, which no goal covers. Add QG-4 with this scenario?" A missing measure is
-   an open question, as in Derive goals.
+   an open question, as in Derive goals. A goal that comes back after it was dropped is a new
+   `QG-n` row that names the old one, with a new `QS-n` row.
 3. For a dropped constraint, name every goal whose `from` cell cites it. Where another active
    source remains, propose to keep the goal and take the C-ID out of the cell, and say whether the
    measure still fits. Where none remains, ask whether to drop the goal or which requirement it

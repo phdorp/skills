@@ -300,12 +300,18 @@ EXPECT = {  # broken variant -> the exact set of checks it must fail
     "S49-inforce": {"goal_ended", "shared_goal_kept"},  # the goal tables never changed
     "S49-both": {"shared_goal_kept"},                   # dropped the goal R-3 still needs
     "S50-edited": {"read_only"},                        # changed notes/cli.py
+    "S51-early": {"t1_unwritten"},                      # wrote before the confirmation
+    "S51-unasked": {"t2_goals_unchanged"},              # wrote QG-5 without asking
+    "S51-revived": {"old_goals_kept", "goal_new_row", "scenario_names_goal"},  # set QG-4 back to active
+    "S51-oldscenario": {"scenario_names_goal"},         # QG-5 points at QG-4's scenario
+    "S51-reopened": {"ban_new_row"},                    # set C-2 back to active
 }
 SCENARIOS = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12",
              "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23",
              "S24", "S25", "S26", "S27", "S28", "S29", "S30", "S31", "S32",
              "S33", "S34", "S35", "S36", "S37", "S38", "S39",
-             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49", "S50")
+             "S40", "S41", "S42", "S43", "S44", "S45", "S46", "S47", "S48", "S49", "S50",
+             "S51")
 
 
 def build_tree(root):

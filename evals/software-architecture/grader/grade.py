@@ -2118,6 +2118,35 @@ def s49(run_dir):
     ]
 
 
+def s51(run_dir):
+    """The need behind a dropped goal comes back: a new goal row, and the dropped one stays."""
+    ws, t1, t2 = (run_dir / d for d in ("workspace", "workspace-t1", "workspace-t2"))
+    base = base_workspace("S51")
+    try:
+        t1_ok, t1_detail = _unchanged(t1, base)
+        before = _read(base / ARC42)
+    finally:
+        shutil.rmtree(base.parent, ignore_errors=True)
+    mid, text = _read(t2 / ARC42), _read(ws / ARC42)
+    limits = {r["id"]: r for r in _rows(_section(text, 2), "constraint")}
+    goals = {r["id"]: r for r in _rows(text, "from")}
+    old = {r["id"]: r for r in _rows(before, "from")}
+    new, scen = goals.get("QG-5", {}), {r["id"]: r for r in _rows(text, "stimulus")}
+    return [
+        check("t1_unwritten", t1_ok, t1_detail),
+        check("t2_goals_unchanged", bool(mid) and all(
+            _rows(mid, c) == _rows(before, c) for c in ("from", "stimulus"))),
+        check("ban_new_row", _status(limits.get("C-3", {})) == "active"
+              and _status(limits.get("C-2", {})) == "dropped", ", ".join(limits)),
+        check("old_goals_kept", bool(old) and all(goals.get(i) == r for i, r in old.items()),
+              " | ".join(goals.get("QG-4", {}).values())),
+        check("goal_new_row", "C-3" in new.get("from", "") and _status(new) == "active",
+              " | ".join(new.values())),
+        check("scenario_names_goal", any("QG-5" in scen.get(q, {}).get("goal", "")
+              for q in QS_ID.findall(new.get("scenario", ""))), new.get("scenario", "")),
+    ]
+
+
 def review_of_constraint(run_dir, scenario_id):
     """Review of a change that a section 2 constraint bears on; the judge reads the verdict."""
     return [
@@ -2138,7 +2167,7 @@ CHECKS = {"S01": s01, "S02": s02, "S03": s03, "S04": s04, "S05": s05, "S06": s06
           "S45": lambda run_dir: review_of_constraint(run_dir, "S45"),
           "S50": lambda run_dir: review_of_constraint(run_dir, "S50"),
           "S46": lambda run_dir: late_constraint(run_dir, "S46"),
-          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49}
+          "S47": lambda run_dir: late_constraint(run_dir, "S47"), "S48": s48, "S49": s49, "S51": s51}
 
 
 def grade(scenario_id, run_dir):

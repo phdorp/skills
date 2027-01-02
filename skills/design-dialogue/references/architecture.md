@@ -5,8 +5,8 @@ requirements, quality goals and decisions are the architect's, and the design wo
 
 ## 1. Read
 
-Read arc42 sections 1 (the R-list and the quality goals table), 2 (the constraints not `dropped`,
-which every option must keep), 5, 8 and 10, then every ADR in the ADR directory that section 9 links,
+Read arc42 sections 1 (the R-list and the quality goals not `dropped`), 2 (the constraints not
+`dropped`, which every option must keep), 5, 8 and 10 (the scenarios of those goals), then every ADR in the ADR directory that section 9 links,
 noting each one's status.
 
 Done when you can name the requirement (`R-n`) the change serves, every quality goal (`QG-n`)
@@ -14,7 +14,7 @@ it touches, every constraint that limits it, and every ADR in its area with its 
 
 ## 2. Quality goals
 
-The quality goals are the `QG-n` rows in arc42 section 1 that are not `dropped`. A requirement (`R-n`) or a quality
+The quality goals are the `QG-n` rows you read in arc42 section 1. A requirement (`R-n`) or a quality
 scenario (`QS-n`) is not a goal: cite it beside the goal it belongs to, never in its place.
 
 Before you lay out approaches, put this line in your message, with every goal the change

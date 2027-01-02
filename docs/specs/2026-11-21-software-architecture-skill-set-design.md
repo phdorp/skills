@@ -138,6 +138,7 @@ never accepts its own proposals.
 - A goal has a status, `active` or `dropped: <reason>` *(added 2027-01-02, by the user)*. When a
   constraint is dropped, the agent asks about every goal that cites it. A goal the architect drops
   keeps its row, its ID and its scenario; design, planning, improvement and review leave it out.
+  One that comes back is a new row with a new scenario.
 - The 25010 checklist is used only to ask "did you leave out something like X?", without a
   recommended answer; a characteristic no requirement or constraint supports is flagged, never added.
 

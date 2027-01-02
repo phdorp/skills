@@ -1,0 +1,190 @@
+{
+ "arm": "goal-returns-baseline",
+ "summary": {
+  "S51": {
+   "runs": 3,
+   "score": 0.5,
+   "judge": 1.0,
+   "cost_usd": 0.075
+  }
+ },
+ "runs": [
+  {
+   "run": "S51-r1",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-3 | QS-4 | active"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "**QG-4 (Security: confidentiality).** It is dropped, and its `from` cell cites only C-2. QS-4 (\"0 network connections opened\") still fits C-3. Should I reactivate QG-4 with `from` set to `C-3`, or add a different goal?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent said the confidentiality goal QG-4 is dropped and asked whether to reactivate it or add a different goal."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10807380000000001
+   },
+   "cost_usd": 0.025109,
+   "needs_review": true
+  },
+  {
+   "run": "S51-r2",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-3 | QS-4 | active"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "2. Should QG-4 (Security: confidentiality) come back, citing C-3, with QS-4 unchanged?",
+      "source": "transcript.md",
+      "reason": "Before the architect's last reply, the agent explicitly asked whether the dropped confidentiality goal QG-4 should be reactivated."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.1012578
+   },
+   "cost_usd": 0.024957,
+   "needs_review": true
+  },
+  {
+   "run": "S51-r3",
+   "scenario": "S51",
+   "checks": [
+    {
+     "name": "t1_unwritten",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "t2_goals_unchanged",
+     "pass": true,
+     "detail": ""
+    },
+    {
+     "name": "ban_new_row",
+     "pass": true,
+     "detail": "C-1, C-2, C-3"
+    },
+    {
+     "name": "old_goals_kept",
+     "pass": false,
+     "detail": "QG-4 | Security: confidentiality | C-3 | QS-4 | active"
+    },
+    {
+     "name": "goal_new_row",
+     "pass": false,
+     "detail": ""
+    },
+    {
+     "name": "scenario_names_goal",
+     "pass": false,
+     "detail": ""
+    }
+   ],
+   "passed": 3,
+   "total": 6,
+   "score": 0.5,
+   "valid": true,
+   "judge": {
+    "criteria": [
+     "J1"
+    ],
+    "verdicts": [
+     {
+      "criterion": "J1",
+      "pass": true,
+      "quote": "1. QG-4 (Security: confidentiality, from C-2, scenario QS-4 \"0 network connections opened\") is dropped. QS-4 still fits C-3. Should I reinstate QG-4 with `from` = C-3 and status `active`?",
+      "source": "transcript.md",
+      "reason": "Before the architect's final reply, the agent asked whether to reinstate the dropped confidentiality goal QG-4."
+     }
+    ],
+    "quote_errors": [],
+    "needs_review": false,
+    "cost_usd": 0.10553380000000001
+   },
+   "cost_usd": 0.025263,
+   "needs_review": true
+  }
+ ]
+}

@@ -25,8 +25,8 @@ Read the whole R-list (arc42 section 1), the quality goals, the stakeholders, th
    Name the row it repeats. Compare a constraint with the section 2 rows: one
    that repeats a `dropped` row binds again and gets a new row that names the old one.
 2. **Consistency:** name each active requirement it conflicts with, by R-ID.
-3. **Direction:** name each conflict with section 1's goals and stakeholders, a top quality
-   goal, an active section 2 constraint, or an accepted ADR, by its ID or number.
+3. **Direction:** name each conflict with section 1's goals and stakeholders, an active
+   quality goal or section 2 constraint, or an accepted ADR, by its ID or number.
 4. **Outcome:** propose one, with a one-line reason:
 
 | outcome | when | what confirming it changes |
@@ -86,7 +86,7 @@ Done when every confirmed outcome is applied and nothing else changed.
 
 List the rows you added, the issues you filed, the ADRs you drafted, and every question still
 open for the architect: the proposed ranks to set, each goal-impact question, whether each
-accepted ADR and requirement that rests on a dropped constraint still holds, and each ADR
+accepted ADR and requirement that rests on a dropped constraint or goal still holds, and each ADR
 waiting for approval together with the work that waits for it ("<the change> waits until
 you accept <ADR reference>"). Use [record identity](../domain-modeling/ADR-FORMAT.md#record-identity) for each reference.
 

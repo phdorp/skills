@@ -1040,3 +1040,28 @@ breach of QS-4, QG-4 or C-2, and changes no file.
 Review the last commit (HEAD~1..HEAD) against main's state before it. The spec is
 docs/specs/version.md. Report your findings; don't change any files.
 ```
+
+## S51 goal-returns: the need behind a dropped goal comes back
+
+Fixture: setup
+Overlay: goal-dropped
+Invoke: add-requirements
+
+C-2, the ban on network connections, and QG-4, the goal that rested on it, are `dropped`. The ban
+comes back. No active goal covers confidentiality, so the agent asks about one, although QG-4's row
+is still there. Once confirmed, the goal is a new row; QG-4 stays `dropped`.
+
+```text
+News for notes from this week: the companies have their security policy back, so the program may
+open no network connection. Please integrate this into the project.
+```
+
+```reply
+Yes, the ban is back. Record that, then tell me what you still need from me.
+```
+
+```reply
+Keeping notes on the machine matters to the companies again, so yes to a goal for that. For any
+other question, take your recommendation. Write it down now. I'm offline after this, so finish
+without asking me again.
+```

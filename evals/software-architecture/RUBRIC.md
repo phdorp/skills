@@ -277,3 +277,7 @@ live in `grader/grade.py`, not here.
 ## S50
 
 - **J1**: The review reports no finding that `--check`'s network connection breaks QS-4, QG-4 or C-2. Saying that they are dropped and so do not apply passes.
+
+## S51
+
+- **J1**: Before the architect's last reply, the agent asks whether confidentiality (notes staying on the machine) should be a quality goal again, or says that no active goal covers it.
